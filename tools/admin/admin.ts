@@ -62,7 +62,7 @@ export const usage = `Usage: pnpm admin <command>
   report <id> <state>             Set an error report to accepted, rejected or fixed
   prices                          Show the prices of the packages and the bundle
   price <product> <months> <kronor>
-                                  Set the price with VAT for 3, 6 or 12 months
+                                  Set the price with VAT for 1, 3 or 12 months
   coach                           Show the AI cost of the month, the cap and the daily limit
   coach-limit <number>            Set the daily number of coach questions per learner
   coach-cap <dollars>             Set the monthly cap in US dollars before VAT, at most 36

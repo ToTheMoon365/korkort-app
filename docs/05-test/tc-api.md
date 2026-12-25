@@ -4,8 +4,8 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.18
-date: 2026-12-20
+version: 1.19
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -280,7 +280,7 @@ status: approved
 
 ### TC-API-021 Price table and bundle
 
-Set prices for the test packages and the bundle for 3, 6 and 12 months in the admin, and buy the 6-month bundle in test mode. Expected: the prices are stored, and the bundle gives every package of the country a 6-month entitlement.
+Set prices for the test packages and the bundle for 1, 3 and 12 months in the admin, and buy the 3-month bundle in test mode. Expected: the prices are stored, a country with one package has no bundle, and the bundle gives every package of the country a 3-month entitlement.
 
 ```test
 id: TC-API-021
@@ -400,7 +400,7 @@ status: approved
 
 ### TC-API-031 Gift codes
 
-Buy a gift code for 6 months and redeem it with two accounts. Expected: the first account gets the entitlement from the time of redemption, and the second redemption is refused.
+Buy a gift code for 3 months and redeem it with two accounts. Expected: the first account gets the entitlement from the time of redemption, and the second redemption is refused.
 
 ```test
 id: TC-API-031
@@ -831,3 +831,4 @@ status: approved
 | 1.16 | 2026-12-18 | Change request for D-140: TC-API-062 checks that the answers to a new learner's first questions are kept with the account and deleted with it, and TC-API-063 that the answer to a right code says whether it created the account and gives the chosen name. |
 | 1.17 | 2026-12-20 | Change request for the plan (D-152, D-155): TC-API-064 checks that the answers of the checks of the moments come into the sync. The introduction counts every test case. |
 | 1.18 | 2026-12-21 | TC-API-062 and TC-API-063 passed (WP-095): Vitest tests in services/api/test/sync.test.ts and services/api/test/sign-in.test.ts that carry their IDs. |
+| 1.19 | 2026-12-25 | WP-080, change request for D-203: TC-API-021 sets the prices for 1, 3 and 12 months, buys the 3-month bundle, and checks that a country with one package has no bundle. It passes. TC-API-031 buys a gift code for 3 months. |

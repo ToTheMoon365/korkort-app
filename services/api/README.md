@@ -180,7 +180,7 @@ The table `app_updates` holds each manifest as text with its signature, and `app
 
 ## Prices, orders and payments
 
-The API sells the packages and each country's bundle for 3, 6 or 12 months, with Mollie's hosted checkout for Swish and cards (ADR-007, WP-028). In the pilot the catalogue holds the car B package of Sweden, and every payment is a test payment: `createApp` refuses to start in the pilot with Mollie's live key (SWR-API-039, D-039). The options `payments` and `catalogue` of `createApp` give Mollie, the addresses of the checkout and the packages. Without `payments`, the checkout tokens, the orders and the webhook answer 503.
+The API sells each package for 1, 3 or 12 months (D-203), with Mollie's hosted checkout for Swish and cards (ADR-007, WP-028). A country with more than one package also has a bundle of them all. In the pilot the catalogue holds the car B package of Sweden, and every payment is a test payment: `createApp` refuses to start in the pilot with Mollie's live key (SWR-API-039, D-039). The options `payments` and `catalogue` of `createApp` give Mollie, the addresses of the checkout and the packages. Without `payments`, the checkout tokens, the orders and the webhook answer 503.
 
 | Route | Does |
 |---|---|
@@ -190,9 +190,9 @@ The API sells the packages and each country's bundle for 3, 6 or 12 months, with
 | `GET /api/orders/<id>` | The order and the status of its payment, for the web checkout's result page (SWR-WEB-006). The order's random ID is the key. |
 | `POST /api/payments/webhook` | Mollie's call with the payment's ID only. The API fetches the payment from Mollie and trusts nothing else (SWR-API-035). It answers 200, also to an unknown ID as Mollie recommends, and 503 when it cannot fetch the payment, so that Mollie calls again. |
 
-A paid order gives an entitlement to each of its packages with the source `web-purchase`, from the time of payment (SWR-API-037). However often Mollie calls, an order gives each package once (SWR-API-036). The access holds until the end of the Swedish day on which its period ends, so it never ends before the period has passed: a payment on 10 February gives 6 months until 10 August. A day that the end month lacks becomes the month's last day. Nothing renews it. The API gives no access for a payment of another amount than the order's, nor to an account deleted since the order.
+A paid order gives an entitlement to each of its packages with the source `web-purchase`, from the time of payment (SWR-API-037). However often Mollie calls, an order gives each package once (SWR-API-036). The access holds until the end of the Swedish day on which its period ends, so it never ends before the period has passed: a payment on 10 February gives 3 months until 10 May. A day that the end month lacks becomes the month's last day. The rule is `lastDayOfPeriod` in `@teoriproffs/core`, which the app shows the last day with before the purchase. Nothing renews it. The API gives no access for a payment of another amount than the order's, nor to an account deleted since the order.
 
-Mollie receives the amount, the currency, a description such as "Teoriproffs, behörighet B, 6 månader", the order ID and the two addresses, and no personal data (PD-025). The buyer enters card details only on Mollie's page (SWR-API-040). The tests never call Mollie: `fakeMollie()` in `@teoriproffs/api/testing` answers with the shapes of Mollie's API reference.
+Mollie receives the amount, the currency, a description such as "Teoriproffs, behörighet B, 3 månader", the order ID and the two addresses, and no personal data (PD-025). The buyer enters card details only on Mollie's page (SWR-API-040). The tests never call Mollie: `fakeMollie()` in `@teoriproffs/api/testing` answers with the shapes of Mollie's API reference.
 
 | Route | Does |
 |---|---|

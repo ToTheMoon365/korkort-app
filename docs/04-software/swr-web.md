@@ -4,8 +4,8 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.4
-date: 2026-12-20
+version: 1.5
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -22,7 +22,7 @@ This file has 23 software requirements, of which SWR-WEB-003 is deprecated. Of t
 
 ### SWR-WEB-001 Package choice
 
-The web checkout shall show the packages, the country bundle and the access periods of 3, 6 and 12 months with the prices from the API.
+The web checkout shall show the packages, the bundle of a country with more than one package, and the access periods of 1, 3 and 12 months with the prices from the API.
 
 ```req
 id: SWR-WEB-001
@@ -32,7 +32,7 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-084
-sources: D-016, D-145
+sources: D-016, D-145, D-203
 verification: test
 rationale: The buyer chooses what to buy (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
@@ -416,3 +416,4 @@ rationale: The checkout handles identities and payments.
 | 1.2 | 2026-12-10 | Change request for D-114: SWR-WEB-021 lets a learner redeem a free access code. |
 | 1.3 | 2026-12-14 | Change request for D-127: SWR-WEB-022 offers Klarna from the launch, and SWR-WEB-023 asks for the billing address only for Klarna. |
 | 1.4 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so the web checkout comes with the launch. SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 and SWR-WEB-006 move from the pilot to the launch, and SWR-WEB-003, the notice of test mode, is deprecated. The introduction counts every requirement. |
+| 1.5 | 2026-12-25 | WP-080, change request for D-203: the web checkout of SWR-WEB-001 shows 1, 3 and 12 months in place of 3, 6 and 12, and a bundle only for a country with more than one package. |

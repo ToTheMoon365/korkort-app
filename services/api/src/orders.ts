@@ -10,12 +10,13 @@
 // passed, without renewal (SWR-API-037).
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
+import { accessPeriods, lastDayOfPeriod } from '@teoriproffs/core';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { Auth } from './auth.ts';
-import { accessPeriods, descriptionOf, productIn, type Catalogue } from './catalogue.ts';
+import { descriptionOf, productIn, type Catalogue } from './catalogue.ts';
 import type { Database } from './db/database.ts';
 import { checkoutTokens, entitlements, orders } from './db/schema.ts';
 import { swedishDate } from './invitations.ts';
@@ -126,7 +127,7 @@ function orderView(order: typeof orders.$inferSelect): OrderView {
 const orderRequest = z.object({
   checkoutToken: z.string().min(1).max(200),
   product: z.string().min(1).max(100),
-  months: z.literal(accessPeriods, { error: 'must be 3, 6 or 12' }),
+  months: z.literal(accessPeriods, { error: 'must be 1, 3 or 12' }),
 });
 
 type OrderRefusal = 'invalid token' | 'unknown product' | 'no price' | 'payment failed';
@@ -190,21 +191,6 @@ async function createOrder(
   return { order: orderView(order), checkoutUrl: payment.checkoutUrl };
 }
 
-/**
- * The day that is the given number of months after a day, such as
- * 2027-08-10 for 6 months after 2027-02-10. A day that the month lacks
- * becomes the month's last day: 6 months after 2027-08-31 is 2028-02-29.
- */
-function addMonths(day: string, months: number): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
-  if (match === null) throw new Error(`${day} is not a day such as 2027-02-10.`);
-  const year = Number(match[1]);
-  const month = Number(match[2]) - 1 + months;
-  const lastOfMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const date = Math.min(Number(match[3]), lastOfMonth);
-  return new Date(Date.UTC(year, month, date)).toISOString().slice(0, 10);
-}
-
 /** What a confirmation did: the order's new status, or why it changed nothing. */
 type Confirmation = PaymentStatus | 'unknown' | 'other amount';
 
@@ -253,7 +239,7 @@ async function confirmPayment(
             source: 'web-purchase' as const,
             orderId,
             startsAt: paidAt,
-            endsOn: addMonths(swedishDate(paidAt), order.months),
+            endsOn: lastDayOfPeriod(swedishDate(paidAt), order.months),
             createdAt: now,
           })),
         )

@@ -4,8 +4,8 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.22
-date: 2026-12-20
+version: 1.23
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -595,7 +595,7 @@ rationale: The guardian sees what helps them support the learner and nothing mor
 
 ### SWR-API-033 Price table
 
-The API shall keep a price table with the price of each package and of the country bundle for access periods of 3, 6 and 12 months.
+The API shall keep a price table with the price of each package, and of the bundle of a country with more than one package, for access periods of 1, 3 and 12 months.
 
 ```req
 id: SWR-API-033
@@ -605,9 +605,9 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-084, SYS-114
-sources: D-016
+sources: D-016, D-203
 verification: test
-rationale: Prices are business data that the business owner sets (D-016).
+rationale: Prices are business data that the business owner sets (D-016). A bundle is worth selling only when there is more than one package (D-203).
 ```
 
 ### SWR-API-034 Order amount from the price table
@@ -1887,3 +1887,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.20 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-API-034 to SWR-API-038 move from the pilot to the launch. They stay verified, and their code stays. The introduction counts every requirement. |
 | 1.21 | 2026-12-20 | Change request for the plan (D-152, D-155): SWR-API-109 takes the answers of the checks of the moments into the sync, so that the states of the moments follow the learner to every device. |
 | 1.22 | 2026-12-21 | SWR-API-106, SWR-API-107 and SWR-API-108 are verified: WP-095 keeps a new learner's answers with the account in the sync, and the answer to a right code says whether it created the account and gives the chosen name. |
+| 1.23 | 2026-12-25 | WP-080, change request for D-203: the price table of SWR-API-033 holds the access periods of 1, 3 and 12 months in place of 3, 6 and 12, and a bundle only for a country with more than one package. It stays verified, because TC-API-021 passes with the new periods. |

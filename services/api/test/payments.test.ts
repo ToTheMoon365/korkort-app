@@ -6,6 +6,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { descriptionOf, pilotCatalogue, productsOf } from '../src/catalogue.ts';
 import {
   createApp,
   mollie,
@@ -157,11 +158,11 @@ async function synced(): Promise<{ package: string; endsOn: string }[]> {
 
 describe('the order amount (SWR-API-034)', () => {
   it('TC-API-022 creates the payment with the price from the price table, whatever amount the request names', async () => {
-    await setPrice('se-b', 6, 34_900);
+    await setPrice('se-b', 3, 34_900);
     const response = await order({
       checkoutToken: await newCheckoutToken(),
       product: 'se-b',
-      months: 6,
+      months: 3,
       amount: 100,
       price: { currency: 'SEK', value: '1.00' },
     });
@@ -173,7 +174,7 @@ describe('the order amount (SWR-API-034)', () => {
     expect(created).toMatchObject({
       product: 'se-b',
       packages: ['se-b'],
-      months: 6,
+      months: 3,
       amount: 34_900,
       vat: 6_980,
       currency: 'SEK',
@@ -188,7 +189,7 @@ describe('the order amount (SWR-API-034)', () => {
       url: 'https://api.mollie.com/v2/payments',
       body: {
         amount: { currency: 'SEK', value: '349.00' },
-        description: 'Teoriproffs, behörighet B, 6 månader',
+        description: 'Teoriproffs, behörighet B, 3 månader',
         redirectUrl: `${resultUrl}?order=${created.id}`,
         webhookUrl,
         metadata: { orderId: created.id },
@@ -201,8 +202,8 @@ describe('the order amount (SWR-API-034)', () => {
 
 describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
   it('TC-API-023 gives access only for a paid payment, once, from the time of payment until the period has passed', async () => {
-    await setPrice('se-b', 6, 34_900);
-    const bought = await ordered('se-b', 6);
+    await setPrice('se-b', 3, 34_900);
+    const bought = await ordered('se-b', 3);
 
     // The webhook of an open payment, and one with an ID that Mollie does not know.
     expect((await webhook(bought.paymentId)).status).toBe(200);
@@ -222,20 +223,20 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
         package: 'se-b',
         orderId: bought.id,
         startsAt: paidAt.toISOString(),
-        endsOn: '2027-08-10',
+        endsOn: '2027-05-10',
       },
     ]);
     expect(await orderStatus(bought.id)).toMatchObject({
       status: 'paid',
       paidAt: paidAt.toISOString(),
     });
-    expect(await synced()).toContainEqual({ package: 'se-b', endsOn: '2027-08-10' });
+    expect(await synced()).toContainEqual({ package: 'se-b', endsOn: '2027-05-10' });
 
     // The access holds on its last day, and ends with it: nothing renews it.
-    vi.setSystemTime(new Date('2027-08-10T21:59:00Z'));
+    vi.setSystemTime(new Date('2027-05-10T21:59:00Z'));
     learner = await signedIn(api, 'tester@example.org');
-    expect(await synced()).toEqual([{ package: 'se-b', endsOn: '2027-08-10' }]);
-    vi.setSystemTime(new Date('2027-08-10T22:00:00Z'));
+    expect(await synced()).toEqual([{ package: 'se-b', endsOn: '2027-05-10' }]);
+    vi.setSystemTime(new Date('2027-05-10T22:00:00Z'));
     expect(await synced()).toEqual([]);
     expect(stand.requests.filter((request) => request.method === 'POST')).toHaveLength(1);
     expect(await api.db.select().from(schema.orders)).toHaveLength(1);
@@ -243,18 +244,18 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
   });
 
   it('ends a period that starts on a day the end month lacks on the month’s last day', async () => {
-    await setPrice('se-b', 6, 34_900);
-    vi.setSystemTime(new Date('2027-08-31T08:00:00Z'));
+    await setPrice('se-b', 3, 34_900);
+    vi.setSystemTime(new Date('2027-11-30T08:00:00Z'));
     learner = await signedIn(api, 'tester@example.org');
-    const bought = await ordered('se-b', 6);
-    stand.pay(bought.paymentId, new Date('2027-08-31T08:02:00Z'));
+    const bought = await ordered('se-b', 3);
+    stand.pay(bought.paymentId, new Date('2027-11-30T08:02:00Z'));
     await webhook(bought.paymentId);
     expect((await purchased())[0]?.endsOn).toBe('2028-02-29');
   });
 
   it('gives no access for a payment of another amount, nor to a deleted account', async () => {
-    await setPrice('se-b', 3, 19_900);
-    const changed = await ordered('se-b', 3);
+    await setPrice('se-b', 1, 19_900);
+    const changed = await ordered('se-b', 1);
     stand.payment(changed.paymentId).amount.value = '1.00';
     stand.pay(changed.paymentId, now);
     expect((await webhook(changed.paymentId)).status).toBe(200);
@@ -270,7 +271,7 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
       },
     });
 
-    const orphan = await ordered('se-b', 3);
+    const orphan = await ordered('se-b', 1);
     await api.db.delete(schema.users).where(eq(schema.users.email, 'tester@example.org'));
     stand.pay(orphan.paymentId, now);
     expect((await webhook(orphan.paymentId)).status).toBe(200);
@@ -279,8 +280,8 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
   });
 
   it('asks Mollie to call again while it cannot fetch the payment', async () => {
-    await setPrice('se-b', 6, 34_900);
-    const bought = await ordered('se-b', 6);
+    await setPrice('se-b', 3, 34_900);
+    const bought = await ordered('se-b', 3);
     stand.pay(bought.paymentId, now);
     stand.setReachable(false);
     expect((await webhook(bought.paymentId)).status).toBe(503);
@@ -325,30 +326,30 @@ describe('the order', () => {
 
   it('needs a checkout token that holds, a product of the catalogue and a price', async () => {
     expect((await checkoutToken(null)).status).toBe(401);
-    await setPrice('se-b', 6, 34_900);
+    await setPrice('se-b', 3, 34_900);
     const token = await newCheckoutToken();
     const refused = async (body: object) => {
       const response = await order(body);
       return [response.status, ((await response.json()) as { refused?: string }).refused];
     };
-    expect(await refused({ checkoutToken: token, product: 'se-x', months: 6 })).toEqual([
+    expect(await refused({ checkoutToken: token, product: 'se-x', months: 3 })).toEqual([
       404,
       'unknown product',
     ]);
-    expect(await refused({ checkoutToken: token, product: 'se-am', months: 6 })).toEqual([
+    expect(await refused({ checkoutToken: token, product: 'se-am', months: 3 })).toEqual([
       409,
       'no price',
     ]);
-    expect(await refused({ checkoutToken: token, product: 'se-b', months: 4 })).toEqual([
+    expect(await refused({ checkoutToken: token, product: 'se-b', months: 6 })).toEqual([
       400,
       undefined,
     ]);
-    expect(await refused({ checkoutToken: 'forged', product: 'se-b', months: 6 })).toEqual([
+    expect(await refused({ checkoutToken: 'forged', product: 'se-b', months: 3 })).toEqual([
       401,
       'invalid token',
     ]);
     vi.setSystemTime(now.getTime() + 61 * minute);
-    expect(await refused({ checkoutToken: token, product: 'se-b', months: 6 })).toEqual([
+    expect(await refused({ checkoutToken: token, product: 'se-b', months: 3 })).toEqual([
       401,
       'invalid token',
     ]);
@@ -356,10 +357,10 @@ describe('the order', () => {
   });
 
   it('keeps a failed order when Mollie cannot create the payment', async () => {
-    await setPrice('se-b', 6, 34_900);
+    await setPrice('se-b', 3, 34_900);
     const token = await newCheckoutToken();
     stand.setReachable(false);
-    const response = await order({ checkoutToken: token, product: 'se-b', months: 6 });
+    const response = await order({ checkoutToken: token, product: 'se-b', months: 3 });
     expect(response.status).toBe(502);
     const [stored] = await api.db.select().from(schema.orders);
     expect(stored?.status).toBe('failed');
@@ -367,12 +368,12 @@ describe('the order', () => {
   });
 
   it('TC-API-025 stores and logs nothing of card details that a request carries', async () => {
-    await setPrice('se-b', 6, 34_900);
+    await setPrice('se-b', 3, 34_900);
     const card = '4111111111111111';
     const response = await order({
       checkoutToken: await newCheckoutToken(),
       product: 'se-b',
-      months: 6,
+      months: 3,
       cardNumber: card,
       card: { number: card, cvc: '123' },
     });
@@ -390,14 +391,14 @@ describe('the prices (SWR-API-033, SWR-ADM-016)', () => {
     const admin = await adminRequest(api, owner, 'GET', '/prices');
     const { prices } = (await admin.json()) as { prices: PriceView[] };
     expect(prices.map((price) => [price.product, price.months, price.amount])).toEqual([
+      ['se-b', 1, null],
       ['se-b', 3, null],
-      ['se-b', 6, null],
       ['se-b', 12, null],
+      ['se-am', 1, null],
       ['se-am', 3, null],
-      ['se-am', 6, null],
       ['se-am', 12, null],
+      ['se-bundle', 1, null],
       ['se-bundle', 3, null],
-      ['se-bundle', 6, null],
       ['se-bundle', 12, 79_900],
     ]);
     const web = await api.app.request('/api/prices');
@@ -434,6 +435,29 @@ describe('the prices (SWR-API-033, SWR-ADM-016)', () => {
       ).status,
     ).toBe(400);
     expect((await adminRequest(api, learner, 'GET', '/prices')).status).toBe(403);
+  });
+});
+
+describe('what is sold (D-203)', () => {
+  it('TC-API-021 sells no bundle while the country has one package, and names a single month', () => {
+    expect(productsOf(pilotCatalogue).map((product) => product.id)).toEqual(['se-b']);
+    expect(productsOf(catalogue).map((product) => product.id)).toEqual([
+      'se-b',
+      'se-am',
+      'se-bundle',
+    ]);
+
+    const names = productsOf(catalogue).flatMap((product) =>
+      [1, 12].map((months) => descriptionOf(catalogue, product, months)),
+    );
+    expect(names).toEqual([
+      'Teoriproffs, behörighet B, 1 månad',
+      'Teoriproffs, behörighet B, 12 månader',
+      'Teoriproffs, behörighet AM, 1 månad',
+      'Teoriproffs, behörighet AM, 12 månader',
+      'Teoriproffs, alla behörigheter, 1 månad',
+      'Teoriproffs, alla behörigheter, 12 månader',
+    ]);
   });
 });
 

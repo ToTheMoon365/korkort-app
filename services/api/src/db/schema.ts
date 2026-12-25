@@ -168,7 +168,7 @@ export const prices = pgTable(
   {
     /** A package ID, such as se-b, or a country's bundle, such as se-bundle. */
     product: text('product').notNull(),
-    /** The access period: 3, 6 or 12. */
+    /** The access period in months: 1, 3 or 12 (D-203). */
     months: integer('months').notNull(),
     /** The price with VAT, in the currency's minor unit, such as öre. */
     amount: integer('amount').notNull(),
@@ -177,7 +177,7 @@ export const prices = pgTable(
   },
   (table) => [
     primaryKey({ columns: [table.product, table.months] }),
-    check('prices_months', sql`${table.months} IN (3, 6, 12)`),
+    check('prices_months', sql`${table.months} IN (1, 3, 12)`),
     check('prices_amount', sql`${table.amount} > 0`),
   ],
 );
