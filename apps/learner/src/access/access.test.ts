@@ -5,7 +5,8 @@ import type * as accessModule from './access';
 import type { AccessFacts } from './access';
 
 // The app's own check, which the setup of the tests replaces.
-const { accessTo, holdsOn, mayStudy } = jest.requireActual<typeof accessModule>('./access');
+const { accessTo, endedOn, holdsOn, mayStudy } =
+  jest.requireActual<typeof accessModule>('./access');
 
 describe('TC-APP-077: access from entitlements only (SWR-APP-100)', () => {
   // The entitlements as a sync returns them: the API gives each package and
@@ -37,6 +38,31 @@ describe('TC-APP-077: access from entitlements only (SWR-APP-100)', () => {
       source: 'invitation',
     } satisfies DeviceEntitlement;
     expect(holdsOn([fromApi], 'se-b', '2027-03-01')).toBe(true);
+  });
+});
+
+describe('the last day of an access that has ended (SWR-APP-348)', () => {
+  const noon = (day: number) => new Date(2027, 2, day, 12).getTime();
+
+  it('is none while the access holds, and for a learner who never had any', () => {
+    const holds = [{ package: 'se-b', endsOn: '2027-03-10' }];
+    expect(endedOn(holds, [], 'se-b', '2027-03-10')).toBeUndefined();
+    expect(endedOn([], [], 'se-b', '2027-03-10')).toBeUndefined();
+    const other = [{ package: 'se-am', endsOn: '2027-03-01', goneAt: noon(2) }];
+    expect(endedOn([], other, 'se-b', '2027-03-10')).toBeUndefined();
+  });
+
+  it('is its last day, also before a sync has taken it away', () => {
+    expect(endedOn([{ package: 'se-b', endsOn: '2027-03-09' }], [], 'se-b', '2027-03-10')).toBe(
+      '2027-03-09',
+    );
+    const gone = [{ package: 'se-b', endsOn: '2027-03-09', goneAt: noon(12) }];
+    expect(endedOn([], gone, 'se-b', '2027-03-12')).toBe('2027-03-09');
+  });
+
+  it('is the day when the device heard of it for an access that went before its last day', () => {
+    const refunded = [{ package: 'se-b', endsOn: '2027-06-30', goneAt: noon(10) }];
+    expect(endedOn([], refunded, 'se-b', '2027-03-12')).toBe('2027-03-10');
   });
 });
 

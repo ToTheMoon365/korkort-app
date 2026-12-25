@@ -200,7 +200,16 @@ function Coach({ subject, shown, part, onScrolled }: CoachProps) {
     // The test coach answers in the content language, as the coach does (SWR-APP-036).
     const answer = t('coach.previewAnswer', { lng: shown.language });
     ask = preview
-      ? (_question, signal) => askTestCoach(answer, limit, signal)
+      ? (_question, signal) =>
+          askTestCoach(answer, limit, signal, {
+            // The test server is there, unless a tester has put the app without a connection.
+            reach: () =>
+              account.fetch(`${apiUrl}/api/coach`, {
+                method: 'POST',
+                headers: { authorization: `Bearer ${token}` },
+                body: '{}',
+              }),
+          })
       : (question, signal) => askCoach(streamingFetch, apiUrl, token, question, signal);
   } else {
     const signedOut = account.apiUrl !== undefined && account.state.status === 'signed out';

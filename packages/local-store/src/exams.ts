@@ -195,6 +195,15 @@ export function submittedExamIds(db: Database, packageId: string): Set<string> {
   return new Set(rows.map((row) => row.id));
 }
 
+/** When the package's latest submitted exam was handed in, in milliseconds since 1970, or undefined before the first. */
+export function lastSubmission(db: Database, packageId: string): number | undefined {
+  const [row] = db.getAllSync<{ at: number | null }>(
+    'SELECT max(submitted_at) AS at FROM exams WHERE package = ?',
+    [packageId],
+  );
+  return row?.at ?? undefined;
+}
+
 /**
  * The package's submitted exams, the newest first, each with its result and
  * the time that it took (SWR-APP-241, SWR-APP-242). In the pilot they are the

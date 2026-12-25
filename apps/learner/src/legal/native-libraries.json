@@ -19,8 +19,10 @@
     "expo-modules-core@58.2.0",
     "expo-modules-jsi@58.0.24",
     "expo-notifications@58.1.11",
+    "expo-print@58.0.9",
     "expo-router@58.0.33",
     "expo-secure-store@58.0.3",
+    "expo-sharing@58.0.24",
     "expo-speech@58.0.4",
     "expo-splash-screen@58.0.15",
     "expo-sqlite@58.0.18",
@@ -1014,8 +1016,20 @@
       "text": "expo-asset"
     },
     {
+      "name": "host.exp.exponent:expo.modules.print",
+      "version": "58.0.9",
+      "licence": "MIT",
+      "text": "expo-asset"
+    },
+    {
       "name": "host.exp.exponent:expo.modules.securestore",
       "version": "58.0.3",
+      "licence": "MIT",
+      "text": "expo-asset"
+    },
+    {
+      "name": "host.exp.exponent:expo.modules.sharing",
+      "version": "58.0.24",
       "licence": "MIT",
       "text": "expo-asset"
     },

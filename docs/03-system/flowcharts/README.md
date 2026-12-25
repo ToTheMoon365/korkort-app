@@ -21,7 +21,7 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [08 Progress](08-progress/README.md) | Framsteg: where the learner stands before and with the likely score, how it has gone, a test area with the moments behind its mistakes, and the report of an official result. | S16, S48, S21 | Designed, apart from S21 |
 | [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; the pictures of S45 come with WP-153 (#330) |
 | [10 Locks, the free version and Hela vägen](10-access-and-purchase/README.md) | What a lock says, what the free version holds and when it is used up, and what the app says when the access is about to end. The offer, the purchase and the opened road, which end at "Köpet öppnar när Teoriproffs lanseras." until the launch. | C52, C53, C63, S28, S49 | Designed |
-| [11 Settings](11-settings/README.md) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices. | S24 to S27 | Test version |
+| [11 Settings](11-settings/README.md) | The settings of a learner and what each one changes, the account, the updates and the texts to read, the receipts, and the settings of a tester. | S24 to S27, S50, S51 | Designed |
 | [12 After the real test](12-after-the-test/README.md) | How the official test went, the picture of the result, the 60 free days, and Din plan or the driving test after it. | S21 | The flow is approved (D-205) and not built yet. WP-081 (#211) waits for a real result to look at |
 
 ## Not in the app yet
@@ -32,7 +32,7 @@ What the app and the system do not have yet, as of 2026-12-25. Each line names t
 |---|---|---|
 | 01 Welcome tour | The time from a cold start to Home is not measured yet. | SWR-APP-126 |
 | 02 Sign-in | S05, a screen that shows the restore after the sign-in on a phone without the learner's data. Today the app goes straight on, and the first sync brings the data back in the background. | WP-059 |
-| 03 Getting to know a new learner, 11 Settings | Changing the answers of S31 in the settings. The test day can be changed and removed on Prov and Din plan (D-184, D-185). The study reminders, which the settings turn on or off and whose time they change (D-165). | SWR-APP-157, SWR-APP-051, SWR-APP-202 |
+| 11 Settings | The study reminders, which the settings turn on or off and whose time they change (D-165). | SWR-APP-051, SWR-APP-202, WP-139 |
 | 04 Home | The pages of the parts: S34 Simulator and S35 Övningskörning, whose design is approved and saved before the code (D-148, D-153). | WP-127, WP-128 |
 | 04 Home | Din plan with the moments of the course plan and their states (D-151, D-155), and the lessons and checks of the moments that have none yet (D-152). How the plan chooses the next step, with the weak spots first, its reason and the daily goal (D-155, D-167). The plan follower, in its own chart: today's session, the phases, the pause, the suggestion to book the test, Din vecka and the offer of reminders (D-165, D-167). | WP-129, WP-125, WP-136 |
 | 04 Home | In Teorikunskap, named Boken until D-163: the read-aloud of a lesson, the scenes, the way from an explanation to the lesson of its moment, the practice after a check, and the answers of the checks in the sync. | WP-132, WP-110, SWR-APP-048, SWR-APP-160, SWR-APP-176, SWR-API-109 |
@@ -49,8 +49,9 @@ What the app and the system do not have yet, as of 2026-12-25. Each line names t
 | 10 Locks, the free version and Hela vägen | The web pages W01 and W02, the checkout and the payment result. They come with the launch (D-145). | SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 to SWR-WEB-006, WP-030 |
 | 10 Locks, the free version and Hela vägen | The web pages W03 and W04: the privacy notice with the terms, and the open-source notices. | SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-084 |
 | 11 Settings | The appearance: system, light or dark, with the contrast in both. | SWR-APP-074, SWR-APP-075, WP-033, WP-052 |
-| 11 Settings | The version of the app under "Om appen", as the UX specification shows S24. | UX specification, S24 |
-| 04 to 11 | The design of the screens that are test versions, one screen in each pull request (D-128). | WP-060 to WP-083 |
+| 11 Settings | For the launch: the devices that are signed in, the learner's data to download, and the deletion of the account. | SWR-APP-090, SWR-APP-123, SWR-APP-125 |
+| 11 Settings | The seller's lines in the file of a receipt, which are filled in before the launch. | WP-164 |
+| 04, 08 and 09 | The design of the screens that are test versions: the questions at the start (S22, S23), the report of an official result (S21) and the AI notice (D-128). | WP-060 to WP-083 |
 | The whole app | The app's own icon. Today the phone shows the default icon of Expo. | WP-056 |
 | The whole system | The question bank of car B with verified questions, and the PO's yes to its free questions, of which the first choice is in the package. | SWR-CMS-052, SWR-CMS-054, WP-049, WP-089 |
 | A new part | The traffic simulator: animated situations seen from above, in which the learner gives the order of the road users, makes a decision or sets the conditions of a stopping distance, and sees what happens. They come in the practice, from an explanation, from the coach and as the situation of the day, and three of them are free. The flow of the part comes first (D-142). | SYS-180 to SYS-195, SYS-200, SYS-201, SYS-203, SYS-204, D-144, EP-023, WP-102 to WP-107 |

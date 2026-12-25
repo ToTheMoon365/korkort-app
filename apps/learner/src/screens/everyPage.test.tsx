@@ -290,6 +290,19 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     meets: each(header, 'Det här öppnas', 'Det här öppnas', 'Det här är ditt'),
   },
   '/settings': { meets: each(button, 'Logga in', 'Logga ut', 'Logga ut') },
+  // None of them has bought anything, so the page leads to the settings (SWR-APP-327).
+  '/receipts': {
+    meets: everybody(() => {
+      header('Inställningar');
+    }),
+  },
+  '/tour': {
+    meets: everybody(() => {
+      header('Förstå trafiken. Klara provet.');
+    }),
+  },
+  // Only haidar@test.se has it, and everybody else lands in the settings (SWR-APP-334).
+  '/tester': { meets: each(header, 'Inställningar', 'Inställningar', 'Appen idag') },
   '/legal': {
     meets: everybody(() => {
       header('Integritetsmeddelande');
@@ -318,7 +331,7 @@ const pages: Record<string, { address?: () => string; meets: Record<Learner, Mee
     }),
   },
   '/change-email': {
-    meets: each(text, 'Logga in för att byta e-postadress.', 'Ny e-postadress', 'Ny e-postadress'),
+    meets: each(header, 'Inställningar', 'Byt e-post', 'Byt e-post'),
   },
   '/result-report': {
     meets: everybody(() => {

@@ -182,6 +182,14 @@ export interface SheetLink {
   at?: 'middle' | 'start';
 }
 
+/** The phone's own bottom edge, without the keyboard, which Android counts into it while it is up. */
+function useBareEdge(): number {
+  const { bottom } = useSafeAreaInsets();
+  const [least, setLeast] = useState(bottom);
+  if (bottom < least) setLeast(bottom);
+  return Math.min(bottom, least);
+}
+
 /**
  * The foot of a sheet: its main button where the screen below has its own,
  * and under it the room of a quiet link, also in a sheet that has none.
@@ -190,21 +198,25 @@ export function SheetFoot({
   children,
   quiet,
   note,
+  still = false,
 }: {
   /** The main button. */
   children: ReactNode;
   quiet?: SheetLink | undefined;
   /** A short note under the link, in the middle. */
   note?: string | undefined;
+  /** Whether it stands still while the keyboard comes over it, and does not go up with it. */
+  still?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const bare = useBareEdge();
   const fit = useFit();
   const atStart = quiet?.at === 'start';
   return (
     <View
       style={{
         paddingHorizontal: pageMargin * fit,
-        paddingBottom: insets.bottom + spacing.s * fit,
+        paddingBottom: (still ? bare : insets.bottom) + spacing.s * fit,
       }}
     >
       {children}
@@ -273,19 +285,22 @@ export function sheetRoom(fit: number): ViewStyle {
  * stays. A tap on the dimmed screen, the phone's Back
  * and the screen reader's escape gesture close it, as the main button does.
  * Its content scrolls when it is taller than the screen, as at a large text
- * size. A drawing may stand above the title, and a note under the link, as
- * in the sheet of a step of Din plan (C43). With reduced motion, it only
- * fades.
+ * size. A drawing may stand above the title or beside it, one row under it,
+ * and a note under the link, as in the sheet of a step of Din plan (C43).
+ * With reduced motion, it only fades.
  */
 export function Sheet({
   open,
   onClose,
   title,
+  line,
+  beside,
   figure,
   art,
   action,
   quiet,
   note,
+  still = false,
   children,
   testID,
 }: {
@@ -293,6 +308,10 @@ export function Sheet({
   /** Closes the sheet: after a tap on the dimmed screen or the phone's Back. */
   onClose: () => void;
   title: string;
+  /** One short row under the title. */
+  line?: string;
+  /** What stands beside the title and its row, such as the learner's card in the settings (S24). */
+  beside?: ReactNode;
   /** A figure at the end of the title's line, such as the share of a test area (S48). */
   figure?: ReactNode;
   /** A drawing above the title. */
@@ -301,12 +320,19 @@ export function Sheet({
   quiet?: SheetLink;
   /** A short note under the link, in the middle. */
   note?: string;
-  children: ReactNode;
+  /** Whether the sheet stands still while the keyboard comes over it, for one whose field stands high enough. */
+  still?: boolean;
+  children?: ReactNode;
   testID?: string;
 }) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const fit = useFit();
+  const head = (
+    <AppText variant="title" accessibilityRole="header" style={styles.title}>
+      {title}
+    </AppText>
+  );
   return (
     <SheetFrame
       open={open}
@@ -319,17 +345,32 @@ export function Sheet({
         contentContainerStyle={sheetRoom(fit)}
         alwaysBounceVertical={false}
         overScrollMode="never"
+        // A press on a choice counts while the keyboard is up, and the keyboard stays.
+        keyboardShouldPersistTaps="handled"
       >
         {art === undefined ? null : <View style={{ marginBottom: 14 * fit }}>{art}</View>}
-        <View style={[styles.head, { gap: 12 * fit }]}>
-          <AppText variant="title" accessibilityRole="header" style={styles.title}>
-            {title}
-          </AppText>
-          {figure}
-        </View>
+        {beside === undefined ? (
+          <>
+            <View style={[styles.head, { gap: 12 * fit }]}>
+              {head}
+              {figure}
+            </View>
+            {line === undefined ? null : <AppText style={{ marginTop: 6 * fit }}>{line}</AppText>}
+          </>
+        ) : (
+          <View
+            style={[styles.beside, { minHeight: 100 * fit, marginTop: -4 * fit, gap: 12 * fit }]}
+          >
+            <View style={styles.besideText}>
+              {head}
+              {line === undefined ? null : <AppText style={{ marginTop: 2 * fit }}>{line}</AppText>}
+            </View>
+            {beside}
+          </View>
+        )}
         {children}
       </ScrollView>
-      <SheetFoot quiet={quiet} note={note}>
+      <SheetFoot quiet={quiet} note={note} still={still}>
         <Button
           label={action.label}
           onPress={action.onPress}
@@ -364,6 +405,13 @@ const styles = StyleSheet.create({
   },
   title: {
     flexShrink: 1,
+  },
+  beside: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  besideText: {
+    flex: 1,
   },
   quiet: {
     alignItems: 'center',

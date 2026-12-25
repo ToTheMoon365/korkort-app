@@ -22,6 +22,7 @@ import {
   storedExam,
   studiedActivities,
   submitExam,
+  lastSubmission,
   submittedExamIds,
   submittedExams,
   type Database,
@@ -322,13 +323,18 @@ describe('submission (SWR-APP-017)', () => {
   it('lists the submitted exams of the package as the sessions of exam simulations (SWR-APP-031)', () => {
     const db = newStore();
     const first = begin(db);
+    expect(lastSubmission(db, 'test')).toBeUndefined();
     submitExam(db, first.id, { now: start + minute, randomBytes });
     const second = begin(db, assembled(db, 2));
     expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id]));
+    // The exam in progress is not handed in yet.
+    expect(lastSubmission(db, 'test')).toBe(start + minute);
 
     submitExam(db, second.id, { now: start + 2 * minute, randomBytes });
     expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id, second.id]));
     expect(submittedExamIds(db, 'other')).toEqual(new Set());
+    expect(lastSubmission(db, 'test')).toBe(start + 2 * minute);
+    expect(lastSubmission(db, 'other')).toBeUndefined();
   });
 
   it('counts a question that a new release removed during the exam as unanswered', () => {
@@ -592,6 +598,8 @@ describe('the schema of the exams', () => {
     );
     // Takes the store back to version 1, as an earlier app left it.
     db.execSync(`
+      DROP TABLE ended_access;
+      DROP TABLE purchases;
       DROP TABLE sign_answers;
       DROP TABLE exam_marks;
       DROP TABLE coach_exchanges;
@@ -617,7 +625,7 @@ describe('the schema of the exams', () => {
     migrate(db);
 
     expect(db.getAllSync('PRAGMA user_version', [])).toEqual([{ user_version: schemaVersion }]);
-    expect(schemaVersion).toBe(12);
+    expect(schemaVersion).toBe(13);
     expect(answerEvents(db, 'test')).toEqual([event]);
     expect(begin(db).submittedAt).toBeUndefined();
   });

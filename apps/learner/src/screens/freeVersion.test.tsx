@@ -9,7 +9,6 @@ import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-st
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
-import { accountsWithAccess } from '../account/testServer';
 import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import {
@@ -20,6 +19,7 @@ import {
   setDeviceLanguage,
 } from '../test/device';
 import { takeExam } from '../test/exams';
+import { accountsWithAccess } from '../tester/testAccounts';
 
 /** The app's folder of routes. Jest runs in the app's folder. */
 const appDirectory = './app';
@@ -446,7 +446,9 @@ describe('TC-APP-226 the accounts of the test server (D-191)', () => {
     await press('Fortsätt');
     await wait(500);
     await fireEvent.press(screen.getByTestId('settings'));
-    await press('Logga ut');
+    await wait(2000);
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    await fireEvent.press(screen.getByTestId('sign-out-confirm'));
     await wait(1000);
     await press('Logga in');
 

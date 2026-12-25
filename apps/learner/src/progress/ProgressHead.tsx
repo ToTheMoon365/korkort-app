@@ -1,18 +1,12 @@
 // The head of Framsteg (C57, SWR-APP-286, SWR-APP-287, D-200), as progress.js
 // in docs/06-ux/mockups/src/home draws it: the head of Home, grown down over
-// the page, with the same blue, the same arc and the learner's card in its
-// ring at the same place. It says how many right answers the learner would
+// the page (PageHead.tsx). It says how many right answers the learner would
 // have in an exam today, how far that is from the pass mark, and how many
-// times of ten the learner would pass.
+// times of ten the learner would pass. In the bar the likely score stands
+// small beside the ring.
 //
-// When the page scrolls, the words go up with it and under the bar, each line
-// as it comes there; the ring goes up into the bar first, where the likely
-// score stands small beside it; and the arc flattens until the blue is the
-// slim bar that Home has too (C36).
-//
-// Opened from the head of Home, the page grows out of it (growth.ts): the
-// edge, the ring and the likely score go from where Home has them to where
-// they stand here, and each line comes in once the edge has given it room.
+// Opened from the head of Home, the likely score goes from where Home has it
+// to where it stands here.
 import type { TFunction } from 'i18next';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,9 +21,7 @@ import {
 import Animated, {
   Extrapolation,
   interpolate,
-  useAnimatedProps,
   useAnimatedStyle,
-  useDerivedValue,
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,43 +32,44 @@ import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { fontSizes, pageMargin, partSizes } from '../design/tokens';
 import { VerdictMark } from '../exam/VerdictMark';
+import { cardsIn, headIn, scoreMoved, type Growth } from '../home/growth';
 import {
-  arcAt,
-  arcOf,
-  bandFrom,
-  barOf,
   between,
-  collarStyle,
-  edgeOf,
-  fieldTo,
   headColours,
-  HeadField,
-  HeadLines,
   headMeasures,
   heightOf,
-  heightsAt,
-  heightsBetween,
   ringGreen,
   sentenceRoom,
-  shrunk,
-  weightsAt,
   type Heights,
 } from '../home/headField';
-import { HeadRing, type HeadLearner } from '../home/HeadRing';
+import { HeadRing } from '../home/HeadRing';
 import { likelyScoreFrom, ringShare } from '../home/home';
-import { leastHeadHeight } from '../home/HomeHead';
-import type { Curve } from '../home/road';
+import {
+  besideRing,
+  HeadLine,
+  HeadWordsBox,
+  lineRoom,
+  outOfHome,
+  PageHeadBox,
+  PageHeadField,
+  pageHeadMeasures,
+  PageRing,
+  placeOf,
+  underBar,
+  usePageHead,
+  type Box,
+  type HeadLineProps,
+  type LineRoom,
+} from '../home/PageHead';
 import type { Language } from '../i18n/languages';
 import { useLanguage } from '../i18n/LanguageProvider';
+import type { OnCard } from '../newLearner/learnerOnCard';
 
-import { cardsIn, headIn, roomFor, scoreMoved, type Growth } from './growth';
 import type { ProgressFacts } from './progressFacts';
 import { minutesFor, type Chance } from './progressPage';
 
-/** The measures of the head in dp at a fit of 1, under the status bar. */
+/** The measures of the head in dp at a fit of 1. */
 const measures = {
-  /** The top of the title, under the back button. */
-  words: 62,
   /** The height of the words as drawn, until they are laid out. */
   wordsHeight: 230,
   /** The room under the words, down to the foot of the head's arc. */
@@ -89,17 +82,8 @@ const measures = {
   middle: 98,
   bar: 158,
   chance: 184,
-  /** The slim bar, the middle of its back button and its tag, and where the two end. */
-  slimBar: 56,
-  barMiddle: 26,
-  tagEnd: 46,
-  /** The ring in the bar, from the end side, and how far the page scrolls while it goes there. */
-  barRingFromEnd: 44,
-  ringTravel: 113,
   /** The small score in the bar, from the end side. */
   smallFromEnd: 74,
-  /** How far a line goes while it fades out under the bar. */
-  fade: 16,
   /** The parts of the chance, their space, and the line where the learner is provklar. */
   part: 11,
   partGap: 5,
@@ -118,7 +102,8 @@ const underArc = 12;
 export function headRoom(top: number, fit: number): number {
   const [, , , low] = headMeasures.arc;
   return Math.round(
-    top + (measures.words + measures.wordsHeight + measures.underWords - low + underArc) * fit,
+    top +
+      (pageHeadMeasures.words + measures.wordsHeight + measures.underWords - low + underArc) * fit,
   );
 }
 
@@ -239,7 +224,7 @@ function chanceText(t: TFunction, { words, times }: Chance): string {
   return t('progress.chance.times', { count: times });
 }
 
-interface ProgressHeadProps extends HeadLearner {
+interface ProgressHeadProps extends OnCard {
   facts: ProgressFacts;
   words: HeadWords;
   /** How far the page has scrolled, in dp, which shrinks the head into the bar. */
@@ -262,8 +247,6 @@ export function ProgressHead({
   onHeight,
 }: ProgressHeadProps) {
   const { t } = useTranslation();
-  const { direction } = useLanguage();
-  const rtl = direction === 'rtl';
   const fit = useFit();
   const { width } = useWindowDimensions();
   const { top } = useSafeAreaInsets();
@@ -271,77 +254,24 @@ export function ProgressHead({
 
   // The head grows with its words, so that the arc stays under them at any text size.
   const [wordsHeight, setWordsHeight] = useState(measures.wordsHeight * fit);
-  const wordsTop = top + measures.words * fit;
+  const wordsTop = top + pageHeadMeasures.words * fit;
   const headHeight = Math.round(wordsTop + wordsHeight + measures.underWords * fit);
-  const rest = arcOf(width, headHeight, fit);
-  const bar = barOf(width, top + measures.slimBar * fit, fit);
+  const head = usePageHead({ height: headHeight, scroll, growth });
+  const { rest, edge, barMiddle } = head;
   const room = Math.round(rest[3][1] + underArc * fit);
   useEffect(() => {
     onHeight(room);
   }, [onHeight, room]);
 
-  // The arc's low end goes up as fast as the cards, so the head follows the finger.
-  const collapse = Math.max(1, rest[3][1] - bar[3][1]);
-  // The ring stands where Home has it, so that the two pages are one head.
-  const ringMiddle = arcAt(
-    arcOf(width, Math.round(top + leastHeadHeight * fit), fit),
-    width - headMeasures.ringFromEnd * fit,
-  );
-  const barMiddle = top + measures.barMiddle * fit;
-  const collar = headMeasures.collar * fit;
-  const { home, shape } = growth;
-  const edge = useDerivedValue(() => {
-    const page = heightsAt(shrunk(scroll.get(), collapse), rest, bar);
-    const from = home.get();
-    return from === undefined ? page : heightsBetween(from.edge, page, shape.get());
-  });
-  const fieldProps = useAnimatedProps(() => ({ d: fieldTo(edge.get(), rest) }));
-  // The contour lines belong to the head at rest, as on Home, and come as it settles there.
-  const contourStyle = useAnimatedStyle(() => ({
-    opacity: Math.min(
-      interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP),
-      interpolate(shape.get(), [0.94, 1], [0, 1], Extrapolation.CLAMP),
-    ),
-  }));
-  const bandProps = useAnimatedProps(() => ({ d: bandFrom(edge.get(), rest) }));
-  const ringStyle = useAnimatedStyle(() => {
-    const at = shrunk(scroll.get(), measures.ringTravel * fit);
-    const here = {
-      along: (headMeasures.ringFromEnd - measures.barRingFromEnd) * fit * (rtl ? -1 : 1) * at,
-      middle: between(ringMiddle, barMiddle, at),
-      scale: between(1, headMeasures.barCollar / headMeasures.collar, at),
-    };
-    const from = home.get()?.ring ?? here;
-    const to = shape.get();
-    return {
-      transform: [
-        { translateX: between(from.along, here.along, to) },
-        { translateY: between(from.middle, here.middle, to) - ringMiddle },
-        { scale: between(from.scale, here.scale, to) },
-      ],
-    };
-  });
-  const wordsStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: -Math.max(0, scroll.get()) }],
-  }));
-
   // Where the two groups of lines begin within the words: the likely score, and the chance.
   const [scoreTop, setScoreTop] = useState(measures.score * fit);
   const [chanceTop, setChanceTop] = useState(measures.chance * fit);
-  const fade = measures.fade * fit;
-  const barred = top + measures.tagEnd * fit;
   const [barTop, setBarTop] = useState(measures.bar * fit);
-  const roomFrom = (y: number): LineRoom => ({
-    scroll,
-    top: wordsTop + y,
-    under: barred,
-    fade,
-    growth,
-    rest,
-    start: pageMargin * fit,
-  });
+  const roomFrom = (y: number): LineRoom =>
+    lineRoom(head, { top: wordsTop + y, statusBar: top, fit });
   // The small score comes as the large one has gone under the bar.
-  const smallFrom = wordsTop + scoreTop - barred - fade / 2;
+  const { under, fade } = roomFrom(0);
+  const smallFrom = wordsTop + scoreTop - under - fade / 2;
   const smallStyle = useAnimatedStyle(() => ({
     opacity:
       interpolate(scroll.get(), [smallFrom, smallFrom + fade], [0, 1], Extrapolation.CLAMP) *
@@ -352,40 +282,22 @@ export function ProgressHead({
 
   // The words beside the ring keep clear of it, and those under it have the whole width.
   const whole = width - 2 * pageMargin * fit;
-  const besideRing =
-    whole - (headMeasures.ringFromEnd - pageMargin + headMeasures.collar / 2 + 12) * fit;
+  const beside = besideRing(width, fit);
   const [provklar, setProvklar] = useState(0);
   const parts = partsOf(facts);
   return (
-    <View
-      style={[styles.head, { height: headHeight }]}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      testID="progress-head"
-    >
-      <HeadField width={width} height={headHeight} mirrored={rtl} fieldProps={fieldProps} />
-      <Animated.View style={[styles.lines, contourStyle]}>
-        <HeadLines
-          width={width}
-          height={headHeight}
-          top={top}
-          fit={fit}
-          mirrored={rtl}
-          field={fieldTo(edgeOf(rest), rest)}
-          bandProps={bandProps}
-        />
-      </Animated.View>
-      <Animated.View
-        style={[styles.words, { top: wordsTop, start: pageMargin * fit, width: whole }, wordsStyle]}
-        onLayout={(event) => {
-          setWordsHeight(event.nativeEvent.layout.height);
-        }}
+    <PageHeadBox height={headHeight} testID="progress-head">
+      <PageHeadField head={head} />
+      <HeadWordsBox
+        head={head}
+        top={wordsTop}
+        width={whole}
+        onHeight={setWordsHeight}
         testID="progress-words"
       >
-        <Line room={roomFrom(0)} style={{ maxWidth: besideRing }}>
+        <HeadLine room={roomFrom(0)} style={{ maxWidth: beside }}>
           <AppText style={styles.title}>{t('home.first.title')}</AppText>
-        </Line>
+        </HeadLine>
         <View
           style={{ minHeight: measures.middle * fit, marginTop: 2 * fit }}
           onLayout={(event) => {
@@ -396,7 +308,7 @@ export function ProgressHead({
             <ScoreLine
               room={roomFrom(scoreTop)}
               edge={edge}
-              style={[styles.number, { gap: 7 * fit, maxWidth: besideRing }]}
+              style={[styles.number, { gap: 7 * fit, maxWidth: beside }]}
               testID="progress-number"
             >
               <AppText style={styles.score}>{words.number.value}</AppText>
@@ -404,41 +316,41 @@ export function ProgressHead({
             </ScoreLine>
           )}
           {words.sentence === undefined ? null : (
-            <Line
+            <HeadLine
               room={roomFrom(scoreTop)}
-              style={{ marginTop: 10 * fit, maxWidth: besideRing + sentenceRoom * fit }}
+              style={{ marginTop: 10 * fit, maxWidth: beside + sentenceRoom * fit }}
             >
               <AppText style={styles.sentence} testID="progress-sentence">
                 {words.sentence}
               </AppText>
-            </Line>
+            </HeadLine>
           )}
           {words.status === undefined ? null : (
-            <Line
+            <HeadLine
               room={roomFrom(scoreTop)}
-              style={[styles.status, { gap: 7 * fit, maxWidth: besideRing + 17 * fit }]}
+              style={[styles.status, { gap: 7 * fit, maxWidth: beside + 17 * fit }]}
               testID="progress-status"
             >
               {facts.status?.kind === 'provklar' ? <VerdictMark passed size={18} /> : null}
               <AppText style={styles.statusText}>{words.status}</AppText>
-            </Line>
+            </HeadLine>
           )}
           {words.range === undefined ? null : (
-            <Line room={roomFrom(scoreTop)} style={{ marginTop: fit }}>
+            <HeadLine room={roomFrom(scoreTop)} style={{ marginTop: fit }}>
               <AppText style={styles.range} testID="progress-range">
                 {words.range}
               </AppText>
-            </Line>
+            </HeadLine>
           )}
         </View>
         {words.chance === undefined ? null : (
           <>
             {parts === undefined ? (
-              <Line room={roomFrom(0)} style={[styles.whole, { marginTop: 22 * fit }]}>
+              <HeadLine room={roomFrom(0)} style={[styles.whole, { marginTop: 22 * fit }]}>
                 <AnswersBar share={answersShare(facts)} />
-              </Line>
+              </HeadLine>
             ) : (
-              <Line
+              <HeadLine
                 room={{ ...roomFrom(0), growth: undefined }}
                 style={[styles.whole, { marginTop: 22 * fit }]}
                 onTop={setBarTop}
@@ -450,7 +362,7 @@ export function ProgressHead({
                   label={provklar}
                   onLabel={setProvklar}
                 />
-              </Line>
+              </HeadLine>
             )}
             <View
               style={{
@@ -464,27 +376,15 @@ export function ProgressHead({
               testID="progress-chance"
             >
               {words.chance.map(({ text, strong }) => (
-                <Line key={text} room={roomFrom(chanceTop)}>
+                <HeadLine key={text} room={roomFrom(chanceTop)}>
                   <AppText style={[styles.chance, strong && styles.strong]}>{text}</AppText>
-                </Line>
+                </HeadLine>
               ))}
             </View>
           </>
         )}
-      </Animated.View>
-      <Animated.View
-        style={[
-          styles.collar,
-          ringStyle,
-          {
-            top: ringMiddle - collar / 2,
-            end: (headMeasures.ringFromEnd - headMeasures.collar / 2) * fit,
-            width: collar,
-            height: collar,
-            borderRadius: collar / 2,
-          },
-        ]}
-      >
+      </HeadWordsBox>
+      <PageRing head={head}>
         <HeadRing
           name={name}
           picture={picture}
@@ -497,7 +397,7 @@ export function ProgressHead({
             <RingLock />
           </Animated.View>
         ) : null}
-      </Animated.View>
+      </PageRing>
       {words.number === undefined ? null : (
         <Animated.View
           style={[
@@ -516,7 +416,7 @@ export function ProgressHead({
           <AppText style={styles.smallOf}>{words.number.of}</AppText>
         </Animated.View>
       )}
-    </View>
+    </PageHeadBox>
   );
 }
 
@@ -530,89 +430,6 @@ function answersShare({ standing, answers, needed }: ProgressFacts): number {
   return standing.kind === 'first' ? answers / likelyScoreFrom : answers / (answers + needed);
 }
 
-/** Where the lines of the head go out as the page scrolls, and come in as it grows out of Home. */
-interface LineRoom {
-  scroll: SharedValue<number>;
-  /** The top of the group of the lines on the screen. */
-  top: number;
-  /** Where the back button and the tag of the bar end, which no line may cross. */
-  under: number;
-  /** How far a line goes while it fades out, and how far the edge goes while the line fades in. */
-  fade: number;
-  /** How far the page has grown out of Home, or undefined for what comes in by itself. */
-  growth: Growth | undefined;
-  /** The edge of the blue at rest, and where the words begin. */
-  rest: Curve;
-  start: number;
-}
-
-/** A line within its group, as laid out. */
-interface Box {
-  y: number;
-  width: number;
-  height: number;
-}
-
-/** What the edge of the blue has to give a line room: how much its points weigh over the line's end, and where it ends. */
-function placeOf({ top, rest, start }: LineRoom, box: Box): Place {
-  const weights = weightsAt(rest, start + box.width);
-  return { bottom: top + box.y + box.height, weights, edge: heightOf(edgeOf(rest), weights) };
-}
-interface Place {
-  bottom: number;
-  weights: Heights;
-  edge: number;
-}
-
-/** How much of a line shows while the page has scrolled, from 0 to 1. */
-function underBar({ scroll, top, under, fade }: LineRoom, box: Box | undefined): number {
-  'worklet';
-  return box === undefined
-    ? 1
-    : Math.min(1, Math.max(0, (top + box.y - Math.max(0, scroll.get()) - under) / fade));
-}
-
-/** How much of a line shows while the page grows out of Home, from 0 to 1. */
-function outOfHome({ growth, fade }: LineRoom, place: Place | undefined): number {
-  'worklet';
-  const from = growth?.home.get();
-  if (growth === undefined || from === undefined) return 1;
-  const shown = headIn(growth);
-  if (place === undefined) return shown;
-  const edge = { home: heightOf(from.edge, place.weights), page: place.edge };
-  return Math.min(shown, roomFor(place.bottom, edge, growth.shape.get(), fade));
-}
-
-interface LineProps {
-  room: LineRoom;
-  style?: StyleProp<ViewStyle>;
-  children: ReactNode;
-  /** Gets the top of the line within its group. */
-  onTop?: (y: number) => void;
-  testID?: string;
-}
-
-/** A line of the head's words, which fades out as it comes to the bar. */
-function Line({ room, style, children, onTop, testID }: LineProps) {
-  const [box, setBox] = useState<Box>();
-  const place = box === undefined ? undefined : placeOf(room, box);
-  const shown = useAnimatedStyle(() => ({
-    opacity: Math.min(underBar(room, box), outOfHome(room, place)),
-  }));
-  return (
-    <Animated.View
-      style={[styles.line, style, shown]}
-      onLayout={(event: LayoutChangeEvent) => {
-        setBox(event.nativeEvent.layout);
-        onTop?.(event.nativeEvent.layout.y);
-      }}
-      testID={testID}
-    >
-      {children}
-    </Animated.View>
-  );
-}
-
 /**
  * The likely score, which Home has too, a little smaller and in another place,
  * and so never goes out between the two. Only where the head of Home is a bar,
@@ -624,7 +441,7 @@ function ScoreLine({
   style,
   children,
   testID,
-}: LineProps & { edge: SharedValue<Heights> }) {
+}: HeadLineProps & { edge: SharedValue<Heights> }) {
   const fit = useFit();
   const { fontScale } = useWindowDimensions();
   const { direction } = useLanguage();
@@ -801,20 +618,6 @@ function RingLock() {
 }
 
 const styles = StyleSheet.create({
-  head: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-    end: 0,
-  },
-  lines: {
-    position: 'absolute',
-    top: 0,
-    start: 0,
-  },
-  words: {
-    position: 'absolute',
-  },
   line: {
     alignSelf: 'flex-start',
   },
@@ -900,7 +703,6 @@ const styles = StyleSheet.create({
   off: {
     opacity: 0,
   },
-  collar: collarStyle,
   lock: {
     position: 'absolute',
     boxShadow: '0 1px 2px rgba(30, 42, 59, 0.25)',

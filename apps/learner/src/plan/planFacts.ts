@@ -14,6 +14,7 @@ import {
 } from '@teoriproffs/core';
 import {
   answerEvents,
+  lastSubmission,
   latestChecks,
   momentsWithLessons,
   ongoingExam,
@@ -32,7 +33,7 @@ import {
 import type { Offer } from '../access/offer';
 import { dateOf, localDay } from '../dates';
 import { answersTowards, likelyScoreFrom } from '../home/home';
-import type { LearnerAnswers } from '../newLearner/answers';
+import { learnerAnswers, type LearnerAnswers } from '../newLearner/answers';
 import { countAnswered } from '../practice/offeredQuestions';
 import { momentSignCounts } from '../signs/signFacts';
 
@@ -93,6 +94,8 @@ export interface PlanFacts {
   share: number;
   /** The ID of the exam simulation in progress, which the button at the foot continues. */
   examInProgress: string | undefined;
+  /** Whether the level that the learner chose in the settings asks for a whole exam (SWR-APP-319). */
+  examAsked: boolean;
   /** The day of the latest exam simulation, whose mistakes a step practises. */
   latestExamDay: number | undefined;
   /** The ID of that exam simulation, whose review shows those mistakes (D-170). */
@@ -166,6 +169,11 @@ export function planOfToday(
   const ongoing = ongoingExam(db);
   const kept = readKeptPlan(answers.account);
   const level: PlanLevel = answers.level === '' ? 'begun' : answers.level;
+  const free = freeVersionOf(db, release, offer);
+  // The free version has one exam. Once it is taken, the next one comes with Hela vägen.
+  const askedAt = free?.exam.taken === true ? undefined : learnerAnswers.examAskedAt();
+  const examAsked =
+    askedAt !== undefined && (lastSubmission(db, packageId) ?? Number.NEGATIVE_INFINITY) < askedAt;
   const plan = planOfTheDay({
     level,
     today,
@@ -193,6 +201,7 @@ export function planOfToday(
       questions: activity.questions,
     })),
     firstStepTaken: events.length > 0 || checks.size > 0,
+    examAsked,
     examInProgress: ongoing !== undefined,
     keptOrder: kept.order,
     keptGoal: kept.goal,
@@ -223,7 +232,6 @@ export function planOfToday(
     counted >= likelyScoreFrom && examShortfalls(questions, format).length === 0
       ? Math.min(1, plan.likely.expected / format.scored)
       : 0;
-  const free = freeVersionOf(db, release, offer);
   return {
     // The exam of the free version is shorter than the package's.
     plan:
@@ -243,6 +251,7 @@ export function planOfToday(
     answers: counted,
     share: ((allMoments.length === 0 ? 0 : understood / allMoments.length) + ring) / 2,
     examInProgress: ongoing?.id,
+    examAsked,
     latestExamDay: examAt === undefined ? undefined : dayNumber(dateOf(new Date(examAt))),
     latestExamId: examId,
     level,

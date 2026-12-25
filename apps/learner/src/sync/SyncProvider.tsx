@@ -4,10 +4,14 @@
 // it, so the app works the same without a connection (SWR-APP-130).
 import {
   deviceEntitlements,
+  devicePurchases,
+  endedAccess,
   httpConnection,
   syncWithApi,
   type Database,
   type DeviceEntitlement,
+  type DevicePurchase,
+  type EndedAccess,
   type SettingsPort,
 } from '@teoriproffs/local-store';
 import { useRouter } from 'expo-router';
@@ -25,7 +29,7 @@ import { useWindowTurn } from '../design/windowTurn';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 
-import { onBehindPages, onChange } from './changes';
+import { noteSynced, onBehindPages, onChange } from './changes';
 import { localProfile, takeProfile } from './profile';
 import { localSettings, takeSettings } from './settings';
 
@@ -35,6 +39,25 @@ const syncIntervalMs = 25_000;
 /** How long the app waits after a change, to take the answers given in a row together. Within 5 seconds (SWR-APP-086). */
 const changeDelayMs = 2_000;
 
+/** What the last sync gave of the account itself, as the device keeps it. */
+interface AccountFacts {
+  /** The entitlements, which decide the access to a package (SWR-APP-100). */
+  entitlements: readonly DeviceEntitlement[];
+  /** The access that has gone since the device had it (SWR-APP-348). */
+  ended: readonly EndedAccess[];
+  /** The purchases of the account, the latest first (SWR-APP-332). */
+  purchases: readonly DevicePurchase[];
+}
+
+/** Reads the facts of the account in the store. */
+function accountIn(db: Database): AccountFacts {
+  return {
+    entitlements: deviceEntitlements(db),
+    ended: endedAccess(db),
+    purchases: devicePurchases(db),
+  };
+}
+
 interface SyncState {
   /**
    * Grows each time a sync brings answers or settings from another device,
@@ -43,8 +66,7 @@ interface SyncState {
    * the store again.
    */
   revision: number;
-  /** The entitlements of the last sync, which decide the access to a package (SWR-APP-100). */
-  entitlements: readonly DeviceEntitlement[];
+  account: AccountFacts;
   /**
    * Whether the first sync of the signed-in session has ended, or could not
    * run, so that the access of the account is known. The sign-in waits for
@@ -61,14 +83,14 @@ interface SyncState {
 
 const SyncContext = createContext<SyncState>({
   revision: 0,
-  entitlements: [],
+  account: { entitlements: [], ended: [], purchases: [] },
   checked: false,
   syncNow: () => Promise.resolve(false),
 });
 
-/** The entitlements in the order of their packages, as one text, to see whether a sync changed them. */
-function keyOf(entitlements: readonly DeviceEntitlement[]): string {
-  return JSON.stringify(entitlements);
+/** The facts read now, or those that the pages already have when nothing has changed. */
+function unlessSame(read: AccountFacts): (current: AccountFacts) => AccountFacts {
+  return (current) => (JSON.stringify(current) === JSON.stringify(read) ? current : read);
 }
 
 /**
@@ -95,12 +117,12 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const languages = useLanguage();
   const [revision, setRevision] = useState(0);
   const [ended, setEnded] = useState<string[]>([]);
-  const [entitlements, setEntitlements] = useState(() => deviceEntitlements(db));
+  const [account, setAccount] = useState(() => accountIn(db));
   // The store whose study shows, which changes when another account signs in.
   const [shown, setShown] = useState(db);
   if (shown !== db) {
     setShown(db);
-    setEntitlements(deviceEntitlements(db));
+    setAccount(accountIn(db));
     setRevision((current) => current + 1);
   }
   // The session whose first sync has ended.
@@ -110,9 +132,10 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   useEffect(
     () =>
       onBehindPages(() => {
+        setAccount(unlessSame(accountIn(db)));
         setRevision((current) => current + 1);
       }),
-    [],
+    [db],
   );
 
   // A new day changes what the pages say, such as today's session, also when
@@ -168,9 +191,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         },
       };
       const outcome = await syncWithApi(store, connection, settings, Date.now, profile);
+      noteSynced();
       if (flags.stopped) return false;
-      const synced = deviceEntitlements(store);
-      setEntitlements((current) => (keyOf(current) === keyOf(synced) ? current : synced));
+      setAccount(unlessSame(accountIn(store)));
       if (outcome.received > 0 || taken.settings) setRevision((current) => current + 1);
       if (outcome.endedPackages.length > 0) {
         setEnded((current) => [...new Set([...current, ...outcome.endedPackages])]);
@@ -237,7 +260,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     <SyncContext
       value={{
         revision,
-        entitlements,
+        account,
         // Without a server there is nothing to sync, so the access is known.
         checked: token !== undefined && (apiUrl === undefined || checkedToken === token),
         syncNow: () => runSync.current?.() ?? Promise.resolve(false),
@@ -284,7 +307,17 @@ export function useSyncRevision(): number {
 
 /** The entitlements of the last sync, by package. */
 export function useEntitlements(): readonly DeviceEntitlement[] {
-  return use(SyncContext).entitlements;
+  return use(SyncContext).account.entitlements;
+}
+
+/** The access that has gone since the device had it, by package. */
+export function useEndedAccess(): readonly EndedAccess[] {
+  return use(SyncContext).account.ended;
+}
+
+/** The purchases of the account, the latest first (SWR-APP-332). */
+export function usePurchases(): readonly DevicePurchase[] {
+  return use(SyncContext).account.purchases;
 }
 
 /**

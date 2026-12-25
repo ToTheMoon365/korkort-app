@@ -45,7 +45,7 @@ The repository is a pnpm workspace with one app, one service, the shared package
 | What | Where |
 |---|---|
 | The domain rules without a user interface: the exam's assembly, mastery, spaced repetition, readiness, study time and the plan's engine (`plan.ts`: `nextStep`, `sessionPlan` and `dailyGoal`) | `packages/core/src/` |
-| The store on the device in SQLite: the content releases, the answers, the checks, the exams, the study time, the saved questions and the outbox of the sync | `packages/local-store/src/` |
+| The store on the device in SQLite: the content releases, the answers, the checks, the exams, the study time, the saved questions, the purchases and the outbox of the sync | `packages/local-store/src/` |
 | The content schema and its checks, for the content build, the API and the app | `packages/content-schema/src/` |
 | The AI coach's gateway: the question check, the grounded request, the limits and the cost cap | `packages/coach/src/` |
 | The synthetic test package: 90 questions and 9 moments in 3 test areas | `packages/test-package/`, in the app's development build as `apps/learner/src/dev/test-release.json` |
@@ -69,7 +69,9 @@ The learner app, `apps/learner`, runs on Expo Router:
 | Teorikunskap: the chapters, the lessons, the checks and the states of the moments | `src/book/`, and the screens `BookScreen`, `LessonScreen` and `CheckScreen` |
 | Vägmärken: the page of the groups, a group, a sign in its sheet, the search and the rounds of practice | `src/signs/`, and the screens `SignsScreen`, `SignGroupScreen`, `SignSearchScreen` and `SignRoundScreen` |
 | Practice, the exam and the progress | `src/practice/`, `src/exam/` and `src/progress/` |
-| The locks and the offer | `src/access/` |
+| The locks, and Hela vägen with its offer and its purchase | `src/access/` and `src/purchase/` |
+| The settings (S24 to S27), and the purchases with their receipts (S51) | `src/settings/` and `src/receipts/`, and the screens `SettingsScreen`, `ChangeEmailScreen`, `LegalScreen`, `OpenSourceScreen` and `ReceiptsScreen` |
+| The settings of a tester (S50) for `haidar@test.se`, and the test server of the development build with its accounts and its purchases. No release contains them | `src/tester/` |
 | The new learner's questions and the welcome tour | `src/newLearner/` and `src/welcome/` |
 | The account, the sign-in and the sync | `src/account/`, `src/signIn/` and `src/sync/` |
 

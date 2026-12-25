@@ -22,6 +22,31 @@ export function writtenDate(day: string, language: Language): string {
   }).format(new Date(`${day}T00:00:00Z`));
 }
 
+/** The time zone of a purchase, whose day and time are those in Sweden wherever the learner is (SWR-APP-328). */
+const sweden = 'Europe/Stockholm';
+
+/** The day in Sweden at a time in milliseconds since 1970, such as 2027-03-31. */
+export function swedishDay(time: number): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: sweden,
+  }).formatToParts(time);
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
+  return `${value('year')}-${value('month')}-${value('day')}`;
+}
+
+/** The time of day in Sweden at a time in milliseconds since 1970, such as 14:32. */
+export function swedishTime(time: number, language: Language): string {
+  return new Intl.DateTimeFormat(dateLocales[language], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: sweden,
+  }).format(time);
+}
+
 /** The day of a date such as 2027-03-31, at midnight in the device's time zone. */
 export function localDay(day: string): Date {
   const [year = 0, month = 1, date = 1] = day.split('-').map(Number);

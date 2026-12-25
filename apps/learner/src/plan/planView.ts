@@ -300,8 +300,8 @@ export type StepReason =
     }
   | { kind: 'mistakes'; day: ExamDay }
   | { kind: 'checks'; day: ExamDay }
-  /** An exam simulation, or the one in progress. */
-  | { kind: 'exam'; ongoing: boolean }
+  /** An exam simulation, the one in progress, or the one that the learner's level asks for (SWR-APP-319). */
+  | { kind: 'exam'; ongoing: boolean; asked: boolean }
   | { kind: 'questions' }
   /** The warm-up, on the test day or after a pause. */
   | { kind: 'warm-up'; testDay: boolean }
@@ -328,7 +328,11 @@ export function reasonOf(step: PlanStep, facts: PlanFacts): StepReason {
     case 'checks':
       return { kind: step.kind, day: examDayOf(facts) };
     case 'exam':
-      return { kind: 'exam', ongoing: facts.examInProgress !== undefined };
+      return {
+        kind: 'exam',
+        ongoing: facts.examInProgress !== undefined,
+        asked: facts.examAsked,
+      };
     case 'warm-up':
       return { kind: 'warm-up', testDay: facts.testDay === facts.today };
     case 'questions':

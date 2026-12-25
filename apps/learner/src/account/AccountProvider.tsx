@@ -5,8 +5,9 @@ import { followAddress } from '../store/stores';
 
 import { signOutAtApi, type Fetch } from './client';
 import { apiUrl } from './config';
+import { developmentServer } from './developmentServer';
+import { moveLearner } from './moveLearner';
 import { clearSession, readSession, writeSession, type StoredSession } from './session';
-import { inDevelopment, sharedTestServer } from './testServer';
 
 export type AccountState =
   { status: 'loading' } | { status: 'signed out' } | ({ status: 'signed in' } & StoredSession);
@@ -24,7 +25,7 @@ interface Account {
   fetch: Fetch;
   /** Keeps the session of a sign-in in secure storage (SWR-APP-084). */
   keep: (session: StoredSession) => Promise<void>;
-  /** Ends the session at the API and forgets it on the device. */
+  /** Forgets the session on the device at once, and ends it at the API. */
   signOut: () => Promise<void>;
   /** Keeps the account's new address after a change at the API (SWR-APP-088). */
   changeEmail: (email: string) => Promise<void>;
@@ -44,7 +45,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AccountState>({ status: 'loading' });
   const openStudyOf = useOpenStudyOf();
   const address = apiUrl();
-  const test = address === undefined && inDevelopment() ? sharedTestServer() : undefined;
+  const test = address === undefined ? developmentServer() : undefined;
   const url = address ?? test?.url;
   const send = test?.fetch ?? platformFetch;
 
@@ -71,18 +72,22 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   async function changeEmail(email: string) {
     if (state.status !== 'signed in') return;
-    // The store stays with the account, whose address it names.
+    // The study and the answers stay with the account, whose address they name.
     await followAddress(state.email, email);
     await writeSession({ token: state.token, email });
+    moveLearner(state.email, email);
     setState({ status: 'signed in', token: state.token, email });
   }
 
   async function signOut() {
-    if (state.status === 'signed in' && url !== undefined) {
-      await signOutAtApi(send, url, state.token);
-    }
+    // The learner never waits for the server, which may be slow or out of reach.
+    const ended =
+      state.status === 'signed in' && url !== undefined
+        ? signOutAtApi(send, url, state.token)
+        : undefined;
     await clearSession();
     setState({ status: 'signed out' });
+    await ended;
   }
 
   return (

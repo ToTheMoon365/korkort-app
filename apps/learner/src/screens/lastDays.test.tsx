@@ -3,11 +3,11 @@
 // and the last day in the settings (SWR-APP-107, SWR-APP-108).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
-import Storage from 'expo-sqlite/kv-store';
 import { fireEvent, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
+import { localDay } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
 import {
   clearStoredChoices,
@@ -20,7 +20,6 @@ import {
   choose,
   endsWith,
   pays,
-  plain,
   press,
   restart,
   roadOpens,
@@ -29,6 +28,8 @@ import {
   title,
   wait,
 } from '../test/offer';
+import { rowSays } from '../test/settings';
+import { sellTo } from '../tester/testAccounts';
 
 const testPackageOnly = releases
   .bundledReleases()
@@ -51,10 +52,11 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-/** What Elin has bought on the test server: access until the day. */
+/** What Elin has bought on the test server: a month until the day. */
 function bought(lastDay: string) {
-  const elin = { endsOn: { test: lastDay }, waiting: [] };
-  Storage.setItemSync('testServer.bought', JSON.stringify({ 'elin@test.se': elin }));
+  const paidAt = localDay(lastDay);
+  paidAt.setMonth(paidAt.getMonth() - 1);
+  sellTo('elin@test.se', 1, { now: paidAt.getTime(), ends: 'paid' });
 }
 
 const popup = () => screen.queryByTestId('last-days');
@@ -170,11 +172,11 @@ describe('TC-APP-261 the last seven days (SWR-APP-108)', () => {
 });
 
 describe('TC-APP-259 Hela vägen in the settings (SWR-APP-107)', () => {
-  const row = () => plain(screen.getByTestId('settings-whole-way').props.accessibilityLabel);
+  const row = () => rowSays('settings-whole-way');
 
   it('says what access opens, that a purchase waits, and then the last day, and leads to the page', async () => {
     await start('/settings');
-    expect(row()).toBe('Hela vägen, Alla frågor och hela prov');
+    expect(row()).toBe('Du har gratisversionen, Se vad som ingår i Hela vägen');
     await fireEvent.press(screen.getByTestId('settings-whole-way'));
     await wait(0);
     expect(screen).toHavePathname('/purchase');
@@ -182,18 +184,21 @@ describe('TC-APP-259 Hela vägen in the settings (SWR-APP-107)', () => {
     await endsWith('En förälder ska godkänna');
 
     await restart('/settings');
-    expect(row()).toBe('Hela vägen, Väntar på godkännande');
+    expect(row()).toBe('Du har gratisversionen, Köpet väntar på godkännande');
     await wait(30_000);
-    expect(row()).toBe('Hela vägen, Till och med 20 mars 2027');
+    expect(row()).toBe('Du har Hela vägen, Till och med 20 mars 2027');
     await fireEvent.press(screen.getByTestId('settings-whole-way'));
     await wait(0);
     expect(screen.getByText(/^Allt är öppet till och med 20 mars 2027\./)).toBeOnTheScreen();
   });
 
-  it('is not there without an account', async () => {
+  it('says that the learner has the free version also without an account', async () => {
     clearStoredChoices();
     lockAsTheApp();
     await start('/settings');
-    expect(screen.queryByTestId('settings-whole-way')).toBeNull();
+    expect(row()).toBe('Du har gratisversionen, Se vad som ingår i Hela vägen');
+    await fireEvent.press(screen.getByTestId('settings-whole-way'));
+    await wait(0);
+    expect(screen).toHavePathname('/purchase');
   });
 });

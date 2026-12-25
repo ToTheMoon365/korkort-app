@@ -4,7 +4,7 @@ title: System Requirements - Pilot
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.7
+version: 1.8
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -205,6 +205,23 @@ verification: inspection
 rationale: The testers judge whether Teoriproffs is worth paying for, and the situations are what makes it different (D-144). Ten of each kind repeat rarely in four to six weeks, and their variants add more.
 ```
 
+### SYS-235 Testing without waiting
+
+In a development build, the system shall let a tester put the app at any stage of a learner's way and at any state of the access, without waiting for the days to pass and without paying.
+
+```req
+id: SYS-235
+title: Testing without waiting
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-050, STK-052
+sources: D-137, D-191, D-206, D-207
+verification: test
+rationale: The PO tests the whole app from the first start to the day after the real test (D-206). A learner's way takes weeks, and a purchase costs money.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -217,3 +234,4 @@ rationale: The testers judge whether Teoriproffs is worth paying for, and the si
 | 1.5 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
 | 1.6 | 2026-12-24 | D-201: the rationale of SYS-170 says that the readiness estimate needs 150 answers, as SYS-026 does now. No requirement changes its meaning (WP-073). |
 | 1.7 | 2026-12-25 | D-203: the rationale of SYS-157 and the introduction say that the launch keeps the sign-in by email. No requirement changes its meaning (WP-080). |
+| 1.8 | 2026-12-25 | Change request for the settings of a tester (D-206, D-207): SYS-235 lets a tester put the app at any stage of a learner's way and at any state of the access. The PO approved the flow and the design in chat, and the merge baselines it (WP-166). |

@@ -15,7 +15,8 @@ import { useAccessChecked } from '../sync/SyncProvider';
  * in place instead (D-135).
  *
  * Opened from a locked function, it shows that function after the sign-in
- * (SWR-APP-152), and otherwise S01 Home (WP-058). Opened from the offer
+ * (SWR-APP-152), from the settings the settings again (SWR-APP-318), and
+ * otherwise S01 Home (WP-058). Opened from the offer
  * (S28), it goes on, once the first sync has brought the account's access,
  * to what the lock had stopped, or back to the offer as the learner left it
  * (SWR-APP-308). A person who is not ready for an account can try the free
@@ -27,6 +28,7 @@ export function SignInScreen() {
   const params = useLocalSearchParams();
   const target = lockedFunctionOf(params);
   const fromOffer = params.from === 'offer';
+  const fromSettings = params.from === 'settings';
   const access = useAccess();
   const checked = useAccessChecked();
   const left = useRef(false);
@@ -42,6 +44,11 @@ export function SignInScreen() {
   useEffect(() => {
     if (!signedIn || left.current || ((fromOffer || target !== undefined) && !checked)) return;
     left.current = true;
+    if (fromSettings) {
+      // The settings lie below, as the learner left them.
+      goBack();
+      return;
+    }
     if (fromOffer) {
       // The offer lies below, with the access period that the learner chose.
       router.dismissTo(offerFor(target));
@@ -58,7 +65,7 @@ export function SignInScreen() {
       <SignIn
         onBack={goBack}
         onTryFree={goBack}
-        goesOn={fromOffer || target !== undefined}
+        goesOn={fromOffer || fromSettings || target !== undefined}
         onSignedIn={() => {
           setSignedIn(true);
         }}

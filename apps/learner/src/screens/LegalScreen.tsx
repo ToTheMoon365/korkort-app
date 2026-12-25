@@ -1,69 +1,37 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
-import { ContentText } from '../design/ContentText';
-import { Screen } from '../design/Screen';
-import { fontSizes, spacing } from '../design/tokens';
+import { writtenDate } from '../dates';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { controller } from '../legal/controller';
 import { legalDocument, type LegalDocumentId } from '../legal/documents';
+import { ReadingPage, ReadingText, ReadingTitle } from '../settings/ReadingPage';
 
 /**
- * The privacy notice or the terms of use (S26), with their version and date
- * (SWR-APP-082, SWR-APP-083). The route's `document` parameter is `terms`
- * for the terms of use; anything else opens the privacy notice. During the
- * pilot, both are in Swedish only, which another interface language says.
+ * S26, the privacy notice or the terms of use, with their version and date
+ * (SWR-APP-082, SWR-APP-083), in the type of a lesson. The route's `document`
+ * parameter is `terms` for the terms of use; anything else opens the privacy
+ * notice. During the pilot, both are in Swedish only, which another interface
+ * language says. The settings lead here, and so do the sign-in and the offer.
  */
 export function LegalScreen() {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const params = useLocalSearchParams<{ document?: string }>();
+  const params = useLocalSearchParams<{ document?: string; from?: string }>();
   const id: LegalDocumentId = params.document === 'terms' ? 'terms' : 'privacy';
   const document = legalDocument(id, controller());
 
   return (
-    <Screen>
-      <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <AppText variant="title" accessibilityRole="header">
-          {t(id === 'terms' ? 'legal.termsOfUse' : 'legal.privacyNotice')}
-        </AppText>
-        <AppText variant="muted">
-          {t('legal.version', { version: document.version, date: document.date })}
-        </AppText>
-        {language !== 'sv' && (
-          <AppText testID="legal-only-swedish">{t('legal.onlySwedish')}</AppText>
-        )}
-        {document.sections.map((section) => (
-          <View key={section.heading} style={styles.section}>
-            <ContentText language="sv" accessibilityRole="header" style={styles.heading}>
-              {section.heading}
-            </ContentText>
-            {section.paragraphs.map((paragraph) => (
-              <ContentText key={paragraph} language="sv">
-                {paragraph}
-              </ContentText>
-            ))}
-          </View>
-        ))}
-      </ScrollView>
-    </Screen>
+    <ReadingPage fromSettings={params.from === 'settings'} testID="legal">
+      <ReadingTitle
+        label={t('legal.version', {
+          version: document.version,
+          date: writtenDate(document.date, language),
+        })}
+        title={t(id === 'terms' ? 'legal.termsOfUse' : 'legal.privacyNotice')}
+        intro={language === 'sv' ? undefined : t('legal.onlySwedish')}
+      />
+      <ReadingText sections={document.sections} />
+    </ReadingPage>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.m,
-    paddingBottom: spacing.xl,
-  },
-  section: {
-    gap: spacing.s,
-  },
-  heading: {
-    fontSize: fontSizes.body,
-    fontWeight: '600',
-  },
-});

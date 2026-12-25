@@ -4,7 +4,7 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.20
+version: 1.22
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the backend. Integration tests run with Vitest against PostgreSQL in CI, Mollie's test mode and the stores' test environments. Load tests run in an environment equal to production. The [test plan](test-plan.md) describes the levels, the test data and the environments. Some API requirements are verified together with the app in [tc-app.md](tc-app.md).
 
-This file has 64 test cases: 53 integration, 9 review, 2 analysis.
+This file has 65 test cases: 54 integration, 9 review, 2 analysis.
 
 ## 1. Reports from learners
 
@@ -458,6 +458,18 @@ level: integration
 status: approved
 ```
 
+### TC-API-065 Purchases in the sync
+
+With an account that has an order that is paid, one that waits, one that failed and one that was never finished, and another account with a paid order, sync the first account. Pay the one that waits and sync again. Expected: the sync gives the paid order and the one that waits, each with its number, package, access period, last day, price, VAT, currency, time of payment and whether money moved, the latest first, and nothing of the other account. After the payment both are paid.
+
+```test
+id: TC-API-065
+title: Purchases in the sync
+verifies: SWR-API-110, SYS-233, SYS-077
+level: integration
+status: passed
+```
+
 ## 6. Pass guarantee
 
 ### TC-API-033 Engagement log
@@ -833,3 +845,5 @@ status: approved
 | 1.18 | 2026-12-21 | TC-API-062 and TC-API-063 passed (WP-095): Vitest tests in services/api/test/sync.test.ts and services/api/test/sign-in.test.ts that carry their IDs. |
 | 1.19 | 2026-12-25 | WP-080, change request for D-203: TC-API-021 sets the prices for 1, 3 and 12 months, buys the 3-month bundle, and checks that a country with one package has no bundle. It passes. TC-API-031 buys a gift code for 3 months. |
 | 1.20 | 2026-12-25 | Change request for D-203: TC-API-012, TC-API-013, TC-API-015, TC-API-017 and TC-API-020 test the sign-in, the age and the devices without an eID. TC-API-014, TC-API-016, TC-API-018, TC-API-019 and TC-API-030 are not run, because their requirements are deprecated (WP-080). |
+| 1.21 | 2026-12-25 | TC-API-065 tests the purchases in the sync (SWR-API-110, WP-167). |
+| 1.22 | 2026-12-25 | TC-API-065 is passed (WP-167). |

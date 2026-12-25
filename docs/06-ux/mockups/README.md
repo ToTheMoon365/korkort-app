@@ -17,6 +17,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | Road signs | S18, S46, S47, S19 and S44 | [07-road-signs](07-road-signs/README.md) | [07-road-signs](../../03-system/flowcharts/07-road-signs/README.md) |
 | Framsteg | S16 and S48 | [08-progress](08-progress/README.md) | [08-progress](../../03-system/flowcharts/08-progress/README.md) |
 | Locks, the free version and Hela vägen | C52, C53, S28 and S49 | [10-access-and-purchase](10-access-and-purchase/README.md) | [10-access-and-purchase](../../03-system/flowcharts/10-access-and-purchase/README.md) |
+| Settings, and the settings of a tester | S24 to S27, S50 and S51 | [11-settings](11-settings/README.md) | [11-settings](../../03-system/flowcharts/11-settings/README.md) |
 
 ## An image without a folder
 
@@ -42,6 +43,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/home/signs.js` draws S18 Vägmärken with its group, its sign and its round in the same way, with the pictures of `content/se-b/media`. `src/home/sheet.html?view=signs` and `?view=signsflow` lay out their sheets in `07-road-signs`.
 - `src/home/progress.js` draws S16 Framsteg with a test area in its sheet (S48) in the same way. `src/home/sheet.html?view=progress` and `?view=progressflow` lay out their sheets in `08-progress`.
 - `src/home/way.js` draws Hela vägen, S28 with the purchase, S49 and the pages after the official test, in the same way. `src/home/sheet.html?view=way`, `?view=waybuy`, `?view=waytest` and `?view=waylocks` lay out their sheets in `10-access-and-purchase`.
+- `src/home/settings.js` draws the settings, S24 to S27, the receipts (S51) and the settings of a tester (S50) in the same way. `src/home/sheet.html?view=settings`, `?view=settingschoices`, `?view=settingsaccount`, `?view=settingsreceipt` and `?view=tester` lay out their sheets in `11-settings`.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:

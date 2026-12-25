@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.94
+version: 1.97
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 315 software requirements, of which SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 311 in force, 270 are for the pilot, 37 for the launch and 4 for later.
+This file has 349 software requirements, of which SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 344 in force, 303 are for the pilot, 37 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -2999,7 +2999,7 @@ rationale: Three test accounts share the PO's phone (D-191), and a family may sh
 
 ### SWR-APP-269 Accounts of the test server
 
-The test server of a development build without the API's address shall give the accounts haidar@test.se, saif@test.se and test_tp@test.se access to the packages of the build, shall give no other account any access, and shall know after a restart of the app which accounts have signed in before.
+The test server of a development build without the API's address shall give the accounts haidar@test.se, saif@test.se and test_tp@test.se access to the packages of the build, until a tester changes the access of their own account (SWR-APP-336, SWR-APP-337), shall give no other account any access without a purchase, and shall know after a restart of the app which accounts have signed in before.
 
 ```req
 id: SWR-APP-269
@@ -3107,7 +3107,7 @@ The app shall let the learner change the name, the picture, the licence package 
 id: SWR-APP-157
 title: Change the answers
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-177, SYS-178
@@ -3524,6 +3524,125 @@ parents: SYS-159
 sources: D-137, D-145, D-204
 verification: test
 rationale: The PO tries the whole way to the opened road on a phone before any store takes a payment. A release build has no test server (D-137), so the choice can never reach a learner.
+```
+
+### SWR-APP-327 Row of the purchases
+
+For a learner whose account has a purchase, the settings shall have a row that opens the purchases and shows the price and the day of the latest one, or that it waits for approval or was refunded.
+
+```req
+id: SWR-APP-327
+title: Row of the purchases
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233, SYS-234
+sources: D-206, D-207
+verification: test
+rationale: What is paid stands right under what it opens, and a learner who has bought nothing has no such row (D-207).
+```
+
+### SWR-APP-328 Receipt
+
+For each purchase of the account, the app shall show a receipt with the package, the access period, the last day of the access, the day and the time of the payment in Swedish time, the way of payment, the number of the purchase, the price and the VAT in it.
+
+```req
+id: SWR-APP-328
+title: Receipt
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233
+sources: D-206, D-207
+verification: test
+rationale: The PO asked for the time as well as the day. A phone in another time zone shows the same receipt.
+```
+
+### SWR-APP-329 State of a purchase
+
+The receipt shall say whether the purchase is paid, waits for approval, was refunded and on which day, or is a test in which no money was drawn.
+
+```req
+id: SWR-APP-329
+title: State of a purchase
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233
+sources: D-206, D-207
+verification: test
+rationale: A receipt that looks paid after a refund, or for a purchase without money, would be false.
+```
+
+### SWR-APP-330 Receipt as a file
+
+The app shall let the learner keep the receipt of a payment as a PDF, which it hands to the phone to save, send or print.
+
+```req
+id: SWR-APP-330
+title: Receipt as a file
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233
+sources: D-206, D-207
+verification: test
+rationale: A file is a form that can be kept, and works also after the learner has left the app.
+```
+
+### SWR-APP-331 What the file says
+
+The PDF of a receipt shall give the seller, the email address of the buyer, what the receipt shows (SWR-APP-328, SWR-APP-329), and what the buyer agreed to: that the purchase is not renewed, that the access began at once without the right of withdrawal, and the pass guarantee.
+
+```req
+id: SWR-APP-331
+title: What the file says
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233, SYS-091, SYS-092
+sources: D-206, D-207
+verification: test
+rationale: The file is also meant as the confirmation of the agreement (lag 2005:59, 2 kap. 4 §). A lawyer and an accountant check it before the launch (WP-164).
+```
+
+### SWR-APP-332 Purchases without a connection
+
+The app shall keep the purchases of the signed-in account on the device, so that their receipts open without a connection.
+
+```req
+id: SWR-APP-332
+title: Purchases without a connection
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-233
+sources: D-206, D-207
+verification: test
+rationale: The learner finds a receipt wherever they are, as the rest of the app works without a connection (SWR-APP-130).
+```
+
+### SWR-APP-333 The receipt of the store
+
+For a purchase in an app store, the receipt shall lead to the purchases that the store has.
+
+```req
+id: SWR-APP-333
+title: The receipt of the store
+type: functional
+status: verified
+priority: should
+phase: launch
+parents: SYS-233, SYS-093
+sources: D-206, D-207
+verification: test
+rationale: The app store sends the receipt of an in-app purchase (ADR-009), and a refund is asked for there.
 ```
 
 ### SWR-APP-101 In-app purchase
@@ -4534,7 +4653,7 @@ rationale: A learner who has studied shows first what they know, and reads the l
 
 ### SWR-APP-169 Next step
 
-When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day or after 14 days or more without a session; the practice of the missed questions of the latest exam simulation, answered wrong or left without an answer, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those questions whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is provklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
+When no exam simulation is in progress and the learner has taken the first step (SWR-APP-158), the core shall propose as the next step the first of these that applies: the warm-up (SWR-APP-180) on the planned test day; the exam simulation that the level asks for (SWR-APP-319); the warm-up after 14 days or more without a session; the practice of the missed questions of the latest exam simulation, answered wrong or left without an answer, wherever the learner started it, while that practice is not done; as one step, the checks of the moments of those questions whose state is other than understood, while any of them has not been done since that exam simulation; 10 questions, those due for repetition first, when the learner is provklar; when the learner has not studied that day, the first moment in the plan's order whose latest check, done before that day, showed it not understood, with its lesson, and otherwise 10 of the weak questions (SWR-APP-204) when there are at least 10; an exam simulation in the exam training, which is when the planned test day is 14 days away or less, the likely score has reached the pass mark or every moment has been checked; and otherwise the moment of now.
 
 ```req
 id: SWR-APP-169
@@ -4861,7 +4980,7 @@ Din plan gives the learner today's session and says every day whether the plan h
 
 ### SWR-APP-187 Today's session
 
-The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and had gone well, so that their checks showed their moments understood and their questions were answered right. It shall plan the next step whatever its minutes when the learner has not studied that day, and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
+The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and had gone well, so that their checks showed their moments understood and their questions were answered right. It shall plan the next step whatever its minutes when the learner has not studied that day or when the step is the exam simulation that the level asks for (SWR-APP-319), and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
 
 ```req
 id: SWR-APP-187
@@ -5369,6 +5488,469 @@ verification: test
 rationale: Every press feels the same wherever the learner is, and a choice feels like a choice, as in an exam simulation (D-190, SWR-APP-257).
 ```
 
+## 22. Settings
+
+### SWR-APP-316 Settings with what holds now
+
+The settings shall show each setting that the learner can change in a row of its own, with what holds now.
+
+```req
+id: SWR-APP-316
+title: Settings with what holds now
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234
+sources: D-206, D-207
+verification: test
+rationale: The learner sees every value without opening anything, and only what they want to change opens in a sheet.
+```
+
+### SWR-APP-317 A change holds at once
+
+When the learner changes a setting, the app shall apply the change everywhere at once, without a button that saves it, also without a connection.
+
+```req
+id: SWR-APP-317
+title: A change holds at once
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234
+sources: D-206, D-207
+verification: test
+rationale: Nothing is lost when the learner closes a sheet by a swipe, by Back or outside it.
+```
+
+### SWR-APP-318 Settings without an account
+
+While nobody is signed in, the settings shall offer the sign-in in the place of the learner's card, and shall leave out the answers of the first questions and the account.
+
+```req
+id: SWR-APP-318
+title: Settings without an account
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234, SYS-080
+sources: D-206, D-207
+verification: test
+rationale: The answers belong to an account (SWR-APP-154), and everything else in the settings works without one.
+```
+
+### SWR-APP-319 Whole exam for "test soon"
+
+When the learner changes the level to "test soon", the core shall propose an exam simulation as the next step until the learner has submitted one after the change, except on the planned test day.
+
+```req
+id: SWR-APP-319
+title: Whole exam for "test soon"
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-211, SYS-179
+sources: D-206, D-207
+verification: test
+rationale: The choice says "Nästa steg blir ett helt prov." (D-207), also for a learner who has practised for weeks. The first step already does so for a new learner (SWR-APP-158).
+```
+
+### SWR-APP-320 The tour again
+
+The settings shall let the learner see the welcome tour again, and shall show themselves again when the learner leaves it.
+
+```req
+id: SWR-APP-320
+title: The tour again
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234
+sources: D-206, D-207
+verification: test
+rationale: A learner who skipped the tour finds what the app can do. The tour is the one of the first start (SWR-APP-151).
+```
+
+### SWR-APP-321 Version of the app
+
+When the learner opens the version in the settings, the app shall show its version and the day when it was last updated, ask the update server for another version, and say what the server answers or that it does not answer.
+
+```req
+id: SWR-APP-321
+title: Version of the app
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-171, SYS-234
+sources: D-125, D-206, D-207
+verification: test
+rationale: The PO asked for the updates over the air in the settings (D-206). The learner knows whether the app is up to date without waiting for a new launch.
+```
+
+### SWR-APP-322 Update from the settings
+
+When the update server has another version, the settings shall say so on the row of the version, and shall let the learner download that version and restart with it there, also while automatic updates are on.
+
+```req
+id: SWR-APP-322
+title: Update from the settings
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-171
+sources: D-125, D-206, D-207
+verification: test
+rationale: A learner who has said "Inte nu" finds the version again (SWR-APP-147), and one with automatic updates does not have to wait for the next launch.
+```
+
+### SWR-APP-323 Question before a sign-out
+
+Before the app signs the learner out from the settings, it shall ask once, and shall say that the study stays with the account and how many answers wait to be sent.
+
+```req
+id: SWR-APP-323
+title: Question before a sign-out
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234, SYS-067
+sources: D-206, D-207
+verification: test
+rationale: A press by mistake costs a new code, and a learner must not fear for what they have done.
+```
+
+### SWR-APP-324 What the account has
+
+The settings shall say that the account has every answer that the app uploads (SWR-APP-078), or how many of them wait to be sent.
+
+```req
+id: SWR-APP-324
+title: What the account has
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-067, SYS-234
+sources: D-206, D-207
+verification: test
+rationale: The learner knows before a change of phone that nothing is missing. The answers of the checks count here once the app uploads them (SWR-APP-178).
+```
+
+### SWR-APP-325 Speed that is heard
+
+When the learner chooses a read-aloud speed, the app shall read a sentence aloud at that speed in the interface language.
+
+```req
+id: SWR-APP-325
+title: Speed that is heard
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-060
+sources: D-206, D-207
+verification: test
+rationale: A number such as 1.25 says nothing until it is heard.
+```
+
+### SWR-APP-326 Own address
+
+When the learner enters the address that they already sign in with as the new one, the app shall say so and send no code.
+
+```req
+id: SWR-APP-326
+title: Own address
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-078
+sources: D-206, D-207
+verification: test
+rationale: The API would send no code to an address that is taken, and the learner would wait for it.
+```
+
+### SWR-APP-348 Free version or Hela vägen
+
+The first row of the settings shall say whether the learner has the free version or access to the package, also without an account.
+
+```req
+id: SWR-APP-348
+title: Free version or Hela vägen
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-234, SYS-086
+sources: D-207, D-208
+verification: test
+rationale: The learner sees at once what the account has, and the row leads to what Hela vägen has.
+```
+
+## 23. Settings of a tester
+
+### SWR-APP-334 Who has the settings of a tester
+
+In a development build without the API's address, the settings of the account haidar@test.se, also once its address has changed, shall lead to the settings of a tester, and those of every other account shall not mention them.
+
+```req
+id: SWR-APP-334
+title: Who has the settings of a tester
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-137, D-191, D-206, D-207
+verification: test
+rationale: The other test accounts see what a learner sees.
+```
+
+### SWR-APP-335 Nothing for testers in a release
+
+A release build shall contain neither the settings of a tester nor what they change.
+
+```req
+id: SWR-APP-335
+title: Nothing for testers in a release
+type: constraint
+status: verified
+priority: must
+phase: pilot
+parents: SYS-235
+sources: D-137, D-206
+verification: test
+rationale: Nobody can open the package or move the day in the app that learners have. "pnpm check:licences" builds the app and looks for them.
+```
+
+### SWR-APP-336 Free or bought
+
+The settings of a tester shall move the account between the free version and bought access with one press, and shall keep its answers and its purchases.
+
+```req
+id: SWR-APP-336
+title: Free or bought
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235, SYS-095
+sources: D-206, D-207
+verification: test
+rationale: The PO asked for it: both sides of a lock are tested on the same study.
+```
+
+### SWR-APP-337 Time left
+
+The settings of a tester shall let the tester choose that bought access lasts until its last day, has 7 days left or has ended.
+
+```req
+id: SWR-APP-337
+title: Time left
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235, SYS-086
+sources: D-206, D-207
+verification: test
+rationale: The popup of the last days (SWR-APP-108) and the end of the access are seen without waiting for months.
+```
+
+### SWR-APP-338 Made-up purchase
+
+The settings of a tester shall let the tester make up a purchase of 1, 3 or 12 months that is paid, waits for approval or is refunded, and shall open its receipt.
+
+```req
+id: SWR-APP-338
+title: Made-up purchase
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235, SYS-233
+sources: D-206, D-207
+verification: test
+rationale: The PO asked to see a receipt without the whole way through the offer. The ends without a receipt stay in the purchase itself (SWR-APP-315).
+```
+
+### SWR-APP-339 Jump to a moment
+
+The settings of a tester shall put the account at the first start, the first day, two weeks in, provklar, the planned test day or the day after it, with the answers, checks and exam simulations that such a learner has.
+
+```req
+id: SWR-APP-339
+title: Jump to a moment
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: The whole way from the first start to the day after the real test takes a minute to walk (D-206).
+```
+
+### SWR-APP-340 Question before a jump
+
+Before a jump, the app shall list what it will hold and say that this replaces what the account has done on the device.
+
+```req
+id: SWR-APP-340
+title: Question before a jump
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: The tester knows what to look for, and never loses an own study by mistake.
+```
+
+### SWR-APP-341 Other accounts during a jump
+
+A jump shall leave what every other account has done on the device as it is.
+
+```req
+id: SWR-APP-341
+title: Other accounts during a jump
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235, SYS-096
+sources: D-206, D-207
+verification: test
+rationale: The three test accounts share a phone (D-191), and each has a study of its own (SWR-APP-268).
+```
+
+### SWR-APP-342 Day of the app
+
+The settings of a tester shall move the day that the whole app goes by forward: to the next day, to a week later or to a day in the calendar.
+
+```req
+id: SWR-APP-342
+title: Day of the app
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: The plan, the repetitions, the access and the test day all follow the day. It never goes back, because answers from a day that has not come would confuse the plan. A jump or a reset brings today back.
+```
+
+### SWR-APP-343 Content of the build
+
+The settings of a tester shall let the tester choose which content package of the build the app shows.
+
+```req
+id: SWR-APP-343
+title: Content of the build
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: The drafts of car B are still too few for a whole exam, and the test package has one (WP-008).
+```
+
+### SWR-APP-344 Answer of the update server
+
+The settings of a tester shall let the tester choose whether the update server answers that the app has the latest version, that there is another one, or not at all.
+
+```req
+id: SWR-APP-344
+title: Answer of the update server
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235, SYS-171
+sources: D-206, D-207
+verification: test
+rationale: Expo Go loads no updates over the air, so every answer of the sheet (SWR-APP-321) is seen only this way.
+```
+
+### SWR-APP-345 Facts of the build
+
+The settings of a tester shall show the version, the content with its day, how many answers to its questions the device has and how many answers wait to be sent, and shall hand these facts to the phone's own sheet as text without any answer.
+
+```req
+id: SWR-APP-345
+title: Facts of the build
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: A report of an error says where it was seen, and never what a learner has answered.
+```
+
+### SWR-APP-346 Tag on Home
+
+While a tester has changed anything, Home shall show a tag that says what, and that leads to the settings of a tester.
+
+```req
+id: SWR-APP-346
+title: Tag on Home
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: Nobody takes the changed app for the real one.
+```
+
+### SWR-APP-347 Reset
+
+After a question, the settings of a tester shall delete all that every account has done on the device, and start the app as on a new device.
+
+```req
+id: SWR-APP-347
+title: Reset
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-206, D-207
+verification: test
+rationale: The PO follows the data from the first start again (2026-12-22).
+```
+
+### SWR-APP-349 App without a connection
+
+The settings of a tester shall let the tester put the app without a connection, so that nothing reaches a server until the tester gives it back.
+
+```req
+id: SWR-APP-349
+title: App without a connection
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-208
+verification: test
+rationale: Answers that wait, a sign-out while they wait, the offer and the version look different without a network, and flight mode would also cut a development build from its computer.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -5468,3 +6050,6 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.92 | 2026-12-24 | Change request for Hela vägen (D-203, D-204, WP-080). SWR-APP-301 to SWR-APP-315 describe the offer with its three access periods, the one that fits the test date, what access opens, the guarantee, the way through the sign-in, a purchase that is not open, did not go through or waits, the opened road, the page of a learner with access and the purchase on the test server. SWR-APP-099, the pilot's way to the web checkout, is deprecated. SWR-APP-104 and SWR-APP-105 put what the learner buys and the consent on a sheet, SWR-APP-107 and SWR-APP-108 move to the pilot and say the last day in the settings and once in a popup, and SWR-APP-152, SWR-APP-262 and SWR-APP-263 lead a lock to the offer, which no longer shows the free version. They are in review until the PO has tested them on the phone. Hela vägen replaces premium in SWR-APP-033, SWR-APP-175, SWR-APP-231, SWR-APP-264 to SWR-APP-266, SWR-APP-269 and SWR-APP-293, whose meaning stays. |
 | 1.93 | 2026-12-25 | Change request for D-203: SWR-APP-089 is deprecated, because no eID is needed, and SWR-APP-111 claims the guarantee with a picture of the result. SWR-APP-081 refines SYS-073 in place of SYS-165, and SWR-APP-091 no longer refines SYS-166 (WP-080). |
 | 1.94 | 2026-12-25 | SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108, SWR-APP-152, SWR-APP-262, SWR-APP-263 and SWR-APP-301 to SWR-APP-315 are verified, because the automated tests of TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 pass (WP-080). The purchase in the stores themselves is tested at the launch (TC-APP-079). |
+| 1.95 | 2026-12-25 | Change request for the settings (D-206, D-207, WP-076 to WP-079, WP-166, WP-167). Section 22 is new: SWR-APP-316 to SWR-APP-326 describe the settings with what holds now, a change that holds at once, the settings without an account, a whole exam for the level "test soon", the tour again, the version with its answers and its update, the question before a sign-out, what the account has, a speed that is heard and the own address. SWR-APP-327 to SWR-APP-333 describe the purchases and their receipts, also as a file and without a connection. Section 23 is new: SWR-APP-334 to SWR-APP-347 describe the settings of a tester, which no release has. SWR-APP-169 has the whole exam of the level before the other steps, after the warm-up of the test day, and SWR-APP-269 lets a tester change the access of their own account. The PO approved the flow and the design in chat, and the merge baselines them. |
+| 1.96 | 2026-12-25 | Change request for D-208: SWR-APP-348 says in the first row of the settings whether the learner has the free version or access, and SWR-APP-349 lets a tester put the app without a connection (WP-076, WP-166). |
+| 1.97 | 2026-12-25 | SWR-APP-157 and SWR-APP-316 to SWR-APP-349 are verified, because the automated tests of TC-APP-262 to TC-APP-285 pass (WP-076 to WP-079, WP-166, WP-167). Four statements say what the app does: SWR-APP-187 plans the exam simulation that the level asks for whatever its minutes, SWR-APP-324 counts the answers that the app uploads, SWR-APP-334 lets the settings of a tester follow the account to a new address, and SWR-APP-345 hands the facts to the phone's own sheet in place of the clipboard. |

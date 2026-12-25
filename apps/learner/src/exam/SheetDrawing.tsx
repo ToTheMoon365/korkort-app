@@ -1,9 +1,9 @@
 import { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { meaningColours } from '../design/tokens';
+import { CornerMark, Marked } from '../home/Marked';
 import { Tile } from '../home/PartDrawing';
 import { mixColours } from '../home/parts';
-import { CornerMark, Marked } from '../practice/PracticeDrawings';
 
 import { examLook } from './examLook';
 

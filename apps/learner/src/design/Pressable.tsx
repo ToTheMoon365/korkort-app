@@ -10,9 +10,11 @@ import { choiceHaptic, pressHaptic } from './haptics';
 export type Feel = 'press' | 'choice' | 'none';
 
 export interface PressableProps extends NativeProps {
-  /** The haptic of the press, unless its role says it: a radio button and a checkbox are choices. */
-  feel?: Feel;
+  /** The haptic of the press, unless its role says it: a radio button, a checkbox and a switch are choices. */
+  feel?: Feel | undefined;
 }
+
+const choiceRoles: readonly (string | undefined)[] = ['radio', 'checkbox', 'switch'];
 
 /** The feel of the control. The option that is chosen already changes nothing, and gives none. */
 function feelOf({
@@ -20,7 +22,7 @@ function feelOf({
   accessibilityRole: role,
   accessibilityState: state,
 }: PressableProps): Feel {
-  const own = feel ?? (role === 'radio' || role === 'checkbox' ? 'choice' : 'press');
+  const own = feel ?? (choiceRoles.includes(role) ? 'choice' : 'press');
   const chosen = state?.selected === true || (role === 'radio' && state?.checked === true);
   return own === 'choice' && chosen ? 'none' : own;
 }

@@ -5,9 +5,9 @@
 // SWR-APP-120). The answers that the learner gave without an account go up
 // marked at the first sync after the sign-in (SWR-APP-097, WP-087), and the
 // answers of a new learner's first questions follow the account like the
-// settings (SWR-APP-154, WP-134). The
-// API's side is in services/api/src/sync.ts. The app starts a sync; this
-// module only runs it.
+// settings (SWR-APP-154, WP-134). The purchases of the account come down too,
+// for their receipts (SWR-APP-332). The API's side is in
+// services/api/src/sync.ts. The app starts a sync; this module only runs it.
 import { answerFrom, type AnswerRow, type StoredAnswer } from './answers.ts';
 import type { Database } from './database.ts';
 import {
@@ -17,6 +17,7 @@ import {
   type Delivery,
   type WaitingReport,
 } from './outbox.ts';
+import { takePurchases, type DevicePurchase } from './purchases.ts';
 import { takeSurvey, type DeviceSurvey } from './surveys.ts';
 
 /** The most answer events in one request, as the API takes them. */
@@ -37,6 +38,19 @@ export interface DeviceEntitlement {
   package: string;
   /** The last day of the access, in Swedish time, such as 2027-06-30. */
   endsOn: string;
+}
+
+/** Access to a package that the device had and that a sync no longer gave. */
+export interface EndedAccess {
+  package: string;
+  /** The last day that the access had, such as 2027-06-30. */
+  endsOn: string;
+  /**
+   * When the device heard that it had gone, in milliseconds since 1970: after
+   * its last day, or before it when it was refunded or ended by the business
+   * owner.
+   */
+  goneAt: number;
 }
 
 /** An answer event as the device sends it to the API. */
@@ -75,6 +89,11 @@ export interface SyncResponseBody {
    */
   profile?: SettingsSnapshot | null;
   entitlements: DeviceEntitlement[];
+  /**
+   * The purchases of the account that are paid or wait (SWR-API-110). An API
+   * without them leaves it out.
+   */
+  purchases?: DevicePurchase[];
   /**
    * A survey of the learner's group that the account has not replied to, or
    * null for none (SWR-API-072). An API without surveys leaves it out.
@@ -137,6 +156,39 @@ export function deviceEntitlements(db: Database): DeviceEntitlement[] {
       [],
     )
     .map((row) => ({ package: row.package, endsOn: row.ends_on }));
+}
+
+/** The access that has gone since the device had it, by package. */
+export function endedAccess(db: Database): EndedAccess[] {
+  return db
+    .getAllSync<{ package: string; ends_on: string; gone_at: number }>(
+      'SELECT package, ends_on, gone_at FROM ended_access ORDER BY package',
+      [],
+    )
+    .map((row) => ({ package: row.package, endsOn: row.ends_on, goneAt: row.gone_at }));
+}
+
+/** Takes the entitlements of a sync, and remembers the access that went with them. */
+function takeEntitlements(
+  db: Database,
+  entitlements: readonly DeviceEntitlement[],
+  now: number,
+): void {
+  const before = deviceEntitlements(db);
+  db.runSync('DELETE FROM entitlements', []);
+  for (const { package: packageId, endsOn } of entitlements) {
+    db.runSync('INSERT INTO entitlements (package, ends_on) VALUES (?, ?)', [packageId, endsOn]);
+    db.runSync('DELETE FROM ended_access WHERE package = ?', [packageId]);
+  }
+  const has = new Set(entitlements.map((entitlement) => entitlement.package));
+  for (const { package: packageId, endsOn } of before) {
+    if (has.has(packageId)) continue;
+    db.runSync('INSERT OR REPLACE INTO ended_access (package, ends_on, gone_at) VALUES (?, ?, ?)', [
+      packageId,
+      endsOn,
+      now,
+    ]);
+  }
 }
 
 /**
@@ -204,13 +256,8 @@ function storeResponse(
       'INSERT INTO sync_state (id, cursor) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET cursor = excluded.cursor',
       [response.cursor],
     );
-    db.runSync('DELETE FROM entitlements', []);
-    for (const entitlement of response.entitlements) {
-      db.runSync('INSERT INTO entitlements (package, ends_on) VALUES (?, ?)', [
-        entitlement.package,
-        entitlement.endsOn,
-      ]);
-    }
+    takeEntitlements(db, response.entitlements, now);
+    if (response.purchases !== undefined) takePurchases(db, response.purchases);
     takeSurvey(db, response.survey, now);
   });
   return { received, refused: refusedNow };
@@ -237,7 +284,8 @@ export async function syncWithApi(
   now: () => number,
   profile: SettingsPort = nothing,
 ): Promise<SyncOutcome> {
-  const before = new Set(deviceEntitlements(db).map((entitlement) => entitlement.package));
+  /** The packages that the device had as each response came. */
+  const before = new Set<string>();
   const pending = unconfirmedEvents(db);
   const batches: UploadedAnswer[][] = [];
   for (let start = 0; start < pending.length; start += maxEventsPerRequest) {
@@ -265,6 +313,7 @@ export async function syncWithApi(
     });
     if (response === 'offline') return outcome;
     sentSettings = true;
+    for (const entitlement of deviceEntitlements(db)) before.add(entitlement.package);
     const stored = storeResponse(db, events, response, now());
     outcome.received += stored.received;
     outcome.refused += stored.refused;

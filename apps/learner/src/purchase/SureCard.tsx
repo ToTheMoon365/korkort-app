@@ -3,7 +3,6 @@ import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { dayAndMonth } from '../dates';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
@@ -11,9 +10,9 @@ import { Pressable } from '../design/Pressable';
 import { colours, pageMargin, partSizes } from '../design/tokens';
 import { RowGround, WhiteCard } from '../design/WhiteCard';
 import { headColours } from '../home/headField';
-import { useLanguage } from '../i18n/LanguageProvider';
-import { initialOf, learnerAnswers } from '../newLearner/answers';
+import { learnerAnswers } from '../newLearner/answers';
 import { LearnerCard } from '../newLearner/LearnerCard';
+import { useLearnerOnCard } from '../newLearner/learnerOnCard';
 
 import { guaranteeDays } from './guarantee';
 
@@ -30,15 +29,13 @@ const licence = { widest: 96, narrowest: 68, apart: 14, outside: 8, sentence: 21
  */
 export function SureCard({ onHow }: { onHow: () => void }) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const { width } = useWindowDimensions();
   const fit = useFit();
   const room = width / fit - 2 * pageMargin - 2 * 16;
   const left = room - licence.sentence - licence.apart + licence.outside;
   const card = Math.max(licence.narrowest, Math.min(licence.widest, left));
-  const { name, picture, test } = useSyncExternalStore(
-    learnerAnswers.subscribe,
-    learnerAnswers.get,
+  const learner = useLearnerOnCard(
+    useSyncExternalStore(learnerAnswers.subscribe, learnerAnswers.get),
   );
   return (
     <WhiteCard title={t('purchase.sure.title')} padded testID="sure-card">
@@ -48,17 +45,7 @@ export function SureCard({ onHow }: { onHow: () => void }) {
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          <LearnerCard
-            width={card * fit}
-            name={name}
-            letter={initialOf(name)}
-            picture={picture}
-            licence={{ mark: 'B', name: t('welcome.packages.car'), vehicle: 'car' }}
-            test={
-              test === '' ? '' : t('newLearner.testOnCard', { day: dayAndMonth(test, language) })
-            }
-            check={1}
-          />
+          <LearnerCard width={card * fit} {...learner} check={1} />
         </View>
         <AppText style={styles.text}>
           {`${t('purchase.sure.text', { days: guaranteeDays })}\n${t('purchase.sure.until')}`}

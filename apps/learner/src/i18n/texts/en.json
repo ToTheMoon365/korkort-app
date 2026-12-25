@@ -326,10 +326,6 @@
       "progress": "Continue to Progress",
       "home": "Continue"
     },
-    "row": {
-      "opens": "All questions and whole exams",
-      "until": "Up to and including {{date}}"
-    },
     "lastDays": {
       "left_one": "{{count}} day left of The whole way",
       "left_other": "{{count}} days left of The whole way",
@@ -344,39 +340,96 @@
   },
   "settings": {
     "title": "Settings",
-    "language": "Language",
-    "languageHint": "The app shows its texts in the language you choose.",
+    "done": "Done",
+    "head": {
+      "change": "Change name and picture",
+      "noAccount": "Save what you do"
+    },
+    "way": {
+      "yours": "You have The whole way",
+      "opens": "See what The whole way includes",
+      "waits": "The purchase waits for approval",
+      "ended": "The whole way ended {{date}}",
+      "until": "Up to and including {{date}}",
+      "left_one": "{{count}} day left, to {{date}}",
+      "left_other": "{{count}} days left, to {{date}}",
+      "today": "Ends today"
+    },
+    "study": "Your studies",
+    "licence": "Licence",
+    "licenceB": "Car, licence B",
+    "licenceLater": "More licences are on their way.",
+    "level": "Level",
+    "levelHint": "Your plan changes right away.",
+    "levelDoes": {
+      "begun": "Every moment starts with the text.",
+      "some": "Every moment starts with questions.",
+      "soon": "The next step is a whole exam."
+    },
+    "test": {
+      "in_one": "{{day}}, in {{count}} day",
+      "in_other": "{{day}}, in {{count}} days",
+      "today": "Today, {{day}}",
+      "passed": "Was {{day}}",
+      "none": "No test booked yet"
+    },
+    "sound": "Language and sound",
+    "language": "App language",
+    "languageHint": "The app's texts change right away.",
     "secondaryLanguage": "Second language",
-    "secondaryLanguageHint": "You can switch a question to this language with one tap. With None, the questions show only in your language.",
+    "secondaryLanguageHint": "Switch a question to it with one tap.",
     "noSecondaryLanguage": "None",
-    "readAloudSpeed": "Read-aloud speed",
-    "readAloudSpeedHint": "Applies to all reading aloud in the app.",
-    "haptics": "Vibration",
-    "hapticsHint": "The phone vibrates lightly when you answer a question and when you save one.",
-    "hapticsOn": "On",
-    "hapticsOff": "Off",
+    "readAloud": "Reading aloud",
+    "readAloudHint": "Tap a speed to hear it.",
+    "readAloudSentence": "Always keep a safe distance.",
+    "speed": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast",
+      "fastest": "Fastest"
+    },
+    "speedLine": {
+      "slow": "Slow speed",
+      "normal": "Normal speed",
+      "fast": "Fast speed",
+      "fastest": "Fastest speed"
+    },
     "speed075": "0.75×",
     "speed100": "1×",
     "speed125": "1.25×",
     "speed150": "1.5×",
-    "package": "Package",
-    "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
-    "tour": "Welcome tour",
-    "tourHint": "Shows the tour again, as when the app starts for the first time with nobody signed in. Only the development build offers this button.",
-    "showTour": "Show the tour again",
-    "reset": "Start again from zero",
-    "resetHint": "Deletes all you have done in the app on this device: answers, exams, saved questions, study time and your choices. The app then starts as the first time. The button is only in the development version.",
-    "resetApp": "Reset the app",
-    "resetTitle": "Reset the app?",
-    "resetText": "All you have done in the app on this device is deleted, and it cannot be undone.",
-    "resetConfirm": "Reset",
-    "about": "About the app",
-    "openSource": "Open-source software"
+    "haptics": "Vibration",
+    "hapticsHint": "When you answer and save",
+    "saved": "Everything is saved",
+    "waiting_one": "{{count}} answer waiting",
+    "waiting_other": "{{count}} answers waiting",
+    "signOut": {
+      "title": "Do you want to sign out?",
+      "text": "All you have done stays with your account.",
+      "waiting_one": "{{count}} answer is sent when you sign in here.",
+      "waiting_other": "{{count}} answers are sent when you sign in here."
+    },
+    "app": "The app",
+    "tour": "See the tour again",
+    "tourHint": "What you can do in the app",
+    "openSource": "Open-source software",
+    "card": "Your card",
+    "cardHint": "Only you see it."
   },
   "updates": {
-    "title": "Updates",
-    "hint": "New versions of the app fix errors and add questions. The app changes only when you have said yes.",
-    "ask": "Ask me before each update",
+    "version": "Version {{version}}",
+    "latest": "The latest version",
+    "newer": "A new version is available",
+    "updated": "Updated {{date}}.",
+    "restarts": "The app restarts, and everything stays.",
+    "asking": "Looking for a new version",
+    "isLatest": "You have the latest version",
+    "isNewer": "There is a new version",
+    "getting": "Getting the new version",
+    "offline": "No connection",
+    "again": "Look again",
+    "retry": "Try again",
+    "close": "Close",
     "automatic": "Update automatically",
     "available": "A new version of the app is available.",
     "updateNow": "Update now",
@@ -426,7 +479,6 @@
     "next": "Next question",
     "save": "Save the question",
     "correct": "Correct!",
-    "incorrect": "Incorrect",
     "correctOption": "Correct answer",
     "yourAnswer": "Your answer",
     "legalBasis": "Legal basis",
@@ -789,11 +841,14 @@
   },
   "openSource": {
     "title": "Open-source software",
-    "intro": "Teoriproffs contains open-source software. Here you find each package with its version, its licence and the full licence text.",
-    "originalLanguage": "The licence texts are shown in their original language.",
-    "versionAndLicence": "Version {{version}} · Licence: {{licence}}",
-    "nativeTitle": "Libraries in the Android app",
-    "nativeIntro": "The Android version of the app also contains these libraries, which the packages above build on."
+    "counts": "{{packages}} and {{libraries}}",
+    "packages_one": "{{count}} package",
+    "packages_other": "{{count}} packages",
+    "libraries_one": "{{count}} library",
+    "libraries_other": "{{count}} libraries",
+    "intro": "The app is built with this.\nThe licences are in their original language.",
+    "versionAndLicence": "version {{version}}, licence {{licence}}",
+    "nativeTitle": "Libraries in the Android app"
   },
   "image": {
     "close": "Close the image",
@@ -892,7 +947,6 @@
     "sent": "Thank you! The report is sent when the app is online."
   },
   "resultReport": {
-    "open": "Report a test result",
     "title": "Report your test result",
     "intro": "Tell us how the theory test at Trafikverket went.",
     "date": "Date of the test (YYYY-MM-DD)",
@@ -915,8 +969,6 @@
   "account": {
     "title": "Account",
     "signIn": "Sign in",
-    "signedInAs": "Signed in as {{email}}",
-    "changeEmail": "Change email address",
     "signOut": "Sign out",
     "unavailable": "Sign-in opens when the pilot's server is running."
   },
@@ -930,11 +982,9 @@
     "acceptGuardian": "If I am under 18, my guardian has also accepted them.",
     "acceptMissing": "Accept the terms to get a code.",
     "sendCode": "Send code",
-    "sending": "Sending code\u00a0…",
+    "sending": "Sending code …",
     "codeSent": "If the address has an invitation, we have sent a code to {{email}}.",
-    "code": "Code",
     "submit": "Sign in",
-    "otherEmail": "Use another address",
     "wrongCode": "The code is wrong or has expired. Try again or ask for a new code.",
     "tooManyAttempts": "Too many wrong attempts. Ask for a new code.",
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
@@ -954,14 +1004,14 @@
     "newCodeIn": "New code in {{time}}"
   },
   "changeEmail": {
-    "title": "Change email address",
-    "intro": "Enter your new email address. We send a code to it, and the address changes only once you have entered the code.",
+    "title": "Change email",
+    "intro": "We send a code to your new address.\nNow you have {{email}}.",
     "newEmail": "New email address",
-    "codeSent": "If no one else uses the address, we have sent a code to {{email}}. The code is valid for 10 minutes.",
-    "submit": "Change address",
-    "done": "Your email address is now {{email}}. The old address gets an email about the change.",
     "same": "That is already your address.",
-    "signedOut": "Sign in to change the email address."
+    "codeSent": "If no one else uses the address, we have sent a code to {{email}}.",
+    "submit": "Change address",
+    "checking": "Changing address …",
+    "done": "Your address has changed."
   },
   "sync": {
     "endedTitle": "The whole way has ended",
@@ -1181,9 +1231,9 @@
       "none": "The plan tells you when you are test-ready.",
       "days_one": "In {{count}} day.",
       "days_other": "In {{count}} days.",
-      "sinceDays_one": "Since {{date}}. The test is in {{count}} day.",
-      "sinceDays_other": "Since {{date}}. The test is in {{count}} days.",
-      "sinceNoDate": "Since {{date}}. No test date yet.",
+      "sinceDays_one": "Since {{date}}.\nThe test is in {{count}} day.",
+      "sinceDays_other": "Since {{date}}.\nThe test is in {{count}} days.",
+      "sinceNoDate": "Since {{date}}.\nNo test date yet.",
       "sinceTestDay": "You have been test-ready since {{date}}."
     },
     "pause": {
@@ -1372,6 +1422,58 @@
       "mistakes": "Your mistakes",
       "saved": "Saved questions",
       "none": "None yet"
+    }
+  },
+  "receipts": {
+    "title": "Purchases and receipts",
+    "waits": "Waiting for approval",
+    "refundedOn": "Refunded {{date}}",
+    "priceAndDay": "{{price}}, {{date}}",
+    "once": "Paid once, nothing renews",
+    "one": "Your purchase",
+    "many": "Your purchases",
+    "receipt": "Receipt",
+    "state": {
+      "paid": "Paid",
+      "waiting": "Waiting",
+      "refunded": "Refunded",
+      "test": "Test"
+    },
+    "item": "The whole way, {{period}}",
+    "lasts": "Valid up to and including {{date}}",
+    "lasted": "Was valid up to and including {{date}}",
+    "comes": "The receipt comes once it is approved",
+    "bought": "Bought",
+    "ordered": "Ordered",
+    "at": "{{day}}, {{time}}",
+    "paidWith": "Paid with",
+    "web": "On the web",
+    "number": "Purchase number",
+    "total": "Total",
+    "vat": "Of which VAT {{percent}}%: {{price}}",
+    "noMoney": "No money was charged",
+    "earlier": "Earlier purchases",
+    "others": "Other purchases",
+    "keep": "Download receipt",
+    "making": "Making the receipt",
+    "failed": "The receipt could not be made. Try again.",
+    "inStore": "See the purchase in {{store}}",
+    "file": {
+      "name": "Receipt Teoriproffs {{day}}",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "item": "The whole way, car, {{period}}",
+      "until": "Up to and including {{date}}",
+      "vat": "VAT {{percent}}%",
+      "clock": "at {{time}}",
+      "paidWith": "Paid with {{way}} on {{day}} at {{time}}.",
+      "paidOnWeb": "Paid on the web on {{day}} at {{time}}.",
+      "refunded": "Refunded on {{day}}.",
+      "noMoney": "A test purchase. No money was charged.",
+      "holds": "What applies",
+      "renews": "The purchase is paid once and does not renew.",
+      "withdrawal": "You wanted to start at once and know that the 14-day right to withdraw then does not apply.",
+      "guarantee": "The guarantee gives {{days}} days for free if you were test-ready but did not pass the test."
     }
   }
 }

@@ -11,27 +11,49 @@ import { brandColours, colours, fontFamily, minTouchSize, spacing } from '../des
 
 import { avatars, type AvatarId } from './avatars';
 
-/** The sizes of a picture and its target, in dp at fit 1, as new-learner-flow-v2.png draws them. */
-const sizes = {
+/** The sizes of a picture and its target, in dp at fit 1. */
+interface Sizes {
   /** The picture. */
-  face: 80,
+  face: number;
   /** The target round it, a row of the grid. */
-  cell: 96,
-  /** The ring round the chosen picture, and its line. */
-  ring: 92,
-  ringLine: 3,
-  /** The check on the chosen picture, its edge in the page's colour, and the check's size. */
-  badge: 26,
-  badgeEdge: 2,
-  check: 16,
-  /** Where the check sits from the middle of the ring, towards the end and down. */
-  badgeOffset: 22,
-  badgeTop: 64,
-  /** The white ring round a drawing, as round the coach. */
-  faceRing: 2,
-  /** The space between the rows. */
-  rowGap: 12,
-} as const;
+  cell: number;
+  /** The ring round the chosen picture. */
+  ring: number;
+  /** The check on the chosen picture, and where it sits from the middle of the ring, towards the end and down. */
+  badge: number;
+  badgeOffset: number;
+  badgeTop: number;
+  /** The space between the rows, and over the first one. */
+  rowGap: number;
+  top: number;
+}
+
+/** The sizes on the page of S31, as new-learner-flow-v2.png draws it, and in the sheet of the settings (S24), which is smaller. */
+const placed: Readonly<Record<'page' | 'sheet', Sizes>> = {
+  page: {
+    face: 80,
+    cell: 96,
+    ring: 92,
+    badge: 26,
+    badgeOffset: 22,
+    badgeTop: 64,
+    rowGap: 12,
+    top: spacing.l,
+  },
+  sheet: {
+    face: 70,
+    cell: 82,
+    ring: 82,
+    badge: 25,
+    badgeOffset: 18,
+    badgeTop: 55,
+    rowGap: spacing.s,
+    top: spacing.m,
+  },
+};
+
+/** The lines of the ring and of the check's edge in the page's colour, the check's size, and the white ring round a drawing, as round the coach. */
+const lines = { ring: 3, badgeEdge: 2, check: 16, faceRing: 2 } as const;
 
 /** The initial's size in the picture: 0.42 of the picture, as in the drawings. */
 const letterShare = 0.42;
@@ -48,6 +70,7 @@ export function PictureChoices({
   letter,
   chosen,
   onChoose,
+  on = 'page',
 }: {
   /** The width of the page, which takes three pictures to a row. */
   width: number;
@@ -55,9 +78,12 @@ export function PictureChoices({
   letter: string;
   chosen: AvatarId | '';
   onChoose: (picture: AvatarId | '') => void;
+  /** Whether they stand on the page of S31 or in the sheet of the settings. */
+  on?: 'page' | 'sheet';
 }) {
   const { t } = useTranslation();
   const fit = useFit();
+  const sizes = placed[on];
   const options: { id: AvatarId | ''; name: string; xml?: string }[] = [
     {
       id: '',
@@ -71,12 +97,13 @@ export function PictureChoices({
   return (
     <View
       accessibilityRole="radiogroup"
-      style={[styles.grid, { rowGap: sizes.rowGap * fit, marginTop: spacing.l * fit }]}
+      style={[styles.grid, { rowGap: sizes.rowGap * fit, marginTop: sizes.top * fit }]}
       testID="picture-choices"
     >
       {options.map((option) => (
         <PictureOption
           key={option.id === '' ? 'initial' : option.id}
+          sizes={sizes}
           width={Math.max(minTouchSize * fit, width / 3)}
           name={option.name}
           xml={option.xml}
@@ -93,6 +120,7 @@ export function PictureChoices({
 }
 
 function PictureOption({
+  sizes,
   width,
   name,
   xml,
@@ -101,6 +129,7 @@ function PictureOption({
   onPress,
   testID,
 }: {
+  sizes: Sizes;
   width: number;
   name: string;
   xml: string | undefined;
@@ -145,7 +174,7 @@ function PictureOption({
               <View
                 style={[
                   styles.faceRing,
-                  { borderRadius: face / 2, borderWidth: sizes.faceRing * fit },
+                  { borderRadius: face / 2, borderWidth: lines.faceRing * fit },
                 ]}
               />
             </>
@@ -170,7 +199,7 @@ function PictureOption({
         {chosen ? (
           <>
             <View
-              style={[styles.ring, { borderRadius: ring / 2, borderWidth: sizes.ringLine * fit }]}
+              style={[styles.ring, { borderRadius: ring / 2, borderWidth: lines.ring * fit }]}
               testID={`${testID}-chosen`}
             />
             <View
@@ -182,11 +211,11 @@ function PictureOption({
                   width: badge,
                   height: badge,
                   borderRadius: badge / 2,
-                  borderWidth: sizes.badgeEdge * fit,
+                  borderWidth: lines.badgeEdge * fit,
                 },
               ]}
             >
-              <Icon icon={Check} size={sizes.check} colour={colours.onAccent} />
+              <Icon icon={Check} size={lines.check} colour={colours.onAccent} />
             </View>
           </>
         ) : null}

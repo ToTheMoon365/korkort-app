@@ -57,6 +57,7 @@ function factsOf(
     answers: 0,
     share: 0,
     examInProgress: undefined,
+    examAsked: false,
     latestExamDay: undefined,
     latestExamId: undefined,
     level: 'begun',
@@ -436,10 +437,20 @@ describe('the reasons of the steps (SWR-APP-207, D-170)', () => {
   });
 
   it('TC-APP-163 gives each other step the reason of its kind', () => {
-    expect(reasonOf({ kind: 'exam' }, factsOf())).toEqual({ kind: 'exam', ongoing: false });
+    expect(reasonOf({ kind: 'exam' }, factsOf())).toEqual({
+      kind: 'exam',
+      ongoing: false,
+      asked: false,
+    });
     expect(reasonOf({ kind: 'exam' }, factsOf({ examInProgress: 'e1' }))).toEqual({
       kind: 'exam',
       ongoing: true,
+      asked: false,
+    });
+    expect(reasonOf({ kind: 'exam' }, factsOf({ examAsked: true }))).toEqual({
+      kind: 'exam',
+      ongoing: false,
+      asked: true,
     });
     expect(reasonOf({ kind: 'questions', questions: 20 }, factsOf())).toEqual({
       kind: 'questions',

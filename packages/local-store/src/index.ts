@@ -44,6 +44,7 @@ export {
   startExam,
   storedExam,
   submitExam,
+  lastSubmission,
   submittedExamIds,
   submittedExams,
   type AreaOutcome,
@@ -116,14 +117,17 @@ export {
   type CrashReport,
   type DeviceInfo,
 } from './telemetry.ts';
+export { devicePurchases, takePurchases, type DevicePurchase } from './purchases.ts';
 export {
   deviceEntitlements,
+  endedAccess,
   httpConnection,
   maxEventsPerRequest,
   syncCursor,
   syncWithApi,
   unconfirmedEvents,
   type DeviceEntitlement,
+  type EndedAccess,
   type Fetch,
   type FetchResponse,
   type SettingsPort,

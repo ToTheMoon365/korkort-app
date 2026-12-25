@@ -1,17 +1,21 @@
-import { estimateLikelyScore, examShortfalls, readinessData, unevenRules } from '@teoriproffs/core';
+import { unevenRules } from '@teoriproffs/core';
 import {
-  answerEvents,
   latestChecks,
   lessonOf,
   momentsWithLessons,
   publishedMoments,
-  publishedQuestions,
-  submittedExamIds,
   type InstalledRelease,
 } from '@teoriproffs/local-store';
 import { useFocusEffect, useIsFocused, useNavigation, useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
 import Animated, {
@@ -41,31 +45,34 @@ import { useExamStart } from '../exam/useExamStart';
 import { FirstResult } from '../home/FirstResult';
 import { Gone } from '../home/Gone';
 import {
-  answersTowards,
   likelyScoreFrom,
   nextStepOf,
   planShare,
   ringShare,
-  standingOf,
   testDayOf,
   toReadAgain,
   type NextStep as Step,
 } from '../home/home';
+import { leastHeadHeight } from '../home/headField';
 import {
   enterHome,
   homeGone,
-  homeStaysUnder,
+  homeOpens,
+  pageStaysUnder,
   openInPlace,
   sheetGone,
   showHome,
   wordsGone,
+  type GrownPage,
 } from '../home/homeFrame';
-import { HomeHead, leastHeadHeight, type HomeHeadOnScreen } from '../home/HomeHead';
+import { footSheet } from '../home/HomeFoot';
+import { HomeHead, type HomeHeadOnScreen } from '../home/HomeHead';
 import { NextStep } from '../home/NextStep';
 import { doorTarget, parts, planColours, type Part } from '../home/parts';
 import { PartRows, type PartRow } from '../home/PartRows';
 import { PlanCard } from '../home/PlanCard';
 import { usePlanNext, usePlanToday } from '../home/planNext';
+import { readStudied, standingFrom } from '../home/standing';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useLaunched } from '../launch/LaunchCover';
@@ -80,6 +87,19 @@ import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
+
+/**
+ * The tag beside the gear that says what a tester has changed (C67,
+ * SWR-APP-346), which only a development build has: Metro drops a require in a
+ * __DEV__ branch from a production build.
+ */
+let TestTag: ComponentType | undefined;
+if (__DEV__) {
+  /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the tag into every build */
+  const { TestTag: Tag } = require('../tester/TestTag') as typeof import('../tester/TestTag');
+  TestTag = Tag;
+  /* eslint-enable @typescript-eslint/no-require-imports */
+}
 
 /**
  * Home (S01) as a hub (D-148, D-157, D-163): the head in the wave's blue with
@@ -122,22 +142,12 @@ function readFacts(
   offer: Offer,
 ) {
   const packageId = release.package;
-  const questions = publishedQuestions(db, packageId);
-  const events = answerEvents(db, packageId);
-  const examSessionIds = submittedExamIds(db, packageId);
-  const format = release.definition.examFormat;
-  const request = { questions, events, examSessionIds, format, now: Date.now() };
-  const counted = answersTowards(readinessData(request), offer === 'free tier');
+  const studied = readStudied(db, release);
+  const { questions, events } = studied;
   const checks = latestChecks(db, packageId);
   // The plan of today, whose step of now Börja starts, as Din plan's does (D-172).
   const plan = planOfToday(db, release, answers, new Date(Date.now()), offer);
-  // The likely score stands for an exam that the package can assemble (SWR-APP-174).
-  const standing = standingOf(
-    counted,
-    examShortfalls(questions, format).length === 0 ? () => estimateLikelyScore(request) : undefined,
-    format,
-    offer === 'free tier',
-  );
+  const standing = standingFrom(studied, offer === 'free tier');
   // The first result comes once, from the 20th answer (SWR-APP-182).
   const firstDue =
     standing.kind === 'score' && plan !== undefined && !readKeptPlan(answers.account).firstResult;
@@ -180,7 +190,7 @@ function Hub({ release }: { release: InstalledRelease }) {
 
   const [moments] = useState(() => publishedMoments(db, packageId));
   const [withLessons] = useState(() => momentsWithLessons(db, packageId));
-  // What went out for Framsteg comes in as Home comes into view, before it reads its figures.
+  // What went out for another page comes in as Home comes into view, before it reads its figures.
   const leaving = useRef(false);
   useFocusEffect(
     useCallback(() => {
@@ -200,12 +210,13 @@ function Hub({ release }: { release: InstalledRelease }) {
     }, [db, release, answers, offer]),
   );
 
-  // Framsteg grows out of the head and goes back into it, so Home tells how it
-  // stands, and its own words and drawings go out and come in (C57, D-200).
+  // Framsteg and the settings grow out of the head and go back into it, so Home
+  // tells how it stands, and its own words and drawings go out and come in (C57).
   const { width } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const head = useRef<HomeHeadOnScreen>(null);
   const cards = useRef<{ plan?: LayoutRectangle; doors?: LayoutRectangle }>({});
+  const button = useRef<LayoutRectangle>(undefined);
   useEffect(() =>
     showHome({
       frame: () => {
@@ -219,6 +230,13 @@ function Hub({ release }: { release: InstalledRelease }) {
           cards: [plan, doors]
             .filter((card) => card !== undefined)
             .map((card) => ({ top: top + card.y, height: card.height })),
+          foot: {
+            height: footHeight,
+            button:
+              button.current === undefined || offer === 'nothing'
+                ? undefined
+                : { top: button.current.y, height: button.current.height },
+          },
         };
       },
       refresh: () => {
@@ -226,8 +244,37 @@ function Hub({ release }: { release: InstalledRelease }) {
       },
     }),
   );
-  const sheetStyle = useAnimatedStyle(() => ({ opacity: 1 - sheetGone(homeGone.get()) }));
+  const sheetStyle = useAnimatedStyle(() => ({
+    opacity: 1 - sheetGone(homeGone.get(), homeOpens.get()),
+  }));
   const stepStyle = useAnimatedStyle(() => ({ opacity: 1 - wordsGone(homeGone.get()) }));
+  // Framsteg has the same notice at the foot, and the settings have none.
+  const noticeStyle = useAnimatedStyle(() => ({
+    opacity: homeOpens.get() === 'settings' ? 1 - wordsGone(homeGone.get()) : 1,
+  }));
+
+  /** Opens a page that grows out of the head (C57), or as any other with reduced motion. */
+  function openFromHead(page: GrownPage) {
+    const pathname = `/${page}` as const;
+    if (reduceMotion) router.push(pathname);
+    else if (!leaving.current) {
+      // A second tap while Home goes out opens nothing more.
+      leaving.current = true;
+      const grown = { pathname, params: { from: 'home' } } as const;
+      if (pageStaysUnder) router.push(grown);
+      else {
+        openInPlace(
+          page,
+          () => {
+            router.prefetch(grown);
+          },
+          () => {
+            if (navigation.isFocused()) router.push(grown);
+          },
+        );
+      }
+    }
+  }
 
   const book = bookOf({
     testAreas: release.definition.testAreas,
@@ -501,30 +548,13 @@ function Hub({ release }: { release: InstalledRelease }) {
             : t('access.lockedAccount', { name: t('start.progress') })
         }
         onOpen={() => {
-          if (progress !== 'open') {
-            explainLock({ what: 'progress', target: { pathname: '/progress' } });
-          } else if (reduceMotion) {
-            router.push('/progress');
-          } else if (!leaving.current) {
-            // A second tap while Home goes out opens nothing more.
-            leaving.current = true;
-            const progressPage = { pathname: '/progress', params: { from: 'home' } } as const;
-            if (homeStaysUnder) router.push(progressPage);
-            else {
-              openInPlace(
-                () => {
-                  router.prefetch(progressPage);
-                },
-                () => {
-                  if (navigation.isFocused()) router.push(progressPage);
-                },
-              );
-            }
-          }
+          if (progress === 'open') openFromHead('progress');
+          else explainLock({ what: 'progress', target: { pathname: '/progress' } });
         }}
         onSettings={() => {
-          router.push('/settings');
+          openFromHead('settings');
         }}
+        tag={TestTag === undefined ? undefined : <TestTag />}
       />
       {facts.firstResult !== undefined &&
       facts.standing.kind === 'score' &&
@@ -567,17 +597,13 @@ function Hub({ release }: { release: InstalledRelease }) {
         }}
         testID="action-bar"
       >
-        <Animated.View
-          style={[
-            styles.sheet,
-            { borderTopStartRadius: 28 * fit, borderTopEndRadius: 28 * fit },
-            sheetStyle,
-          ]}
-        />
+        <Animated.View style={[footSheet(fit), sheetStyle]} />
         {offer === 'nothing' ? (
           <View>
             <Gone sheet colour={colours.background} style={underButton} />
-            <AccessNotice access={access} />
+            <Animated.View style={noticeStyle}>
+              <AccessNotice access={access} />
+            </Animated.View>
           </View>
         ) : (
           // The next step and Börja stand at the foot, with Börja at the bottom (D-162).
@@ -593,7 +619,12 @@ function Hub({ release }: { release: InstalledRelease }) {
                 bring={step.bring}
               />
             </Animated.View>
-            <View style={{ marginTop: 14 * fit }}>
+            <View
+              style={{ marginTop: 14 * fit }}
+              onLayout={(event) => {
+                button.current = event.nativeEvent.layout;
+              }}
+            >
               <Gone sheet colour={colours.background} style={underButton} />
               <Button
                 label={t(
@@ -637,11 +668,6 @@ const styles = StyleSheet.create({
     start: 0,
     end: 0,
     bottom: 0,
-  },
-  sheet: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: colours.surface,
-    boxShadow: '0 -1px 2px rgba(30, 42, 59, 0.05), 0 -10px 30px rgba(30, 42, 59, 0.09)',
   },
   /** Over the line round the offer of a new version too. */
   overNotice: {

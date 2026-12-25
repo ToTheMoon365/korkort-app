@@ -15,6 +15,7 @@ import {
   type LogLevel,
   type OrderView,
   type PriceView,
+  type SyncResponse,
 } from '../src/index.ts';
 
 import {
@@ -144,16 +145,15 @@ async function orderStatus(id: string): Promise<OrderView> {
   return ((await response.json()) as { order: OrderView }).order;
 }
 
-/** The entitlements that the learner's next sync gives the app (SWR-API-007). */
-async function synced(): Promise<{ package: string; endsOn: string }[]> {
+/** What the next sync gives the app of an account, the learner's unless another is given. */
+async function synced(token = learner): Promise<SyncResponse> {
   const response = await api.app.request('/api/sync', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${learner}` },
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
     body: JSON.stringify({ cursor: null }),
   });
   expect(response.status).toBe(200);
-  return ((await response.json()) as { entitlements: { package: string; endsOn: string }[] })
-    .entitlements;
+  return (await response.json()) as SyncResponse;
 }
 
 describe('the order amount (SWR-API-034)', () => {
@@ -230,14 +230,17 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
       status: 'paid',
       paidAt: paidAt.toISOString(),
     });
-    expect(await synced()).toContainEqual({ package: 'se-b', endsOn: '2027-05-10' });
+    expect((await synced()).entitlements).toContainEqual({
+      package: 'se-b',
+      endsOn: '2027-05-10',
+    });
 
     // The access holds on its last day, and ends with it: nothing renews it.
     vi.setSystemTime(new Date('2027-05-10T21:59:00Z'));
     learner = await signedIn(api, 'tester@example.org');
-    expect(await synced()).toEqual([{ package: 'se-b', endsOn: '2027-05-10' }]);
+    expect((await synced()).entitlements).toEqual([{ package: 'se-b', endsOn: '2027-05-10' }]);
     vi.setSystemTime(new Date('2027-05-10T22:00:00Z'));
-    expect(await synced()).toEqual([]);
+    expect((await synced()).entitlements).toEqual([]);
     expect(stand.requests.filter((request) => request.method === 'POST')).toHaveLength(1);
     expect(await api.db.select().from(schema.orders)).toHaveLength(1);
     expect(await purchased()).toHaveLength(1);
@@ -290,6 +293,74 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
     expect((await webhook(bought.paymentId)).status).toBe(200);
     expect(await purchased()).toHaveLength(1);
     expect((await webhook('not-a-payment')).status).toBe(400);
+  });
+});
+
+describe('the purchases in the sync (SWR-API-110)', () => {
+  it('TC-API-065 gives the account its own orders that are paid or wait for their payment, the latest first', async () => {
+    await setPrice('se-b', 1, 19_900);
+    await setPrice('se-b', 3, 34_900);
+    const month = await ordered('se-b', 1);
+    vi.setSystemTime(now.getTime() + 10 * minute);
+    const quarter = await ordered('se-b', 3);
+    const failed = await ordered('se-b', 1);
+    // A buyer who opens the checkout and never pays leaves an open order.
+    await ordered('se-b', 1);
+
+    const paidAt = new Date(now.getTime() + 2 * minute);
+    stand.pay(month.paymentId, paidAt);
+    stand.setStatus(quarter.paymentId, 'pending');
+    stand.setStatus(failed.paymentId, 'failed');
+    for (const { paymentId } of [month, quarter, failed]) await webhook(paymentId);
+
+    // Another account buys too, and its sync has only its own purchase.
+    await invite(api, 'other@example.org');
+    const other = await signedIn(api, 'other@example.org');
+    const token = ((await (await checkoutToken(other)).json()) as { token: string }).token;
+    const response = await order({ checkoutToken: token, product: 'se-b', months: 1 });
+    const { order: theirs } = (await response.json()) as { order: OrderView };
+    const [row] = await api.db.select().from(schema.orders).where(eq(schema.orders.id, theirs.id));
+    stand.pay(row?.paymentId ?? '', now);
+    await webhook(row?.paymentId ?? '');
+
+    const number = (id: string) => `${id.slice(0, 4)} ${id.slice(4, 8)}`.toUpperCase();
+    const paid = {
+      id: month.id,
+      number: number(month.id),
+      soldBy: 'web',
+      packages: ['se-b'],
+      months: 1,
+      endsOn: '2027-03-10',
+      amount: 19_900,
+      vat: 3_980,
+      currency: 'SEK',
+      status: 'paid',
+      orderedAt: now.getTime(),
+      paidAt: paidAt.getTime(),
+      test: true,
+    };
+    const waiting = {
+      ...paid,
+      id: quarter.id,
+      number: number(quarter.id),
+      months: 3,
+      endsOn: null,
+      amount: 34_900,
+      vat: 6_980,
+      status: 'waiting',
+      orderedAt: now.getTime() + 10 * minute,
+      paidAt: null,
+    };
+    expect((await synced()).purchases).toEqual([waiting, paid]);
+    expect((await synced(other)).purchases.map(({ id }) => id)).toEqual([theirs.id]);
+
+    const answeredAt = new Date(now.getTime() + 30 * minute);
+    stand.pay(quarter.paymentId, answeredAt);
+    await webhook(quarter.paymentId);
+    expect((await synced()).purchases).toEqual([
+      { ...waiting, endsOn: '2027-05-10', status: 'paid', paidAt: answeredAt.getTime() },
+      paid,
+    ]);
   });
 });
 

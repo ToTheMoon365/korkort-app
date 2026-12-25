@@ -3,11 +3,11 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.32
+version: 1.34
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.20, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166, D-203, D-204
+sources: SYRS-001 v1.22, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166, D-203, D-204, D-206 to D-208
 ---
 
 # Software Requirements Specification
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Teoriproffs, follo
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-232, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
+This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-235, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,8 +26,8 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-315 | 315 |
-| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-349 | 349 |
+| [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-110 | 110 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-066 | 66 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
@@ -138,6 +138,8 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-219, SYS-226 | – | APP | These came after ADR-001 (D-156, D-189). The app opens the free moments and the free road signs without an account. |
 | SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans the next steps from the learner's data and today's session, and sums the study time on the device (ADR-001, principle 1). SYS-221 and SYS-225 are deprecated (D-167). |
 | SYS-230 to SYS-232 | – | APP | These came after ADR-001 (D-203, D-204). The core recommends the access period and counts its last day, and the app shows the offer and the opened road. |
+| SYS-233 | – | APP, API | SYS-233 came after ADR-001 (D-206, D-207). The API gives the purchases with the sync, and the app shows their receipts and makes the file. |
+| SYS-234, SYS-235 | – | APP | These came after ADR-001 (D-206, D-207). The app shows the settings, and a development build has those of a tester. |
 
 ## 6. Verification methods
 
@@ -145,7 +147,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-568 software requirements, of which SWR-APP-099, SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 563 in force, 422 are for the pilot, 120 for the public launch and 21 for later. 358 are must, 193 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-232 has at least one software requirement.
+603 software requirements, of which 17 are deprecated: SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172, SWR-APP-195, SWR-WEB-003, SWR-WEB-010, SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050 and SWR-API-051. Of the 586 in force, 457 are for the pilot, 111 for the public launch and 18 for later. 348 are must, 228 should and 10 could. Every system requirement in force from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-235 has at least one software requirement.
 
 ## Change log
 
@@ -184,3 +186,5 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.30 | 2026-12-24 | WP-073, WP-162, D-201, D-202: SWR-APP-296 to SWR-APP-300 describe the mix of questions, the questions of an exam simulation, the order of the answer options, what waits in a step and a round, and the pages that show the study now, under the new SYS-228 and SYS-229. The document map and the summary count them. |
 | 1.31 | 2026-12-24 | WP-080, D-203, D-204: SWR-APP-301 to SWR-APP-315 describe the offer of Hela vägen, the purchase and the opened road, under SYS-052, SYS-084, SYS-086, SYS-087, SYS-089, SYS-090, SYS-091, SYS-159 and the new SYS-230 to SYS-232, and SWR-APP-099 is deprecated. Section 5 allocates the offer to the app. The document map and the summary count them. |
 | 1.32 | 2026-12-25 | Change request for D-203: SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050, SWR-API-051, SWR-WEB-010 and SWR-APP-089 are deprecated, because no eID is needed. The table of the allocation no longer has them (WP-080). |
+| 1.33 | 2026-12-25 | WP-076 to WP-079, WP-166, WP-167, D-206, D-207: SWR-APP-316 to SWR-APP-347 describe the settings, the purchases with their receipts and the settings of a tester, and SWR-API-110 the purchases in the sync, under the new SYS-233 to SYS-235. Section 5 allocates them. The document map and the summary count them, and the summary counts every deprecated requirement. |
+| 1.34 | 2026-12-25 | D-208: SWR-APP-348 and SWR-APP-349 for the settings of a learner and of a tester. The document map and the summary count them (WP-076, WP-166). |

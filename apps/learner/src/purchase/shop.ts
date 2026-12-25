@@ -7,7 +7,6 @@ import type { AccessPeriod } from '@teoriproffs/core';
 
 import { useAccount } from '../account/AccountProvider';
 import type { Fetch } from '../account/client';
-import { testPurchaseRoute } from '../account/testServer';
 import { useSyncNow } from '../sync/SyncProvider';
 
 /** How a purchase ends: with access, with a wait for someone's approval, or without either (SWR-APP-310, SWR-APP-311). */
@@ -26,42 +25,42 @@ export interface Shop {
   buy: (purchase: Purchase, ends: Outcome) => Promise<Outcome>;
 }
 
-/** What the test server answers, by the status of its answer. */
-const answers: Readonly<Record<number, Outcome>> = { 201: 'paid', 202: 'waits', 402: 'declined' };
+type Sell = (
+  fetch: Fetch,
+  apiUrl: string,
+  token: string,
+  purchase: Purchase,
+  ends: Outcome,
+) => Promise<Outcome>;
+
+/** What sells in a development build, or undefined in a release, which does not contain it (SWR-APP-335). */
+function testShop(): Sell | undefined {
+  if (__DEV__) {
+    /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the test server into every build */
+    const { buyOnTestServer } =
+      require('../tester/testShop') as typeof import('../tester/testShop');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    return buyOnTestServer;
+  }
+  return undefined;
+}
 
 /** The shop, or undefined while the app can take no purchase. */
 export function useShop(): Shop | undefined {
   const { testing, state, apiUrl, fetch } = useAccount();
   const syncNow = useSyncNow();
-  if (!testing || apiUrl === undefined) return undefined;
+  const sell = testShop();
+  if (!testing || apiUrl === undefined || sell === undefined) return undefined;
   const token = state.status === 'signed in' ? state.token : undefined;
   return {
     buy: async (purchase, ends) => {
       // The learner left the store's sheet, so the purchase reaches no server.
       if (ends === 'cancelled' || token === undefined) return 'cancelled';
-      const ended = await buyOnTestServer(fetch, apiUrl, token, purchase, ends);
+      const ended = await sell(fetch, apiUrl, token, purchase, ends);
       if (ended === 'paid') await syncNow();
+      // The settings and the receipts say at once that it waits (SWR-APP-327).
+      if (ended === 'waits') void syncNow();
       return ended;
     },
   };
-}
-
-async function buyOnTestServer(
-  fetch: Fetch,
-  apiUrl: string,
-  token: string,
-  { packageId, months }: Purchase,
-  outcome: Outcome,
-): Promise<Outcome> {
-  try {
-    const { status } = await fetch(`${apiUrl}${testPurchaseRoute}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-      // The buyer has agreed to immediate access, without which no purchase starts (SWR-APP-105).
-      body: JSON.stringify({ package: packageId, months, outcome, immediateAccess: true }),
-    });
-    return answers[status] ?? 'offline';
-  } catch {
-    return 'offline';
-  }
 }

@@ -32,10 +32,10 @@ window.SPEC = {
     { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21, S48'], ux: 'designed', link: '08-progress/flowchart.drawio.svg' },
     { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'designed', link: '09-coach/flowchart.drawio.svg' },
     { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Hela vägen', text: ['C52, C53, C63, S28, S49, and the locks'], ux: 'designed', link: '10-access-and-purchase/flowchart.drawio.svg' },
-    { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },
+    { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27, S51, and S50 for a tester'], ux: 'designed', link: '11-settings/flowchart.drawio.svg' },
 
     // APP: what every function stands on.
-    { id: 'store', kind: 'step', x: 60, y: (N) => bottom(N, fns) + 40, w: 1080, title: 'The local store on the phone (SQLite)', text: ['Every function reads and writes it, also offline, since all study logic runs on the phone (ADR-001): the content releases with their moments and lessons, the answers and the answers of the checks, the exams and the settings, kept apart for each account (packages/local-store).'] },
+    { id: 'store', kind: 'step', x: 60, y: (N) => bottom(N, fns) + 40, w: 1080, title: 'The local store on the phone (SQLite)', text: ['Every function reads and writes it, also offline, since all study logic runs on the phone (ADR-001): the content releases with their moments and lessons, the answers and the answers of the checks, the exams, the purchases and the settings, kept apart for each account (packages/local-store).'] },
     { id: 'voice', kind: 'step', x: 1160, alignTop: 'store', w: 420, title: 'Read-aloud', text: ['The phone\'s own voices for Swedish, English and Arabic (ADR-006).'] },
     { id: 'cSignIn', kind: 'step', x: COL[0], y: (N) => bottom(N, ['store', 'voice']) + 30, w: CW, title: 'The sign-in client', text: ['The codes, the session and the change of address'] },
     { id: 'cSync', kind: 'step', x: COL[1], alignTop: 'cSignIn', w: CW, title: 'The sync client', text: ['At the start, on return and while open (SWR-APP-086, SWR-APP-087)'] },

@@ -3,9 +3,9 @@
 // licence outside the allow-list in section 12 of the process handbook, when
 // the app's open-source notices do not match the packages that ship
 // (SWR-APP-142), when the list of native libraries was made from other npm
-// packages with native code than those that ship, or when test content or
-// the preview of the drafts reaches the app's production bundles (test plan,
-// section 5).
+// packages with native code than those that ship, or when test content, the
+// preview of the drafts or what a tester has reaches the app's production
+// bundles (test plan, section 5, and SWR-APP-335).
 //
 // Usage: node tools/deps/check-licences.ts
 //
@@ -177,8 +177,9 @@ if (native === undefined) {
   }
 }
 
-// The bundles are production bundles, so the test package and the two
-// releases that the development build carries must be missing from them.
+// The bundles are production bundles, so the test package, the two releases
+// that the development build carries and the tools of a tester must be
+// missing from them.
 const preview = readDevelopmentRelease(previewReleaseFile);
 const developmentContent = [
   ...findTestContent(bundles, testContentIds(loadTestPackage())),
@@ -186,7 +187,7 @@ const developmentContent = [
 ];
 if (developmentContent.length > 0) {
   console.error(
-    'Test content or the preview of the drafts is in the production bundles of the app (test plan, section 5):',
+    'Test content, the preview of the drafts or the tools of a tester are in the production bundles of the app (test plan, section 5):',
   );
   for (const finding of developmentContent) console.error(`  ${finding}`);
   console.error(
@@ -194,5 +195,7 @@ if (developmentContent.length > 0) {
   );
   process.exitCode = 1;
 } else {
-  console.log('Neither test content nor the preview of the drafts is in the bundles.');
+  console.log(
+    'Neither test content, the preview of the drafts nor the tools of a tester are in the bundles.',
+  );
 }

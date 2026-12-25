@@ -3,8 +3,8 @@ id: PROC-001
 title: Process Handbook
 type: process
 status: approved
-version: 0.20
-date: 2026-12-24
+version: 0.21
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-028, D-029, D-030, D-031, D-032, D-033, D-034, D-039, D-106, D-128, D-142, ADR-002
@@ -229,7 +229,7 @@ Refs: SWR-APP-012, WP-012
 
 1. The PO selects the work packages for a delivery.
 2. Claude cuts `release/RBnnn` from main. Numbers run from RB001 upwards.
-3. The release branch sets the version in `package.json` and lists the included work packages and requirement IDs in `RELEASE.md`. Versions follow SemVer and stay at 0.y.z until public launch.
+3. The release branch sets the version in `package.json` and in `apps/learner/app.json`, whose version the settings of the app show, and lists the included work packages and requirement IDs in `RELEASE.md`. Versions follow SemVer and stay at 0.y.z until public launch.
 4. CI builds every push to a release branch.
 5. Anyone can demo a release with `git switch release/RBnnn`, `pnpm install --frozen-lockfile` and `pnpm demo`.
 6. When the PO accepts the delivery, the release branch is tagged `vX.Y.Z`. The tag is the baseline.
@@ -344,3 +344,4 @@ A pull request that moves a tool to another ring updates the tools landscape and
 | 0.18 | 2026-12-20 | Sections 7 and 8: every pull request is on the board too, beside the issue of its work (D-150). |
 | 0.19 | 2026-12-21 | Section 12: an advisory that does not affect the project is ignored under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, where pnpm 12 keeps the exceptions, instead of with `--ignore` in the script. |
 | 0.20 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. (WP-159) |
+| 0.21 | 2026-12-25 | Section 8: the release branch sets the version of the learner app too, because the settings show it (SWR-APP-321). (WP-079) |

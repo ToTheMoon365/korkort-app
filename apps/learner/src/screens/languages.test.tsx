@@ -2,12 +2,13 @@
 // rendered with the real layout and router. The system test cases TC-APP-044
 // and TC-APP-046 check the same on a device.
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { StyleSheet, type ViewStyle } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import type { Language } from '../i18n/languages';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
+import { choose, leaveSettings, openSettings, rowSays } from '../test/settings';
 import { isTextOf, shownTexts } from '../test/texts';
 
 import { SettingsScreen } from './SettingsScreen';
@@ -33,13 +34,20 @@ function icon(testID: string) {
   return screen.getByTestId(testID, { includeHiddenElements: true });
 }
 
-/** The choice of interface language. The settings also offer a secondary language (D-117). */
-function interfaceLanguages() {
-  return within(screen.getByTestId('interface-languages'));
+/** The arrow in the back button, which turns with the reading direction. */
+function backArrow() {
+  const [arrow] = screen
+    .getByTestId('back-button')
+    .queryAll(
+      (part) =>
+        StyleSheet.flatten(part.props.style as ViewStyle | undefined)?.transform !== undefined,
+    );
+  return arrow;
 }
 
-async function chooseLanguage(ownName: string) {
-  await fireEvent.press(interfaceLanguages().getByRole('radio', { name: new RegExp(ownName) }));
+/** Chooses the interface language. The settings also offer a secondary language (D-117). */
+async function chooseLanguage(language: Language) {
+  await choose('settings-language', `language-${language}`);
 }
 
 beforeEach(() => {
@@ -67,13 +75,14 @@ describe('interface language (SWR-APP-058)', () => {
   it('shows every text in Arabic after the learner chooses Arabic in the settings', async () => {
     setDeviceLanguage('de');
     await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-    await chooseLanguage('العربية');
+    await openSettings();
+    await chooseLanguage('ar');
 
     expect(screen.getByRole('header', { name: 'الإعدادات' })).toBeOnTheScreen();
     expectEveryTextIn('ar');
 
-    await fireEvent.press(screen.getByRole('button', { name: /رجوع/ }));
+    expect(screen.getByRole('button', { name: /رجوع/ })).toBeOnTheScreen();
+    await leaveSettings();
 
     expect(screen.getByText('لم تحجز اختبارًا بعد')).toBeOnTheScreen();
     expectEveryTextIn('ar');
@@ -81,20 +90,23 @@ describe('interface language (SWR-APP-058)', () => {
 
   it('marks the chosen language as checked', async () => {
     await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
+    await openSettings();
 
-    expect(interfaceLanguages().getByRole('radio', { name: /Svenska/ })).toBeChecked();
-    await chooseLanguage('Soomaali');
+    expect(rowSays('settings-language')).toBe('Appens språk, Svenska');
+    await fireEvent.press(screen.getByTestId('settings-language'));
+    expect(screen.getByTestId('language-sv')).toBeChecked();
+    await fireEvent.press(screen.getByTestId('language-so'));
 
-    expect(interfaceLanguages().getByRole('radio', { name: /Soomaali/ })).toBeChecked();
-    expect(interfaceLanguages().getByRole('radio', { name: /Svenska/ })).not.toBeChecked();
+    expect(screen.getByTestId('language-so')).toBeChecked();
+    expect(screen.getByTestId('language-sv')).not.toBeChecked();
+    expect(rowSays('settings-language')).toMatch(/, Soomaali$/);
   });
 
   it("keeps the learner's choice when the app starts again, whatever the device language", async () => {
     setDeviceLanguage('so');
     const first = await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-    await chooseLanguage('English');
+    await openSettings();
+    await chooseLanguage('en');
     await first.unmount();
 
     await startApp();
@@ -105,13 +117,12 @@ describe('interface language (SWR-APP-058)', () => {
 
   it('names each language in the language itself and in the interface language', async () => {
     await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
+    await openSettings();
 
-    expect(interfaceLanguages().getByRole('radio', { name: 'العربية Arabiska' })).toBeOnTheScreen();
-    expect(
-      interfaceLanguages().getByRole('radio', { name: 'Soomaali Somaliska' }),
-    ).toBeOnTheScreen();
-    expect(interfaceLanguages().getByRole('radio', { name: 'Svenska' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByTestId('settings-language'));
+    expect(screen.getByRole('radio', { name: 'العربية, Arabiska' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Soomaali, Somaliska' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Svenska' })).toBeOnTheScreen();
   });
 });
 
@@ -123,10 +134,10 @@ describe('right-to-left interface (SWR-APP-060)', () => {
     expect(screen.getByTestId('home')).toHaveStyle({ direction: 'rtl' });
     expect(icon('door-plan-chevron')).toHaveStyle({ transform: [{ scaleX: -1 }] });
 
-    await fireEvent.press(screen.getByTestId('settings'));
+    await openSettings();
 
-    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
-    expect(icon('back-arrow')).toHaveStyle({ transform: [{ scaleX: -1 }] });
+    expect(screen.getByTestId('settings-page')).toHaveStyle({ direction: 'rtl' });
+    expect(backArrow()).toHaveStyle({ transform: [{ scaleX: -1 }] });
   });
 
   it('lays out every screen from left to right with the other languages', async () => {
@@ -138,32 +149,15 @@ describe('right-to-left interface (SWR-APP-060)', () => {
 
   it('mirrors the screen at once when the learner switches between Swedish and Arabic', async () => {
     await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-    await chooseLanguage('العربية');
+    await openSettings();
+    await chooseLanguage('ar');
 
-    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
-    expect(icon('back-arrow')).toHaveStyle({ transform: [{ scaleX: -1 }] });
+    expect(screen.getByTestId('settings-page')).toHaveStyle({ direction: 'rtl' });
+    expect(backArrow()).toHaveStyle({ transform: [{ scaleX: -1 }] });
 
-    await chooseLanguage('Svenska');
+    await chooseLanguage('sv');
 
-    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'ltr' });
-    expect(icon('back-arrow')).toHaveStyle({ transform: [{ scaleX: 1 }] });
-  });
-});
-
-describe('right-to-left content (SWR-APP-061)', () => {
-  it('writes an Arabic name from right to left in a Swedish interface', async () => {
-    await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-
-    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'ltr' });
-    expect(interfaceLanguages().getByText('العربية')).toHaveStyle({
-      direction: 'rtl',
-      writingDirection: 'rtl',
-    });
-    expect(interfaceLanguages().getByText('Soomaali')).toHaveStyle({
-      direction: 'ltr',
-      writingDirection: 'ltr',
-    });
+    expect(screen.getByTestId('settings-page')).toHaveStyle({ direction: 'ltr' });
+    expect(backArrow()).toHaveStyle({ transform: [{ scaleX: 1 }] });
   });
 });

@@ -9,10 +9,10 @@ import type { CoachPart } from '../coach/coachPart';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours } from '../design/tokens';
+import { CornerMark, Marked } from '../home/Marked';
 import { PartDrawing } from '../home/PartDrawing';
 import { partColours, progressColours, type PartColours } from '../home/parts';
 import { ProgressDrawing } from '../home/ProgressDrawing';
-import { CornerMark, Marked } from '../practice/PracticeDrawings';
 import { coachAvatar } from '../welcome/art';
 
 import { countParts } from './countParts';

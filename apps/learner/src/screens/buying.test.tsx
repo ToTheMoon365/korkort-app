@@ -7,7 +7,6 @@ import { parseRelease } from '@teoriproffs/content-schema';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import * as Reanimated from 'react-native-reanimated';
 
-import * as testServer from '../account/testServer';
 import * as releases from '../content/releases';
 import { learnerAnswers } from '../newLearner/answers';
 import {
@@ -33,6 +32,7 @@ import {
   title,
   wait,
 } from '../test/offer';
+import * as testServer from '../tester/testServer';
 
 const testPackageOnly = releases
   .bundledReleases()
@@ -288,7 +288,7 @@ function clearBought() {
   const { default: Storage } = jest.requireMock<{
     default: { removeItemSync: (key: string) => void };
   }>('expo-sqlite/kv-store');
-  Storage.removeItemSync('testServer.bought');
+  Storage.removeItemSync('testServer.owned');
 }
 
 describe('TC-APP-258 the opened road (SWR-APP-312)', () => {

@@ -2,8 +2,8 @@
 // S14) have them (practice.css and exam.css in docs/06-ux/mockups/src/home,
 // D-175, D-184): a card on the milk white with its name inside and, where its
 // bars have a pass mark, the legend of the tick; rows with a drawing, a name,
-// a line and a chevron in the part's ink; rows with a name over a bar; and
-// the hairline between two rows.
+// a line and a chevron in the part's ink, or a switch; rows with a name over
+// a bar; and the hairline between two rows.
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { createContext, use, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -11,8 +11,9 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from './AppText';
 import { useFit } from './fit';
 import { Icon } from './Icon';
-import { Pressable } from './Pressable';
+import { Pressable, type Feel } from './Pressable';
 import { PressGround } from './PressGround';
+import { Switch } from './Switch';
 import { colours, fontSizes, minTouchSize } from './tokens';
 
 /**
@@ -47,14 +48,26 @@ interface WhiteCardProps {
    * hear for it. The mark is the tick on the card's bars, unless it has another.
    */
   legend?: { text: string; spoken: string; mark?: ReactNode };
+  /** What stands at the end of the head instead of a legend, such as that everything is saved. */
+  end?: ReactNode;
   /** Whether the content stands inside the card's padding, as bars do, or reaches its edges, as rows do. */
   padded?: boolean;
+  /** A row of its own at the foot of the card, which reaches the card's lower edge. */
+  foot?: ReactNode;
   children: ReactNode;
   testID?: string;
 }
 
 /** A white card, a gap under what stands over it. */
-export function WhiteCard({ title, legend, padded = false, children, testID }: WhiteCardProps) {
+export function WhiteCard({
+  title,
+  legend,
+  end,
+  padded = false,
+  foot,
+  children,
+  testID,
+}: WhiteCardProps) {
   const fit = useFit();
   return (
     <View
@@ -64,7 +77,7 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
           marginTop: cardGap * fit,
           borderRadius: 24 * fit,
           paddingTop: (title === undefined ? 5 : 2) * fit,
-          paddingBottom: (padded ? 10 : title === undefined ? 5 : 6) * fit,
+          paddingBottom: foot === undefined ? (padded ? 10 : title === undefined ? 5 : 6) * fit : 0,
           paddingHorizontal: padded ? cardPadding * fit : 0,
         },
       ]}
@@ -94,9 +107,13 @@ export function WhiteCard({ title, legend, padded = false, children, testID }: W
               <AppText style={styles.legendText}>{legend.text}</AppText>
             </View>
           )}
+          {end}
         </View>
       )}
-      <RowsFrom value={padded ? cardPadding : 0}>{children}</RowsFrom>
+      <RowsFrom value={padded ? cardPadding : 0}>
+        {children}
+        {foot}
+      </RowsFrom>
     </View>
   );
 }
@@ -121,21 +138,26 @@ interface CardRowProps {
   spoken?: string;
   /** The part's ink, which draws the chevron. */
   ink: string;
+  /** Whether what the row sets is on, for a row that is a switch itself and opens nothing (C65). */
+  on?: boolean;
+  /** The haptic of the press, unless the row gives that of its kind. */
+  feel?: Feel;
   /** What a tap does. A row without it is grey and cannot be chosen. */
   onPress: (() => void) | undefined;
   testID: string;
 }
 
-/** A row of a white card: a drawing, a name with a line under it, and a chevron. */
-export function CardRow({ art, name, line, spoken, ink, onPress, testID }: CardRowProps) {
+/** A row of a white card: a drawing, a name with a line under it, and a chevron or a switch. */
+export function CardRow({ art, name, line, spoken, ink, on, feel, onPress, testID }: CardRowProps) {
   const fit = useFit();
   const open = onPress !== undefined;
   const lineText = typeof line === 'string' ? line : spoken;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={on === undefined ? 'button' : 'switch'}
       accessibilityLabel={lineText === undefined ? name : `${name}, ${lineText}`}
-      accessibilityState={{ disabled: !open }}
+      accessibilityState={on === undefined ? { disabled: !open } : { checked: on }}
+      feel={feel}
       disabled={!open}
       onPress={onPress}
       style={[
@@ -158,7 +180,11 @@ export function CardRow({ art, name, line, spoken, ink, onPress, testID }: CardR
               line
             )}
           </View>
-          {open ? <Icon icon={ChevronRight} directional colour={ink} size={20} /> : null}
+          {on !== undefined ? (
+            <Switch on={on} />
+          ) : open ? (
+            <Icon icon={ChevronRight} directional colour={ink} size={20} />
+          ) : null}
         </>
       )}
     </Pressable>

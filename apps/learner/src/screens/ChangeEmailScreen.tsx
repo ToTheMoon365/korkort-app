@@ -1,189 +1,44 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, TextInput } from 'react-native';
+import { Redirect, useRouter } from 'expo-router';
 
 import { useAccount } from '../account/AccountProvider';
 import { changeEmail, requestEmailChange } from '../account/client';
-import { isEmail } from '../account/email';
-import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
-import { Button } from '../design/Button';
-import { MessageScreen } from '../design/MessageScreen';
-import { Screen } from '../design/Screen';
-import { colours, fontFamily, fontSizes, minTouchSize, radius, spacing } from '../design/tokens';
-
-/** Why a step did not succeed, with its text. */
-const problems = {
-  invalidEmail: 'signIn.invalidEmail',
-  same: 'changeEmail.same',
-  wrongCode: 'signIn.wrongCode',
-  tooManyAttempts: 'signIn.tooManyAttempts',
-  tooManyCodes: 'signIn.tooManyCodes',
-  offline: 'signIn.offline',
-} as const;
-
-type Problem = keyof typeof problems;
+import { Fit } from '../design/fit';
+import { CodeSteps, type CodeServer } from '../signIn/CodeSteps';
 
 /**
- * The change of the account's email address (SWR-APP-088): the learner
- * writes the new address, and it takes effect only once the learner has
- * entered the code that the API sends to it. The device keeps its session.
+ * S25, the change of the account's email address (SWR-APP-088): the two steps
+ * of the sign-in in other words, so that the learner knows the way. The
+ * address changes only once the learner has entered the code that the API
+ * sends to the new one, and the device keeps its session. The learner then
+ * lands in the settings, whose row has the new address and a check.
  */
 export function ChangeEmailScreen() {
-  const { t } = useTranslation();
+  const router = useRouter();
   const account = useAccount();
-  const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
-  const [step, setStep] = useState<'email' | 'code' | 'done'>('email');
-  const [problem, setProblem] = useState<Problem>();
-  const [busy, setBusy] = useState(false);
   const { apiUrl, fetch, state } = account;
+  if (state.status === 'loading') return null;
+  // Only an account has an address to change, and the settings offer the sign-in.
+  if (apiUrl === undefined || state.status !== 'signed in') return <Redirect href="/settings" />;
+  const { token, email } = state;
 
-  if (apiUrl === undefined || state.status !== 'signed in') {
-    return (
-      <MessageScreen
-        message={apiUrl === undefined ? t('account.unavailable') : t('changeEmail.signedOut')}
-      />
-    );
-  }
-  const address = email.trim().toLowerCase();
-  if (step === 'done') {
-    return <MessageScreen message={t('changeEmail.done', { email: address })} outcome />;
+  function toSettings() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/settings');
   }
 
-  async function sendCode(url: string, token: string, current: string) {
-    if (!isEmail(address)) {
-      setProblem('invalidEmail');
-      return;
-    }
-    if (address === current) {
-      setProblem('same');
-      return;
-    }
-    setBusy(true);
-    const result = await requestEmailChange(fetch, url, token, address);
-    setBusy(false);
-    if (result === 'sent') {
-      setProblem(undefined);
-      setCode('');
-      setStep('code');
-    } else {
-      setProblem(result === 'too many' ? 'tooManyCodes' : 'offline');
-    }
-  }
+  const server: CodeServer = {
+    request: (address) => requestEmailChange(fetch, apiUrl, token, address),
+    check: async (address, code) => {
+      const result = await changeEmail(fetch, apiUrl, token, address, code);
+      if (result !== 'changed') return { refused: result };
+      await account.changeEmail(address);
+      return { goOn: toSettings };
+    },
+  };
 
-  async function submit(url: string, token: string) {
-    setBusy(true);
-    const result = await changeEmail(fetch, url, token, address, code.trim());
-    if (result === 'changed') await account.changeEmail(address);
-    setBusy(false);
-    if (result === 'changed') {
-      setStep('done');
-      return;
-    }
-    setProblem(
-      result === 'wrong code'
-        ? 'wrongCode'
-        : result === 'too many attempts'
-          ? 'tooManyAttempts'
-          : 'offline',
-    );
-  }
-
-  const { token, email: current } = state;
   return (
-    <Screen>
-      <BackButton label={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <AppText variant="title" accessibilityRole="header">
-          {t('changeEmail.title')}
-        </AppText>
-        {step === 'email' ? (
-          <>
-            <AppText>{t('changeEmail.intro')}</AppText>
-            <AppText style={styles.label}>{t('changeEmail.newEmail')}</AppText>
-            <TextInput
-              accessibilityLabel={t('changeEmail.newEmail')}
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              autoComplete="email"
-              autoCorrect={false}
-              inputMode="email"
-              style={styles.input}
-            />
-          </>
-        ) : (
-          <>
-            <AppText>{t('changeEmail.codeSent', { email: address })}</AppText>
-            <AppText style={styles.label}>{t('signIn.code')}</AppText>
-            <TextInput
-              accessibilityLabel={t('signIn.code')}
-              value={code}
-              onChangeText={setCode}
-              autoComplete="one-time-code"
-              inputMode="numeric"
-              maxLength={6}
-              style={styles.input}
-            />
-          </>
-        )}
-        {problem !== undefined && (
-          <AppText accessibilityLiveRegion="polite" style={styles.problem}>
-            {t(problems[problem])}
-          </AppText>
-        )}
-        {step === 'email' ? (
-          <Button
-            label={t('signIn.sendCode')}
-            disabled={busy || address === ''}
-            onPress={() => {
-              void sendCode(apiUrl, token, current);
-            }}
-          />
-        ) : (
-          <>
-            <Button
-              label={t('changeEmail.submit')}
-              disabled={busy || code.trim().length !== 6}
-              onPress={() => {
-                void submit(apiUrl, token);
-              }}
-            />
-            <Button
-              variant="secondary"
-              label={t('signIn.otherEmail')}
-              onPress={() => {
-                setProblem(undefined);
-                setStep('email');
-              }}
-            />
-          </>
-        )}
-      </ScrollView>
-    </Screen>
+    <Fit>
+      <CodeSteps job="changeEmail" server={server} current={email} onBack={toSettings} />
+    </Fit>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    gap: spacing.m,
-    paddingBottom: spacing.xl,
-  },
-  label: {
-    fontWeight: '600',
-  },
-  input: {
-    minHeight: minTouchSize,
-    paddingHorizontal: spacing.m,
-    borderRadius: radius,
-    borderWidth: 1,
-    borderColor: colours.border,
-    fontFamily,
-    fontSize: fontSizes.body,
-    color: colours.text,
-  },
-  problem: {
-    color: colours.incorrect,
-  },
-});

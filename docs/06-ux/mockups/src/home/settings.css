@@ -1,0 +1,152 @@
+/* The settings for WP-076 to WP-079 and WP-166: S24, its sheets, S25 to S27 and S50. What they add to home.css, heads.css,
+   practice.css, exam.css, progress.css and way.css. Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* The head: Home's, with the learner's name and the way to the card. */
+.sthead { height: 236px; }
+.sthead .ptitle { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.stask { position: absolute; left: 20px; top: 134px; }
+.stfade { top: 792px; height: 60px; background: linear-gradient(rgba(250, 247, 242, 0), var(--bg) 78%); }
+
+/* A row that is a choice of its own has a switch: filled with a large knob when it is on, an outline with a small one
+   when it is off, so that the shape says it too. */
+.stswitch { position: relative; flex: none; box-sizing: border-box; width: 50px; height: 30px; border-radius: 15px; border: 2px solid var(--border); background: var(--surface); }
+.stswitch i { position: absolute; left: 5px; top: 5px; width: 16px; height: 16px; border-radius: 8px; background: var(--border); }
+.stswitch.on { border-color: var(--accent); background: var(--accent); }
+.stswitch.on i { left: 21px; top: 1px; width: 24px; height: 24px; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 3px rgba(15, 27, 44, .3); }
+
+/* The end of a card's heading, a new version, the way out of the account, and the texts at the foot of the page. */
+.stsaved { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+.stnew { font-weight: 600; color: var(--accent); }
+.stpage .stfoot { padding-bottom: 0; }
+/* The first card stands where Home's first card does, and on the way there the cards have one ground and one shadow. */
+.stpage > .hcard:first-child { margin-top: 0; }
+.pgmove.stmove .hcard { background: none; box-shadow: none; }
+.stout { display: flex; align-items: center; height: 50px; margin-top: 2px; padding: 0 16px; border-top: 1px solid #f0ebe3; font-weight: 600; font-size: 16px; color: var(--accent); }
+.stlinks { gap: 24px; padding-bottom: 44px; }
+
+/* The sheets. A title without a drawing over it stands as high as on the calendar (C32). */
+.bsheet.stsheet > h3:nth-child(2) { margin-top: 0; }
+.stsheet .choices { gap: 10px; margin-top: 16px; }
+.stsheet .choice { min-height: 56px; padding: 8px 16px; }
+.stsheet .choice span { white-space: nowrap; }
+.stcheck { flex: none; display: flex; width: 24px; height: 24px; }
+.stsheet .choice .sttimes { font-size: 16px; line-height: 24px; }
+.stsheet .hvnote { margin-top: 14px; }
+
+/* Ditt kort: the title with the card beside it, the name and the nine pictures. */
+.stcardtop { display: flex; align-items: center; justify-content: space-between; height: 100px; margin-top: -4px; }
+.stcardtop > svg { flex: none; margin-right: -4px; }
+.bsheet.stsheet .stcardtop h3 { margin-top: 0; }
+.bsheet .stcardtop p { margin-top: 2px; }
+.stcard .label { margin-top: 10px; }
+.stcard .faces { margin-top: 16px; row-gap: 8px; }
+.stcard .face { height: 82px; }
+.stcard .face .ring { width: 82px; height: 82px; border-radius: 41px; }
+.stcard .face .chk { left: calc(50% + 18px); top: 55px; width: 25px; height: 25px; }
+.stcard .btn2 { margin-top: 18px; }
+.stlicence .cards { margin-top: 16px; }
+
+/* The version and the sign-out. */
+.bsheet .stfacts > div { min-height: 56px; }
+.bsheet .stfacts .stsays { justify-content: flex-start; gap: 10px; color: var(--text); }
+.stsays svg { flex: none; }
+.bsheet .stfacts > div:not(.stsays) { color: var(--text); font-size: 16px; }
+.bsheet .stfacts .stsays b { font-size: 16px; }
+.stout2 { height: 82px; margin: 0 0 0 -10px; }
+.bsheet.stsheet .stout2 + h3 { margin-top: 12px; }
+
+/* S25: the time of the code and the tip, as S03 has them. */
+.stclock { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.stclock b { margin-left: -3px; font-weight: 600; color: var(--text); }
+.stspam { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* S26 and S27: something to read, in the type of a lesson, under the slim bar of the settings. */
+.stread { filter: none; }
+.part.sttext { top: 104px; }
+.sttext .llabel { color: #1b3a60; }
+.sttext h4 { margin-top: 22px; font-weight: 600; font-size: 18px; line-height: 26px; }
+.sttext p { margin-top: 6px; font-size: 17px; line-height: 26px; text-wrap: pretty; }
+.sttext p + p { margin-top: 14px; }
+.sttext p.stintro { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--ink); }
+.stcode { padding: 4px 0; }
+.stpack { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 0 14px 0 16px; }
+.stpack + .stpack, .stlic + .stpack { border-top: 1px solid #f0ebe3; }
+.stpack b { display: block; font-weight: 600; font-size: 16px; line-height: 22px; }
+.stpack span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.stlic { margin: 0 12px 12px; padding: 12px 14px; border-radius: 14px; background: #f5f1ea; font-size: 13px; line-height: 19px; color: var(--ink); }
+
+/* S50, the page of a tester: linen, with the cone where the learner's card stands, and orange for what is changed. */
+.ttpill { background: #f8f2e8; color: #574b39; }
+.ttcone { position: absolute; width: 82px; height: 82px; }
+.ttcone.slim { left: 332px; top: 36px; width: 34px; height: 34px; }
+.ttnew { font-weight: 600; color: #a4460f; }
+.ttsteps { padding: 2px 14px 0 16px; }
+.ttsteps .estep { align-items: center; padding-bottom: 0; min-height: 58px; }
+.ttsteps .estep:last-child { padding-bottom: 6px; }
+.ttsteps .estep:not(:last-child)::before { top: 47px; bottom: -11px; background: #e7dfd1; }
+.ttsteps .enum { background: #7d6a4c; font-style: normal; }
+.ttsteps .enum.on { background: #bd5212; }
+.ttsteps .ttwhat { flex: 1; min-width: 0; }
+.ttsteps .name { padding-top: 0; }
+.ttnow { display: inline-block; margin-left: 8px; padding: 0 9px; border-radius: 10px; background: #fde8d6; color: #7d3a10; font-size: 13px; line-height: 20px; }
+.ttfacts { padding: 0 16px 6px; }
+.ttfacts > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.ttfacts > div + div { border-top: 1px solid #f0ebe3; }
+.ttfacts b { font-weight: 600; color: var(--text); white-space: nowrap; }
+/* The tag on Home, between the greeting and the gear. */
+.tttag { position: absolute; right: 70px; top: 40px; height: 28px; padding: 0 12px; border-radius: 14px; background: #fde8d6; color: #7d3a10; font-weight: 600; font-size: 13px; line-height: 28px; white-space: nowrap; }
+
+/* The rows in their other states, two beside each other, on the sheet of S24. */
+.pgstate.ststates { display: grid; grid-template-columns: 353px 353px; gap: 26px 40px; width: 746px; }
+.ststates .hcard { margin-top: 0; }
+.ststates > div:nth-child(3):last-child { grid-column: 1 / 3; width: 353px; }
+
+/* S51: a paper receipt with a torn lower edge, the phone's own sheet for a file, and the file. */
+.rcwrap { margin-top: 16px; filter: drop-shadow(0 1px 2px rgba(30, 42, 59, .07)) drop-shadow(0 6px 14px rgba(30, 42, 59, .08)); }
+.rcpaper { padding: 18px 18px 26px; border-radius: 18px 18px 0 0; background: #ffffff;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14.12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14.12px 100%; }
+.rchead { display: flex; align-items: center; gap: 12px; }
+.rchead > svg { flex: none; clip-path: inset(0 round 11px); }
+.rchead > div { flex: 1; }
+.rchead b, .rcitem b { display: block; font-weight: 600; font-size: 17px; line-height: 23px; }
+.rchead span:not(.fchip), .rcitem span { font-size: 14px; line-height: 20px; color: var(--muted); }
+.rctest { background: #fde8d6; color: #7d3a10; padding: 0 12px; }
+.rcitem, .rctotal { margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed #d9d0c1; }
+.rcrows { margin-top: 10px; }
+.rcrows > div { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 15px; line-height: 22px; color: var(--ink); }
+.rcrows b { font-weight: 600; color: var(--text); }
+.rctotal { display: flex; align-items: baseline; justify-content: space-between; font-weight: 600; font-size: 17px; line-height: 32px; }
+.rctotal b { font-weight: 600; font-size: 26px; line-height: 32px; }
+.rcvat { font-size: 14px; line-height: 20px; color: var(--muted); }
+.rcfile .rcdoc { display: flex; align-items: center; gap: 12px; padding: 20px 0 14px; }
+.rcdoc i { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 48px; border-radius: 6px; background: #ffffff; box-shadow: 0 0 0 1px #dcdfe5; font-style: normal; font-weight: 700; font-size: 11px; color: #b42318; }
+.rcdoc b { display: block; font-weight: 600; font-size: 15px; line-height: 20px; }
+.rcdoc span { font-size: 13px; line-height: 18px; color: #6b7280; }
+.rcway { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 16px; background: #ffffff; font-size: 16px; }
+.rcway + .rcway { border-top: 1px solid #eceef2; }
+.rcdoc + .rcway { border-radius: 14px 14px 0 0; }
+.rcway:nth-last-child(2) { border-radius: 0 0 14px 14px; }
+.rca4 { box-sizing: border-box; width: 393px; height: 556px; padding: 32px 30px; background: #ffffff; font-size: 11.5px; line-height: 17px; color: #1e2a3b; }
+.rcatop { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.rcatop > svg { clip-path: inset(0 round 10px); }
+.rcatop b { font-weight: 600; }
+.rcatop h1 { margin: 0 0 0 auto; font-weight: 600; font-size: 24px; line-height: 30px; }
+.rcacols { display: flex; justify-content: space-between; margin-top: 24px; }
+.rcacols small { display: block; font-size: 10px; line-height: 15px; color: var(--muted); }
+.rcatable { margin-top: 24px; border-top: 1.5px solid #1e2a3b; }
+.rcatable > div { display: flex; justify-content: space-between; padding: 3px 0; }
+.rcatable .on { padding-top: 10px; }
+.rcatable .sum { margin-top: 8px; padding: 9px 0; border-top: 1px solid #d9d0c1; border-bottom: 1px solid #d9d0c1; font-size: 14px; }
+.rcatable b { font-weight: 600; }
+.rca4 p { margin-top: 6px; }
+.rcatable + p { margin-top: 14px; }
+.rca4 h2 { margin-top: 20px; font-weight: 600; font-size: 13px; line-height: 18px; }
+
+/* The account of a tester: two halves for the free version and a bought account, and the three packages in the same shape. */
+.ttseg { display: flex; gap: 8px; padding: 0 14px 6px; }
+.ttseg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #ddd6ca; background: var(--surface); font-weight: 600; font-size: 16px; color: var(--text); }
+.ttseg span.on { border: 2px solid var(--accent); background: #e8f1fb; color: var(--accent); }
+.ttseg.packs { margin-top: 16px; padding: 0; }
+.ttseg.packs span { flex-direction: column; gap: 0; height: 60px; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ttseg.packs span b { font-weight: 600; font-size: 15px; color: var(--text); }
+.ttseg.packs span.on, .ttseg.packs span.on b { color: var(--accent); }

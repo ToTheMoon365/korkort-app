@@ -20,12 +20,10 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { useAccessChecked, useEntitlements } from '../sync/SyncProvider';
 import { useToday } from '../today';
 
+import { lastDays } from './accessPeriods';
 import { lastDaysTold } from './lastDaysTold';
 import { useShop } from './shop';
 import { WayDrawing } from './WayDrawing';
-
-/** How many days before the last day of the access the popup comes. */
-const lastDays = 7;
 
 export function LastDaysPrompt({
   release,

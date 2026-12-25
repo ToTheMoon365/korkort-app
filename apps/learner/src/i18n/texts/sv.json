@@ -326,10 +326,6 @@
       "progress": "Fortsätt till Framsteg",
       "home": "Fortsätt"
     },
-    "row": {
-      "opens": "Alla frågor och hela prov",
-      "until": "Till och med {{date}}"
-    },
     "lastDays": {
       "left_one": "{{count}} dag kvar av Hela vägen",
       "left_other": "{{count}} dagar kvar av Hela vägen",
@@ -344,39 +340,96 @@
   },
   "settings": {
     "title": "Inställningar",
-    "language": "Språk",
-    "languageHint": "Appens texter visas på det språk du väljer.",
+    "done": "Klar",
+    "head": {
+      "change": "Ändra namn och bild",
+      "noAccount": "Spara det du gör"
+    },
+    "way": {
+      "yours": "Du har Hela vägen",
+      "opens": "Se vad som ingår i Hela vägen",
+      "waits": "Köpet väntar på godkännande",
+      "ended": "Hela vägen tog slut {{date}}",
+      "until": "Till och med {{date}}",
+      "left_one": "{{count}} dag kvar, till och med {{date}}",
+      "left_other": "{{count}} dagar kvar, till och med {{date}}",
+      "today": "Tar slut idag"
+    },
+    "study": "Ditt plugg",
+    "licence": "Körkort",
+    "licenceB": "Bil, körkort B",
+    "licenceLater": "Fler körkort kommer efter hand.",
+    "level": "Nivå",
+    "levelHint": "Din plan ändras direkt.",
+    "levelDoes": {
+      "begun": "Varje moment börjar med texten.",
+      "some": "Varje moment börjar med frågor.",
+      "soon": "Nästa steg blir ett helt prov."
+    },
+    "test": {
+      "in_one": "{{day}}, om {{count}} dag",
+      "in_other": "{{day}}, om {{count}} dagar",
+      "today": "Idag, {{day}}",
+      "passed": "Var {{day}}",
+      "none": "Inget prov bokat än"
+    },
+    "sound": "Språk och ljud",
+    "language": "Appens språk",
+    "languageHint": "Appens texter byts direkt.",
     "secondaryLanguage": "Andra språk",
-    "secondaryLanguageHint": "Du kan byta en fråga till det här språket med ett tryck. Med Inget visas frågorna bara på ditt språk.",
+    "secondaryLanguageHint": "Byt språk på en fråga med ett tryck.",
     "noSecondaryLanguage": "Inget",
-    "readAloudSpeed": "Uppläsningshastighet",
-    "readAloudSpeedHint": "Gäller all uppläsning i appen.",
-    "haptics": "Vibrationer",
-    "hapticsHint": "Telefonen vibrerar lätt när du svarar på en fråga och när du sparar en.",
-    "hapticsOn": "På",
-    "hapticsOff": "Av",
+    "readAloud": "Uppläsning",
+    "readAloudHint": "Tryck på en fart så hör du den.",
+    "readAloudSentence": "Håll alltid ett säkert avstånd.",
+    "speed": {
+      "slow": "Långsam",
+      "normal": "Normal",
+      "fast": "Snabb",
+      "fastest": "Snabbast"
+    },
+    "speedLine": {
+      "slow": "Långsam fart",
+      "normal": "Normal fart",
+      "fast": "Snabb fart",
+      "fastest": "Snabbaste farten"
+    },
     "speed075": "0,75×",
     "speed100": "1×",
     "speed125": "1,25×",
     "speed150": "1,5×",
-    "package": "Paket",
-    "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen.",
-    "tour": "Välkomsttouren",
-    "tourHint": "Visar touren igen, som när appen startar första gången och ingen är inloggad. Knappen finns bara i utvecklingsversionen.",
-    "showTour": "Visa touren igen",
-    "reset": "Börja om från noll",
-    "resetHint": "Raderar allt du har gjort i appen på den här enheten: svar, prov, sparade frågor, studietid och dina val. Appen startar sedan som första gången. Knappen finns bara i utvecklingsversionen.",
-    "resetApp": "Nollställ appen",
-    "resetTitle": "Nollställa appen?",
-    "resetText": "Allt du har gjort i appen på den här enheten raderas, och det går inte att ångra.",
-    "resetConfirm": "Nollställ",
-    "about": "Om appen",
-    "openSource": "Öppen källkod"
+    "haptics": "Vibrationer",
+    "hapticsHint": "När du svarar och sparar",
+    "saved": "Allt är sparat",
+    "waiting_one": "{{count}} svar väntar",
+    "waiting_other": "{{count}} svar väntar",
+    "signOut": {
+      "title": "Vill du logga ut?",
+      "text": "Allt du har gjort finns kvar på ditt konto.",
+      "waiting_one": "{{count}} svar skickas när du loggar in här.",
+      "waiting_other": "{{count}} svar skickas när du loggar in här."
+    },
+    "app": "Appen",
+    "tour": "Se touren igen",
+    "tourHint": "Vad du kan göra i appen",
+    "openSource": "Öppen källkod",
+    "card": "Ditt kort",
+    "cardHint": "Bara du ser det."
   },
   "updates": {
-    "title": "Uppdateringar",
-    "hint": "Nya versioner av appen rättar fel och lägger till frågor. Appen ändras bara när du har sagt ja.",
-    "ask": "Fråga mig före varje uppdatering",
+    "version": "Version {{version}}",
+    "latest": "Senaste versionen",
+    "newer": "Ny version finns",
+    "updated": "Uppdaterad {{date}}.",
+    "restarts": "Appen startar om, och allt finns kvar.",
+    "asking": "Letar efter en ny version",
+    "isLatest": "Du har den senaste versionen",
+    "isNewer": "Det finns en ny version",
+    "getting": "Hämtar den nya versionen",
+    "offline": "Ingen uppkoppling",
+    "again": "Leta igen",
+    "retry": "Försök igen",
+    "close": "Stäng",
     "automatic": "Uppdatera automatiskt",
     "available": "Det finns en ny version av appen.",
     "updateNow": "Uppdatera nu",
@@ -426,7 +479,6 @@
     "next": "Nästa fråga",
     "save": "Spara frågan",
     "correct": "Rätt!",
-    "incorrect": "Fel",
     "correctOption": "Rätt svar",
     "yourAnswer": "Ditt svar",
     "legalBasis": "Lagstöd",
@@ -789,11 +841,14 @@
   },
   "openSource": {
     "title": "Öppen källkod",
-    "intro": "Teoriproffs innehåller programvara med öppen källkod. Här finns varje paket med version, licens och hela licenstexten.",
-    "originalLanguage": "Licenstexterna visas på sitt originalspråk.",
-    "versionAndLicence": "Version {{version}} · Licens: {{licence}}",
-    "nativeTitle": "Bibliotek i Android-appen",
-    "nativeIntro": "Android-versionen av appen innehåller också de här biblioteken, som paketen ovan bygger på."
+    "counts": "{{packages}} och {{libraries}}",
+    "packages_one": "{{count}} paket",
+    "packages_other": "{{count}} paket",
+    "libraries_one": "{{count}} bibliotek",
+    "libraries_other": "{{count}} bibliotek",
+    "intro": "Appen är byggd med det här.\nLicenserna står på originalspråk.",
+    "versionAndLicence": "version {{version}}, licens {{licence}}",
+    "nativeTitle": "Bibliotek i Android-appen"
   },
   "image": {
     "close": "Stäng bilden",
@@ -892,7 +947,6 @@
     "sent": "Tack! Rapporten skickas när appen är ansluten."
   },
   "resultReport": {
-    "open": "Rapportera provresultat",
     "title": "Rapportera ditt provresultat",
     "intro": "Berätta hur det gick på kunskapsprovet hos Trafikverket.",
     "date": "Datum för provet (ÅÅÅÅ-MM-DD)",
@@ -915,8 +969,6 @@
   "account": {
     "title": "Konto",
     "signIn": "Logga in",
-    "signedInAs": "Inloggad som {{email}}",
-    "changeEmail": "Byt e-postadress",
     "signOut": "Logga ut",
     "unavailable": "Inloggningen öppnar när pilotens server är i drift."
   },
@@ -930,11 +982,9 @@
     "acceptGuardian": "Är jag under 18 år har min vårdnadshavare också godkänt dem.",
     "acceptMissing": "Godkänn villkoren för att få en kod.",
     "sendCode": "Skicka kod",
-    "sending": "Skickar kod\u00a0…",
+    "sending": "Skickar kod …",
     "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}.",
-    "code": "Kod",
     "submit": "Logga in",
-    "otherEmail": "Använd en annan adress",
     "wrongCode": "Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod.",
     "tooManyAttempts": "För många fel försök. Be om en ny kod.",
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
@@ -954,14 +1004,14 @@
     "newCodeIn": "Ny kod om {{time}}"
   },
   "changeEmail": {
-    "title": "Byt e-postadress",
-    "intro": "Skriv din nya e-postadress. Vi skickar en kod dit, och adressen byts först när du har skrivit in koden.",
+    "title": "Byt e-post",
+    "intro": "Vi skickar en kod till din nya adress.\nNu har du {{email}}.",
     "newEmail": "Ny e-postadress",
-    "codeSent": "Om ingen annan använder adressen har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
-    "submit": "Byt adress",
-    "done": "Din e-postadress är nu {{email}}. Den gamla adressen får ett mejl om ändringen.",
     "same": "Det är redan din adress.",
-    "signedOut": "Logga in för att byta e-postadress."
+    "codeSent": "Om ingen annan använder adressen har vi skickat en kod till {{email}}.",
+    "submit": "Byt adress",
+    "checking": "Byter adress …",
+    "done": "Din adress är bytt."
   },
   "sync": {
     "endedTitle": "Hela vägen har tagit slut",
@@ -1181,9 +1231,9 @@
       "none": "Planen säger till när du är provklar.",
       "days_one": "Om {{count}} dag.",
       "days_other": "Om {{count}} dagar.",
-      "sinceDays_one": "Sedan {{date}}. Provet om {{count}} dag.",
-      "sinceDays_other": "Sedan {{date}}. Provet om {{count}} dagar.",
-      "sinceNoDate": "Sedan {{date}}. Inget provdatum än.",
+      "sinceDays_one": "Sedan {{date}}.\nProvet om {{count}} dag.",
+      "sinceDays_other": "Sedan {{date}}.\nProvet om {{count}} dagar.",
+      "sinceNoDate": "Sedan {{date}}.\nInget provdatum än.",
       "sinceTestDay": "Du är provklar sedan {{date}}."
     },
     "pause": {
@@ -1372,6 +1422,58 @@
       "mistakes": "Dina fel",
       "saved": "Sparade frågor",
       "none": "Inga än"
+    }
+  },
+  "receipts": {
+    "title": "Köp och kvitton",
+    "waits": "Väntar på godkännande",
+    "refundedOn": "Återbetalt {{date}}",
+    "priceAndDay": "{{price}}, {{date}}",
+    "once": "Betalt en gång, inget förnyas",
+    "one": "Ditt köp",
+    "many": "Dina köp",
+    "receipt": "Kvitto",
+    "state": {
+      "paid": "Betalt",
+      "waiting": "Väntar",
+      "refunded": "Återbetalt",
+      "test": "Test"
+    },
+    "item": "Hela vägen, {{period}}",
+    "lasts": "Gäller till och med {{date}}",
+    "lasted": "Gällde till och med {{date}}",
+    "comes": "Kvittot kommer när köpet är godkänt",
+    "bought": "Köpt",
+    "ordered": "Beställt",
+    "at": "{{day}}, {{time}}",
+    "paidWith": "Betalsätt",
+    "web": "På webben",
+    "number": "Köpnummer",
+    "total": "Totalt",
+    "vat": "Varav moms {{percent}} %: {{price}}",
+    "noMoney": "Inga pengar drogs",
+    "earlier": "Tidigare köp",
+    "others": "Andra köp",
+    "keep": "Ladda ner kvitto",
+    "making": "Kvittot görs",
+    "failed": "Kvittot gick inte att göra. Försök igen.",
+    "inStore": "Se köpet i {{store}}",
+    "file": {
+      "name": "Kvitto Teoriproffs {{day}}",
+      "seller": "Säljare",
+      "buyer": "Köpare",
+      "item": "Hela vägen, bil, {{period}}",
+      "until": "Till och med {{date}}",
+      "vat": "Moms {{percent}} %",
+      "clock": "kl. {{time}}",
+      "paidWith": "Betalt med {{way}} den {{day}} kl. {{time}}.",
+      "paidOnWeb": "Betalt på webben den {{day}} kl. {{time}}.",
+      "refunded": "Återbetalt den {{day}}.",
+      "noMoney": "Ett testköp. Inga pengar drogs.",
+      "holds": "Det här gäller",
+      "renews": "Köpet betalas en gång och förnyas inte.",
+      "withdrawal": "Du ville börja direkt och vet att ångerrätten på 14 dagar då inte gäller.",
+      "guarantee": "Garantin ger {{days}} dagar gratis om du var provklar men inte klarade provet."
     }
   }
 }

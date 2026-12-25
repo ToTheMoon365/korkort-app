@@ -4,13 +4,13 @@
 // a device (WP-038).
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
-import { within } from '@testing-library/react-native';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { choose, leaveSettings, openSettings, rowSays } from '../test/settings';
 
 import { ExamResultScreen } from './ExamResultScreen';
 import { ExamReviewScreen } from './ExamReviewScreen';
@@ -43,15 +43,6 @@ const [testRelease] = releases
   .filter((release) => release.package.id === 'test');
 if (testRelease === undefined) throw new Error('The development build has no test package.');
 
-function secondaryLanguages() {
-  return within(screen.getByTestId('secondary-languages'));
-}
-
-function isChecked(name: string | RegExp): boolean {
-  const radio = secondaryLanguages().getByRole('radio', { name });
-  return (radio.props.accessibilityState as { checked?: boolean } | undefined)?.checked === true;
-}
-
 /** The release as the PO's bank is for now: its questions are in Swedish only. */
 const swedishOnly = {
   ...testRelease,
@@ -77,7 +68,7 @@ async function startExam() {
 
 /** From the settings to the first question of test area 1. */
 async function practiseFromSettings() {
-  await press('Tillbaka');
+  await leaveSettings();
   await press(/^Övning, /);
   await press('Testområde 1, 30 frågor');
 }
@@ -98,12 +89,15 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
   it('TC-APP-111 TC-APP-172 offers one secondary language other than the primary one, or none, with one button that names the other language', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
 
-    expect(isChecked('Inget')).toBe(true);
+    expect(rowSays('settings-secondary')).toBe('Andra språk, Inget');
+    await fireEvent.press(screen.getByTestId('settings-secondary'));
+    expect(screen.getByRole('radio', { name: 'Inget' })).toBeChecked();
     expect(
-      secondaryLanguages()
-        .getAllByRole('radio')
-        .map((radio) => String(radio.props.testID)),
+      screen
+        .getAllByTestId(/^secondary-(none|sv|en|ar|so)$/)
+        .map(({ props }) => String(props.testID)),
     ).toEqual(['secondary-none', 'secondary-en', 'secondary-ar', 'secondary-so']);
+    await fireEvent.press(screen.getByTestId('secondary-sheet-done'));
 
     await practiseFromSettings();
     expect(screen.getByTestId(/^question-test-q-1-/)).toBeOnTheScreen();
@@ -111,13 +105,16 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await press('Avsluta');
     await press('Tillbaka');
-    await fireEvent.press(screen.getByTestId('settings'));
-    await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /English/ }));
-    expect(isChecked(/English/)).toBe(true);
-    await fireEvent.press(secondaryLanguages().getByRole('radio', { name: /العربية/ }));
-    expect(isChecked(/العربية/)).toBe(true);
-    expect(isChecked(/English/)).toBe(false);
-    expect(isChecked('Inget')).toBe(false);
+    await openSettings();
+    await choose('settings-secondary', 'secondary-en');
+    expect(rowSays('settings-secondary')).toBe('Andra språk, English');
+    await fireEvent.press(screen.getByTestId('settings-secondary'));
+    await fireEvent.press(screen.getByRole('radio', { name: 'العربية, Arabiska' }));
+    expect(screen.getByTestId('secondary-ar')).toBeChecked();
+    expect(screen.getByTestId('secondary-en')).not.toBeChecked();
+    expect(screen.getByTestId('secondary-none')).not.toBeChecked();
+    await fireEvent.press(screen.getByTestId('secondary-sheet-done'));
+    expect(rowSays('settings-secondary')).toBe('Andra språk, العربية');
 
     await practiseFromSettings();
     // One round button names the other language: AR while the question shows in Swedish (SWR-APP-216).
@@ -152,7 +149,11 @@ describe('the secondary language (SWR-APP-145, SWR-APP-062)', () => {
 
     await fireEvent.press(screen.getByTestId('question-language-ar'));
 
-    expect(screen.getByRole('header', { name: textShown('ar') })).toBeOnTheScreen();
+    // The Arabic question stands from right to left in the Swedish interface (SWR-APP-061).
+    expect(screen.getByRole('header', { name: textShown('ar') })).toHaveStyle({
+      direction: 'rtl',
+      writingDirection: 'rtl',
+    });
     expect(screen.getByTestId('question-language-sv')).toBeOnTheScreen();
     expect(screen.getByTestId('option-a')).toBeChecked();
     // The next question starts in Swedish again.

@@ -13,6 +13,7 @@ import sv from '../i18n/texts/sv.json';
 import native from '../legal/native-libraries.json';
 import notices from '../legal/open-source.json';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
+import { openSettings } from '../test/settings';
 
 import { OpenSourceScreen } from './OpenSourceScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -50,18 +51,18 @@ function noticeOf(name: string) {
   return notice;
 }
 
-/** The line under a package's name, written out here to check the translations. */
-const versionLines: Record<Language, (version: string, licence: string) => string> = {
-  sv: (version, licence) => `Version ${version} · Licens: ${licence}`,
-  en: (version, licence) => `Version ${version} · Licence: ${licence}`,
-  ar: (version, licence) => `الإصدار ${version} · الترخيص: ${licence}`,
-  so: (version, licence) => `Nuqulka ${version} · Ruqsadda: ${licence}`,
+/** What screen readers hear after a package's name, written out here to check the translations. */
+const spokenLines: Record<Language, (version: string, licence: string) => string> = {
+  sv: (version, licence) => `version ${version}, licens ${licence}`,
+  en: (version, licence) => `version ${version}, licence ${licence}`,
+  ar: (version, licence) => `الإصدار ${version}، الترخيص ${licence}`,
+  so: (version, licence) => `nuqulka ${version}, ruqsadda ${licence}`,
 };
 
 /** The accessible name of a package's row in the interface language. */
 function rowName(name: string, language: Language = 'sv') {
   const notice = noticeOf(name);
-  return `${notice.name} ${versionLines[language](notice.version, notice.licence)}`;
+  return `${notice.name}, ${spokenLines[language](notice.version, notice.licence)}`;
 }
 
 // The screen renders more than 200 rows, which takes a few hundred
@@ -77,18 +78,22 @@ beforeEach(() => {
 describe('open-source notices (SWR-APP-142)', () => {
   it('opens from the settings and lists every package with its version and licence', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByTestId('settings'));
+    await openSettings();
 
-    expect(screen.getByRole('header', { name: 'Om appen' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('link', { name: 'Öppen källkod' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Öppen källkod' }));
 
     expect(screen.getByRole('header', { name: 'Öppen källkod' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Bibliotek i Android-appen' })).toBeOnTheScreen();
     expect(notices.length).toBeGreaterThan(0);
     expect(native.libraries.length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(
+        `${String(notices.length)} paket och ${String(native.libraries.length)} bibliotek`,
+      ),
+    ).toBeOnTheScreen();
     // One query for all rows, in the order of the list, because a query by
     // name for each of the 200 rows takes too long.
-    const rows = screen.getAllByRole('button', { name: / · Licens: / });
+    const rows = screen.getAllByRole('button', { name: /, version .+, licens / });
     expect(rows).toHaveLength(allNotices.length);
     allNotices.forEach((notice, index) => {
       expect(rows[index]).toHaveAccessibleName(rowName(notice.name));
@@ -166,9 +171,7 @@ describe('open-source notices (SWR-APP-142)', () => {
 
     expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
     expect(screen.getByText(own.intro)).toBeOnTheScreen();
-    expect(screen.getByText(own.originalLanguage)).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: own.nativeTitle })).toBeOnTheScreen();
-    expect(screen.getByText(own.nativeIntro)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: rowName('react', language) })).toBeOnTheScreen();
   });
 });
@@ -177,17 +180,14 @@ describe('open-source notices in Arabic (SWR-APP-060, SWR-APP-061)', () => {
   it('lays the screen out from right to left and writes the licence texts from left to right', async () => {
     setDeviceLanguage('ar', 'rtl');
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByTestId('settings'));
-
-    expect(screen.getByTestId('open-source-chevron', { includeHiddenElements: true })).toHaveStyle({
-      transform: [{ scaleX: -1 }],
-    });
-
-    await fireEvent.press(screen.getByRole('link', { name: 'البرمجيات مفتوحة المصدر' }));
+    await openSettings();
+    await fireEvent.press(screen.getByRole('button', { name: 'البرمجيات مفتوحة المصدر' }));
     await fireEvent.press(screen.getByRole('button', { name: rowName('react', 'ar') }));
 
-    expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });
+    expect(screen.getByTestId('open-source-page')).toHaveStyle({ direction: 'rtl' });
     expect(screen.getByText('react')).toHaveStyle({ direction: 'ltr', writingDirection: 'ltr' });
+    const { version, licence } = noticeOf('react');
+    expect(screen.getAllByText(`${version} · ${licence}`)[0]).toHaveStyle({ direction: 'ltr' });
     expect(screen.getByText(noticeOf('react').text)).toHaveStyle({
       direction: 'ltr',
       writingDirection: 'ltr',

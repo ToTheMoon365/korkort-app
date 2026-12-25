@@ -56,6 +56,7 @@ import {
 } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
+import type { CodeJob } from './codeJob';
 import { MainButton } from './MainButton';
 import { OpenMail } from './OpenMail';
 import { RoundBack } from './RoundBack';
@@ -111,6 +112,24 @@ const awayTime = 150;
 /** The messages under the cells: the old fades out, then the new fades in. */
 const messageOut = 120;
 const messageIn = 210;
+
+/** The words that say what the code is for. */
+const words = {
+  signIn: {
+    title: 'signIn.title',
+    sent: 'signIn.codeSent',
+    submit: 'signIn.submit',
+    checking: 'signIn.checking',
+    done: 'signIn.done',
+  },
+  changeEmail: {
+    title: 'changeEmail.title',
+    sent: 'changeEmail.codeSent',
+    submit: 'changeEmail.submit',
+    checking: 'changeEmail.checking',
+    done: 'changeEmail.done',
+  },
+} as const;
 
 /** The icon beside each problem, a symbol of its cause where one fits. */
 const problemIcons = {
@@ -179,8 +198,11 @@ function useSecondsLeft(sentAt: number, total: number): number {
  * button, moves in from the end edge while the wave and the back button stand
  * still, and the row at the bottom changes in two halves. After the right
  * code of a new account, it leaves for S31 in the same way (D-140).
+ *
+ * The change of the account's address (S25) is the same step in other words.
  */
 export function CodeStep({
+  job,
   email,
   code,
   onCode,
@@ -199,6 +221,7 @@ export function CodeStep({
   leave,
   greeting,
 }: {
+  job: CodeJob;
   email: string;
   code: string;
   onCode: (code: string) => void;
@@ -387,7 +410,7 @@ export function CodeStep({
     };
   });
 
-  const [before = '', after = ''] = t('signIn.codeSent', { email: '\u0000' }).split('\u0000');
+  const [before = '', after = ''] = t(words[job].sent, { email: '\u0000' }).split('\u0000');
   const message = right ? 'done' : (problem ?? 'tip');
   const active = focused && !right && code.length < codeLength ? code.length : -1;
 
@@ -444,7 +467,10 @@ export function CodeStep({
           >
             {t('signIn.codeTitle')}
           </AppText>
-          <WidestTitle onWidth={setTitleWidth} />
+          <WidestTitle
+            titles={[t(words[job].title), t('signIn.codeTitle')]}
+            onWidth={setTitleWidth}
+          />
           {picture.show ? (
             <Animated.View
               style={[styles.picture, { top: picture.top }, pictureStyle]}
@@ -545,7 +571,7 @@ export function CodeStep({
                         style={styles.doneText}
                       >
                         {greeting === undefined
-                          ? t('signIn.done')
+                          ? t(words[job].done)
                           : t('signIn.welcomeBack', { name: greeting })}
                       </AppText>
                     </View>
@@ -568,8 +594,8 @@ export function CodeStep({
               }}
             >
               <MainButton
-                label={needsNewCode ? t('signIn.newCode') : t('signIn.submit')}
-                busyLabel={busy === 'sending' ? t('signIn.sending') : t('signIn.checking')}
+                label={needsNewCode ? t('signIn.newCode') : t(words[job].submit)}
+                busyLabel={busy === 'sending' ? t('signIn.sending') : t(words[job].checking)}
                 busy={busy !== undefined}
                 onPress={needsNewCode ? onResend : onSubmit}
                 testID="sign-in-submit"

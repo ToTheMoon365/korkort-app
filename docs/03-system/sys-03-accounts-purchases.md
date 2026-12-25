@@ -4,7 +4,7 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.13
+version: 1.14
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -697,6 +697,40 @@ verification: test
 rationale: The PO wants Klarna next to Swish and card (D-127). It comes at the launch, because the pilot takes no money (D-039) and Klarna needs the buyer's billing data (ADR-007).
 ```
 
+### SYS-233 Purchases and receipts
+
+The system shall show the learner a receipt for each purchase of their account, and shall let the learner keep the receipt as a file.
+
+```req
+id: SYS-233
+title: Purchases and receipts
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-054, STK-022
+sources: D-206, D-207
+verification: test
+rationale: The buyer has to get a confirmation of the agreement in a form that can be kept (lag 2005:59, 2 kap. 4 §), and finds what they paid without looking for an email. The pilot takes no payments (D-145), so the PO tries it with made-up purchases (SYS-235).
+```
+
+### SYS-234 Settings in one place
+
+The system shall show in one place every setting that the learner can change, together with what holds now.
+
+```req
+id: SYS-234
+title: Settings in one place
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-016, STK-053, STK-064
+sources: D-206, D-207
+verification: test
+rationale: The learner sees what holds without opening anything, and corrects what they have told the system in the same place.
+```
+
 ## 4. Pass guarantee
 
 ### SYS-098 Engagement log
@@ -874,3 +908,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.11 | 2026-12-24 | Change request for D-203 and D-204: SYS-084 offers 1, 3 and 12 months in place of 3, 6 and 12, without a bundle until there is more than one package, and moves to the pilot, which shows the offer without taking payments. SYS-086 moves to the pilot, because the access of an invitation ends too. SYS-230 recommends an access period, SYS-231 shows whether it lasts until the test, and SYS-232 leads the learner on after a purchase. They are in review until the PO has accepted them (WP-080). |
 | 1.12 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. SYS-070 to SYS-072 and SYS-163 to SYS-167 are deprecated. SYS-073 signs in with a code by email, SYS-076 limits the devices of every account, SYS-079 asks the learner to confirm the age, and SYS-082 needs no BankID. SYS-099 to SYS-101 take the picture of the result, and SYS-094 no longer serves the guarantee. SYS-097 moves to the launch, because a guardian buys a gift code on the web. The PO's merge approves them (WP-080). |
 | 1.13 | 2026-12-25 | SYS-084, SYS-086 and SYS-230 to SYS-232 are approved, as the PO approved the flow and the design of Hela vägen in chat (D-203, D-204). The PO's merge baselines them (WP-080). |
+| 1.14 | 2026-12-25 | Change request for the settings (D-206, D-207): SYS-233 shows the purchases and their receipts, which the learner can keep as a file, and SYS-234 has every setting in one place with what holds now. The PO approved the flow and the design in chat, and the merge baselines them (WP-076, WP-167). |

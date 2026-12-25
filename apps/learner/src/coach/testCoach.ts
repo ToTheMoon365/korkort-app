@@ -4,7 +4,8 @@
 // updates as the gateway (client.ts), so that the conversation and its
 // screen stay the same, and it never reaches the network: after a wait, in
 // which the coach's bubble shows its typing dots, it writes a fixed answer
-// word by word, which says that the AI coach is not set up yet. It allows
+// word by word, which says that the AI coach is not set up yet. When the test
+// server cannot be reached, it is unavailable as the coach is. It allows
 // the questions of the day that the account has (limits.ts), which it counts
 // by the phone's calendar day among the learner's small choices, where the
 // AI notice is kept too (notice.ts). A release build never has it, and says
@@ -61,12 +62,17 @@ function wordsOf(text: string): string[] {
  * language. The question counts at once, as at the gateway (SWR-AI-009), and
  * a question after the last of the day gets the gateway's refusal. Leaving
  * the coach ends the answer.
+ *
+ * @param options.reach Asks the test server, which fails without a connection.
  */
 export async function* askTestCoach(
   answer: string,
   limit: number,
   signal: AbortSignal,
-  now: () => Date = () => new Date(),
+  {
+    now = () => new Date(),
+    reach = () => Promise.resolve(),
+  }: { now?: () => Date; reach?: () => Promise<unknown> } = {},
 ): AsyncGenerator<CoachUpdate> {
   const day = dateOf(now());
   const asked = askedOn(day);
@@ -74,8 +80,15 @@ export async function* askTestCoach(
     yield { type: 'error', error: 'daily-limit', questionsLeft: 0 };
     return;
   }
+  const thought = pause(thinkingTime, signal);
+  try {
+    await reach();
+  } catch {
+    if (!signal.aborted) yield { type: 'failure', failure: 'unavailable' };
+    return;
+  }
   learnerStorage.setItemSync(key, `${day} ${String(asked + 1)}`);
-  await pause(thinkingTime, signal);
+  await thought;
   for (const word of wordsOf(answer)) {
     if (signal.aborted) return;
     yield { type: 'text', text: word };

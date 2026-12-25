@@ -1,0 +1,90 @@
+import type { AccessPeriod } from '@teoriproffs/core';
+import type { DeviceEntitlement } from '@teoriproffs/local-store';
+
+import { useStudyPackages } from '../practice/StudyPackageProvider';
+import { lastDays } from '../purchase/accessPeriods';
+import { lastDaysTold } from '../purchase/lastDaysTold';
+import { forgetWaiting, noteWaiting } from '../purchase/waitingPurchase';
+import { useStore } from '../store/StoreProvider';
+import { noteBehindPages } from '../sync/changes';
+import { useSyncNow } from '../sync/SyncProvider';
+import { dayFromNow } from '../today';
+
+import { giveAccount } from './giveAccount';
+import {
+  chooseLastDay,
+  entitlementsOf,
+  lastDayAt,
+  makeBought,
+  makeFree,
+  purchasesOf,
+  sellTo,
+  type MadeUpEnd,
+  type TimeLeft,
+} from './testAccounts';
+import { useTesterAddress } from './tester';
+import { useBought } from './useBought';
+
+/**
+ * The account of the tester on the test server, and the ways to change it. A
+ * change holds in the whole app at once, without waiting for a sync, also
+ * when the tester has put the app without a connection.
+ */
+export function useTestAccount() {
+  const email = useTesterAddress();
+  const db = useStore();
+  const syncNow = useSyncNow();
+  const { packageId = '' } = useStudyPackages();
+  const bought = useBought();
+
+  /** Gives the device what the account has, as a sync does. */
+  function give(entitlements: readonly DeviceEntitlement[]) {
+    giveAccount(db, email, entitlements);
+    noteBehindPages();
+  }
+
+  /** Lets the device have access until the day, and hear with the sync that it is gone. */
+  function giveUntil(endsOn: string) {
+    give([{ package: packageId, endsOn }]);
+    void syncNow();
+  }
+
+  const giveAll = () => {
+    give(entitlementsOf(email, Date.now()));
+  };
+
+  return {
+    /** What it has bought, or null in the free version. */
+    bought,
+    /** Moves the account between the free version and what it has bought (SWR-APP-336). */
+    chooseVersion: (version: 'free' | 'bought') => {
+      if ((version === 'bought') === (bought !== null)) return;
+      if (version === 'free') makeFree(email);
+      else makeBought(email, Date.now());
+      forgetWaiting();
+      giveAll();
+    },
+    /** Lets the bought time last until its last day, end in a week or have ended yesterday (SWR-APP-337). */
+    chooseTimeLeft: (left: TimeLeft) => {
+      const day = { whole: undefined, 'last days': dayFromNow(lastDays), ended: dayFromNow(-1) }[
+        left
+      ];
+      chooseLastDay(email, day, Date.now());
+      // The popup of the last days comes each time that the tester chooses them.
+      lastDaysTold.note('');
+      if (left === 'ended') giveUntil(dayFromNow(-1));
+      else giveAll();
+    },
+    /** Makes up a purchase, whose receipt the device has at once (SWR-APP-338). */
+    buy: (months: AccessPeriod, ends: MadeUpEnd) => {
+      const before = lastDayAt(email, Date.now());
+      sellTo(email, months, { now: Date.now(), ends });
+      if (ends === 'waits') noteWaiting({ packageId, months }, before);
+      const [latest] = purchasesOf(email, Date.now());
+      const endsOn = latest?.endsOn;
+      // The money came back after the access had come.
+      if (ends === 'refunded' && typeof endsOn === 'string') giveUntil(endsOn);
+      else giveAll();
+    },
+  };
+}
