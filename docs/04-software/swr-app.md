@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.96
+version: 1.97
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -3107,7 +3107,7 @@ The app shall let the learner change the name, the picture, the licence package 
 id: SWR-APP-157
 title: Change the answers
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-177, SYS-178
@@ -3534,7 +3534,7 @@ For a learner whose account has a purchase, the settings shall have a row that o
 id: SWR-APP-327
 title: Row of the purchases
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233, SYS-234
@@ -3551,7 +3551,7 @@ For each purchase of the account, the app shall show a receipt with the package,
 id: SWR-APP-328
 title: Receipt
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233
@@ -3568,7 +3568,7 @@ The receipt shall say whether the purchase is paid, waits for approval, was refu
 id: SWR-APP-329
 title: State of a purchase
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233
@@ -3585,7 +3585,7 @@ The app shall let the learner keep the receipt of a payment as a PDF, which it h
 id: SWR-APP-330
 title: Receipt as a file
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233
@@ -3602,7 +3602,7 @@ The PDF of a receipt shall give the seller, the email address of the buyer, what
 id: SWR-APP-331
 title: What the file says
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233, SYS-091, SYS-092
@@ -3619,7 +3619,7 @@ The app shall keep the purchases of the signed-in account on the device, so that
 id: SWR-APP-332
 title: Purchases without a connection
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-233
@@ -3636,7 +3636,7 @@ For a purchase in an app store, the receipt shall lead to the purchases that the
 id: SWR-APP-333
 title: The receipt of the store
 type: functional
-status: approved
+status: verified
 priority: should
 phase: launch
 parents: SYS-233, SYS-093
@@ -4980,7 +4980,7 @@ Din plan gives the learner today's session and says every day whether the plan h
 
 ### SWR-APP-187 Today's session
 
-The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and had gone well, so that their checks showed their moments understood and their questions were answered right. It shall plan the next step whatever its minutes when the learner has not studied that day, and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
+The core shall plan today's session as at most 4 steps: the next step (SWR-APP-158, SWR-APP-169), and after it each step that SWR-APP-169 would propose once the steps before it were done and had gone well, so that their checks showed their moments understood and their questions were answered right. It shall plan the next step whatever its minutes when the learner has not studied that day or when the step is the exam simulation that the level asks for (SWR-APP-319), and any other step only while the study time of the day and the minutes of the planned steps (SWR-APP-188) are below the daily goal and the step takes them at most 5 minutes over it. On the planned test day, it shall plan the warm-up (SWR-APP-180) alone. It shall plan again after each step, and today's session is done when it plans no step.
 
 ```req
 id: SWR-APP-187
@@ -5498,7 +5498,7 @@ The settings shall show each setting that the learner can change in a row of its
 id: SWR-APP-316
 title: Settings with what holds now
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234
@@ -5515,7 +5515,7 @@ When the learner changes a setting, the app shall apply the change everywhere at
 id: SWR-APP-317
 title: A change holds at once
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234
@@ -5532,7 +5532,7 @@ While nobody is signed in, the settings shall offer the sign-in in the place of 
 id: SWR-APP-318
 title: Settings without an account
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234, SYS-080
@@ -5549,7 +5549,7 @@ When the learner changes the level to "test soon", the core shall propose an exa
 id: SWR-APP-319
 title: Whole exam for "test soon"
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-211, SYS-179
@@ -5566,7 +5566,7 @@ The settings shall let the learner see the welcome tour again, and shall show th
 id: SWR-APP-320
 title: The tour again
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234
@@ -5583,7 +5583,7 @@ When the learner opens the version in the settings, the app shall show its versi
 id: SWR-APP-321
 title: Version of the app
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-171, SYS-234
@@ -5600,7 +5600,7 @@ When the update server has another version, the settings shall say so on the row
 id: SWR-APP-322
 title: Update from the settings
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-171
@@ -5617,7 +5617,7 @@ Before the app signs the learner out from the settings, it shall ask once, and s
 id: SWR-APP-323
 title: Question before a sign-out
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234, SYS-067
@@ -5628,19 +5628,19 @@ rationale: A press by mistake costs a new code, and a learner must not fear for 
 
 ### SWR-APP-324 What the account has
 
-The settings shall say that the account has every answer of the learner, or how many answers wait to be sent.
+The settings shall say that the account has every answer that the app uploads (SWR-APP-078), or how many of them wait to be sent.
 
 ```req
 id: SWR-APP-324
 title: What the account has
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-067, SYS-234
 sources: D-206, D-207
 verification: test
-rationale: The learner knows before a change of phone that nothing is missing.
+rationale: The learner knows before a change of phone that nothing is missing. The answers of the checks count here once the app uploads them (SWR-APP-178).
 ```
 
 ### SWR-APP-325 Speed that is heard
@@ -5651,7 +5651,7 @@ When the learner chooses a read-aloud speed, the app shall read a sentence aloud
 id: SWR-APP-325
 title: Speed that is heard
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-060
@@ -5668,7 +5668,7 @@ When the learner enters the address that they already sign in with as the new on
 id: SWR-APP-326
 title: Own address
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-078
@@ -5685,7 +5685,7 @@ The first row of the settings shall say whether the learner has the free version
 id: SWR-APP-348
 title: Free version or Hela vägen
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-234, SYS-086
@@ -5698,13 +5698,13 @@ rationale: The learner sees at once what the account has, and the row leads to w
 
 ### SWR-APP-334 Who has the settings of a tester
 
-In a development build without the API's address, the settings of the account haidar@test.se shall lead to the settings of a tester, and those of every other account shall not mention them.
+In a development build without the API's address, the settings of the account haidar@test.se, also once its address has changed, shall lead to the settings of a tester, and those of every other account shall not mention them.
 
 ```req
 id: SWR-APP-334
 title: Who has the settings of a tester
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5721,7 +5721,7 @@ A release build shall contain neither the settings of a tester nor what they cha
 id: SWR-APP-335
 title: Nothing for testers in a release
 type: constraint
-status: approved
+status: verified
 priority: must
 phase: pilot
 parents: SYS-235
@@ -5738,7 +5738,7 @@ The settings of a tester shall move the account between the free version and bou
 id: SWR-APP-336
 title: Free or bought
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235, SYS-095
@@ -5755,7 +5755,7 @@ The settings of a tester shall let the tester choose that bought access lasts un
 id: SWR-APP-337
 title: Time left
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235, SYS-086
@@ -5772,7 +5772,7 @@ The settings of a tester shall let the tester make up a purchase of 1, 3 or 12 m
 id: SWR-APP-338
 title: Made-up purchase
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235, SYS-233
@@ -5789,7 +5789,7 @@ The settings of a tester shall put the account at the first start, the first day
 id: SWR-APP-339
 title: Jump to a moment
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5806,7 +5806,7 @@ Before a jump, the app shall list what it will hold and say that this replaces w
 id: SWR-APP-340
 title: Question before a jump
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5823,7 +5823,7 @@ A jump shall leave what every other account has done on the device as it is.
 id: SWR-APP-341
 title: Other accounts during a jump
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235, SYS-096
@@ -5840,7 +5840,7 @@ The settings of a tester shall move the day that the whole app goes by forward: 
 id: SWR-APP-342
 title: Day of the app
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5857,7 +5857,7 @@ The settings of a tester shall let the tester choose which content package of th
 id: SWR-APP-343
 title: Content of the build
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5874,7 +5874,7 @@ The settings of a tester shall let the tester choose whether the update server a
 id: SWR-APP-344
 title: Answer of the update server
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235, SYS-171
@@ -5885,13 +5885,13 @@ rationale: Expo Go loads no updates over the air, so every answer of the sheet (
 
 ### SWR-APP-345 Facts of the build
 
-The settings of a tester shall show the version, the content with its day, how many answers the device has and whether they are sent, and shall copy these facts as text without any answer.
+The settings of a tester shall show the version, the content with its day, how many answers to its questions the device has and how many answers wait to be sent, and shall hand these facts to the phone's own sheet as text without any answer.
 
 ```req
 id: SWR-APP-345
 title: Facts of the build
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5908,7 +5908,7 @@ While a tester has changed anything, Home shall show a tag that says what, and t
 id: SWR-APP-346
 title: Tag on Home
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5925,7 +5925,7 @@ After a question, the settings of a tester shall delete all that every account h
 id: SWR-APP-347
 title: Reset
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -5942,7 +5942,7 @@ The settings of a tester shall let the tester put the app without a connection, 
 id: SWR-APP-349
 title: App without a connection
 type: functional
-status: approved
+status: verified
 priority: should
 phase: pilot
 parents: SYS-235
@@ -6052,3 +6052,4 @@ rationale: Answers that wait, a sign-out while they wait, the offer and the vers
 | 1.94 | 2026-12-25 | SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108, SWR-APP-152, SWR-APP-262, SWR-APP-263 and SWR-APP-301 to SWR-APP-315 are verified, because the automated tests of TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 pass (WP-080). The purchase in the stores themselves is tested at the launch (TC-APP-079). |
 | 1.95 | 2026-12-25 | Change request for the settings (D-206, D-207, WP-076 to WP-079, WP-166, WP-167). Section 22 is new: SWR-APP-316 to SWR-APP-326 describe the settings with what holds now, a change that holds at once, the settings without an account, a whole exam for the level "test soon", the tour again, the version with its answers and its update, the question before a sign-out, what the account has, a speed that is heard and the own address. SWR-APP-327 to SWR-APP-333 describe the purchases and their receipts, also as a file and without a connection. Section 23 is new: SWR-APP-334 to SWR-APP-347 describe the settings of a tester, which no release has. SWR-APP-169 has the whole exam of the level before the other steps, after the warm-up of the test day, and SWR-APP-269 lets a tester change the access of their own account. The PO approved the flow and the design in chat, and the merge baselines them. |
 | 1.96 | 2026-12-25 | Change request for D-208: SWR-APP-348 says in the first row of the settings whether the learner has the free version or access, and SWR-APP-349 lets a tester put the app without a connection (WP-076, WP-166). |
+| 1.97 | 2026-12-25 | SWR-APP-157 and SWR-APP-316 to SWR-APP-349 are verified, because the automated tests of TC-APP-262 to TC-APP-285 pass (WP-076 to WP-079, WP-166, WP-167). Four statements say what the app does: SWR-APP-187 plans the exam simulation that the level asks for whatever its minutes, SWR-APP-324 counts the answers that the app uploads, SWR-APP-334 lets the settings of a tester follow the account to a new address, and SWR-APP-345 hands the facts to the phone's own sheet in place of the clipboard. |

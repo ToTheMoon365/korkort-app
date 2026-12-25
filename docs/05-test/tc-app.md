@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.94
+version: 1.95
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1949,7 +1949,7 @@ id: TC-APP-270
 title: Purchases and receipts
 verifies: SWR-APP-327, SWR-APP-328, SWR-APP-329, SYS-233
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-271 Receipt as a file
@@ -1961,7 +1961,7 @@ id: TC-APP-271
 title: Receipt as a file
 verifies: SWR-APP-330, SWR-APP-331, SYS-233
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-272 Purchases without a connection
@@ -1973,7 +1973,7 @@ id: TC-APP-272
 title: Purchases without a connection
 verifies: SWR-APP-332
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-273 The receipt of the store
@@ -1985,7 +1985,7 @@ id: TC-APP-273
 title: The receipt of the store
 verifies: SWR-APP-333
 level: component
-status: approved
+status: passed
 ```
 
 ## 14. Content updates
@@ -3251,7 +3251,7 @@ id: TC-APP-262
 title: Settings with what holds now
 verifies: SWR-APP-316, SWR-APP-317, SWR-APP-157, SWR-APP-049, SYS-234
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-263 Settings without an account
@@ -3263,19 +3263,19 @@ id: TC-APP-263
 title: Settings without an account
 verifies: SWR-APP-318
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-264 Whole exam for "test soon"
 
-As a learner who has answered questions and checks, change the level to "test soon", then submit an exam simulation. Do the same on the planned test day, and with the weak spots of an earlier exam left. Expected: the next step is a whole exam as soon as the level has changed, also before the mistakes of the earlier exam, and stays so until an exam simulation is submitted. Then the plan goes on by its order. On the test day the warm-up stays.
+As a learner who has answered questions and checks, change the level to "test soon", then submit an exam simulation. Do the same on the planned test day, and with the weak spots of an earlier exam left. Expected: the next step is a whole exam as soon as the level has changed, also before the mistakes of the earlier exam and when the day's minutes have reached the goal, and stays so until an exam simulation is submitted. Then the plan goes on by its order. On the test day the warm-up stays.
 
 ```test
 id: TC-APP-264
 title: Whole exam for "test soon"
-verifies: SWR-APP-319, SWR-APP-169
+verifies: SWR-APP-319, SWR-APP-169, SWR-APP-187
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-265 The tour again
@@ -3287,7 +3287,7 @@ id: TC-APP-265
 title: The tour again
 verifies: SWR-APP-320
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-266 Version of the app
@@ -3299,7 +3299,7 @@ id: TC-APP-266
 title: Version of the app
 verifies: SWR-APP-321, SWR-APP-322
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-267 Sign-out
@@ -3311,7 +3311,7 @@ id: TC-APP-267
 title: Sign-out
 verifies: SWR-APP-323, SWR-APP-324
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-268 Speed that is heard
@@ -3323,7 +3323,7 @@ id: TC-APP-268
 title: Speed that is heard
 verifies: SWR-APP-325, SWR-APP-067
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-269 Own address
@@ -3335,7 +3335,7 @@ id: TC-APP-269
 title: Own address
 verifies: SWR-APP-326
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-284 Free version or Hela vägen
@@ -3347,21 +3347,21 @@ id: TC-APP-284
 title: Free version or Hela vägen
 verifies: SWR-APP-348, SWR-APP-107
 level: component
-status: approved
+status: passed
 ```
 
 ## 23. Settings of a tester
 
 ### TC-APP-274 Who has the settings of a tester
 
-In a development build without the API's address, open the settings with haidar@test.se, with saif@test.se, with a new account and without an account. Then start a build with the API's address. Expected: only haidar@test.se has the row Test och utveckling, and a build with the API's address has it for nobody.
+In a development build without the API's address, open the settings with haidar@test.se, with saif@test.se, with a new account and without an account. Change the address of haidar@test.se too, and then start a build with the API's address. Expected: only haidar@test.se has the row Test och utveckling, also at its new address, where the page and its jumps work as before. A build with the API's address has the row for nobody.
 
 ```test
 id: TC-APP-274
 title: Who has the settings of a tester
 verifies: SWR-APP-334, SYS-235
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-275 Nothing for testers in a release
@@ -3373,7 +3373,7 @@ id: TC-APP-275
 title: Nothing for testers in a release
 verifies: SWR-APP-335
 level: integration
-status: approved
+status: passed
 ```
 
 ### TC-APP-276 Free or bought
@@ -3385,19 +3385,19 @@ id: TC-APP-276
 title: Free or bought
 verifies: SWR-APP-336, SWR-APP-337
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-277 Made-up purchase
 
-Make up a purchase of each access period, and one of each end. Expected: the receipt opens at once with the day, the time and the mark Test, and Betalt opens the package until the last day of the period. A purchase that waits is approved after 20 seconds, and a refunded one ends its access.
+Make up a purchase of each access period, and one of each end. Expected: the receipt opens at once with the day, the time and the mark of its end: Test, Väntar or Återbetalt. Betalt opens the package until the last day of the period. A purchase that waits is approved after 20 seconds, and a refunded one ends its access.
 
 ```test
 id: TC-APP-277
 title: Made-up purchase
 verifies: SWR-APP-338
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-278 Jump to a moment
@@ -3409,7 +3409,7 @@ id: TC-APP-278
 title: Jump to a moment
 verifies: SWR-APP-339, SWR-APP-340, SWR-APP-341
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-279 Day of the app
@@ -3421,7 +3421,7 @@ id: TC-APP-279
 title: Day of the app
 verifies: SWR-APP-342
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-280 Content and update server
@@ -3433,19 +3433,19 @@ id: TC-APP-280
 title: Content and update server
 verifies: SWR-APP-343, SWR-APP-344
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-281 Facts of the build
 
-Open the facts with answers that wait, without a connection, and copy them. Expected: the version, the content with its day, the number of answers and what waits are right, and the copied text has the same facts and no answer.
+Open the facts with answers that wait, without a connection, and share them. Expected: the version, the content with its day, the number of answers to its questions and what waits are right, and the shared text has the same facts and no answer.
 
 ```test
 id: TC-APP-281
 title: Facts of the build
 verifies: SWR-APP-345
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-282 Tag on Home
@@ -3457,7 +3457,7 @@ id: TC-APP-282
 title: Tag on Home
 verifies: SWR-APP-346
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-283 Reset
@@ -3469,7 +3469,7 @@ id: TC-APP-283
 title: Reset
 verifies: SWR-APP-347
 level: component
-status: approved
+status: passed
 ```
 
 ### TC-APP-285 App without a connection
@@ -3481,7 +3481,7 @@ id: TC-APP-285
 title: App without a connection
 verifies: SWR-APP-349, SWR-APP-324, SWR-APP-346
 level: component
-status: approved
+status: passed
 ```
 
 ## Change log
@@ -3583,3 +3583,4 @@ status: approved
 | 1.92 | 2026-12-25 | TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 are passed (WP-080). |
 | 1.93 | 2026-12-25 | Change request for the settings (D-206, D-207): section 22 with TC-APP-262 to TC-APP-269 tests the settings of a learner, TC-APP-270 to TC-APP-273 the purchases and their receipts, and section 23 with TC-APP-274 to TC-APP-283 the settings of a tester (SWR-APP-316 to SWR-APP-347). |
 | 1.94 | 2026-12-25 | Change request for D-208: TC-APP-284 tests what the first row of the settings says, and TC-APP-285 the app of a tester without a connection. TC-APP-259 has the new name of the row (SWR-APP-348, SWR-APP-349). |
+| 1.95 | 2026-12-25 | TC-APP-262 to TC-APP-285 are passed: their automated tests pass, and the whole way was walked in the emulator in Swedish at 393 × 852 dp. TC-APP-264 also has a day whose goal is reached, TC-APP-274 also changes the address of the tester, TC-APP-277 names the mark of each end, and TC-APP-281 shares the facts. The tests of the test server, which 1.80 names, lie in `apps/learner/src/tester/testServer.test.ts` now. Other screens and text sizes are tested with WP-165 (WP-076 to WP-079, WP-166, WP-167). |
