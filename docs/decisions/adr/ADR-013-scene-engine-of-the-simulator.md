@@ -2,9 +2,9 @@
 id: ADR-013
 title: Scene engine of the simulator
 status: proposed
-date: 2026-12-25
+date: 2026-12-26
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
-sources: D-039, D-042, D-113, D-144, D-147, D-209, ADR-002, ADR-005
+sources: D-039, D-042, D-113, D-144, D-147, D-209, D-210, ADR-002, ADR-005
 traces to: SYS-180, SYS-184, SYS-185, SYS-188, SYS-194, SYS-195, SYS-204
 ---
 
@@ -14,7 +14,7 @@ It stays proposed until section 3 of the decision has been measured on a real ph
 
 ## Context
 
-- **The simulator needs an engine.** The PO approved a scene in 3D, seen from above and from the driver's seat, with sharp and smooth shapes and the feeling of real life (D-209). The learner should also be able to ask for a scene, and to meet the roads that they are going to drive.
+- **The simulator needs an engine.** The PO approved a scene in 3D, seen from above and from the driver's seat, with sharp and smooth shapes and the feeling of real life (D-209). The learner should also be able to ask for a scene, and to meet the roads that they are going to drive (D-210).
 - **The rules must be right.** No situation may teach a wrong order (SYS-188), and the playback stops before two road users touch (SYS-185).
 - **It runs on a phone.** The app is Expo with React Native, the pilot runs in Expo Go and in an APK with updates over the air, so a library must be built into Expo Go or be plain JavaScript (ADR-002, D-113). Situations work offline. 95 % of the pictures take at most 17 ms on the reference phone (SYS-195).
 - **It costs nothing to run without the PO's approval** (D-039), and AI is called only within the monthly cap (D-042).
@@ -22,15 +22,15 @@ It stays proposed until section 3 of the decision has been measured on a real ph
 
 ### What we measured
 
-The [playable page](../../06-ux/mockups/README.md#sources) is built as this decision says. `tools/weigh.mjs` measured it in headless Chrome on the Mac (M2), with 412 by 860 points at twice the density. The processor was slowed down to a fourth, as a phone's might be. The graphics chip of a phone is not measured.
+The [playable page](../../06-ux/mockups/README.md#sources) is built as this decision says. `tools/weigh.mjs` measured it on 2026-12-26 in headless Chrome on the Mac (M2), with 412 by 860 points at twice the density. The processor was slowed down to a fourth, as a phone's might be. The graphics chip of a phone is not measured. In the roundabouts the learner drives in the middle of the traffic, with about 30 road users.
 
-| Scene | Built in | Drawings | Triangles | The processor's time for a picture |
-|---|---|---|---|---|
-| Roundabout with one lane | 2.3 s | 334 | 383,000 | 4.5 to 5.7 ms |
-| Roundabout with two lanes | 4.5 s | 375 | 415,000 | 4.0 to 5.5 ms |
-| Who drives first in a crossing | 0.6 s | 305 | 383,000 | 2.5 to 2.9 ms |
-| The stopping distance at a school | 0.9 s | 254 | 528,000 | 2.8 to 4.3 ms |
-| A real roundabout, Danska vägen in Gothenburg | 5.4 s | 413 | 536,000 | 6.0 to 7.7 ms |
+| Scene | Built in | Road users | Drawings | Triangles | The processor's time for a picture |
+|---|---|---|---|---|---|
+| Roundabout with one lane | 2.3 s | 30 | 270 | 381,000 | 5.8 to 6.6 ms |
+| Roundabout with two lanes | 5.0 s | 29 | 303 | 376,000 | 5.5 to 6.5 ms |
+| Who drives first in a crossing | 0.8 s | 3 | 258 | 337,000 | 3.8 to 4.3 ms |
+| The stopping distance at a school | 0.8 s | 8 | 237 | 312,000 | 2.8 to 4.8 ms |
+| A real roundabout, Danska vägen in Gothenburg | 5.5 s | 31 | 355 | 422,000 | 6.2 to 7.7 ms |
 
 The code, the models, the signs and three take 6.4 MB, or 2.3 MB packed. The real place itself takes 9 kB. OpenStreetMap already holds 185 whole roundabouts in the area of Gothenburg.
 

@@ -466,7 +466,7 @@ status: draft
 priority: should
 phase: pilot
 parents: BG-003, BG-002
-sources: D-209
+sources: D-209, D-210
 rationale: Each learner is unsure about other places than the next one, and a scene of exactly that place shows what a text can only describe. The PO asked for it, with about five questions a day (D-209). No theory app that we found makes a scene from a question.
 ```
 
@@ -482,7 +482,7 @@ status: draft
 priority: should
 phase: pilot
 parents: BG-003, BG-002
-sources: D-147, D-209
+sources: D-147, D-209, D-210
 rationale: The learner prepares a practice drive, or the road to the driving test, before sitting in the car, and sees that the theory is about their own streets (D-147, D-209).
 ```
 
@@ -1344,4 +1344,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.12 | 2026-12-24 | Change request for D-203: STK-026 sells a package for 1, 3 or 12 months in place of 3, 6 or 12, and a purchase of all packages waits until there is more than one. It is in review until the PO has accepted it (WP-080). |
 | 1.13 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. STK-021 ties paid access to the account alone, STK-029 gives 60 free days, STK-030 checks the uploaded result, and a guardian of STK-058 needs no BankID. The PO's merge approves them (WP-080). |
 | 1.14 | 2026-12-25 | STK-026 is approved, as the PO decided the access periods in chat (D-203). The PO's merge baselines it (WP-080). |
-| 1.15 | 2026-12-25 | Drafts for D-209: STK-070 lets the learner ask how something works in traffic and see it happen, and STK-071 lets the learner meet the places on their own road. They wait for the PO's approval of the two flows (WP-102). |
+| 1.15 | 2026-12-25 | Drafts for D-209: STK-070 lets the learner ask how something works in traffic and see it happen, and STK-071 lets the learner meet the places on their own road. The PO approved the two flows the same day (D-210) and approves the wording with the design of the simulator (WP-102). |

@@ -1,5 +1,5 @@
 // How the learner asks the simulator, and how a question becomes a scene that follows the rules.
-// A proposal for the PO, after D-209 (WP-102, #253).
+// As the PO approved the flow in D-210 (WP-102 #253, WP-171 #356).
 const MX = 440, MW = 480, MC = MX + MW / 2; // the main way
 const RX = 1086, RW = 430; // what the learner gets instead
 const LX = 60, LW = 276; // where AI takes part, what it costs and why five
@@ -7,7 +7,7 @@ window.SPEC = {
   id: 'simulator-ask',
   name: 'Ask the simulator',
   title: 'Ask the simulator',
-  subtitle: 'How the learner asks how something works in traffic, and gets a scene of it that follows the rules. A proposal for the PO, after the wish in D-209 (WP-102 #253). None of it is built yet.',
+  subtitle: 'How the learner asks how something works in traffic, and gets a scene of it that follows the rules. The PO approved the flow on 2026-12-25 (D-210, WP-171 #356). None of it is built yet.',
   nodes: [
     { id: 'ask', kind: 'start', cx: MC, y: 0, w: 440, title: '"Hur byter man fält i en dubbel rondell?"' },
     { id: 's34', kind: 'screen', x: MX, below: 'ask', gap: 56, w: MW, title: 'S34 Simulator', items: ['The field "Fråga simulatorn", where the learner writes in their own words', 'Questions to tap, chosen from what the learner has missed', 'The same field opens from an explanation, a lesson and the coach'] },
@@ -18,7 +18,7 @@ window.SPEC = {
     { id: 'dHold', kind: 'decision', cx: MC, below: 'run', gap: 60, w: 320, h: 124, html: 'Does the scene hold?' },
     { id: 'build', kind: 'screen', x: MX, below: 'dHold', gap: 72, w: MW, title: 'S36 The scene is built in front of the learner', items: ['The lines of the road are drawn, and the world rises from them', 'Three ticks say what is ready: the place, the road users, and "Väjningen är kontrollerad"'] },
     { id: 'play', kind: 'connector', cx: MC, below: 'build', gap: 56, w: 440, title: 'The scene explains itself step by step, with one sentence and its provision for each step (S36)', link: 'flowchart.drawio.svg' },
-    { id: 'try', kind: 'screen', x: MX, below: 'play', gap: 56, w: MW, title: 'S36 "Nu är det din tur"', items: ['"Prova själv": the learner drives through the same place, holding a button to drive and letting go to brake', 'When a rule is broken, the learner hears which one'] },
+    { id: 'try', kind: 'screen', x: MX, below: 'play', gap: 56, w: MW, title: 'S36 "Nu är det din tur"', items: ['"Prova själv": the learner drives through the same place, holding a button to drive and letting go to brake', 'There is more traffic now, another each time, and always a way on for the learner who waits for it', 'When a rule is broken, the learner hears which one'] },
     { id: 'saved', kind: 'ok', x: MX, below: 'try', gap: 56, w: MW, title: 'The scene stays with the learner', text: ['It is found again under "Dina scener". A scene that many ask for is reviewed and becomes a situation in the library, free for everyone (D-037).'] },
 
     { id: 'now', kind: 'ok', x: RX, alignMid: 'dLib', w: RW, title: 'It plays at once', items: ['Offline, and without counting as one of the five', 'The search runs on the phone, on the words and the moments of the situations'] },
@@ -26,8 +26,8 @@ window.SPEC = {
     { id: 'again', kind: 'state', x: RX, alignMid: 'dHold', w: RW, title: 'Once more, and then an honest no', items: ['Claude gets the fault and writes the description again, once', 'If it still does not hold: "Det kan jag inte visa än." The nearest situation is offered, and the coach answers in words', 'It does not count, and the question goes on the list of places to build'] },
 
     { id: 'aiHere', kind: 'note', x: LX, alignTop: 'write', dy: 4, w: LW - 20, title: 'AI takes part here', text: ['And only here. The answer is a few lines of data that code can check, and no picture or film that somebody has to trust.'] },
-    { id: 'five', kind: 'note', x: LX, alignTop: 'dMay', dy: -30, w: LW - 20, title: 'Why five a day', text: ['The PO named the number (D-209). The business owner can change it, as for the coach (SYS-037).'] },
-    { id: 'cost', kind: 'note', x: LX, alignTop: 'build', dy: -60, w: LW - 20, title: 'What it costs', text: ['About 1 öre for each new scene, at the prices in ADR-005, and nothing for a situation from the library.', 'If 50 testers ask five times every day, it is about 85 kr a month, inside the cap of 500 kr (SYS-038). When the cap is reached, the library still answers.'] },
+    { id: 'five', kind: 'note', x: LX, alignTop: 'dMay', dy: -30, w: LW - 20, title: 'Why five a day', text: ['The PO named the number and approved it (D-209, D-210). The business owner can change it, as for the coach (SYS-037).'] },
+    { id: 'cost', kind: 'note', x: LX, alignTop: 'build', dy: -60, w: LW - 20, title: 'What it costs', text: ['About 1 öre for each new scene, at the prices in ADR-005, and nothing for a situation from the library.', 'If 50 testers ask five times every day, it is about 85 kr a month, inside the cap of 500 kr (SYS-038, D-210). When the cap is reached, the library still answers.'] },
   ],
   edges: [
     { from: 'ask', fs: 'b', to: 's34', ts: 't' },

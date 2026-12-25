@@ -1,14 +1,14 @@
 # Simulator
 
-The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The PO approved the flow on 2026-12-25 (D-209, WP-102 #253). The two ways to ask it for a scene and to drive one's own road are proposed. None of it is built yet.
+The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The PO approved the flow on 2026-12-25 (D-209, WP-102 #253), and the same day the two ways to ask it for a scene and to drive one's own road (D-210). None of it is built yet.
 
 | | |
 |---|---|
 | Screens | S34 Simulator, S36 A situation, S44 The end of a round |
 | Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 is being made (WP-102) |
 | To see and feel | A playable page with four situations in 3D: a roundabout with one lane and with two, who drives first in a crossing, and whether the car stops in time at a school. A fifth takes the first lesson to a real roundabout in Gothenburg, made from map data. It is not the design of S36. [How to build and open it](../../../06-ux/mockups/README.md#sources) |
-| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Drafts that wait for the PO: STK-070, STK-071, SYS-236 to SYS-253. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
-| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209, and [ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md) on the engine, which is proposed |
+| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Drafts, which are approved with the design: STK-070, STK-071, SYS-236 to SYS-259. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
+| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209, D-210, and [ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md) on the engine, which is proposed |
 | Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
 
 ## The learner's way
@@ -21,9 +21,9 @@ How a situation is written, checked, brought to the phone, judged and drawn, and
 
 [![The engine of the simulator](engine.drawio.svg)](engine.drawio.svg)
 
-## Two more ways in, proposed
+## Two more ways in
 
-The PO asked for both with the approval of the flow (D-209). They are drawn here for the PO's yes, and neither is approved or built. A situation has one form, a description of the place, the road users and the weather, so all three ways use the same engine: a situation that is written before a release, a scene that a learner asks for, and a place on the learner's own road.
+The PO asked for both with the approval of the flow (D-209) and approved how they work (D-210). Ask the simulator is built first (WP-171, #356), and drive your own road after the test on one real drive (WP-114 #265, WP-174 #359). A situation has one form, a description of the place, the road users and the weather, so all three ways use the same engine: a situation that is written before a release, a scene that a learner asks for, and a place on the learner's own road.
 
 ### Ask the simulator
 
@@ -48,14 +48,14 @@ The learner writes where to drive, as in a GPS, and meets the places on the way 
 
 Not when a learner plays. The rules of who yields to whom are the same every time, so a rule engine in code gives the right answer at once, offline and at no cost, and tests can check it. A language model can be wrong about who drives first, costs something each time and needs a connection.
 
-AI takes part in two places. Agents write the situations before a release, as they write the questions, and the rule engine has the last word. And the learner may ask the coach about a situation, within the daily limit and the monthly cap. The proposal above adds a third: Claude writes the description of a scene that a learner asks for, and the rule engine has the last word there too.
+AI takes part in two places. Agents write the situations before a release, as they write the questions, and the rule engine has the last word. And the learner may ask the coach about a situation, within the daily limit and the monthly cap. A question to the simulator is the third (D-210): Claude writes the description of a scene that a learner asks for, and the rule engine has the last word there too.
 
 ## What it costs
 
 | | |
 |---|---|
 | Each situation that a learner plays | 0 kr |
-| A new scene from a learner's question, proposed | About 1 öre, or about 85 kr a month if 50 testers ask five times every day, within the cap of 500 kr (SYS-038) |
+| A new scene from a learner's question | About 1 öre, or about 85 kr a month if 50 testers ask five times every day, within the cap of 500 kr (SYS-038) |
 | Licences and services | None. The drawing uses three in a page inside the app, both open source under the MIT License ([ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md), proposed) |
 | Writing the situations | The same way of working as for the questions, in WP-106 (#257) |
 | Building it | WP-102 to WP-107 and WP-127 on the board, and it delays the rest of the pilot (RISK-012) |
@@ -68,6 +68,12 @@ The PO approved each of these with the flow (D-209).
 2. **The round.** A kind gives a round of five situations. A missed rule comes back in it as a variant, as a missed sign does in Vägmärken, so the learner has nothing to choose. After a situation that opened alone, the learner may take "En till med samma regel" (SYS-187).
 3. **The stopping distance.** The learner first answers "Hinner du stanna?" for the speed, the road, the light and the driver in the scene, so that there is a result to count (SYS-190). After that, all four can be changed and tried again (SYS-183).
 4. **Two at the same time.** When the rules let two road users drive at the same time, every order that the rules allow is right (SYS-181).
+
+After trying the playable page, the PO asked for three more (D-210):
+
+5. **From above first.** Every situation starts from above. The learner chooses another view with a tap, and the chosen view stays.
+6. **The head turns.** In the car the learner sees to the left when the traffic comes from there, as a driver does who looks whether the road is free. A finger turns the head further, to both sides.
+7. **More traffic when the learner drives.** Cars come from every side and behind, another traffic each time. There is something to wait for, and always a way on for the learner who waits for it.
 
 ## What it rests on
 

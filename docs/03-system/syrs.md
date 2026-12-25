@@ -4,7 +4,7 @@ title: System Requirements Specification
 type: specification
 status: approved
 version: 1.23
-date: 2026-12-25
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.15, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, D-206, D-207, D-209, ADR-004, ADR-007, ADR-009
@@ -24,7 +24,7 @@ The requirements are split by area. Each file has its own change log.
 
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229, SYS-236 to SYS-253 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229, SYS-236 to SYS-259 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, settings, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-234 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
@@ -110,7 +110,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-253 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated, and SYS-236 to SYS-253 are drafts that wait for the PO. Of the 223 in force, 165 are for the pilot, 49 for the public launch and 9 for later. 153 are must, 68 should and 2 could. Every stakeholder requirement STK-001 to STK-071 has at least one system requirement, and STK-070 and STK-071 are drafts too.
+259 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated, and SYS-236 to SYS-259 are drafts that the PO approves with the design of the simulator. Of the 223 in force, 165 are for the pilot, 49 for the public launch and 9 for later. 153 are must, 68 should and 2 could. Every stakeholder requirement STK-001 to STK-071 has at least one system requirement, and STK-070 and STK-071 are drafts too.
 
 ## Change log
 
@@ -139,4 +139,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.20 | 2026-12-24 | Change request for Hela vägen (D-203, D-204): SYS-230 to SYS-232 in sys-03, and SYS-084 and SYS-086 move to the pilot. The table of files and the summary count them. |
 | 1.21 | 2026-12-25 | Change request for D-203: no eID broker among the external systems, and the launch keeps the sign-in by email. The changes are in sys-03, sys-06 and sys-07 (WP-080). |
 | 1.22 | 2026-12-25 | Change request for the settings (D-206, D-207): SYS-233 and SYS-234 in sys-03 and SYS-235 in sys-07. The table of files and the summary count them, and the summary no longer counts the requirements on eIDs that D-203 deprecated (WP-076, WP-166, WP-167). |
-| 1.23 | 2026-12-25 | Change request for D-209: a traffic situation is a scene in 3D, in section 5 and in SYS-180. The drafts SYS-236 to SYS-253 in sys-01 wait for the PO, with STK-070 and STK-071. The table of files and the summary name them (WP-102). |
+| 1.23 | 2026-12-26 | Change request for D-209: a traffic situation is a scene in 3D, in section 5 and in SYS-180. The drafts SYS-236 to SYS-259 in sys-01, with STK-070 and STK-071, follow D-209 and D-210, and the PO approves them with the design of the simulator. The table of files and the summary name them (WP-102). |

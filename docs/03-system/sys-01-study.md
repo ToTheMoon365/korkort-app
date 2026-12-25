@@ -5,7 +5,7 @@ type: specification
 part of: SYRS-001
 status: approved
 version: 1.13
-date: 2026-12-25
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1308,21 +1308,21 @@ verification: test
 rationale: Finding every risk in a scene trains the scanning of the road that hazard perception needs, without time pressure (D-144).
 ```
 
-### SYS-236 Views of a situation
+### SYS-236 From above first
 
-The system shall show each traffic situation from above while the learner chooses, and from the driver's seat when the right order plays.
+The system shall show each traffic situation from above until the learner chooses another view.
 
 ```req
 id: SYS-236
-title: Views of a situation
+title: From above first
 type: functional
 status: draft
 priority: must
 phase: pilot
 parents: STK-065
-sources: D-209
+sources: D-209, D-210
 verification: test
-rationale: From above the learner sees everyone who takes part, and from the seat the learner sees where a driver looks (D-209). A phone that cannot draw the scene shows the flat view from above.
+rationale: From above the learner sees everyone who takes part (D-209), and the PO asked for this view first after trying the playable page (D-210). A phone that cannot draw the scene shows the flat view from above.
 ```
 
 ### SYS-237 Every allowed order
@@ -1429,7 +1429,7 @@ rationale: Doing it right shows that the learner has understood what the scene e
 
 ### SYS-243 Choice of view
 
-The system shall let the learner change the view of an explaining situation between above, behind the car and the driver's seat.
+The system shall let the learner change the view of a traffic situation between above, behind the car and the driver's seat.
 
 ```req
 id: SYS-243
@@ -1439,7 +1439,7 @@ status: draft
 priority: should
 phase: pilot
 parents: STK-065
-sources: D-209
+sources: D-209, D-210
 verification: test
 rationale: The same moment looks different from the seat, and the learner chooses what to look at (D-209).
 ```
@@ -1612,6 +1612,108 @@ parents: STK-071, STK-057
 sources: D-147, D-209
 verification: test
 rationale: An address can be the learner's home or school, and the simulator needs only the places on the way.
+```
+
+### SYS-254 The chosen view stays
+
+When the learner has chosen a view, the system shall show the next traffic situations in that view.
+
+```req
+id: SYS-254
+title: The chosen view stays
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: A learner who wants to sit in the car should not have to choose it every time.
+```
+
+### SYS-255 Where a driver looks
+
+In the view from the driver's seat, the system shall turn the view towards the road users that the learner has to yield to.
+
+```req
+id: SYS-255
+title: Where a driver looks
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: The PO wants to see more to the left in the car, as when a driver turns the head to see whether the road is free (D-210).
+```
+
+### SYS-256 Look around
+
+In the view from the driver's seat, the system shall let the learner turn the view to both sides.
+
+```req
+id: SYS-256
+title: Look around
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: A driver looks where the driver wants to, and a learner who has to look for the traffic trains more than one who is shown it.
+```
+
+### SYS-257 Traffic to wait for
+
+When the learner drives through a place, the system shall send road users that the learner has to yield to.
+
+```req
+id: SYS-257
+title: Traffic to wait for
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The PO wants more traffic when the learner drives (D-210). Without anyone to wait for, the rule is never tried.
+```
+
+### SYS-258 A way on
+
+When the learner drives and yields as the right-of-way rules say, the system shall give the learner room to drive on within 15 seconds at the line.
+
+```req
+id: SYS-258
+title: A way on
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The learner who decides right has to be able to drive on (D-210). In the playable page a careful driver waits 2.5 to 12 seconds.
+```
+
+### SYS-259 Another traffic each time
+
+When the learner drives through the same place again, the system shall give other traffic than the time before.
+
+```req
+id: SYS-259
+title: Another traffic each time
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The learner should decide from what comes, and not remember when to drive.
 ```
 
 ## 9. Moments, checks and the plan
@@ -2009,4 +2111,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |
 | 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |
-| 1.13 | 2026-12-25 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road (WP-102). |
+| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives (WP-102). |
