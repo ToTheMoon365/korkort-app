@@ -10,7 +10,7 @@ const entriesBottom = (N) => bottomOf(N, 'toLock', 'locked') + 30;
 const examTop = (N) => entriesBottom(N) + 56;
 const examBottom = (N) => bottomOf(N, 'nTurn') + 30;
 const noticesTop = (N) => examBottom(N) + 56;
-const noticesBottom = (N) => bottomOf(N, 'updOk', 'uNo', 'fPrompt') + 30;
+const noticesBottom = (N) => bottomOf(N, 'updOk', 'uNo', 'lPrompt') + 30;
 const promptsTop = (N) => noticesBottom(N) + 56;
 const promptsBottom = (N) => bottomOf(N, 'pSent', 'pNo', 'pNone') + 30;
 // Six entries of the same size fill the row between the margins of the first and the last.
@@ -29,9 +29,9 @@ window.SPEC = {
     { id: 'dOffer', kind: 'decision', cx: MC, below: 'dContent', gap: 64, w: 300, h: 124, html: 'What may the<br>learner study?' },
     { id: 'nOffer', kind: 'note', x: LX, alignTop: 'dOffer', dy: -34, w: LW, text: ['The access and the free tier of the release decide (offerOf). The access comes only from the entitlements of the last sync, in every build (SWR-APP-100, D-191).'] },
 
-    { id: 'va', kind: 'screen', x: VA, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the whole package', text: ['Premium: an entitlement of the account holds today.'], items: ['The head: the greeting, the days to the test and the likely score, or how many answers are left, beside the card in its ring; a tap opens Framsteg (C36)', 'The seven doors, from Din plan to Övningskörning (C37), and the settings button', 'The foot: the next step over Börja (C38), or over "Fortsätt provet" while an exam is in progress (D-188)'], ux: 'designed', ids: 'SWR-APP-001, SWR-APP-100, SWR-APP-158, SWR-APP-175, D-188' },
-    { id: 'vb', kind: 'screen', x: VB, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the free version', text: ['Nobody is signed in, or no entitlement of the account holds, and the release has a free tier.'], items: ['The same head, doors and foot, and once the popup of the free version (C53)', 'The head: "Med premium ser du hur nära godkänt du är." A tap opens Framsteg, with a lock when signed out', 'Every door is open, with a taste of its part: the free questions, the free exam, three moments (D-156) and the first group of road signs (D-193)', 'The foot: first the steps that are free. When none is left, the next step of the plan with a lock, "Ingår i premium" and "Lås upp"'], ux: 'designed', ids: 'SWR-APP-095, SWR-APP-096, SWR-APP-175, SWR-APP-265 to SWR-APP-267, D-193' },
-    { id: 'vc', kind: 'screen', x: VC, below: 'dOffer', gap: 84, w: VW, title: 'S01 with nothing to study', text: ['The app still checks the account, or the release has no free tier.'], items: ['The same head and doors, and in the foot the reason in place of the next step:', 'Signed out: "Logga in med din e-postadress för att öva." and "Logga in"', 'No entitlement: "Ditt konto har ingen åtkomst till övningarna just nu." and "Se premium"', 'Övning, Prov and Vägmärken locked, and Teorikunskap with the first three moments of the plan open (D-156). While the app checks the account, the four are hidden'], ux: 'designed', ids: 'SWR-APP-100, SWR-APP-152, SWR-APP-183' },
+    { id: 'va', kind: 'screen', x: VA, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the whole package', text: ['Hela vägen: an entitlement of the account holds today.'], items: ['The head: the greeting, the days to the test and the likely score, or how many answers are left, beside the card in its ring; a tap opens Framsteg (C36)', 'The seven doors, from Din plan to Övningskörning (C37), and the settings button', 'The foot: the next step over Börja (C38), or over "Fortsätt provet" while an exam is in progress (D-188)'], ux: 'designed', ids: 'SWR-APP-001, SWR-APP-100, SWR-APP-158, SWR-APP-175, D-188' },
+    { id: 'vb', kind: 'screen', x: VB, below: 'dOffer', gap: 84, w: VW, title: 'S01 with the free version', text: ['Nobody is signed in, or no entitlement of the account holds, and the release has a free tier.'], items: ['The same head, doors and foot, and once the popup of the free version (C53)', 'The head: "Med Hela vägen ser du hur nära godkänt du är." A tap opens Framsteg, with a lock when signed out', 'Every door is open, with a taste of its part: the free questions, the free exam, three moments (D-156) and the first group of road signs (D-193)', 'The foot: first the steps that are free. When none is left, the next step of the plan with a lock, "Ingår i Hela vägen" and "Lås upp"'], ux: 'designed', ids: 'SWR-APP-095, SWR-APP-096, SWR-APP-175, SWR-APP-265 to SWR-APP-267, D-193' },
+    { id: 'vc', kind: 'screen', x: VC, below: 'dOffer', gap: 84, w: VW, title: 'S01 with nothing to study', text: ['The app still checks the account, or the release has no free tier.'], items: ['The same head and doors, and in the foot the reason in place of the next step:', 'Signed out: "Logga in med din e-postadress för att öva." and "Logga in"', 'No entitlement: "Ditt konto har ingen åtkomst till övningarna just nu." and "Se Hela vägen"', 'Övning, Prov and Vägmärken locked, and Teorikunskap with the first three moments of the plan open (D-156). While the app checks the account, the four are hidden'], ux: 'designed', ids: 'SWR-APP-100, SWR-APP-152, SWR-APP-183' },
 
     entry('cPractice', 'Practice (S43, S07 to S10, S20, S44)', '../05-practice/flowchart.drawio.svg', { x: 109, y: (N) => entriesTop(N) + 58 }),
     entry('cExam', 'Exam (S33, S11 to S15)', '../06-exam/flowchart.drawio.svg', { rightOf: 'cPractice', gapX: 21.6, alignTop: 'cPractice' }),
@@ -39,8 +39,8 @@ window.SPEC = {
     entry('cSigns', 'Road signs (S18, S19)', '../07-road-signs/flowchart.drawio.svg', { rightOf: 'cBook', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cProgress', 'Progress (S16, S21, S48)', '../08-progress/flowchart.drawio.svg', { rightOf: 'cSigns', gapX: 21.6, alignTop: 'cPractice' }),
     entry('cSettings', 'Settings (S24 to S27)', '../11-settings/flowchart.drawio.svg', { rightOf: 'cProgress', gapX: 21.6, alignTop: 'cPractice' }),
-    { id: 'locked', kind: 'step', x: 109, below: 'cPractice', gap: 60, w: 560, text: ['What is locked says so to a screen reader too: "Framsteg. Låst, kräver ett konto." or, for a step or a door, "Låst, ingår i premium."'] },
-    { id: 'toLock', kind: 'connector', x: 979, alignMid: 'locked', w: 561, title: 'The popup of the lock (C52), over Home, with the ways to sign in and to premium', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'locked', kind: 'step', x: 109, below: 'cPractice', gap: 60, w: 560, text: ['What is locked says so to a screen reader too: "Framsteg. Låst, kräver ett konto." or, for a step or a door, "Låst, ingår i Hela vägen."'] },
+    { id: 'toLock', kind: 'connector', x: 979, alignMid: 'locked', w: 561, title: 'The popup of the lock (C52), over Home, with the way to Hela vägen, or to the sign-in', link: '../10-access-and-purchase/flowchart.drawio.svg' },
 
     { id: 'xAsk', kind: 'screen', x: 760, y: (N) => examTop(N) + 58, w: 370, title: 'C51 "Provet pågår fortfarande"', text: ['A sheet over the page: "Du har svarat på 45 av 70 frågor. Tiden går även om du väntar.", with the exam\'s own clock.'], ux: 'designed', ids: 'SWR-APP-258, D-188' },
     { id: 'dLeft', kind: 'decision', cx: 560, alignMid: 'xAsk', w: 250, h: 120, html: 'Has its time<br>run out?' },
@@ -52,7 +52,7 @@ window.SPEC = {
     { id: 'xOut', kind: 'step', x: 109, alignMid: 'xSubmit', w: 280, text: ['The time runs out while the learner does something else in the app.'] },
     { id: 'xResult', kind: 'connector', x: 1280, alignTop: 'xOver', dy: 14, w: 260, title: 'Exam: its result (S14)', link: '../06-exam/flowchart.drawio.svg' },
     { id: 'xClose', kind: 'step', x: 1280, below: 'xResult', gap: 28, w: 260, text: ['The learner goes on where they were.'] },
-    { id: 'nTurn', kind: 'note', x: 109, below: ['xOver', 'xClose'], gap: 36, w: 1431, text: ['While the page of the exam is open, there is no popup: the exam goes on, or its result shows.', 'One window at a time (SWR-APP-260): a window that comes by itself waits until no sheet or dialog has been open for half a second. The popup of the exam goes first, and then Här står du (C44), the end of an access, the free version (C53) and the questions at the start.'] },
+    { id: 'nTurn', kind: 'note', x: 109, below: ['xOver', 'xClose'], gap: 36, w: 1431, text: ['While the page of the exam is open, there is no popup: the exam goes on, or its result shows.', 'One window at a time (SWR-APP-260): a window that comes by itself waits until no sheet or dialog has been open for half a second. The popup of the exam goes first, and then Här står du (C44), the end of an access, the free version (C53) or the last seven days (C63), and the questions at the start.'] },
 
     { id: 'uCheck', kind: 'step', x: 109, y: (N) => noticesTop(N) + 58, w: 440, text: ['At each start, the app asks the update server whether there is another version (ADR-010).'] },
     { id: 'dMode', kind: 'decision', cx: 329, below: 'uCheck', gap: 50, w: 300, h: 120, html: 'Which update<br>mode is set?' },
@@ -63,9 +63,11 @@ window.SPEC = {
     { id: 'updOk', kind: 'ok', x: 109, below: 'updDown', gap: 50, w: 440, text: ['The app restarts with the new version.'] },
     { id: 'uNo', kind: 'note', x: 680, alignTop: 'updDown', dy: 4, w: 360, text: ['Without a connection, or with an update that the app refuses, the app keeps its version, and the next start asks again.'] },
     { id: 'aSync', kind: 'step', x: 1110, alignTop: 'uCheck', w: 430, text: ['A sync finds that an access to a package has ended (SWR-APP-144).'] },
-    { id: 'aEnded', kind: 'screen', x: 1110, below: 'aSync', gap: 56, w: 430, title: 'A sheet: "Premium har upphört"', text: ['"Din premium för körkort B gäller inte längre. Dina svar och framsteg finns kvar." "OK" closes it, and "Se premium" opens S28. Home then shows the free version.'], ux: 'designed', ids: 'SWR-APP-144, D-193' },
-    { id: 'fHome', kind: 'step', x: 1110, below: 'aEnded', gap: 44, w: 430, text: ['Home shows for the first time without an account, or for the first time to an account without premium.'] },
+    { id: 'aEnded', kind: 'screen', x: 1110, below: 'aSync', gap: 56, w: 430, title: 'A sheet: "Hela vägen har tagit slut"', text: ['It names the package that has closed, and says "Dina svar och framsteg finns kvar." "OK" closes it, and "Se Hela vägen" opens S28. Home then shows the free version.'], ux: 'designed', ids: 'SWR-APP-144, D-193' },
+    { id: 'fHome', kind: 'step', x: 1110, below: 'aEnded', gap: 44, w: 430, text: ['Home shows for the first time without an account, or for the first time to an account without Hela vägen.'] },
     { id: 'fPrompt', kind: 'connector', x: 1110, below: 'fHome', gap: 44, w: 430, title: 'The popup of the free version (C53, SWR-APP-265)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'lHome', kind: 'step', x: 1110, below: 'fPrompt', gap: 44, w: 430, text: ['Home shows with Hela vägen when seven days or fewer are left, once for each last day.'] },
+    { id: 'lPrompt', kind: 'connector', x: 1110, below: 'lHome', gap: 44, w: 430, title: 'The popup of the last seven days (C63, SWR-APP-108)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
 
     { id: 'dReach', kind: 'decision', cx: 560, y: (N) => promptsTop(N) + 64, w: 250, h: 124, html: 'May a question<br>show?' },
     { id: 'pStart', kind: 'step', x: 109, alignMid: 'dReach', w: 300, text: ['The app starts, or comes back after 30 minutes or more in the background.'] },
@@ -117,6 +119,7 @@ window.SPEC = {
     { from: 'updDown', fs: 'b', to: 'updOk', ts: 't' },
     { from: 'aSync', fs: 'b', to: 'aEnded', ts: 't' },
     { from: 'fHome', fs: 'b', to: 'fPrompt', ts: 't' },
+    { from: 'lHome', fs: 'b', to: 'lPrompt', ts: 't' },
 
     { from: 'pStart', fs: 'r', to: 'dReach', ts: 'l' },
     { from: 'dReach', fs: 'r', to: 'dBreak', ts: 'l', label: { text: 'Yes' } },

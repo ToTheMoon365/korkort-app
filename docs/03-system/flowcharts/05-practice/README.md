@@ -16,7 +16,7 @@ From Övning's page to the end of a session: the question, the answer with its e
 ## Where it leads
 
 - [09 Coach](../09-coach/README.md), from "Fråga coachen" on the answer, and to the coach's conversations (S45) from "AI-coachen" on S43.
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from "Lås upp alla 304 frågor" on S43, and when the free questions are used up.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from "Lås upp alla 304 frågor" on S43, and when the free questions are used up.
 - [06 Exam](../06-exam/README.md), from "Starta ett helt prov" on S43 when every test area is at or over the pass mark.
 - [04 Home](../04-home/README.md), when the session ends.
 

@@ -1,9 +1,10 @@
-// What a lock says (C52, SWR-APP-262): its title, how it opens in one short
-// sentence, and what the free version and premium hold of it.
+// What a lock says (C52, SWR-APP-262): a title that names what the learner
+// gets (D-204), what it gives in one short sentence, and what the free version
+// and Hela vägen hold of it.
 import { useTranslation } from 'react-i18next';
 
 import type { Access } from './access';
-import { premiumLock, type Locked } from './locks';
+import type { Locked } from './locks';
 import type { Held, Versions } from './versions';
 
 interface LockWords {
@@ -11,7 +12,7 @@ interface LockWords {
   /** One short sentence, which fits a row. */
   text: string;
   /** What the two versions hold of it, or undefined where numbers say nothing. */
-  holds: { free: string; premium: string } | undefined;
+  holds: { free: string; whole: string } | undefined;
 }
 
 /** Writes what a lock says to a learner with this access. */
@@ -22,17 +23,19 @@ export function useLockWords(): (
 ) => LockWords {
   const { t } = useTranslation();
 
-  function textOf(what: Locked, access: Access): string {
-    // Premium belongs to an account, so without one the way to it starts with the sign-in.
-    if (access === 'signed out' && premiumLock(what) !== undefined) return t('lock.belongs');
-    // The coach's questions of premium are the most that there are.
-    if (what === 'coachUsedUp' && access === 'granted') return t('lock.coachUsedUp.tomorrow');
-    return t(`lock.${what}.text`);
+  /** The numbers in the title and the sentence: how much of it there is in all, and the time of an exam. */
+  function numbersOf(what: Locked, versions: Versions | undefined) {
+    if (versions === undefined) return {};
+    if (what === 'exam') return { questions: versions.exam.whole, minutes: versions.examMinutes };
+    if (what === 'practice' || what === 'moment' || what === 'signs') {
+      return { number: versions[what].whole };
+    }
+    return {};
   }
 
   function holdsOf(what: Locked, versions: Versions): LockWords['holds'] {
-    const both = ({ free, premium }: Held, write: (count: number) => string) =>
-      free === 0 ? undefined : { free: write(free), premium: write(premium) };
+    const both = ({ free, whole }: Held, write: (count: number) => string) =>
+      free === 0 ? undefined : { free: write(free), whole: write(whole) };
     switch (what) {
       case 'practice':
       case 'practiceUsedUp':
@@ -54,12 +57,14 @@ export function useLockWords(): (
     }
   }
 
-  return (what, access, versions) => ({
-    title: t(`lock.${what}.title`),
-    text: textOf(what, access),
-    holds:
-      versions === undefined || (what === 'coachUsedUp' && access === 'granted')
-        ? undefined
-        : holdsOf(what, versions),
-  });
+  return (what, access, versions) => {
+    const numbers = numbersOf(what, versions);
+    // The coach's questions of Hela vägen are the most that there are.
+    const most = what === 'coachUsedUp' && access === 'granted';
+    return {
+      title: t(`lock.${what}.title`, numbers),
+      text: most ? t('lock.coachUsedUp.tomorrow') : t(`lock.${what}.text`, numbers),
+      holds: versions === undefined || most ? undefined : holdsOf(what, versions),
+    };
+  };
 }

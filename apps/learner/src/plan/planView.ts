@@ -129,7 +129,7 @@ export function phaseOf(facts: {
 export type SessionRow =
   /**
    * A planned step, with its minutes; the first is the step that Börja
-   * starts. A locked one comes with premium (SWR-APP-266).
+   * starts. A locked one comes with Hela vägen (SWR-APP-266).
    */
   | { kind: 'planned'; step: PlanStep; minutes: number; first: boolean; locked: boolean }
   /** A step that the learner did today. */
@@ -150,7 +150,7 @@ export interface SessionView {
   examTomorrow: number | undefined;
   /** The step that the button at the foot starts: the first planned step, or the step for more. */
   start: PlanStep | undefined;
-  /** Whether that step comes with premium, so that the button says what opens it (SWR-APP-266). */
+  /** Whether that step comes with Hela vägen, so that the button says what opens it (SWR-APP-266). */
   startLocked: boolean;
   /** The steps done today as one row, Gjort idag, once two or more are done (D-169). */
   fold: DoneFold | undefined;
@@ -213,7 +213,7 @@ export function foldOf(done: readonly DoneToday[]): DoneFold | undefined {
  * today, which fold into one row from the second (D-169), then the planned
  * steps, with the steps of repetition of a learner who is provklar as one
  * step (D-168). The free version has the steps that it holds first, and those
- * that come with premium last (SWR-APP-266). While an exam simulation is in
+ * that come with Hela vägen last (SWR-APP-266). While an exam simulation is in
  * progress, the session is that exam, which the button continues.
  */
 export function sessionOf(facts: PlanFacts): SessionView {
@@ -377,7 +377,7 @@ export interface RoadMoment {
   step: Extract<PlanStep, { kind: 'moment' }>;
   minutes: number;
   testArea: string;
-  /** Whether it comes with premium (SWR-APP-266). */
+  /** Whether it comes with Hela vägen (SWR-APP-266). */
   locked: boolean;
 }
 

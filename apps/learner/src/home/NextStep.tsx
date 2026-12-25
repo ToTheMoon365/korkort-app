@@ -14,7 +14,7 @@ interface NextStepProps {
   title: string;
   /** How much the step holds, such as 4 frågor · ca 6 min, or nothing. */
   meta?: string | undefined;
-  /** Whether the step comes with premium, as the meta then says beside a lock (SWR-APP-266). */
+  /** Whether the step comes with Hela vägen, as the meta then says beside a lock (SWR-APP-266). */
   locked?: boolean | undefined;
   /** Why the step comes now (SWR-APP-170). */
   why: string;
@@ -27,7 +27,7 @@ interface NextStepProps {
 /**
  * The plan's next step in the foot of Home, just over Börja, which starts it
  * (C38, D-162, D-163, D-172): its label in the plan's green, what it holds or
- * that it comes with premium, its name and why it comes now, and on the test
+ * that it comes with Hela vägen, its name and why it comes now, and on the test
  * day what to bring in a light box with an ID card.
  */
 export function NextStep({ label, title, meta, locked = false, why, ink, bring }: NextStepProps) {

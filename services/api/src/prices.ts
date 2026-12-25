@@ -2,10 +2,11 @@
 // (SWR-ADM-016). Each price includes Swedish VAT of 25% and is kept in öre
 // (ADR-007, section 5). Orders take their amount only from this table
 // (SWR-API-034).
+import { accessPeriods } from '@teoriproffs/core';
 import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 
-import { accessPeriods, productIn, productsOf, type Catalogue } from './catalogue.ts';
+import { productIn, productsOf, type Catalogue } from './catalogue.ts';
 import type { Database } from './db/database.ts';
 import { prices } from './db/schema.ts';
 
@@ -20,7 +21,7 @@ export function vatIn(amount: number): number {
 /** A price as the business owner sets it: at least 1 krona and at most 10,000 kronor. */
 export const priceRequest = z.object({
   product: z.string().min(1).max(100),
-  months: z.literal(accessPeriods, { error: 'must be 3, 6 or 12' }),
+  months: z.literal(accessPeriods, { error: 'must be 1, 3 or 12' }),
   /** The price with VAT in öre. */
   amount: z
     .number()

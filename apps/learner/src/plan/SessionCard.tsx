@@ -334,7 +334,7 @@ function StepRow({
 }: {
   text: StepText;
   state: 'done' | 'now' | 'next';
-  /** Whether the step comes with premium, so that its lock stands in place of its minutes (SWR-APP-266). */
+  /** Whether the step comes with Hela vägen, so that its lock stands in place of its minutes (SWR-APP-266). */
   locked: boolean;
   /** Whether a line separates it from the step above. */
   line: boolean;
@@ -348,7 +348,7 @@ function StepRow({
   const minutes =
     text.minutes === undefined ? undefined : t('plan.session.minutes', { minutes: text.minutes });
   const label = locked
-    ? t('access.lockedPremium', { name: text.name })
+    ? t('access.lockedWholeWay', { name: text.name })
     : [text.name, text.flag?.text, text.what, now ? t('plan.session.now') : undefined, minutes]
         .filter((part): part is string => part !== undefined)
         .join(', ');

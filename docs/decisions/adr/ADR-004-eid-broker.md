@@ -1,7 +1,7 @@
 ---
 id: ADR-004
 title: eID broker for BankID, Freja eID and the Nordic eIDs
-status: accepted
+status: superseded by D-203
 date: 2026-12-07
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-004, D-006, D-019, D-021, D-038, D-039, D-041, D-043, D-102, ADR-001, ADR-003

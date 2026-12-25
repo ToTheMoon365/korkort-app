@@ -1,6 +1,6 @@
-// What the free version and premium hold, in numbers (SWR-APP-263), for the
+// What the free version and Hela vägen hold, in numbers (SWR-APP-263), for the
 // popups that explain a lock (C52), the popup of the free version (C53) and
-// Premium (S28). The numbers come from the release on the device, so they
+// the offer (S28). The numbers come from the release on the device, so they
 // never promise more than it has.
 import { freeMoments, freeSignCategory } from '@teoriproffs/core';
 import {
@@ -13,10 +13,10 @@ import {
 
 import { freeQuestions, paidQuestions } from '../coach/limits';
 
-/** How much of one thing the free version holds, and premium. */
+/** How much of one thing the free version holds, and the whole package. */
 export interface Held {
   free: number;
-  premium: number;
+  whole: number;
 }
 
 export interface Versions {
@@ -24,6 +24,8 @@ export interface Versions {
   practice: Held;
   /** The questions of the exam. */
   exam: Held;
+  /** The minutes that a whole exam takes, as the real test does. */
+  examMinutes: number;
   /** The moments of Teorikunskap. */
   moment: Held;
   /** The road signs. */
@@ -47,15 +49,16 @@ export function versionsOf(
   const freeCategory =
     freeTier === undefined ? undefined : freeSignCategory(roadSignCategories, signs);
   return {
-    practice: { free: freePractice, premium: questions },
-    exam: { free: freeTier?.examFormat.questions ?? 0, premium: examFormat.questions },
-    moment: { free: freeMoments(moments).size, premium: moments.length },
+    practice: { free: freePractice, whole: questions },
+    exam: { free: freeTier?.examFormat.questions ?? 0, whole: examFormat.questions },
+    examMinutes: examFormat.timeLimitMinutes,
+    moment: { free: freeMoments(moments).size, whole: moments.length },
     signs: {
       free: signs.filter((sign) => sign.category === freeCategory).length,
-      premium: signs.length,
+      whole: signs.length,
     },
     // The free exam never asks the questions that are free to practise.
-    score: { free: freePractice + (freeTier?.examQuestions.length ?? 0), premium: questions },
-    coach: { free: freeQuestions, premium: paidQuestions },
+    score: { free: freePractice + (freeTier?.examQuestions.length ?? 0), whole: questions },
+    coach: { free: freeQuestions, whole: paidQuestions },
   };
 }

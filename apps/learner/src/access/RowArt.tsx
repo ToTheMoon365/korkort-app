@@ -1,12 +1,12 @@
 // The small drawing of a part before a row that says what the free version
-// or premium holds, in the popup of the free version (C53) and Premium (S28).
+// or Hela vägen holds, in the popup of the free version (C53) and the offer (S28).
 import { StyleSheet, View } from 'react-native';
 
 import { useFit } from '../design/fit';
 import { PartDrawing } from '../home/PartDrawing';
 import { CoachDrawing } from '../practice/PracticeDrawings';
 
-/** The parts that the free version and premium hold something of, and the coach. */
+/** The parts that the free version and Hela vägen hold something of, and the coach. */
 export type RowPart = 'practice' | 'exam' | 'book' | 'signs' | 'coach';
 
 /** The drawing at 40 dp. The coach's keeps its mark outside its corner. */

@@ -4,8 +4,8 @@ title: Software Requirements - Web Pages (WEB)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.4
-date: 2026-12-20
+version: 1.6
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -22,7 +22,7 @@ This file has 23 software requirements, of which SWR-WEB-003 is deprecated. Of t
 
 ### SWR-WEB-001 Package choice
 
-The web checkout shall show the packages, the country bundle and the access periods of 3, 6 and 12 months with the prices from the API.
+The web checkout shall show the packages, the bundle of a country with more than one package, and the access periods of 1, 3 and 12 months with the prices from the API.
 
 ```req
 id: SWR-WEB-001
@@ -32,7 +32,7 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-084
-sources: D-016, D-145
+sources: D-016, D-145, D-203
 verification: test
 rationale: The buyer chooses what to buy (D-016). The pilot takes no payments, so this comes with the launch (D-145).
 ```
@@ -121,21 +121,21 @@ verification: test
 rationale: The buyer knows the result at once. The pilot takes no payments, so this comes with the launch (D-145).
 ```
 
-### SWR-WEB-007 eID sign-in before payment
+### SWR-WEB-007 Sign-in before payment
 
-From the launch, the web checkout shall require the buyer to sign in with eID before payment.
+From the launch, the web checkout shall require the buyer to sign in with a one-time code sent to their email address before payment.
 
 ```req
 id: SWR-WEB-007
-title: eID sign-in before payment
+title: Sign-in before payment
 type: functional
 status: approved
 priority: must
 phase: launch
-parents: SYS-088, SYS-070
-sources: ADR-004, ADR-007
+parents: SYS-088, SYS-073
+sources: D-203, ADR-007
 verification: test
-rationale: Each purchase must belong to a verified identity (SYS-070).
+rationale: Each purchase then belongs to an account (STK-021), and the receipt goes to a verified address (SYS-078).
 ```
 
 ### SWR-WEB-008 Information before payment
@@ -178,13 +178,13 @@ The web checkout shall let a buyer who signed in with BankID buy a package for a
 id: SWR-WEB-010
 title: Guardian purchase
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-164
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: Guardians can buy for learners without BankID (D-043).
+rationale: Guardians can buy for learners without BankID (D-043). Deprecated by D-203: a guardian buys a gift code (SWR-WEB-011).
 ```
 
 ### SWR-WEB-011 Gift purchase
@@ -196,12 +196,12 @@ id: SWR-WEB-011
 title: Gift purchase
 type: functional
 status: approved
-priority: could
-phase: later
+priority: should
+phase: launch
 parents: SYS-097
-sources: D-020
+sources: D-020, D-203
 verification: test
-rationale: Gifts are a sales channel (D-020).
+rationale: A parent buys the code and gives it to the learner (D-203). Gifts are a sales channel too (D-020).
 ```
 
 ### SWR-WEB-021 Redeem a free access code
@@ -416,3 +416,5 @@ rationale: The checkout handles identities and payments.
 | 1.2 | 2026-12-10 | Change request for D-114: SWR-WEB-021 lets a learner redeem a free access code. |
 | 1.3 | 2026-12-14 | Change request for D-127: SWR-WEB-022 offers Klarna from the launch, and SWR-WEB-023 asks for the billing address only for Klarna. |
 | 1.4 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so the web checkout comes with the launch. SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 and SWR-WEB-006 move from the pilot to the launch, and SWR-WEB-003, the notice of test mode, is deprecated. The introduction counts every requirement. |
+| 1.5 | 2026-12-25 | WP-080, change request for D-203: the web checkout of SWR-WEB-001 shows 1, 3 and 12 months in place of 3, 6 and 12, and a bundle only for a country with more than one package. |
+| 1.6 | 2026-12-25 | Change request for D-203: SWR-WEB-007 signs the buyer in with a code by email, SWR-WEB-010 is deprecated, and the gift code of SWR-WEB-011 moves to the launch, because a guardian buys one (WP-080). |

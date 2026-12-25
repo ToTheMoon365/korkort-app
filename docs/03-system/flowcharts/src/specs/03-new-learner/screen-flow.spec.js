@@ -33,7 +33,7 @@ window.SPEC = {
     pic('cal', X[3], row2, 's31-5-calendar.png', [{ id: 'done', ...BUTTON }]),
     pic('q5', X[4], row2, 's31-5-test.png', [{ id: 'field', ...FIELD }]),
 
-    { id: 'out', kind: 'connector', x: X[0], y: (N) => bottom2(N) + 100, w: X[1] + W - X[0], h: 56, title: 'Home (S01), or the locked function', link: '../04-home/flowchart.drawio.svg' },
+    { id: 'out', kind: 'connector', x: X[0], y: (N) => bottom2(N) + 100, w: X[1] + W - X[0], h: 56, title: 'Home (S01), or on to the locked function or the offer', link: '../04-home/flowchart.drawio.svg' },
 
     { id: 'nOptional', kind: 'note', x: 700, y: (N) => bottom2(N) + 72, w: 400, text: ['Every answer is optional: "Fortsätt" without an answer keeps the default. From question 2 on, the back button goes to the question before, with its answer kept.'] },
     { id: 'nSkip', kind: 'note', x: 1160, alignTop: 'nOptional', w: 400, text: ['The first "Svara senare" or "Hoppa över" opens the sheet "Därför frågar vi". After it, both open Home at once. "Jag har inte bokat provet än" leaves the day empty.'] },

@@ -19,6 +19,6 @@ From Prov's page to the review of an exam: the start, the questions under time p
 - [04 Home](../04-home/README.md), for the lesson of a moment behind the mistakes (S40) in Teorikunskap, and for Home and Din plan, where an exam can begin too and whose steps lead to the review of an exam. Its chart also shows the popup of an exam that the learner left.
 - [08 Progress](../08-progress/README.md), for the report of the real test's result (S21).
 - [09 Coach](../09-coach/README.md), from "Fråga coachen" in the review, and to the coach's conversations (S45) from "AI-coachen" on S33.
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from "Lås upp hela provet" on S33 and S14, and when the free exam is taken.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from "Lås upp hela provet" on S33 and S14, and when the free exam is taken.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

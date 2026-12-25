@@ -19,12 +19,12 @@ import { useStore } from '../store/StoreProvider';
 /** The next step in the foot of Home, as the plan has it. */
 export interface PlanNext {
   step: PlanStep;
-  /** Whether the step comes with premium, when the free version has nothing left for the plan (SWR-APP-266). */
+  /** Whether the step comes with Hela vägen, when the free version has nothing left for the plan (SWR-APP-266). */
   locked: boolean;
   /** Nästa steg, or Mer idag? once today's session is done. */
   label: string;
   title: string;
-  /** What the step holds and its minutes, such as Kontroll och 10 frågor · 7 min, or that it comes with premium. */
+  /** What the step holds and its minutes, such as Kontroll och 10 frågor · 7 min, or that it comes with Hela vägen. */
   meta: string;
   why: string;
   /** What to bring to the test, on the test day. */
@@ -96,10 +96,10 @@ export function usePlanNext(
     label: t(session.finished ? 'plan.session.more' : 'home.next.label'),
     title: words.planned(step, minutes).name,
     meta: locked
-      ? t('lock.comesWithPremium')
+      ? t('lock.comesWithWholeWay')
       : `${holds} · ${t('plan.session.minutes', { minutes })}`,
     why: locked
-      ? t('home.next.withPremium')
+      ? t('home.next.withWholeWay')
       : session.finished
         ? t('home.next.more')
         : whyOf(step, facts),

@@ -15,14 +15,14 @@ import { useStudyPackage } from '../practice/useStudyPackage';
 import { useStore } from '../store/StoreProvider';
 
 import { LockArt, lockColours, TwoVersions } from './LockExplained';
-import { premiumLock, signInFor, type Locked, type LockedFunction } from './locks';
+import { accountOpens, offerFor, signInFor, type Locked, type LockedFunction } from './locks';
 import { useLockWords } from './lockWords';
 import { useAccess } from './useAccess';
 import { versionsOf, type Versions } from './versions';
 
 export interface LockRequest {
   what: Locked;
-  /** The function behind the lock, which the sign-in shows once it is open (SWR-APP-152). */
+  /** The function behind the lock, which shows once it is open (SWR-APP-152, SWR-APP-312). */
   target?: LockedFunction;
   /**
    * Does what is used up once more, such as the free exam, which stays free.
@@ -130,10 +130,10 @@ function LockSheet({
   const { what, target, again, coachPart, byItself = false } = request;
   const { title, text, holds } = wordsOf(what, access, versions);
   const look = lockColours(what, coachPart);
-  const signedOut = access === 'signed out';
-  // With premium, only the coach's questions of the day are ever used up, and nothing opens more.
+  const signsIn = access === 'signed out' && accountOpens(what);
+  // With access, only the coach's questions of the day are ever used up, and nothing opens more.
   const done = access === 'granted';
-  // A sync that brings premium meanwhile opens what the popup explains.
+  // A sync that brings access meanwhile opens what the popup explains.
   const shown = open && !(done && what !== 'coachUsedUp');
   const calm = useCalm(shown);
   const takesTap = () => !byItself || calm();
@@ -157,8 +157,7 @@ function LockSheet({
   function goOn() {
     if (!takesTap()) return;
     onLeave();
-    if (signedOut) router.push(signInFor(target, premiumLock(what)));
-    else router.push('/purchase');
+    router.push(signsIn ? signInFor(target) : offerFor(target));
   }
 
   return (
@@ -171,9 +170,9 @@ function LockSheet({
         done
           ? { label: t('lock.coachUsedUp.ok'), onPress: close, testID: 'lock-ok' }
           : {
-              label: signedOut ? t('account.signIn') : t('lock.seePremium'),
+              label: signsIn ? t('account.signIn') : t('lock.seeWholeWay'),
               onPress: goOn,
-              testID: signedOut ? 'lock-sign-in' : 'lock-premium',
+              testID: signsIn ? 'lock-sign-in' : 'lock-whole-way',
             }
       }
       quiet={

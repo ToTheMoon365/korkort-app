@@ -15,7 +15,7 @@ From the door Vägmärken on Home to what the learner knows: the page of the roa
 
 ## Where it leads
 
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from the lock of a group. In the free version, the first group is open.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from the lock of a group. In the free version, the first group is open.
 - [04 Home](../04-home/README.md), for the lesson of a group (S40) in Teorikunskap, and for Home itself. A round also begins after the check of a moment about signs (S41).
 - [05 Practice](../05-practice/README.md), for the wording of the law (S10).
 - [09 Coach](../09-coach/README.md), to the coach's conversations about road signs (S45) from "AI-coachen" on S18.

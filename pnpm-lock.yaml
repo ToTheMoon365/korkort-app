@@ -478,6 +478,9 @@ importers:
       '@teoriproffs/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema
+      '@teoriproffs/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       better-auth:
         specifier: ^1.7.30
         version: 1.7.30(66e02cf6a28b3ba415b1fc75c365d735)

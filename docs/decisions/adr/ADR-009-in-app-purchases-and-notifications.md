@@ -1,7 +1,7 @@
 ---
 id: ADR-009
 title: In-app purchases and notifications
-status: accepted
+status: accepted; amended by D-203
 date: 2026-12-07
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-016, D-018, D-020, D-038, D-039, D-103, ADR-001, ADR-002, ADR-003, ADR-004, ADR-007

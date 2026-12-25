@@ -12,7 +12,8 @@ import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-route
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
-import { openStore } from '../store/StoreProvider';
+import { dateOf } from '../dates';
+import { learnerAnswers } from '../newLearner/answers';
 import { expectAccessible } from '../test/accessibility';
 import { eventLines, streamedResponse } from '../test/coach';
 import { readLessonToEnd } from '../test/lesson';
@@ -296,23 +297,91 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await checkShown();
   });
 
-  it('Premium: what the versions hold, with premium and with the free version, and the outcome of a purchase', async () => {
+  it('Hela vägen: the offer with a period that is too short, the guarantee, and the page of a learner with access', async () => {
     fakeApi();
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
-    grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByText('Du har premium till och med 31 december 2099.');
+    await screen.findByText('Det här öppnas');
+    await checkShown();
+    await act(() => {
+      learnerAnswers.set({ test: dateOf(new Date(Date.now() + 60 * 24 * 60 * 60 * 1000)) });
+    });
+    await fireEvent.press(screen.getByRole('radio', { name: /^1 månad/ }));
+    expect(screen.getByTestId('period-too-short')).toBeOnTheScreen();
+    await checkShown();
+    await press('Så fungerar garantin');
     await checkShown();
     await screen.unmount();
 
-    openStore().runSync('DELETE FROM entitlements', []);
+    grantAccess();
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
-    await screen.findByText('Du har gratisversionen.');
+    await screen.findByText('Det här är ditt');
     await checkShown();
-    await press('Skaffa premium');
-    await screen.findByText(/^Köp|^Premium går|^Det gick inte/);
+  });
+
+  it('a purchase of Hela vägen: the sheet, how it ends, the wait, the opened road and more time', async () => {
+    jest.useFakeTimers();
+    lockAsTheApp();
+    secureItems().set('session.token', 'test-session:elin@test.se');
+    secureItems().set('session.email', 'elin@test.se');
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await wait(2000);
     await checkShown();
+    await press(/^Köp 3 månader/);
+    await checkShown();
+    await press(/^Betala /);
+    expect(screen.getByText('Kryssa i rutan för att gå vidare.')).toBeOnTheScreen();
+    await checkShown();
+    await press('Garanti, 60 dagar till');
+    await checkShown();
+    await press('Klar');
+    await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag vill börja direkt/ }));
+    await press(/^Betala /);
+    expect(screen.getByRole('header', { name: 'Testköp' })).toBeOnTheScreen();
+    await checkShown();
+    await press('Kortet nekas');
+    await wait(1000);
+    expect(screen.getByTestId('buy-stopped')).toBeOnTheScreen();
+    await checkShown();
+
+    await press(/^Betala /);
+    await press('En förälder ska godkänna');
+    await wait(2000);
+    expect(screen.getByTestId('wait-card')).toBeOnTheScreen();
+    await checkShown();
+    await wait(30_000);
+    expect(screen.getByText(/^Vägen är öppen/)).toBeOnTheScreen();
+    await checkShown();
+    await screen.unmount();
+
+    await renderRouter(appDirectory, { initialUrl: '/purchase' });
+    await wait(2000);
+    await checkShown();
+    await press('Lägg till mer tid');
+    await wait(1000);
+    expect(screen.getByRole('button', { name: /^Lägg till \d+ månad/ })).toBeOnTheScreen();
+    await checkShown();
+    jest.useRealTimers();
+  });
+
+  it('the last seven days of Hela vägen: the popup on Home and the row in the settings', async () => {
+    jest.useFakeTimers();
+    fakeApi();
+    secureItems().set('session.token', 'token');
+    secureItems().set('session.email', 'tester@example.org');
+    grantAccess('test', dateOf(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000)));
+    await renderRouter(appDirectory, { initialUrl: '/' });
+    await wait(1500);
+    expect(screen.getByTestId('last-days')).toBeOnTheScreen();
+    await checkShown();
+    await screen.unmount();
+
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
+    await wait(500);
+    expect(screen.getByTestId('settings-whole-way')).toBeOnTheScreen();
+    await checkShown();
+    jest.useRealTimers();
   });
 
   it('the popups of the locks and of the free version', async () => {

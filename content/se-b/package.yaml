@@ -42,7 +42,7 @@ testAreas:
       ar: الظروف الشخصية
       so: Xaaladaha shakhsiga ah
 # The groups of the road signs in the order of the page Vägmärken (SWR-CMS-050,
-# D-189). The first one is open to a learner without premium (D-193). The moment
+# D-189). The first one is open in the free version (D-193). The moment
 # is the one whose lesson teaches the signs of the group, and the sign stands for
 # the group in a list.
 roadSignCategories:

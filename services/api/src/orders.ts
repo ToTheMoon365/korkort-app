@@ -1,6 +1,6 @@
-// Orders and their payments (ADR-007, section 2). In the pilot, the app gets
-// a short-lived checkout token for the signed-in account (SWR-APP-099), and
-// the web checkout creates the order with it (SWR-WEB-002). The API takes
+// Orders and their payments (ADR-007, section 2). A signed-in account gets a
+// short-lived checkout token, and the web checkout creates the order with it
+// (SWR-WEB-002). The app never leads there (D-204). The API takes
 // the amount only from its price table (SWR-API-034) and creates the
 // payment at Mollie. Mollie then calls the webhook with the payment's ID
 // only. The API fetches the payment and trusts nothing else, and it grants
@@ -10,12 +10,13 @@
 // passed, without renewal (SWR-API-037).
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 
+import { accessPeriods, lastDayOfPeriod } from '@teoriproffs/core';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import type { Auth } from './auth.ts';
-import { accessPeriods, descriptionOf, productIn, type Catalogue } from './catalogue.ts';
+import { descriptionOf, productIn, type Catalogue } from './catalogue.ts';
 import type { Database } from './db/database.ts';
 import { checkoutTokens, entitlements, orders } from './db/schema.ts';
 import { swedishDate } from './invitations.ts';
@@ -39,7 +40,7 @@ export interface PaymentOptions {
   webhookUrl: string;
   /** The web checkout's result page, to which Mollie sends the buyer back with ?order=<id> (SWR-WEB-006). */
   resultUrl: string;
-  /** The web checkout's first page (W01), which the app opens with a checkout token (SWR-APP-099). */
+  /** The web checkout's first page (W01), which opens with a checkout token (SWR-WEB-002). */
   checkoutUrl: string;
 }
 
@@ -65,8 +66,8 @@ async function createCheckoutToken(
 }
 
 /**
- * The address at which the app opens the web checkout: its first page, with
- * the token in the fragment, as #token=<token>. A browser never sends the
+ * The address at which the web checkout opens: its first page, with the
+ * token in the fragment, as #token=<token>. A browser never sends the
  * fragment to a server, so the token reaches no server log and no Referer
  * header. The checkout reads it in the browser and sends it with the order
  * (D-126).
@@ -126,7 +127,7 @@ function orderView(order: typeof orders.$inferSelect): OrderView {
 const orderRequest = z.object({
   checkoutToken: z.string().min(1).max(200),
   product: z.string().min(1).max(100),
-  months: z.literal(accessPeriods, { error: 'must be 3, 6 or 12' }),
+  months: z.literal(accessPeriods, { error: 'must be 1, 3 or 12' }),
 });
 
 type OrderRefusal = 'invalid token' | 'unknown product' | 'no price' | 'payment failed';
@@ -190,21 +191,6 @@ async function createOrder(
   return { order: orderView(order), checkoutUrl: payment.checkoutUrl };
 }
 
-/**
- * The day that is the given number of months after a day, such as
- * 2027-08-10 for 6 months after 2027-02-10. A day that the month lacks
- * becomes the month's last day: 6 months after 2027-08-31 is 2028-02-29.
- */
-function addMonths(day: string, months: number): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
-  if (match === null) throw new Error(`${day} is not a day such as 2027-02-10.`);
-  const year = Number(match[1]);
-  const month = Number(match[2]) - 1 + months;
-  const lastOfMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const date = Math.min(Number(match[3]), lastOfMonth);
-  return new Date(Date.UTC(year, month, date)).toISOString().slice(0, 10);
-}
-
 /** What a confirmation did: the order's new status, or why it changed nothing. */
 type Confirmation = PaymentStatus | 'unknown' | 'other amount';
 
@@ -253,7 +239,7 @@ async function confirmPayment(
             source: 'web-purchase' as const,
             orderId,
             startsAt: paidAt,
-            endsOn: addMonths(swedishDate(paidAt), order.months),
+            endsOn: lastDayOfPeriod(swedishDate(paidAt), order.months),
             createdAt: now,
           })),
         )
@@ -305,9 +291,8 @@ export function orderRoutes({ db, auth, catalogue, payments, log }: OrderOptions
     });
   });
 
-  // A checkout token for the signed-in account, with the address at which the app opens the
-  // web checkout (SWR-APP-099). While payments are off, there is nothing to buy, and the app
-  // says so.
+  // A checkout token for the signed-in account, with the address at which the web checkout
+  // opens (SWR-WEB-002). While payments are off, there is nothing to buy.
   routes.post('/checkout-tokens', async (c) => {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });
     if (session === null) return c.json({ error: 'Sign in first.' }, 401);

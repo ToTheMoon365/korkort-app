@@ -50,7 +50,7 @@ const lockDisc = size => `<svg width="${size}" height="${size}" viewBox="0 0 24 
 const headSays = L => L.exact !== undefined ? `<div class="pgscore"><b>${L.exact}</b><span>av ${WHOLE.scored}</span></div><div class="pgstatus">${statusOf(L)}</div>
       <div class="pgrange">Trolig poäng ${L.low}–${L.high} · godkänt ${WHOLE.pass}</div>`
   : L.answers !== undefined ? `<div class="pgscore"><b>${L.answers}</b><span>av 20 svar</span></div><div class="pgstatus">${20 - L.answers} svar till din första bild</div>`
-    : `<div class="pgpromise">Med premium ser du hur nära godkänt du är.</div>`;
+    : `<div class="pgpromise">Med Hela vägen ser du hur nära godkänt du är.</div>`;
 const headChance = L => L.ten !== undefined ? `${tenParts(L.ten)}<div class="pgchance">${rowsOf('Idag skulle du klara provet', `<b>${chanceOf(L.ten)}.</b>`)}</div>`
   : L.exact !== undefined ? `${answersBar(L.answers, 150)}<div class="pgchance">${rowsOf(`<b>Svara på ${150 - L.answers} frågor till,</b>`, 'så ser du din chans.')}</div>`
     : L.answers !== undefined ? `${answersBar(L.answers, 20)}<div class="pgchance">${rowsOf(`<b>Ungefär ${Math.ceil((20 - L.answers) / 2)} minuter till,</b>`, 'så ser du var du står.')}</div>`
@@ -145,7 +145,7 @@ const progressArt = (size = 56, locked = false) => tile2(PG, (shadow, id) => `<e
   + (locked ? cornerMark(PG.ink, '<path d="M8.4 11.2h7.2v5.2H8.4z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/><path d="M9.9 11V9.2a2.1 2.1 0 0 1 4.2 0V11" fill="none" stroke="#fff" stroke-width="1.6"/>', size) : '');
 // The popup of the lock (C52), with both versions side by side when numbers say it.
 const lockSheet = ({ title, text, held, button }) => sheetOf(`<div class="bart pgart">${progressArt(56, true)}</div><h3>${title}</h3><p>${text}</p>
-    ${held ? `<div class="pgheld"><div><small>Gratis</small><b>${held[0]}</b> frågor</div><div style="background:${PG.tint};color:${PG.ink}"><small>Premium ${icon('lock', 13, PG.ink, 2.2)}</small><b>${held[1]}</b> frågor</div></div>` : ''}
+    ${held ? `<div class="pgheld"><div><small>Gratis</small><b>${held[0]}</b> frågor</div><div style="background:${PG.tint};color:${PG.ink}"><small>Hela vägen</small><b>${held[1]}</b> frågor</div></div>` : ''}
     <div class="btn2">${button}</div><div class="quiet2">Inte nu</div>`);
 
 // ---------------------------------------------------------------- from Home to Framsteg
@@ -175,7 +175,7 @@ const sessionEnd = () => [['Mina fel', 'Dina fel'], ['17 frågor, 3 nya', '11 fr
 // The lesson as the app has it since D-160: a quiet line of sources, and a button that fills as she reads.
 const lessonNow = () => ['18', '5'].reduce((html, section) => swap(html, source(`Trafikförordningen 3 kap. ${section} §`), sourceLine([['Trafikförordningen', [`3 kap. ${section} §`]]])), lessonPage())
   .split('class="ltext"').join('class="ltext airy"');
-const GUEST = { ...NOAH_C, score: { ...NOAH_C.score, first: 'Med premium ser du hur nära godkänt du är.' } };
+const GUEST = { ...NOAH_C, score: { ...NOAH_C.score, first: 'Med Hela vägen ser du hur nära godkänt du är.' } };
 const accountSheet = () => screenNext(GUEST, null, {}, lockSheet({ title: 'Framsteg kräver ett konto', text: 'Med ett gratis konto ser du hur det går.', button: 'Logga in' }));
 
 const PROGRESS_VIEW = {
@@ -187,7 +187,7 @@ const PROGRESS_VIEW = {
   area: () => pageOf(PG_ELIN, { sheet: areaSheet('rules', PG_ELIN, ELIN_RULES) }),
   how: () => pageOf(PG_ELIN, { scrolled: true, sheet: howSheet }),
   lock: () => progressPage(PG_FREE, areasByRight(PG_FREE.right), { button: 'Öva på gratisfrågorna', lock: true,
-    sheet: lockSheet({ title: 'Din poäng ingår i premium', text: 'Den behöver fler frågor än de som är gratis.', held: [15, '2 140'], button: 'Se premium' }) }),
+    sheet: lockSheet({ title: 'Din troliga poäng', text: 'Den kräver fler svar än gratisfrågorna ger.', held: [15, '2 140'], button: 'Se Hela vägen' }) }),
   after: () => pageOf(PG_AFTER),
   // The flow, from the head of Home.
   home: progressHome, growing: () => growing(0.6), page: () => pageOf(PG_ELIN, { tap: 'area', area: 'rules' }),

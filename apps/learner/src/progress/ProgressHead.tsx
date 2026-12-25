@@ -153,9 +153,9 @@ export function headWords(
       .join(' '),
   });
   switch (standing.kind) {
-    case 'premium':
+    case 'free':
       return say({
-        sentence: t('home.withPremium'),
+        sentence: t('home.withWholeWay'),
         chance: t('progress.chance.free')
           .split('\n')
           .map((text) => ({ text, strong: false })),
@@ -492,7 +492,7 @@ export function ProgressHead({
           standing={standing}
           ring={ringShare(standing)}
         />
-        {standing.kind === 'premium' ? (
+        {standing.kind === 'free' ? (
           <Animated.View style={[styles.lock, { top: -2 * fit, start: -2 * fit }, lockStyle]}>
             <RingLock />
           </Animated.View>
@@ -522,7 +522,7 @@ export function ProgressHead({
 
 /** The green parts of the ten, none of them in the free version, or undefined while the head shows the way there. */
 function partsOf({ standing, chance }: ProgressFacts): number | undefined {
-  return standing.kind === 'premium' ? 0 : chance?.parts;
+  return standing.kind === 'free' ? 0 : chance?.parts;
 }
 
 /** How far the answers have come to the first picture, and then to the chance to pass, from 0 to 1. */
@@ -783,7 +783,7 @@ function ComingIn({
   );
 }
 
-/** The lock at the corner of the ring in the free version, whose score comes with premium (SWR-APP-293). */
+/** The lock at the corner of the ring in the free version, whose score comes with Hela vägen (SWR-APP-293). */
 function RingLock() {
   const fit = useFit();
   const size = 34 * fit;

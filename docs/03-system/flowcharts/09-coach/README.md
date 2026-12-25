@@ -21,7 +21,7 @@ AI-coachen (S45) lists the learner's conversations with the coach, with a search
 
 ## Where it leads
 
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), without an account, and when the questions of the day are used up.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), without an account, and when the questions of the day are used up.
 - [05 Practice](../05-practice/README.md) or [06 Exam](../06-exam/README.md), back to the question.
 - [07 Road signs](../07-road-signs/README.md), [05 Practice](../05-practice/README.md) or [06 Exam](../06-exam/README.md), back from AI-coachen to the part that opened it.
 

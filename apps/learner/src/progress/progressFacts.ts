@@ -127,7 +127,7 @@ export function readProgress(
     pass,
   });
   const free = new Set(
-    standing.kind === 'premium' && freeTier !== undefined
+    standing.kind === 'free' && freeTier !== undefined
       ? [...freeTier.practiceQuestions, ...freeTier.examQuestions]
       : [],
   );
@@ -161,7 +161,7 @@ export function readProgress(
         change: share === undefined ? undefined : development?.change?.areas.get(id),
         missing: share === undefined || needed === 0 ? 0 : missingIn(answersHere),
         free:
-          standing.kind === 'premium'
+          standing.kind === 'free'
             ? freeAnswersOf(
                 inArea.filter((question) => free.has(question.id)),
                 events,

@@ -4,8 +4,8 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.10
-date: 2026-12-24
+version: 1.13
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Definitions are in [syrs.md](syrs.md) section 5.
 
-Learner accounts have no passwords. In production mode, the learner signs in with their eID. In the pilot, testers sign in with a one-time code sent by email (D-102). There is therefore no password to forget: a learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075). Learners without BankID are covered in section 5 (D-043).
+Learner accounts have no passwords. The learner signs in with a one-time code sent by email, in the pilot and from the launch (D-102, D-203). There is therefore no password to forget: a learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075). Nobody needs BankID, so the requirements on eIDs are deprecated and stay for traceability (D-203).
 
 ## 1. Identity and sign-in
 
@@ -26,13 +26,13 @@ The system shall verify the learner's identity with Swedish BankID, through the 
 id: SYS-070
 title: BankID verification
 type: constraint
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-021
-sources: D-019, D-043, D-102
+sources: D-019, D-043, D-102, D-203
 verification: test
-rationale: Access tied to a verified person cannot be passed on when the learner is done (D-019). BankID comes at the public launch (D-102). Learners without BankID are covered in section 5 (D-043).
+rationale: Access tied to a verified person cannot be passed on when the learner is done (D-019). BankID comes at the public launch (D-102). Learners without BankID are covered in section 5 (D-043). Deprecated by D-203: learners who are new in Sweden may not have BankID, so the account is enough (STK-021).
 ```
 
 ### SYS-071 Nordic eIDs
@@ -43,13 +43,13 @@ The system shall accept the national eID of Norway, Denmark and Finland for lear
 id: SYS-071
 title: Nordic eIDs
 type: constraint
-status: approved
+status: deprecated
 priority: must
 phase: later
 parents: STK-021, STK-042
-sources: D-006, D-019
+sources: D-006, D-019, D-203
 verification: test
-rationale: D-019 chose an eID broker that also covers the other Nordic eIDs, for the expansion in D-006.
+rationale: D-019 chose an eID broker that also covers the other Nordic eIDs, for the expansion in D-006. Deprecated by D-203: the account is enough in every country (STK-021).
 ```
 
 ### SYS-072 One account per person
@@ -60,18 +60,18 @@ The system shall link at most one learner account to each verified person.
 id: SYS-072
 title: One account per person
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-021
-sources: D-019
+sources: D-019, D-203
 verification: test
-rationale: One account per person makes the identity check meaningful.
+rationale: One account per person makes the identity check meaningful. Deprecated by D-203: nothing verifies the person any more. The limit on signed-in devices makes an account harder to share instead (SYS-076).
 ```
 
 ### SYS-073 No passwords for learners
 
-Learner accounts shall have no password; in production mode, the learner shall sign in with the eID that verified their identity.
+Learner accounts shall have no password; the learner shall sign in with a one-time code sent to the account's verified email address.
 
 ```req
 id: SYS-073
@@ -81,9 +81,9 @@ status: approved
 priority: must
 phase: launch
 parents: STK-021, STK-057
-sources: D-019
+sources: D-203
 verification: test
-rationale: There is no password to forget, reuse or share. In the pilot, testers sign in with an email code instead (SYS-157).
+rationale: There is no password to forget, reuse or share, and no eID that a learner may lack (D-203). The pilot signs in the same way (SYS-157).
 ```
 
 ### SYS-074 Restore on a new device
@@ -121,7 +121,7 @@ rationale: A learner who loses a phone can lock it out from another device.
 
 ### SYS-076 Device limit
 
-The system shall allow at most 3 devices to be signed in at the same time to a learner account verified with the learner's own eID, and shall sign out the least recently used device when a fourth device signs in.
+The system shall allow at most 3 devices to be signed in at the same time to a learner account, and shall sign out the least recently used device when a fourth device signs in.
 
 ```req
 id: SYS-076
@@ -131,9 +131,9 @@ status: approved
 priority: should
 phase: launch
 parents: STK-021, STK-022
-sources: D-019, D-020
+sources: D-020, D-203
 verification: test
-rationale: Three devices cover a phone, a tablet and a replacement phone, while making it harder to share an account. Accounts bought by a guardian allow one device (SYS-166).
+rationale: Three devices cover a phone, a tablet and a replacement phone, while making it harder to share an account. The limit holds for every account since D-203, because the account is all that access is tied to.
 ```
 
 ### SYS-077 Same data on all devices
@@ -172,7 +172,7 @@ rationale: Receipts and notices must reach the right person. In the pilot, the e
 
 ### SYS-079 Minimum age
 
-The system shall refuse to create a learner account for a person younger than 15, using the date of birth from the verified identity.
+The system shall create a learner account only for a person who has confirmed that they are at least 15 years old.
 
 ```req
 id: SYS-079
@@ -182,9 +182,9 @@ status: approved
 priority: must
 phase: launch
 parents: STK-023
-sources: D-021
+sources: D-021, D-203
 verification: test
-rationale: D-021 sets 15 as the lower limit. In the pilot, the PO chooses whom to invite.
+rationale: D-021 sets 15 as the lower limit. Without an eID, the learner's own confirmation is what the system can ask for (D-203). In the pilot, the PO chooses whom to invite.
 ```
 
 ### SYS-080 Free tier without an account
@@ -201,7 +201,7 @@ phase: pilot
 parents: STK-025
 sources: D-017, D-134
 verification: test
-rationale: Asking for an eID before trying would stop many from trying (BG-005). Free progress stays on the device and carries over (SYS-096).
+rationale: Asking for an account before trying would stop many from trying (BG-005). Free progress stays on the device and carries over (SYS-096).
 ```
 
 ### SYS-177 Getting to know a new learner
@@ -259,7 +259,7 @@ rationale: The learner decides who sees their progress.
 
 ### SYS-082 Guardian sign-in
 
-A guardian or supervisor shall sign in with BankID or with a one-time code sent to the email address that received the invitation.
+A guardian or supervisor shall sign in with a one-time code sent to the email address that received the invitation.
 
 ```req
 id: SYS-082
@@ -269,8 +269,9 @@ status: approved
 priority: should
 phase: launch
 parents: STK-024, STK-057
+sources: D-203
 verification: test
-rationale: The access is read-only, so an email code is enough and the guardian needs no eID. There is no password here either.
+rationale: The access is read-only, so an email code is enough. There is no password here either, and no eID (D-203).
 ```
 
 ### SYS-083 What a guardian or supervisor sees
@@ -293,7 +294,7 @@ rationale: Coach conversations and personal data stay private.
 
 ### SYS-084 Package offer
 
-The system shall offer each package, and a bundle of all packages for the country, with access periods of 3, 6 and 12 months at prices set by the business owner.
+The system shall offer each package with access periods of 1, 3 and 12 months at prices set by the business owner.
 
 ```req
 id: SYS-084
@@ -301,11 +302,11 @@ title: Package offer
 type: functional
 status: approved
 priority: must
-phase: launch
+phase: pilot
 parents: STK-026
-sources: D-016, D-145
+sources: D-016, D-145, D-203, D-204
 verification: test
-rationale: This is the pricing model in D-016. Prices are a business setting. The pilot takes no payments, and the PO evaluates how Teoriproffs is sold before the launch (D-145).
+rationale: This is the pricing model in D-016 with the access periods of D-203. Prices are a business setting. A bundle of several packages waits until there is more than one to sell. The pilot shows the offer and takes no payments (D-145, D-204).
 ```
 
 ### SYS-085 Access period
@@ -335,10 +336,11 @@ title: Access end notice
 type: functional
 status: approved
 priority: should
-phase: launch
+phase: pilot
 parents: STK-026
+sources: D-204
 verification: test
-rationale: Without renewal, learners need to know when their access ends.
+rationale: Without renewal, learners need to know when their access ends. The access of an invitation ends too, so the pilot needs it (SYS-159).
 ```
 
 ### SYS-087 Extending access
@@ -468,10 +470,10 @@ type: functional
 status: approved
 priority: must
 phase: launch
-parents: STK-029, STK-054
-sources: ADR-007, ADR-009
+parents: STK-054
+sources: D-203, ADR-007, ADR-009
 verification: test
-rationale: Refunds are needed for the pass guarantee and for consumer complaints. Only Apple can refund App Store purchases, so the business owner refers those buyers to Apple (ADR-009).
+rationale: Refunds are needed for consumer complaints. The pass guarantee gives more time in place of money back (D-203). Only Apple can refund App Store purchases, so the business owner refers those buyers to Apple (ADR-009).
 ```
 
 ### SYS-095 Free tier contents
@@ -576,6 +578,57 @@ verification: test
 rationale: A learner gets a taste of every part before signing in or buying, the road signs too (D-193). In car B, the first category is the warning signs. It follows from the order of the package's categories and needs no mark in the content.
 ```
 
+### SYS-230 Recommended access period
+
+The system shall recommend one access period to the learner: one that lasts until the planned test date, or the one of 3 months when no test date is planned.
+
+```req
+id: SYS-230
+title: Recommended access period
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner buys what lasts until the test and no more than that, which is the opposite of how a subscription is sold, and costs the learner less (D-203).
+```
+
+### SYS-231 Access period against the test date
+
+For the access period that the learner chooses, the system shall show its last day and whether it lasts until the planned test date.
+
+```req
+id: SYS-231
+title: Access period against the test date
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner sees before the payment, and not after it, that an access period is too short.
+```
+
+### SYS-232 Way on after a purchase
+
+After a purchase, the system shall show what the purchase opened and until when, and shall let the learner go on with what was locked.
+
+```req
+id: SYS-232
+title: Way on after a purchase
+type: functional
+status: approved
+priority: should
+phase: launch
+parents: STK-026
+sources: D-203, D-204
+verification: test
+rationale: The learner gets what the offer promised, line by line, and does not have to find the way back to what they were about to do.
+```
+
 ### SYS-097 Gift codes
 
 The system shall let a buyer buy a gift code that gives a package with a stated access period to the person who redeems it.
@@ -585,12 +638,12 @@ id: SYS-097
 title: Gift codes
 type: functional
 status: approved
-priority: could
-phase: later
-parents: STK-031
-sources: D-020
+priority: should
+phase: launch
+parents: STK-031, STK-058
+sources: D-020, D-203
 verification: test
-rationale: Parents and relatives often pay for a licence.
+rationale: Parents and relatives often pay for a licence. The buyer pays on the web and sends the code, and the learner redeems it on the web, because a store app may not take codes from elsewhere (D-203, ADR-009).
 ```
 
 ### SYS-173 Free access codes
@@ -675,14 +728,14 @@ status: approved
 priority: must
 phase: launch
 parents: STK-029, STK-030
-sources: D-015
+sources: D-015, D-203
 verification: test
-rationale: Conditions can change, but a buyer keeps the conditions they bought under. The PO sets the conditions before the public launch.
+rationale: The guarantee holds when the learner was provklar on one of the last 7 days before the test, which the log of answers and exams shows (D-203). Conditions can change, but a buyer keeps the conditions they bought under.
 ```
 
 ### SYS-100 Guarantee claim
 
-The system shall let a learner claim the guarantee by reporting a failed official test within the period stated in the conditions.
+The system shall let a learner claim the guarantee by uploading a picture of the result of an official test that they did not pass, within the period stated in the conditions.
 
 ```req
 id: SYS-100
@@ -692,13 +745,14 @@ status: approved
 priority: must
 phase: launch
 parents: STK-029
+sources: D-203
 verification: test
-rationale: Claiming shall be simple for learners who meet the conditions.
+rationale: The picture proves the result, and its right answers in each test area say what to practise next (D-203). Claiming shall be simple for a learner who meets the conditions.
 ```
 
 ### SYS-101 Claim review
 
-The system shall show the business owner each claim with the eligibility result and a summary of the engagement log, and let the business owner approve or reject it.
+The system shall show the business owner each claim with its picture and the eligibility result, and let the business owner approve it or ask for a new picture.
 
 ```req
 id: SYS-101
@@ -708,14 +762,14 @@ status: approved
 priority: must
 phase: launch
 parents: STK-030
-sources: D-015
+sources: D-015, D-203
 verification: test
-rationale: The business owner makes the final decision on each refund.
+rationale: The extra time opens at once, and a person looks at the picture afterwards (D-203).
 ```
 
 ## 5. Learners without BankID
 
-These requirements implement D-043. They apply from the public launch, because the pilot has no BankID (D-102).
+These requirements implemented D-043 for a launch with BankID. Since D-203 the account is enough for every learner, so they are deprecated and stay for traceability.
 
 ### SYS-163 Freja eID
 
@@ -725,13 +779,13 @@ The system shall accept Freja eID, in addition to BankID, for verifying the iden
 id: SYS-163
 title: Freja eID
 type: constraint
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-021
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: D-043 lets adults without BankID use another Swedish eID. Freja eID is an approved Swedish eID, and the ADR for the eID broker confirms that the broker covers it.
+rationale: D-043 lets adults without BankID use another Swedish eID. Freja eID is an approved Swedish eID, and the ADR for the eID broker confirms that the broker covers it. Deprecated by D-203: no eID is needed.
 ```
 
 ### SYS-164 Purchase by a guardian
@@ -742,13 +796,13 @@ The system shall let a guardian verified with BankID buy a package for a learner
 id: SYS-164
 title: Purchase by a guardian
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-058, STK-023
-sources: D-021, D-043
+sources: D-021, D-043, D-203
 verification: test
-rationale: The guardian states the learner's date of birth and confirms that they are the learner's guardian. Checking guardianship against the population register is not planned, so the guardian's verified identity carries the responsibility. A guardian can buy for several learners, for example siblings.
+rationale: The guardian states the learner's date of birth and confirms that they are the learner's guardian. Checking guardianship against the population register is not planned, so the guardian's verified identity carries the responsibility. A guardian can buy for several learners, for example siblings. Deprecated by D-203: a guardian approves the purchase in the store, or buys a gift code on the web (SYS-097).
 ```
 
 ### SYS-165 Sign-in after a guardian purchase
@@ -759,13 +813,13 @@ A learner whose access was bought by a guardian shall sign in with a one-time co
 id: SYS-165
 title: Sign-in after a guardian purchase
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-058
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: There is no password here either. The email address is verified as in SYS-078.
+rationale: There is no password here either. The email address is verified as in SYS-078. Deprecated by D-203: every learner signs in with a code by email (SYS-073).
 ```
 
 ### SYS-166 One device after a guardian purchase
@@ -776,13 +830,13 @@ The system shall allow only one signed-in device at a time on an account whose a
 id: SYS-166
 title: One device after a guardian purchase
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: STK-058, STK-021
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: Without the learner's own eID, a single device makes the account harder to share (D-043). Moving to a new phone still works: signing in on it signs out the old one.
+rationale: Without the learner's own eID, a single device makes the account harder to share (D-043). Moving to a new phone still works: signing in on it signs out the old one. Deprecated by D-203: the same limit of 3 devices holds for every account (SYS-076).
 ```
 
 ### SYS-167 Moving to the learner's own eID
@@ -793,13 +847,13 @@ When a learner whose access was bought by a guardian verifies with their own eID
 id: SYS-167
 title: Moving to the learner's own eID
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: launch
 parents: STK-058, STK-022
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: Learners often get BankID later, for example at 18, and shall lose nothing when they do.
+rationale: Learners often get BankID later, for example at 18, and shall lose nothing when they do. Deprecated by D-203: no eID is needed.
 ```
 
 ## Change log
@@ -817,3 +871,6 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.8 | 2026-12-21 | Change request for D-156: SYS-219 gives the free tier the lessons and checks of the first three moments of the plan. |
 | 1.9 | 2026-12-23 | Change request for D-189 and D-193: SYS-226 gives the free tier the road signs of the first sign category, so that it has a taste of every part. |
 | 1.10 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
+| 1.11 | 2026-12-24 | Change request for D-203 and D-204: SYS-084 offers 1, 3 and 12 months in place of 3, 6 and 12, without a bundle until there is more than one package, and moves to the pilot, which shows the offer without taking payments. SYS-086 moves to the pilot, because the access of an invitation ends too. SYS-230 recommends an access period, SYS-231 shows whether it lasts until the test, and SYS-232 leads the learner on after a purchase. They are in review until the PO has accepted them (WP-080). |
+| 1.12 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. SYS-070 to SYS-072 and SYS-163 to SYS-167 are deprecated. SYS-073 signs in with a code by email, SYS-076 limits the devices of every account, SYS-079 asks the learner to confirm the age, and SYS-082 needs no BankID. SYS-099 to SYS-101 take the picture of the result, and SYS-094 no longer serves the guarantee. SYS-097 moves to the launch, because a guardian buys a gift code on the web. The PO's merge approves them (WP-080). |
+| 1.13 | 2026-12-25 | SYS-084, SYS-086 and SYS-230 to SYS-232 are approved, as the PO approved the flow and the design of Hela vägen in chat (D-203, D-204). The PO's merge baselines them (WP-080). |

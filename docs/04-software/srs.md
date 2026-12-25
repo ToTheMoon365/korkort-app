@@ -3,11 +3,11 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.30
-date: 2026-12-24
+version: 1.32
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: SYRS-001 v1.14, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166
+sources: SYRS-001 v1.20, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166, D-203, D-204
 ---
 
 # Software Requirements Specification
@@ -18,7 +18,7 @@ This specification states the software requirements (SWR) for Teoriproffs, follo
 
 A software requirement says what one subsystem shall do. It may name a technology that an ADR has chosen, for example the AI model or the voice for Somali audio. It does not prescribe how the code is designed.
 
-This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-229, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
+This version covers the system requirements SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-232, and every one of them has at least one software requirement. SYS-213, SYS-221 and SYS-225 are deprecated, with their software requirements (D-167). SYS-180 to SYS-201, SYS-203 and SYS-204 get their software requirements with the work packages that build them (D-144 to D-146).
 
 ## 2. Document map
 
@@ -26,7 +26,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 
 | File | Subsystem | IDs | Requirements |
 |---|---|---|---|
-| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-300 | 300 |
+| [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-315 | 315 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-109 | 109 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
 | [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-066 | 66 |
@@ -96,12 +96,12 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-046 | APP, API | APP | Reminders are local notifications, so the API has no part in them (ADR-009). |
 | SYS-059 | APP, CMS | APP, CMS, API | In the pilot, the API serves the Somali audio when it is first played (ADR-006). |
 | SYS-063 | APP | APP, CMS | The content checks require a text alternative in every language. |
-| SYS-070 | API, APP | API, APP, WEB | The web checkout asks for eID sign-in before payment. |
-| SYS-071, SYS-072, SYS-079, SYS-082, SYS-163, SYS-167 | API, APP | API | The app's eID and email sign-in work the same for every case, so only the API's rules differ. |
-| SYS-084 | API, WEB | API, WEB, ADM | The business owner sets the prices in the admin. |
+| SYS-073 | API, APP | API, APP, WEB | The web checkout asks for the same sign-in before payment. |
+| SYS-079, SYS-082 | API, APP | API | The app's sign-in works the same for every case, so only the API's rules differ. |
+| SYS-084 | API, WEB | API, WEB, ADM, APP | The business owner sets the prices in the admin, and the app shows the offer (D-204). |
 | SYS-085, SYS-087, SYS-093 | API, WEB | API | The API sets the access period and sends the receipt. The web pages only show the result. |
 | SYS-086 | API, WEB | APP | The app shows the end date and schedules a local notification (ADR-009). |
-| SYS-088, SYS-160 | API, WEB | API, WEB, APP | In the pilot, the app opens the checkout with a checkout token. |
+| SYS-088, SYS-160 | API, WEB | API, WEB | The web checkout takes a checkout token. The app no longer opens it, because a store app may not lead to it (ADR-009, D-204). |
 | SYS-091 | API, WEB | APP, WEB | The app shows the information before an in-app purchase. The API has no part in it. |
 | SYS-092 | API, WEB | API, WEB, APP | The app asks for the consent before an in-app purchase. |
 | SYS-095 | APP, ADM | APP, CMS | The free tier is marked in the content, so it reaches the app with the content release. |
@@ -137,6 +137,7 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-210 to SYS-214, SYS-216 to SYS-218 | – | APP | These came after ADR-001 (D-155). The core computes the next step, its reason and the likely score on the device (ADR-001, principle 1). SYS-213, the forecast, is deprecated (D-167). |
 | SYS-219, SYS-226 | – | APP | These came after ADR-001 (D-156, D-189). The app opens the free moments and the free road signs without an account. |
 | SYS-220 to SYS-225 | – | APP | These came after ADR-001 (D-165). The core plans the next steps from the learner's data and today's session, and sums the study time on the device (ADR-001, principle 1). SYS-221 and SYS-225 are deprecated (D-167). |
+| SYS-230 to SYS-232 | – | APP | These came after ADR-001 (D-203, D-204). The core recommends the access period and counts its last day, and the app shows the offer and the opened road. |
 
 ## 6. Verification methods
 
@@ -144,7 +145,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-553 software requirements, of which SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 549 in force, 410 are for the pilot, 118 for the public launch and 21 for later. 350 are must, 187 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-229 has at least one software requirement.
+568 software requirements, of which SWR-APP-099, SWR-APP-138, SWR-APP-172, SWR-APP-195 and SWR-WEB-003 are deprecated. Of the 563 in force, 422 are for the pilot, 120 for the public launch and 21 for later. 358 are must, 193 should and 12 could. Every system requirement from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-232 has at least one software requirement.
 
 ## Change log
 
@@ -181,3 +182,5 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.28 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
 | 1.29 | 2026-12-24 | WP-073, D-199, D-200: SWR-APP-286 to SWR-APP-295 describe Framsteg and a test area in its sheet, under SYS-025, SYS-028, SYS-214 and the new SYS-227. The document map and the summary count them. |
 | 1.30 | 2026-12-24 | WP-073, WP-162, D-201, D-202: SWR-APP-296 to SWR-APP-300 describe the mix of questions, the questions of an exam simulation, the order of the answer options, what waits in a step and a round, and the pages that show the study now, under the new SYS-228 and SYS-229. The document map and the summary count them. |
+| 1.31 | 2026-12-24 | WP-080, D-203, D-204: SWR-APP-301 to SWR-APP-315 describe the offer of Hela vägen, the purchase and the opened road, under SYS-052, SYS-084, SYS-086, SYS-087, SYS-089, SYS-090, SYS-091, SYS-159 and the new SYS-230 to SYS-232, and SWR-APP-099 is deprecated. Section 5 allocates the offer to the app. The document map and the summary count them. |
+| 1.32 | 2026-12-25 | Change request for D-203: SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050, SWR-API-051, SWR-WEB-010 and SWR-APP-089 are deprecated, because no eID is needed. The table of the allocation no longer has them (WP-080). |

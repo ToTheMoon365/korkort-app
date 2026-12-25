@@ -2,7 +2,7 @@
 // code such as C39, or by a word of its meaning, over the whole package and
 // without a connection. Each hit has its picture, its code and its group,
 // and how well the learner knows it, and opens in its sheet (S47). In the
-// free version, a sign that comes with premium has the lock on its corner
+// free version, a sign that comes with Hela vägen has the lock on its corner
 // (SWR-APP-267).
 import type { InstalledRelease, StoredRoadSign } from '@teoriproffs/local-store';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -183,7 +183,7 @@ function Hit({ sign, facts, open, onPress }: HitProps) {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={
-        open ? `${spoken}, ${stateWord(state)}` : t('access.lockedPremium', { name: spoken })
+        open ? `${spoken}, ${stateWord(state)}` : t('access.lockedWholeWay', { name: spoken })
       }
       onPress={onPress}
       style={[

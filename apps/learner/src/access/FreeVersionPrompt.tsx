@@ -1,5 +1,5 @@
 // The popup of the free version (C53, D-193): once on Home, it tells a learner
-// without premium what they have, instead of a notice that always stood
+// without access what they have, instead of a notice that always stood
 // there (SWR-APP-265). It comes once without an account, and once for an
 // account with the free version. After that the locks say the rest (C52).
 import { useRouter } from 'expo-router';
@@ -70,11 +70,11 @@ function Prompt({
       title={t(account ? 'freeVersion.account' : 'freeVersion.trying')}
       action={{ label: t('freeVersion.goOn'), onPress: close, testID: 'free-version-go-on' }}
       quiet={{
-        label: account ? t('lock.seePremium') : t('account.signIn'),
+        label: account ? t('lock.seeWholeWay') : t('account.signIn'),
         onPress: () => {
           if (close()) router.push(account ? '/purchase' : '/sign-in');
         },
-        testID: account ? 'free-version-premium' : 'free-version-sign-in',
+        testID: account ? 'free-version-whole-way' : 'free-version-sign-in',
       }}
       testID="free-version"
     >
@@ -96,7 +96,7 @@ function Prompt({
         ) : null}
       </View>
       <AppText style={[styles.more, { marginTop: 14 * fit }]}>
-        {t(account ? 'freeVersion.withPremium' : 'freeVersion.withAccount')}
+        {t(account ? 'freeVersion.withWholeWay' : 'freeVersion.withAccount')}
       </AppText>
     </Sheet>
   );

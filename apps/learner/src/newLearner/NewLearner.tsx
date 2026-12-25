@@ -154,6 +154,7 @@ function between(a: number, b: number, share: number): number {
 export function NewLearner({
   arrive,
   active,
+  goesOn = false,
   onReady,
   onDone,
 }: {
@@ -161,6 +162,8 @@ export function NewLearner({
   arrive: SharedValue<number>;
   /** Whether S31 is on the screen, or still drawn hidden under S03, and then the phone's Back is not its own. */
   active: boolean;
+  /** Whether the end leads on to what the learner came from, such as the offer (S28), and not to Home. */
+  goesOn?: boolean;
   /** Called when the pages are laid out, so that S31 can come in whole. */
   onReady?: () => void;
   /** Ends S31: at the end, or when the learner answers later. */
@@ -473,7 +476,7 @@ export function NewLearner({
   const labelOf = (index: number) =>
     pages[index] === 'welcome'
       ? t('newLearner.start')
-      : pages[index] === 'end'
+      : pages[index] === 'end' && !goesOn
         ? t('newLearner.toHome')
         : t('newLearner.next');
   const questions = pages.slice(1, endPage);
@@ -828,15 +831,20 @@ export function NewLearner({
           }}
         >
           {/* Börja on the welcome changes to Fortsätt on the way to the first
-              question, and Fortsätt to Till hemskärmen on the way to the end. */}
+              question, and Fortsätt to Till hemskärmen on the way to the end,
+              unless the end leads on to something else. */}
           <MainButton
-            label={page >= testPage ? t('newLearner.toHome') : t('newLearner.next')}
+            label={page >= testPage ? labelOf(endPage) : t('newLearner.next')}
             spokenLabel={labelOf(page)}
             busyLabel={labelOf(page)}
             busy={false}
             onPress={next}
             handOver={page >= testPage ? toEnd : toQuestions}
-            leavingLabel={page >= testPage ? t('newLearner.next') : t('newLearner.start')}
+            {...(page < testPage
+              ? { leavingLabel: t('newLearner.start') }
+              : goesOn
+                ? {}
+                : { leavingLabel: t('newLearner.next') })}
             testID="new-learner-next"
           />
         </Animated.View>

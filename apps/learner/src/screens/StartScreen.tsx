@@ -75,6 +75,7 @@ import { planOfToday } from '../plan/planFacts';
 import { sessionOf } from '../plan/planView';
 import { useStartStep } from '../plan/startStep';
 import { useStudyPackage } from '../practice/useStudyPackage';
+import { LastDaysPrompt } from '../purchase/LastDaysPrompt';
 import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
@@ -418,7 +419,7 @@ function Hub({ release }: { release: InstalledRelease }) {
   }
   function labelOf(part: Part, name: string, line: string, flag?: string): string {
     return locks[part] === 'locked'
-      ? t('access.lockedPremium', { name })
+      ? t('access.lockedWholeWay', { name })
       : [name, line, flag].filter((words) => words !== undefined && words !== '').join(', ');
   }
   const rows = shown.flatMap((part): PartRow[] => {
@@ -549,6 +550,7 @@ function Hub({ release }: { release: InstalledRelease }) {
         />
       ) : null}
       <FreeVersionPrompt release={release} open={launched && focused && offer === 'free tier'} />
+      <LastDaysPrompt release={release} open={launched && focused} />
       {examStart.sheet}
       {/* The foot: a white sheet on the bottom edge, over which the doors pass (C38). */}
       <View
@@ -618,7 +620,7 @@ interface StepView {
   label?: string;
   title: string;
   meta?: string;
-  /** Whether the step comes with premium, so that the button says why (SWR-APP-262). */
+  /** Whether the step comes with Hela vägen, so that the button says why (SWR-APP-262). */
   locked?: boolean;
   why: string;
   bring?: string | undefined;

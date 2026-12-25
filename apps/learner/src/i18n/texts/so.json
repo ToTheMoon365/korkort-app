@@ -17,7 +17,7 @@
     "firstPictureLeft_one": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}} su'aal oo kale kadib.",
     "firstPictureLeft_other": "Sawirkaaga ugu horreeya wuxuu imanayaa {{count}}\u00a0su'aalood oo kale kadib.",
     "noScore": "Sawirkaaga ugu horreeya wuxuu iman doonaa marka qayb kasta ay leedahay su'aalo.",
-    "withPremium": "Premium waxaad ku arkaysaa sida aad ugu dhowdahay inaad gudubto.",
+    "withWholeWay": "Jidka oo dhan waxaad ku arkaysaa sida aad ugu dhowdahay inaad gudubto.",
     "scoreOf": "ka mid ah {{scored}}",
     "scoreLine": "Dhibcaha la filayo {{low}}–{{high}} · xadka {{passMark}}",
     "scoreSpoken": "Dhibcaha la filayo waa {{score}} ka mid ah {{scored}}, malaha inta u dhexeysa {{low}} iyo {{high}}. Xadku waa {{passMark}}.",
@@ -86,7 +86,7 @@
       "checks": "Mawduucyada ka dambeeya khaladaadka imtixaanka.",
       "examTraining": "Hadda waxaad ku tababaranaysaa imtixaanno dhan.",
       "freeExam": "Markaas waad garanaysaa sida imtixaan dhan u socdo.",
-      "withPremium": "Premium qorshuhu wuxuu ka sii socdaa halkan.",
+      "withWholeWay": "Jidka oo dhan qorshuhu wuxuu ka sii socdaa halkan.",
       "examOngoing": "Imtixaanka aad bilowday.",
       "warmUpTestDay": "Nasiib wanaagsan maanta. Kaliya su'aalo aad taqaanno.",
       "warmUpBack": "Ku soo dhowow mar kale. Waxaan ku bilaabaynaa wixii aad taqaannay.",
@@ -117,33 +117,33 @@
     "tagline": "Abka kaa caawinaya inaad ku gudubto imtixaanka aragtida"
   },
   "access": {
-    "lockedPremium": "{{name}}. Waa xiran yahay, waa premium.",
+    "lockedWholeWay": "{{name}}. Waa xiran yahay, wuxuu ku jiraa Jidka oo dhan.",
     "lockedAccount": "{{name}}. Waa xiran yahay, wuxuu u baahan yahay akoon.",
     "signedOut": "Ku gal cinwaanka iimaylkaaga si aad u tababaranto. Tijaabadu waxay u furan tahay tijaabiyeyaasha la casuumay.",
     "none": "Akoonkaagu hadda ma laha helitaanka tababarrada."
   },
   "lock": {
     "free": "Bilaash",
-    "premium": "Premium",
+    "wholeWay": "Jidka oo dhan",
     "practice": {
-      "title": "Su’aalaha oo dhan waa premium",
-      "text": "Premium waxaad ku tababaranaysaa dhammaan."
+      "title": "Dhammaan {{number}} su’aalood",
+      "text": "Jawaab kasta waxaad helaysaa sharraxaaddeeda."
     },
     "exam": {
-      "title": "Imtixaanka oo dhan waa premium",
-      "text": "Premium imtixaanku waa sida kan dhabta ah."
+      "title": "Imtixaanka oo dhan",
+      "text": "{{questions}} su’aalood oo {{minutes}} daqiiqo ah, sida kan dhabta ah."
     },
     "moment": {
-      "title": "Mawduucan waa premium",
-      "text": "Premium waxaad akhrinaysaa dhammaan."
+      "title": "Dhammaan {{number}} mawduuc",
+      "text": "Akhri ama dhegayso wax kasta oo imtixaanku ku saabsan yahay."
     },
     "signs": {
-      "title": "Calaamadaha oo dhan waa premium",
-      "text": "Premium waxaad ku tababaranaysaa dhammaan."
+      "title": "Dhammaan {{number}} calaamadood",
+      "text": "Waxaad arkaysaa waxa calaamad kasta ay ka dhigan tahay."
     },
     "score": {
-      "title": "Dhibcahaagu waa premium",
-      "text": "Waxay u baahan yihiin su’aalo ka badan kuwa bilaashka ah."
+      "title": "Dhibcahaaga la filayo",
+      "text": "Waxay u baahan yihiin jawaabo ka badan inta su’aalaha bilaashka ahi bixiyaan."
     },
     "progress": {
       "title": "Horumarku wuxuu u baahan yahay akoon",
@@ -155,24 +155,23 @@
     },
     "practiceUsedUp": {
       "title": "Su’aalaha bilaashka ahi way dhammaadeen",
-      "text": "Premium waxaad ku helaysaa kuwo badan oo kale.",
+      "text": "Jidka oo dhan waxaad ku helaysaa kuwo badan oo kale.",
       "again": "Mar kale ku tababaro"
     },
     "examUsedUp": {
       "title": "Imtixaanka bilaashka ah waad dhammaysay",
-      "text": "Premium waxaad mar kasta helaysaa su’aalo cusub.",
+      "text": "Jidka oo dhan waxaad mar kasta ku helaysaa su’aalo cusub.",
       "again": "Mar kale gal imtixaanka bilaashka ah"
     },
     "coachUsedUp": {
       "title": "Su’aalaha maanta way dhammaadeen",
-      "text": "Su’aalo cusub berri, kuwo badanna premium.",
+      "text": "Berri waxaad helaysaa kuwo cusub, ama kuwo kale hadda.",
       "tomorrow": "Berri waxaad helaysaa su’aalo cusub.",
       "ok": "Hagaag"
     },
-    "belongs": "Premium wuxuu ku xiran yahay akoonkaaga, marka gal.",
     "open": "Fur",
-    "comesWithPremium": "Waa premium",
-    "seePremium": "Fiiri premium",
+    "comesWithWholeWay": "Ku jira Jidka oo dhan",
+    "seeWholeWay": "Fiiri Jidka oo dhan",
     "moments_one": "{{count}} mawduuc",
     "moments_other": "{{count}} mawduuc",
     "aDay_one": "{{count}} maalintii",
@@ -193,24 +192,151 @@
     "coach_one": "{{count}} su’aal maalintii oo loo diro Tababaraha AI",
     "coach_other": "{{count}} su’aalood maalintii oo loo diro Tababaraha AI",
     "withAccount": "Akoon waxaad ku helaysaa horumarkaaga iyo Tababaraha AI.",
-    "withPremium": "Premium qayb kasta si buuxda ayuu u furayaa.",
+    "withWholeWay": "Jidka oo dhan qayb kasta si buuxda ayuu u furayaa.",
     "goOn": "Sii wad"
   },
   "purchase": {
-    "title": "Premium",
-    "until": "Premium waad haysataa ilaa {{date}}.",
-    "none": "Waxaad haysataa nuqulka bilaashka ah.",
-    "practice": "su’aalood oo tababar ah",
-    "exam": "su’aalood oo imtixaanka ku jira",
-    "moment": "mawduuc oo la akhriyo",
-    "signs": "calaamadood oo tababar ah",
-    "coach": "su’aalood maalintii",
-    "row": "{{name}}, {{what}}. Bilaash {{free}}, premium {{premium}}.",
-    "buy": "Hel premium",
-    "opened": "Iibsashada waxaa lagu furay biraawsarka. Markaad bixiso oo aad halkan ku soo noqoto, premium way furmaysaa.",
-    "closed": "Premium weli lama iibsan karo.\nIibsashadu waxay furmaysaa marka Teoriproffs la bilaabo.",
-    "signedOut": "Galitaankaagu wuu dhacay. Mar kale gal si aad u iibsato.",
-    "offline": "Server-ka lama gaari karin. Hubi isku xirka oo isku day mar kale."
+    "title": "Jidka oo dhan",
+    "way": "Jidkaaga gudbitaanka",
+    "wayOf": "Jidka {{name}} ee gudbitaanka",
+    "wayOfS": "Jidka {{name}} ee gudbitaanka",
+    "all": "Dhammaan su’aalaha, imtixaanno dhan iyo qorshahaaga.",
+    "once": "Hal mar ayaad bixinaysaa, waxna ma cusboonaadaan.",
+    "test": "Imtixaankaaga",
+    "chooseTest": "Dooro maalinta imtixaanka",
+    "periods": "Muddada aad rabto Jidka oo dhan",
+    "months_one": "{{count}} bil",
+    "months_other": "{{count}} bilood",
+    "price": "{{price}} kr",
+    "fits": "Ku habboon",
+    "lastsExactly": "Waxay gaartaa maalinta imtixaanka",
+    "lasts_one": "Waxay gaartaa imtixaanka iyo {{count}} maalin oo dheeraad ah",
+    "lasts_other": "Waxay gaartaa imtixaanka iyo {{count}} maalmood oo dheeraad ah",
+    "ends_one": "Waxay dhammaanaysaa maalin ka hor imtixaankaaga",
+    "ends_other": "Waxay dhammaanaysaa {{count}} maalmood ka hor imtixaankaaga",
+    "noTest": "Dooro maalinta imtixaanka si aad u aragto inta ku filan",
+    "validUntil": "Waxay shaqaynaysaa ilaa iyo {{date}}.",
+    "opens": "Waxyaabahan ayaa furmaya",
+    "part": {
+      "book": "Akhri ama dhegayso aragtida",
+      "signs": "Waxa calaamad kasta ka dhigan tahay",
+      "practice": "Sharraxaad jawaab kasta",
+      "exam": "Sida kan dhabta ah oo kale",
+      "coach": "Wuxuu jawaabaa markaad is weydiiso sababta"
+    },
+    "ready": {
+      "title": "Waad ogaanaysaa goorta aad diyaar tahay",
+      "plan": "Wuxuu sheegaa waxa aad maanta samaynayso",
+      "progress": "Wuxuu muujiyaa inta jeer ee aad gudbi lahayd"
+    },
+    "sure": {
+      "title": "Diyaar baad ahayd laakiin ma gudbin?",
+      "text": "Waxaad helaysaa {{days}} maalmood oo dheeraad ah, bilaash.",
+      "until": "Way shaqaynaysaa ilaa aad gudubto.",
+      "how": "Sida dammaanaddu u shaqayso",
+      "close": "Xir",
+      "said": "Abku wuxuu sheegay inaad diyaar tahay",
+      "saidLine": "{{days}} maalmood gudahood imtixaanka ka hor.",
+      "result": "Waxaad soo gelinaysaa natiijadaada",
+      "resultLine": "Sawir ka yimid Trafikverket waa ku filan.",
+      "more": "Waxaad helaysaa {{days}} maalmood oo dheeraad ah",
+      "moreLine": "Isla markiiba, iyo mar kale imtixaanka xiga.",
+      "note": "Dammaanaddu waxay khusaysaa saddexda muddo oo dhan."
+    },
+    "know": {
+      "title": "Waa wanaagsan tahay inaad ogaato",
+      "kept": "Horumarkaagu wuu kuu harayaa",
+      "keptLine": "Xitaa marka waqtigu dhammaado.",
+      "devices": "Mobil iyo tablet",
+      "devicesLine": "Waxaad ka geli kartaa {{devices}} qalab.",
+      "young": "Ma ka yar tahay 18 sano?",
+      "youngLine": "Weydii waalidkaa ka hor intaadan iibsan."
+    },
+    "terms": "Shuruudaha",
+    "privacy": "Xogta gaarka ah",
+    "restore": "Soo celi iibka",
+    "notFound": "Akoonkaaga kama helno wax iib ah.",
+    "restoreOffline": "Xiriir ma jiro. Mar kale isku day.",
+    "have": "Hore ma u haysataa Jidka oo dhan? Gal",
+    "choose": "Iibso {{period}}, {{price}}",
+    "soon": "Iibku wuxuu furmayaa marka Teoriproffs la bilaabo.",
+    "goOnFree": "Ku sii wad waxa bilaashka ah",
+    "mine": "Kani waa kaaga",
+    "openUntil": "Wax walba way furan yihiin ilaa iyo {{date}}.",
+    "afterTest_one": "Taasi waa {{count}} maalin ka dib imtixaankaaga.",
+    "afterTest_other": "Taasi waa {{count}} maalmood ka dib imtixaankaaga.",
+    "onTest": "Taasi waa isla maalinta imtixaankaaga.",
+    "beforeTest_one": "Taasi waa {{count}} maalin ka hor imtixaankaaga.",
+    "beforeTest_other": "Taasi waa {{count}} maalmood ka hor imtixaankaaga.",
+    "openNoTest": "Dooro maalinta imtixaanka si aad u aragto inay ku filan tahay.",
+    "buy": {
+      "title": "Waxan ayaad iibsanaysaa",
+      "until": "Waxay shaqaynaysaa ilaa iyo",
+      "renews": "Cusboonaysiin",
+      "never": "Marnaba",
+      "guarantee": "Dammaanad",
+      "more_one": "{{count}} maalin oo dheeraad ah",
+      "more_other": "{{count}} maalmood oo dheeraad ah",
+      "total": "Wadarta, canshuurta VAT ku jirto",
+      "accept": "Waxaan rabaa inaan isla markiiba bilaabo, waana ogahay in xaqa ka noqoshada ee 14 maalmood markaas aanu shaqaynayn.",
+      "missing": "Calaamadee sanduuqa si aad u sii waddo.",
+      "pay": "Bixi {{price}}",
+      "paying": "Iibka waa la samaynayaa",
+      "cancelled": "Iibkii waa la joojiyay. Lacag lagama jarin.",
+      "declined": "Iibkii waa la diiday. Lacag lagama jarin.",
+      "offline": "Xiriir ma jiro. Lacag lagama jarin."
+    },
+    "trial": {
+      "title": "Iib tijaabo ah",
+      "text": "Lacag lama jarayo. Dooro sida iibku ku dhammaanayo.",
+      "paid": "Iibku waa hirgalayaa",
+      "declined": "Kaarka waa la diidayaa",
+      "waits": "Waalid ayaa oggolaan doona",
+      "offline": "Xiriir ma jiro",
+      "cancel": "Jooji iibka"
+    },
+    "waits": {
+      "title": "Iibku waa soo socdaa",
+      "approve": "Waalid ayaa u baahan inuu oggolaado.",
+      "then": "Kadib wax walba iskood ayay u furmayaan.",
+      "added": "Kadib waqtigu iskiis ayuu ugu darmayaa.",
+      "card": "Oggolaansho ayaa la sugayaa"
+    },
+    "opened": {
+      "title": "Jidku waa furan yahay",
+      "titleOf": "Jidku waa furan yahay, {{name}}",
+      "until": "Wax walba way furan yihiin ilaa iyo {{date}}.",
+      "receipt": "Rasiidka waxaad ku helaysaa iimayl.",
+      "yours": "Hadda kani waa kaaga"
+    },
+    "more": {
+      "title": "Ku dar waqti dheeraad ah",
+      "have": "Hore ayaad u haysataa ilaa iyo {{date}}.",
+      "added": "Waqtiga cusub waxaa lagu darayaa maalintaas ka dib.",
+      "add": "Ku dar {{period}}, {{price}}",
+      "done": "Hadda waqti dheeraad ah ayaad haysataa",
+      "doneOf": "Hadda waqti dheeraad ah ayaad haysataa, {{name}}"
+    },
+    "goOn": {
+      "practice": "Sii wad layliga",
+      "exam": "Sii wad imtixaanka",
+      "book": "Sii wad akhriska",
+      "signs": "Sii wad calaamadaha",
+      "coach": "U gudub tababaraha",
+      "progress": "U gudub Horumarka",
+      "home": "Sii wad"
+    },
+    "row": {
+      "opens": "Dhammaan su’aalaha iyo imtixaanno dhan",
+      "until": "Ilaa iyo {{date}}"
+    },
+    "lastDays": {
+      "left_one": "{{count}} maalin ayaa ka hartay Jidka oo dhan",
+      "left_other": "{{count}} maalmood ayaa ka haray Jidka oo dhan",
+      "today": "Jidka oo dhan maanta ayuu dhammaanayaa",
+      "kept": "Horumarkaagu wuu kuu harayaa xitaa kadib.",
+      "lastDay": "Maalinta ugu dambaysa"
+    }
   },
   "common": {
     "back": "Dib u noqo",
@@ -838,8 +964,8 @@
     "signedOut": "Gal si aad u beddesho cinwaanka iimaylka."
   },
   "sync": {
-    "endedTitle": "Premium wuu dhammaaday",
-    "accessEnded": "Premium-kaaga {{package}} mar dambe ma shaqeynayo. Jawaabahaaga iyo horumarkaagu way jiraan.",
+    "endedTitle": "Jidka oo dhan wuu dhammaaday",
+    "accessEnded": "Mar dambe ma lihid helitaanka {{package}}. Jawaabahaaga iyo horumarkaagu way jiraan.",
     "ok": "Hagaag"
   },
   "survey": {

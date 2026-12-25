@@ -168,14 +168,15 @@ export function bandFrom(edge: Heights, rest: Curve): string {
 }
 
 /**
- * The wave's contour lines, drawn in a box of 390 by 330, moved down by
- * `shift` and scaled by `scale` into the field's own space. Their clip and
- * their fade then lie in the same space as the lines on every platform.
+ * The wave's contour lines, drawn in a box of 390 by 330, scaled by `scale`
+ * and then moved down by `shift` and to the side by `along`, into the field's
+ * own space. Their clip and their fade then lie in the same space as the
+ * lines on every platform.
  */
-function linesIn(scale: number, shift: number): string {
+export function linesIn(scale: number, shift: number, along = 0): string {
   let index = 0;
   return contours.replace(/-?\d+(?:\.\d+)?/gu, (value) => {
-    const moved = Number(value) * scale + (index % 2 === 0 ? 0 : shift);
+    const moved = Number(value) * scale + (index % 2 === 0 ? along : shift);
     index += 1;
     return String(Math.round(moved * 10) / 10);
   });

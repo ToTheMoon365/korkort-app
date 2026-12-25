@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.91
-date: 2026-12-24
+version: 1.94
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 295 software requirements, of which SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 292 in force, 253 are for the pilot, 35 for the launch and 4 for later.
+This file has 315 software requirements, of which SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 311 in force, 270 are for the pilot, 37 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -1031,7 +1031,7 @@ rationale: The learner sees which areas hold the result back. The shares are tho
 
 ### SWR-APP-033 Minimum data for readiness
 
-The app shall show the readiness estimate only when the learner has given at least 150 answers to questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed, or in the free version that premium shows the estimate.
+The app shall show the readiness estimate only when the learner has given at least 150 answers to questions of the package, including at least 10 in each test area, and shall otherwise show how many more answers are needed, or in the free version that Hela vägen shows the estimate.
 
 ```req
 id: SWR-APP-033
@@ -1184,7 +1184,7 @@ rationale: A page without figures says when they come and how little is left, so
 
 ### SWR-APP-293 Framsteg in the free version
 
-In the free version, until the learner has answered 20 different questions of the package, Framsteg (S16) shall say that premium shows the likely score, with a lock that opens the popup of SWR-APP-262, and shall show how many of the free questions of each test area have a right latest answer.
+In the free version, until the learner has answered 20 different questions of the package, Framsteg (S16) shall say that Hela vägen shows the likely score, with a lock that opens the popup of SWR-APP-262, and shall show how many of the free questions of each test area have a right latest answer.
 
 ```req
 id: SWR-APP-293
@@ -1196,7 +1196,7 @@ phase: pilot
 parents: SYS-095, SYS-214
 sources: D-193, D-199, D-200, D-201
 verification: test
-rationale: The free questions are too few for a likely score, so the page never counts down to one (D-193), but it still shows what the learner has done. A learner whose premium has ended keeps the page as it was, because the progress is the learner's own (D-134).
+rationale: The free questions are too few for a likely score, so the page never counts down to one (D-193), but it still shows what the learner has done. A learner whose access has ended keeps the page as it was, because the progress is the learner's own (D-134).
 ```
 
 ### SWR-APP-294 Report of the real test from Framsteg
@@ -1522,7 +1522,7 @@ rationale: The learner sees at once that the coach is answering, during the seco
 
 ### SWR-APP-231 Popup when the coach questions are used up
 
-When the answer to the test coach's last question of the day has arrived, the app shall say in a popup that the coach questions for today are used up and that the learner gets new ones tomorrow, and in the free version that premium has more.
+When the answer to the test coach's last question of the day has arrived, the app shall say in a popup that the coach questions for today are used up and that the learner gets new ones tomorrow, and in the free version that Hela vägen has more.
 
 ```req
 id: SWR-APP-231
@@ -2675,10 +2675,10 @@ type: functional
 status: implemented
 priority: must
 phase: pilot
-parents: SYS-157, SYS-165
+parents: SYS-157, SYS-073
 sources: ADR-001
 verification: test
-rationale: Email codes are the sign-in method of the pilot and of learners whose access a guardian bought (ADR-001, principle 5).
+rationale: Email codes are the sign-in method of every learner (D-203).
 ```
 
 ### SWR-APP-082 Terms before account creation
@@ -2804,13 +2804,13 @@ The app shall start eID sign-in in the platform's authentication session on the 
 id: SWR-APP-089
 title: eID sign-in
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-070, SYS-073
-sources: ADR-004
+sources: ADR-004, D-203
 verification: test
-rationale: The tokens from the eID broker stay on the server (ADR-004).
+rationale: The tokens from the eID broker stay on the server (ADR-004). Deprecated by D-203: no eID is needed, and every learner signs in with a code by email (SYS-073).
 ```
 
 ### SWR-APP-090 Signed-in devices
@@ -2840,7 +2840,7 @@ type: functional
 status: approved
 priority: must
 phase: launch
-parents: SYS-075, SYS-076, SYS-166
+parents: SYS-075, SYS-076
 verification: test
 rationale: A device signed out from elsewhere must stop showing the account, but no answer may be lost.
 ```
@@ -2948,7 +2948,7 @@ rationale: Progress from the free tier must not be lost when the learner buys. W
 
 ### SWR-APP-152 Way through the sign-in to a locked function
 
-From the popup of a lock (SWR-APP-262), the app shall open the sign-in for a learner who is not signed in, and after the sign-in shall show the chosen function if the account has access to it, and otherwise the page of the lock with what opens it.
+When the learner signs in on the way to a locked function, from the popup of a lock (SWR-APP-262) or from the offer (S28), the app shall afterwards show that function if the account has access to it, and otherwise the offer.
 
 ```req
 id: SWR-APP-152
@@ -2958,9 +2958,9 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-134, D-193
+sources: D-134, D-193, D-204
 verification: test
-rationale: The learner comes to what they chose, or learns what is still missing, without having to find the way back (D-134, D-193).
+rationale: The learner comes to what they chose, or to what opens it, without having to find the way back (D-134, D-193). What only an account opens is open after the sign-in, so only what access opens leads to the offer (D-204).
 ```
 
 ### SWR-APP-153 Try without an account
@@ -3011,7 +3011,7 @@ phase: pilot
 parents: SYS-095, SYS-159
 sources: D-137, D-191
 verification: test
-rationale: The PO tries the free version and premium on a phone before the pilot's server runs, and a new account gets the first questions once. A release build has no test server (D-137).
+rationale: The PO tries the free version and Hela vägen on a phone before the pilot's server runs, and a new account gets the first questions once. A release build has no test server (D-137).
 ```
 
 ### SWR-APP-098 School link
@@ -3143,13 +3143,13 @@ In the pilot, the app shall open the web checkout in the browser with a checkout
 id: SWR-APP-099
 title: Pilot checkout
 type: functional
-status: verified
+status: deprecated
 priority: must
 phase: pilot
 parents: SYS-088, SYS-160
-sources: ADR-007, D-145
+sources: ADR-007, D-145, D-204
 verification: test
-rationale: The pilot has no eID, so the token tells the checkout which account buys (ADR-007). Since D-145, the API takes no payments in the pilot and gives no token, so the app says that purchases are not open yet (D-126).
+rationale: The pilot has no eID, so the token tells the checkout which account buys (ADR-007). Since D-145, the API takes no payments in the pilot and gives no token. Deprecated by D-204: a store app may not lead to the web checkout (SWR-APP-106), so the app says itself that the purchase is not open yet (SWR-APP-309).
 ```
 
 ### SWR-APP-100 Access from entitlements only
@@ -3171,7 +3171,7 @@ rationale: One entitlement model gives the same access on every device (ADR-001,
 
 ### SWR-APP-262 Lock explained
 
-When the learner chooses something that is locked, the app shall say in a popup what is locked and whether an account or access to the package opens it, and shall let the learner go on to it or stay on the page.
+When the learner chooses something that is locked, the app shall say in a popup what is locked and whether an account or access to the package opens it, and shall let the learner go on to the sign-in or to the offer (S28), or stay on the page.
 
 ```req
 id: SWR-APP-262
@@ -3181,31 +3181,31 @@ status: verified
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-134, D-193
+sources: D-134, D-193, D-204
 verification: test
-rationale: A learner who meets a lock learns at once why it is there and what to do, as the PO asked on 2026-12-23. Every lock says it in the same popup (C52), so that it is learnt once.
+rationale: A learner who meets a lock learns at once why it is there and what to do, as the PO asked on 2026-12-23. Every lock says it in the same popup (C52), so that it is learnt once. What access opens leads every learner to the offer, with or without an account, so that nobody signs in before they know what they get (D-204).
 ```
 
-### SWR-APP-263 Free version and premium in numbers
+### SWR-APP-263 Free version and Hela vägen in numbers
 
-The popup of a lock that access to the package opens, and access and purchase (S28), shall show side by side how much the free version and premium hold, with the numbers of the content release on the device.
+The popup of a lock that access to the package opens shall show side by side how much the free version and Hela vägen hold, with the numbers of the content release on the device.
 
 ```req
 id: SWR-APP-263
-title: Free version and premium in numbers
+title: Free version and Hela vägen in numbers
 type: functional
 status: verified
 priority: must
 phase: pilot
 parents: SYS-095
-sources: D-193
+sources: D-193, D-204
 verification: test
-rationale: The learner sees what they get before they decide, and the app never promises more than the release holds.
+rationale: The learner sees what they get before they decide, and the app never promises more than the release holds. The offer (S28) shows only what Hela vägen gives, because the learner has just met the numbers of the free version in the popup (D-204).
 ```
 
 ### SWR-APP-264 Free version used up
 
-A practice session of the free questions shall ask those that have no answer yet. Once each of them has an answer, or the free exam simulation has been submitted, the app shall say so in a popup with what premium gives, and shall let the learner practise the same questions or take the same exam simulation again.
+A practice session of the free questions shall ask those that have no answer yet. Once each of them has an answer, or the free exam simulation has been submitted, the app shall say so in a popup with what Hela vägen gives, and shall let the learner practise the same questions or take the same exam simulation again.
 
 ```req
 id: SWR-APP-264
@@ -3222,7 +3222,7 @@ rationale: The learner learns why nothing new comes, at the moment that it happe
 
 ### SWR-APP-265 What the free version holds
 
-When Home shows to a learner without access to the package, the app shall say once without an account, and once for each account, in a popup what the free version holds, with the way on and the way to the sign-in or, for an account, to premium.
+When Home shows to a learner without access to the package, the app shall say once without an account, and once for each account, in a popup what the free version holds, with the way on and the way to the sign-in or, for an account, to Hela vägen.
 
 ```req
 id: SWR-APP-265
@@ -3239,7 +3239,7 @@ rationale: The learner knows from the start what there is to try. The popup repl
 
 ### SWR-APP-266 Plan in the free version
 
-In the free version, today's session on Din plan and the next step on Home shall hold first the steps that the learner may open, then the free practice questions and the free exam simulation that are left to do, and at last the next steps of the plan with a lock, which say that they come with premium.
+In the free version, today's session on Din plan and the next step on Home shall hold first the steps that the learner may open, then the free practice questions and the free exam simulation that are left to do, and at last the next steps of the plan with a lock, which say that they come with Hela vägen.
 
 ```req
 id: SWR-APP-266
@@ -3269,6 +3269,261 @@ parents: SYS-226
 sources: D-189, D-193
 verification: test
 rationale: The learner gets a taste of the road signs too, as the PO asked on 2026-12-23. The first category follows from the order of the package and needs no mark in the content. In car B, it is the warning signs.
+```
+
+### SWR-APP-301 Access periods on the offer
+
+The offer (S28) shall show the access periods of 1, 3 and 12 months to the package, each with its price in kronor including VAT, and shall let the learner choose one of them.
+
+```req
+id: SWR-APP-301
+title: Access periods on the offer
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-203, D-204
+verification: test
+rationale: Three prices side by side are compared at a glance. Until the launch they are the prices of D-203, 199, 349 and 599 kr, and then the store's own (SWR-APP-101).
+```
+
+### SWR-APP-302 Recommended access period
+
+The offer shall choose in advance, and mark as the one that fits, the access period of 1 month when the planned test date is at most 21 days ahead, of 3 months when it is at most 77 days ahead or when no test date lies ahead, and of 12 months when it is later.
+
+```req
+id: SWR-APP-302
+title: Recommended access period
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-230
+sources: D-203, D-204
+verification: test
+rationale: Each limit leaves at least a week of access after the test, for a test that is moved or taken again. The core decides it, so that every page says the same.
+```
+
+### SWR-APP-303 Last day of an access period
+
+The core shall give the last day of an access period of a number of months as the day of the purchase that many months later, or as the last day of that month when the month lacks the day.
+
+```req
+id: SWR-APP-303
+title: Last day of an access period
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-231
+sources: D-203
+verification: test
+rationale: The offer promises the same day as the API gives when the order is paid, also at the end of a month and in a leap year. A purchase on 30 November for 3 months lasts through 28 February.
+```
+
+### SWR-APP-304 Access period against the test date
+
+For the chosen access period, the offer shall show its last day and how many days after or before the planned test date it ends, in words and as the learner's road, which ends before the flag when the access period does.
+
+```req
+id: SWR-APP-304
+title: Access period against the test date
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-231
+sources: D-203, D-204
+verification: test
+rationale: The learner sees at once that a period is too short, and may still choose it, for example to move the test. Without a test date, the offer says nothing about how far a period lasts.
+```
+
+### SWR-APP-305 Test date from the offer
+
+The offer shall show the planned test date at the flag of the road, and shall let the learner set, change and remove it there for the whole app.
+
+```req
+id: SWR-APP-305
+title: Test date from the offer
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-231, SYS-052
+sources: D-204
+verification: test
+rationale: The question stands where its answer is used, and the plan gets the day too, so that no learner has to answer it twice.
+```
+
+### SWR-APP-306 What access opens
+
+The offer shall list every part of the app that access to the package opens in full, with how much of it the content release on the device holds, and with how many questions a day the AI coach then answers.
+
+```req
+id: SWR-APP-306
+title: What access opens
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-204
+verification: test
+rationale: The learner knows what they pay for, and the app never promises more than the release holds. A package without road signs leaves them out.
+```
+
+### SWR-APP-307 Pass guarantee on the offer
+
+The offer shall say that a learner who was provklar and does not pass gets 60 more days without paying, and shall explain in a sheet when the guarantee holds and what the learner does to get it.
+
+```req
+id: SWR-APP-307
+title: Pass guarantee on the offer
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-084, SYS-091
+sources: D-203, D-204
+verification: test
+rationale: The guarantee is part of what the learner buys, so its conditions stand on the offer and not only in the terms.
+```
+
+### SWR-APP-308 Way from the offer through the sign-in
+
+When a learner who is not signed in chooses an access period to buy, or says that they already have access, the app shall open the sign-in, and when it then shows the offer, the same access period shall be chosen.
+
+```req
+id: SWR-APP-308
+title: Way from the offer through the sign-in
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-084, SYS-090
+sources: D-203, D-204
+verification: test
+rationale: Access belongs to an account, and the account is enough to buy (D-203). The learner reads the offer first and signs in only for the purchase, and a tester with an invitation finds the way in from the same page.
+```
+
+### SWR-APP-309 Purchase not open yet
+
+While the app can take no purchase, the offer shall say that the purchase opens when Teoriproffs is launched, and its button shall lead back to what is free.
+
+```req
+id: SWR-APP-309
+title: Purchase not open yet
+type: functional
+status: verified
+priority: must
+phase: pilot
+parents: SYS-084
+sources: D-145, D-204
+verification: test
+rationale: The pilot takes no payments (D-145). The learner reads it before they choose, and is never led to a purchase that cannot be made.
+```
+
+### SWR-APP-310 Purchase that did not go through
+
+When a purchase is cancelled, is declined or finds no connection, the app shall say so in one row where the learner started it, with the assurance that nothing has been charged, and shall keep the chosen access period and the consent.
+
+```req
+id: SWR-APP-310
+title: Purchase that did not go through
+type: functional
+status: verified
+priority: must
+phase: launch
+parents: SYS-089
+sources: D-204
+verification: test
+rationale: The first thing that a learner wants to know then is whether money has been drawn, and the second how to try again.
+```
+
+### SWR-APP-311 Purchase that waits for approval
+
+While a purchase waits for someone else's approval, the app shall say so on the offer with the access period that waits, shall keep open what is free, and shall open the package as soon as the purchase is approved.
+
+```req
+id: SWR-APP-311
+title: Purchase that waits for approval
+type: functional
+status: verified
+priority: should
+phase: launch
+parents: SYS-089
+sources: ADR-009, D-204
+verification: test
+rationale: The stores let a parent approve what a child buys, which may take hours. Without the notice, the learner would believe that the purchase was lost and buy again.
+```
+
+### SWR-APP-312 Opened road
+
+When a purchase has opened a package, the app shall show a page (S49) with what the offer listed, now open, and with the last day of the access, whose button goes on with what the lock had stopped, or leads to Home when nothing had.
+
+```req
+id: SWR-APP-312
+title: Opened road
+type: functional
+status: verified
+priority: should
+phase: launch
+parents: SYS-232
+sources: D-204
+verification: test
+rationale: The learner gets line by line what the offer promised, and goes on with what they were about to do.
+```
+
+### SWR-APP-313 Page of a learner with access
+
+For a learner with access to the package, the page of the offer shall show what is open, the last day of the access and how many days after or before the planned test date it ends, in place of the access periods.
+
+```req
+id: SWR-APP-313
+title: Page of a learner with access
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-086
+sources: D-204
+verification: test
+rationale: A learner who has paid is never asked to pay by the page, but finds there how long the access lasts.
+```
+
+### SWR-APP-314 More time
+
+When a learner with access chooses to add time, the offer shall count every access period from the last day of the access that the learner has.
+
+```req
+id: SWR-APP-314
+title: More time
+type: functional
+status: verified
+priority: should
+phase: launch
+parents: SYS-087
+sources: D-204
+verification: test
+rationale: The offer shows the same last day as the extension gives, so the learner sees that no day is lost.
+```
+
+### SWR-APP-315 Purchase on the test server
+
+In a development build without the API's address, the app shall let the learner make a purchase without money on the test server, choose whether it is paid, cancelled, declined, waits for approval or finds no connection, and get the access that such a purchase gives.
+
+```req
+id: SWR-APP-315
+title: Purchase on the test server
+type: functional
+status: verified
+priority: should
+phase: pilot
+parents: SYS-159
+sources: D-137, D-145, D-204
+verification: test
+rationale: The PO tries the whole way to the opened road on a phone before any store takes a payment. A release build has no test server (D-137), so the choice can never reach a learner.
 ```
 
 ### SWR-APP-101 In-app purchase
@@ -3324,32 +3579,34 @@ rationale: An unfinished transaction is delivered again, so no purchase is lost 
 
 ### SWR-APP-104 Information before an in-app purchase
 
-Before the store's payment sheet opens, the app shall show the access period, the conditions of the pass guarantee and the information on the right of withdrawal.
+Before the store's payment sheet opens, the app shall show in a sheet over the offer the access period, its last day, that it is never renewed, the price including VAT, the pass guarantee with the way to its conditions and the information on the right of withdrawal.
 
 ```req
 id: SWR-APP-104
 title: Information before an in-app purchase
 type: functional
-status: approved
+status: verified
 priority: must
 phase: launch
 parents: SYS-091
+sources: D-203, D-204
 verification: test
-rationale: Consumer law requires the information before payment. The store's payment sheet shows the price including VAT.
+rationale: Consumer law requires the information before payment. Everything that the learner commits to stands on one sheet, with the offer and the test day in view behind it (D-204).
 ```
 
 ### SWR-APP-105 Consent before an in-app purchase
 
-Before the store's payment sheet opens, the app shall ask the buyer to agree to immediate access and to confirm that the right of withdrawal is thereby lost, and shall send the answer to the API with the purchase.
+Before the store's payment sheet opens, the app shall ask the buyer to agree to immediate access and to confirm that the right of withdrawal is thereby lost, in a box that is never ticked beforehand, shall say what is missing when the buyer goes on without it, and shall send the answer to the API with the purchase.
 
 ```req
 id: SWR-APP-105
 title: Consent before an in-app purchase
 type: functional
-status: approved
+status: verified
 priority: must
 phase: launch
 parents: SYS-092
+sources: D-204
 verification: test
 rationale: Without the consent, the buyer could withdraw after using the content.
 ```
@@ -3373,34 +3630,36 @@ rationale: The store rules do not allow steering buyers to other payment methods
 
 ### SWR-APP-107 Access end date
 
-The app shall show the end date of each entitlement in its settings.
+The app shall show the last day of the access to the package in its settings.
 
 ```req
 id: SWR-APP-107
 title: Access end date
 type: functional
-status: approved
+status: verified
 priority: should
-phase: launch
+phase: pilot
 parents: SYS-086
+sources: D-204
 verification: test
-rationale: The learner knows how long the access lasts.
+rationale: The learner knows how long the access lasts. The row leads to the page of the offer (SWR-APP-313).
 ```
 
 ### SWR-APP-108 Access end notice
 
-The app shall show a notice on its home screen from 7 days before the end of an entitlement until the end.
+When Home opens within the last 7 days of the access to the package, the app shall say once in a popup how many days are left, the last day, that nothing is renewed and that the progress stays, with the way to more time while a purchase can be made.
 
 ```req
 id: SWR-APP-108
 title: Access end notice
 type: functional
-status: approved
+status: verified
 priority: should
-phase: launch
+phase: pilot
 parents: SYS-086
+sources: D-204
 verification: test
-rationale: The learner can extend in time.
+rationale: The learner can extend in time, and is told once and not every day, because a reminder that nags is a pressure to buy (D-193). An extension moves the last day, so its last 7 days say it once more.
 ```
 
 ### SWR-APP-109 Access end notification
@@ -3456,7 +3715,7 @@ rationale: The engagement log needs the study time per day (SYS-098).
 
 ### SWR-APP-111 Guarantee claim
 
-The app shall let the learner claim the pass guarantee for a package by stating the date of a failed official test.
+The app shall let the learner claim the pass guarantee by uploading a picture of the result of an official test that they did not pass.
 
 ```req
 id: SWR-APP-111
@@ -3466,9 +3725,9 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-100
-sources: D-015
+sources: D-015, D-203
 verification: test
-rationale: The guarantee is part of the offer (D-015).
+rationale: The guarantee is part of the offer (D-015), and the picture proves the result (D-203).
 ```
 
 ## 14. Content updates
@@ -3689,7 +3948,7 @@ priority: must
 phase: launch
 parents: SYS-146
 verification: test
-rationale: The GDPR gives the right to rectification. Names and identity numbers are not stored (ADR-004).
+rationale: The GDPR gives the right to rectification. Names and identity numbers are not stored (SYS-140).
 ```
 
 ### SWR-APP-125 Delete account
@@ -4377,7 +4636,7 @@ rationale: The likely score and the chance to pass come from one estimate, so th
 
 ### SWR-APP-175 Likely score shown
 
-The app shall show the likely score with its range once the learner has given 20 answers to questions of the package, and shall otherwise show how many more answers are needed, or in the free version that premium shows the score. Every answer shall count, also a new one to a question that the learner has answered before, except in the free version, where each question shall count once.
+The app shall show the likely score with its range once the learner has given 20 answers to questions of the package, and shall otherwise show how many more answers are needed, or in the free version that Hela vägen shows the score. Every answer shall count, also a new one to a question that the learner has answered before, except in the free version, where each question shall count once.
 
 ```req
 id: SWR-APP-175
@@ -5206,3 +5465,6 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.89 | 2026-12-24 | D-201 and D-202, which the PO asked for in chat after a test on the phone. Every answer counts towards the first likely score and the chance to pass, except in the free version, where each question counts once: SWR-APP-033, SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-288, SWR-APP-292 and SWR-APP-293. The end of a session says a share that did not change once (SWR-APP-218). Practice brings new questions first and keeps the 20 questions between two of the same over the sessions of a sitting (SWR-APP-025 to SWR-APP-028), and the estimate is for the questions that an exam simulation would take now (SWR-APP-031). SWR-APP-296 to SWR-APP-300 are new: rules and test areas apart, new questions in an exam simulation, answer options in a new order, steps and rounds without what just came, which changes SWR-APP-272, and pages that show the study now. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.90 | 2026-12-24 | D-202: SWR-APP-297 leaves out the latest questions, so that two exam simulations in a row share none when the new ones have run out, and SWR-APP-023 lets a second question about a knowledge point come when the new ones are about too few. With the preview of car B, which has 304 questions about 151 knowledge points, two in a row had shared about 9 of 70 questions, and now share none. Both are in review until the PO has tested them on the phone (WP-162). |
 | 1.91 | 2026-12-24 | The PO approved Framsteg, the mix and the changed requirements in chat, and their test cases pass: SWR-APP-023, SWR-APP-025 to SWR-APP-028, SWR-APP-031 to SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-272 and SWR-APP-286 to SWR-APP-300 are verified (WP-073, WP-162). |
+| 1.92 | 2026-12-24 | Change request for Hela vägen (D-203, D-204, WP-080). SWR-APP-301 to SWR-APP-315 describe the offer with its three access periods, the one that fits the test date, what access opens, the guarantee, the way through the sign-in, a purchase that is not open, did not go through or waits, the opened road, the page of a learner with access and the purchase on the test server. SWR-APP-099, the pilot's way to the web checkout, is deprecated. SWR-APP-104 and SWR-APP-105 put what the learner buys and the consent on a sheet, SWR-APP-107 and SWR-APP-108 move to the pilot and say the last day in the settings and once in a popup, and SWR-APP-152, SWR-APP-262 and SWR-APP-263 lead a lock to the offer, which no longer shows the free version. They are in review until the PO has tested them on the phone. Hela vägen replaces premium in SWR-APP-033, SWR-APP-175, SWR-APP-231, SWR-APP-264 to SWR-APP-266, SWR-APP-269 and SWR-APP-293, whose meaning stays. |
+| 1.93 | 2026-12-25 | Change request for D-203: SWR-APP-089 is deprecated, because no eID is needed, and SWR-APP-111 claims the guarantee with a picture of the result. SWR-APP-081 refines SYS-073 in place of SYS-165, and SWR-APP-091 no longer refines SYS-166 (WP-080). |
+| 1.94 | 2026-12-25 | SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108, SWR-APP-152, SWR-APP-262, SWR-APP-263 and SWR-APP-301 to SWR-APP-315 are verified, because the automated tests of TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 pass (WP-080). The purchase in the stores themselves is tested at the launch (TC-APP-079). |

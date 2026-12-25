@@ -51,6 +51,7 @@ export function SignIn({
   onBack,
   onTryFree,
   onSignedIn,
+  goesOn = false,
   handOver,
   fromLastPage,
 }: {
@@ -64,6 +65,8 @@ export function SignIn({
   onTryFree: () => void;
   /** Called once the session is kept, and for a new account once S31 has ended. */
   onSignedIn?: () => void;
+  /** Whether the sign-in leads on to what the learner came from, such as the offer (S28), and not to Home. */
+  goesOn?: boolean;
   /** How far the sign-in has come in over the welcome tour, from 0 to 1. */
   handOver?: SharedValue<number>;
   /** Whether the sign-in came from the tour's last page. */
@@ -367,6 +370,7 @@ export function SignIn({
           <NewLearner
             arrive={toLearner}
             active={step === 'learner'}
+            goesOn={goesOn}
             onReady={() => {
               learner.current.ready = true;
               bringLearner();

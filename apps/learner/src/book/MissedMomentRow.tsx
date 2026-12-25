@@ -50,7 +50,7 @@ function Row({ item, missed, ink, onPress }: Omit<MissedMomentRowProps, 'first'>
   const count = t('plan.steps.mistakesFlag', { count: missed });
   const locked = item.lock === 'locked';
   const label = locked
-    ? `${t('access.lockedPremium', { name: name.text })} ${count}`
+    ? `${t('access.lockedWholeWay', { name: name.text })} ${count}`
     : `${name.text}, ${stateWord(item.state)}, ${count}`;
   const content = (
     <>

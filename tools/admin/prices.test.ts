@@ -1,5 +1,5 @@
 // The prices in the admin (SWR-ADM-016): the business owner sets the price
-// of each package and of the country bundle for 3, 6 and 12 months, and a
+// of each package and of the country bundle for 1, 3 and 12 months, and a
 // purchase of the bundle gives every package of the country access for the
 // bundle's period (SWR-API-033, SWR-API-038). A stand-in answers for Mollie.
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -98,38 +98,41 @@ async function buy(learner: string, product: string, months: number): Promise<st
 }
 
 describe('the prices (SWR-API-033, SWR-API-038, SWR-ADM-016)', () => {
-  it('TC-API-021 stores the prices set in the admin, and the 6-month bundle gives every package of the country 6 months', async () => {
+  it('TC-API-021 stores the prices set in the admin, and the 3-month bundle gives every package of the country 3 months', async () => {
     const prices = {
-      'se-b': ['249', '349', '549'],
-      'se-am': ['199', '299', '449'],
-      'se-bundle': ['349', '449', '699,50'],
+      'se-b': ['199', '349', '599'],
+      'se-am': ['149', '249', '449'],
+      'se-bundle': ['249', '449', '699,50'],
     };
     for (const [product, amounts] of Object.entries(prices)) {
-      for (const [index, months] of ['3', '6', '12'].entries()) {
+      for (const [index, months] of ['1', '3', '12'].entries()) {
         expect((await admin('price', product, months, amounts[index] ?? '')).code).toBe(0);
       }
     }
-    expect(await admin('price', 'se-bundle', '6', '449')).toEqual({
+    expect(await admin('price', 'se-bundle', '3', '449')).toEqual({
       code: 0,
-      output: 'se-bundle costs 449.00 SEK for 6 months, of which VAT 89.80.',
+      output: 'se-bundle costs 449.00 SEK for 3 months, of which VAT 89.80.',
     });
+    expect((await admin('price', 'se-b', '1', '199')).output).toBe(
+      'se-b costs 199.00 SEK for 1 month, of which VAT 39.80.',
+    );
     expect((await admin('prices')).output.split('\n')).toEqual([
-      'se-b        3 months  249.00 SEK, of which VAT 49.80',
-      'se-b        6 months  349.00 SEK, of which VAT 69.80',
-      'se-b       12 months  549.00 SEK, of which VAT 109.80',
-      'se-am       3 months  199.00 SEK, of which VAT 39.80',
-      'se-am       6 months  299.00 SEK, of which VAT 59.80',
+      'se-b        1 month   199.00 SEK, of which VAT 39.80',
+      'se-b        3 months  349.00 SEK, of which VAT 69.80',
+      'se-b       12 months  599.00 SEK, of which VAT 119.80',
+      'se-am       1 month   149.00 SEK, of which VAT 29.80',
+      'se-am       3 months  249.00 SEK, of which VAT 49.80',
       'se-am      12 months  449.00 SEK, of which VAT 89.80',
-      'se-bundle   3 months  349.00 SEK, of which VAT 69.80',
-      'se-bundle   6 months  449.00 SEK, of which VAT 89.80',
+      'se-bundle   1 month   249.00 SEK, of which VAT 49.80',
+      'se-bundle   3 months  449.00 SEK, of which VAT 89.80',
       'se-bundle  12 months  699.50 SEK, of which VAT 139.90',
       'se-bundle gives access to se-b, se-am.',
     ]);
 
-    // A tester buys the 6-month bundle in test mode and pays at 10:05.
+    // A tester buys the 3-month bundle in test mode and pays at 10:05.
     await invite(api, 'tester@example.org', { accessEndsOn: '2027-03-31' });
     const learner = await signedIn(api, 'tester@example.org');
-    const paymentId = await buy(learner, 'se-bundle', 6);
+    const paymentId = await buy(learner, 'se-bundle', 3);
     expect(stand.payment(paymentId).amount).toEqual({ currency: 'SEK', value: '449.00' });
     stand.pay(paymentId, new Date('2027-02-10T09:05:00Z'));
     const webhook = await api.app.request('/api/payments/webhook', {
@@ -142,14 +145,14 @@ describe('the prices (SWR-API-033, SWR-API-038, SWR-ADM-016)', () => {
       .filter((entitlement) => entitlement.source === 'web-purchase')
       .map((entitlement) => [entitlement.package, entitlement.endsOn]);
     expect(purchased).toEqual([
-      ['se-b', '2027-08-10'],
-      ['se-am', '2027-08-10'],
+      ['se-b', '2027-05-10'],
+      ['se-am', '2027-05-10'],
     ]);
   });
 
   it('refuses a price that is not one, and a product that the catalogue lacks', async () => {
-    const usage = 'Usage: pnpm admin price <package or bundle> <3, 6 or 12> <kronor with VAT>';
-    expect(await admin('price', 'se-b', '4', '100')).toEqual({ code: 2, output: usage });
+    const usage = 'Usage: pnpm admin price <package or bundle> <1, 3 or 12> <kronor with VAT>';
+    expect(await admin('price', 'se-b', '6', '100')).toEqual({ code: 2, output: usage });
     expect(await admin('price', 'se-b', '3', '12.345')).toEqual({ code: 2, output: usage });
     expect(await admin('price', 'se-b', '3')).toEqual({ code: 2, output: usage });
     expect(await admin('price', 'se-x', '3', '100')).toEqual({

@@ -1,247 +1,404 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import * as Haptics from 'expo-haptics';
+import { lastDayOfPeriod, type AccessPeriod } from '@teoriproffs/core';
+import type { InstalledRelease } from '@teoriproffs/local-store';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { lastDayOf } from '../access/access';
+import { hrefOf, lockedFunctionOf, signInFromOffer } from '../access/locks';
 import { useAccess } from '../access/useAccess';
-import { RowArt, type RowPart } from '../access/RowArt';
-import { versionsOf, type Held } from '../access/versions';
-import { useAccount } from '../account/AccountProvider';
-import { BookBar } from '../book/BookBar';
-import { BookFooter } from '../book/BookFooter';
-import { writtenDate } from '../dates';
-import { AppText } from '../design/AppText';
-import { Fit, useFit } from '../design/fit';
+import { useVersions } from '../access/useVersions';
+import { BookFooter, QuietFoot } from '../book/BookFooter';
+import { Fit } from '../design/fit';
+import { notificationHaptic } from '../design/haptics';
 import { MessageScreen } from '../design/MessageScreen';
-import { colours, fontSizes, pageMargin, partSizes, spacing } from '../design/tokens';
-import { Hairline, WhiteCard } from '../design/WhiteCard';
+import { Sheet } from '../design/Sheet';
+import { colours } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { useStudyPackages } from '../practice/StudyPackageProvider';
+import { learnerAnswers } from '../newLearner/answers';
+import { TestDaySheet } from '../plan/TestDaySheet';
 import { useStudyPackage } from '../practice/useStudyPackage';
-import { requestCheckout } from '../purchase/checkout';
-import { useStore } from '../store/StoreProvider';
+import {
+  periodFor,
+  prices,
+  reachOf,
+  startOf,
+  testAhead,
+  wayShare,
+} from '../purchase/accessPeriods';
+import { BuySheet } from '../purchase/BuySheet';
+import { GuaranteeSteps } from '../purchase/GuaranteeSteps';
+import { KnowCard } from '../purchase/KnowCard';
+import { Lasts } from '../purchase/Lasts';
+import { OfferLinks } from '../purchase/OfferLinks';
+import { OpensCard } from '../purchase/OpensCard';
+import { Periods } from '../purchase/Periods';
+import { ReadyCard } from '../purchase/ReadyCard';
+import { firstRoad, nextRoad, type Road } from '../purchase/roadState';
+import { useShop, type Outcome } from '../purchase/shop';
+import { SureCard } from '../purchase/SureCard';
+import { TestAtFlag } from '../purchase/TestAtFlag';
+import { WaitCard } from '../purchase/WaitCard';
+import { noteWaiting, useWaitingPurchase } from '../purchase/waitingPurchase';
+import { WayBody } from '../purchase/WayBody';
+import { dawn } from '../purchase/wayLook';
+import { lightAt, useOpening } from '../purchase/wayMotion';
+import { WayPage, type WayWords } from '../purchase/WayPage';
+import { accessReach, goOnWord, lastDayWords, openedTitle, wayTitle } from '../purchase/wayWords';
+import { WordCover } from '../purchase/WordCover';
 import { useEntitlements } from '../sync/SyncProvider';
-
-type Outcome = 'opened' | 'closed' | 'signedOut' | 'offline';
-
-/** The widths of the two columns of numbers, in dp at a fit of 1. */
-const columns = { free: 60, premium: 80 };
+import { useToday } from '../today';
 
 /**
- * Premium (S28), where every lock leads (D-193): what the learner has, and
- * what the free version and premium hold side by side. The button asks the
- * API for the web checkout with a token for the signed-in account and opens
- * it in the browser (SWR-APP-099), or says that premium is not for sale yet.
- * The access comes only from the entitlements that the API returns, so a
- * purchase shows here after the next sync, which runs when the learner
- * returns to the app (SWR-APP-100). Its whole design comes with the launch
- * (WP-080).
+ * Hela vägen (S28), where every lock leads (D-193, D-203, D-204). At night,
+ * before the learner has access, it shows which access period lasts until the
+ * test, what each one costs, what access opens and what happens to who was
+ * provklar and did not pass (SWR-APP-301 to SWR-APP-307). A purchase opens
+ * the learner's road on the page itself (S49, SWR-APP-312), and one that
+ * waits for approval says so (SWR-APP-311). By day, with access, the page
+ * shows until when all of it is open (SWR-APP-313), and leads to more time
+ * (SWR-APP-314). The access comes only from the entitlements that the API
+ * returns (SWR-APP-100). While nothing can take a purchase, the button leads
+ * back to what is free (SWR-APP-309).
  */
 export function PurchaseScreen() {
   return (
     <Fit>
-      <Premium />
+      <WholeWay />
     </Fit>
   );
 }
 
-function Premium() {
+function WholeWay() {
   const { t } = useTranslation();
-  const router = useRouter();
-  const { language, direction } = useLanguage();
-  const { state, apiUrl, fetch } = useAccount();
-  const access = useAccess();
-  const entitlements = useEntitlements();
-  const { packageId } = useStudyPackages();
   const release = useStudyPackage();
-  const db = useStore();
-  const fit = useFit();
-  const [versions] = useState(() => (release === undefined ? undefined : versionsOf(db, release)));
-  const [scrolled, setScrolled] = useState(false);
-  const [opening, setOpening] = useState(false);
-  const [outcome, setOutcome] = useState<Outcome>();
+  const access = useAccess();
+  if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
+  // The session is read in a moment, and then the page is the right one at once.
+  if (access === 'checking') return <View style={styles.screen} />;
+  return <Roads release={release} granted={access === 'granted'} />;
+}
 
-  if (versions === undefined) return <MessageScreen message={t('start.noContent')} />;
-
-  async function open(url: string, sessionToken: string): Promise<Outcome> {
-    const result = await requestCheckout(fetch, url, sessionToken);
-    if (!('url' in result)) return result.refused === 'signed out' ? 'signedOut' : result.refused;
-    try {
-      await Linking.openURL(result.url);
-      return 'opened';
-    } catch {
-      return 'offline';
-    }
+/** Follows the access and the purchase, and starts the page anew when it becomes another one (roadState.ts). */
+function Roads({ release, granted }: { release: InstalledRelease; granted: boolean }) {
+  const shop = useShop();
+  const more = useLocalSearchParams().time === 'more' && shop !== undefined;
+  const entitlements = useEntitlements();
+  const lastDay = granted ? lastDayOf(entitlements, release.package) : undefined;
+  const waiting = useWaitingPurchase(release.package, lastDay);
+  const [buying, setBuying] = useState(false);
+  const facts = { granted, lastDay, more, buying, waiting };
+  const [known, setKnown] = useState(() => firstRoad(facts));
+  const road = nextRoad(known, facts);
+  if (road !== known) {
+    setKnown(road);
+    if (road.page !== known.page) setBuying(false);
   }
 
-  async function buy(url: string, sessionToken: string) {
-    setOpening(true);
-    const next = await open(url, sessionToken);
-    setOutcome(next);
-    AccessibilityInfo.announceForAccessibility(t(`purchase.${next}`));
-    setOpening(false);
+  async function buy(months: AccessPeriod, ends: Outcome): Promise<Outcome> {
+    if (shop === undefined) return 'cancelled';
+    const purchase = { packageId: release.package, months };
+    setBuying(true);
+    const ended = await shop.buy(purchase, ends);
+    if (ended === 'waits') noteWaiting(purchase, lastDay);
+    // A paid purchase runs until its access has come, which opens the road.
+    if (ended !== 'paid') setBuying(false);
+    return ended;
   }
-
-  const lastDay = packageId === undefined ? undefined : lastDayOf(entitlements, packageId);
-  const account = state.status === 'signed in' && apiUrl !== undefined ? state : undefined;
-  const status = (() => {
-    if (access === 'granted') {
-      return lastDay === undefined
-        ? undefined
-        : t('purchase.until', { date: writtenDate(lastDay, language) });
-    }
-    if (access === 'none') return t('purchase.none');
-    return access === 'signed out' ? t('lock.belongs') : undefined;
-  })();
 
   return (
-    <View style={[styles.screen, { direction }]} testID="purchase">
-      <BookBar
-        kind="back"
-        scrolled={scrolled}
-        onPress={() => {
-          if (router.canGoBack()) router.back();
-          else router.replace('/');
-        }}
-      />
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: pageMargin * fit,
-          paddingTop: 14 * fit,
-          paddingBottom: spacing.l * fit,
-        }}
-        onScroll={(event) => {
-          setScrolled(event.nativeEvent.contentOffset.y > 0);
-        }}
-        scrollEventThrottle={32}
-      >
-        <AppText accessibilityRole="header" style={styles.title}>
-          {t('purchase.title')}
-        </AppText>
-        {status === undefined ? null : (
-          <AppText
-            style={[styles.status, { marginTop: spacing.xs * fit }]}
-            testID="purchase-access"
-          >
-            {status}
-          </AppText>
-        )}
-        <WhiteCard testID="purchase-versions">
-          <View
-            style={[
-              styles.ground,
-              { width: columns.premium * fit, end: 12 * fit, top: 8 * fit, bottom: 8 * fit },
-              { borderRadius: 16 * fit },
-            ]}
-          />
-          <View
-            style={[styles.row, { minHeight: 44 * fit, paddingEnd: 12 * fit }]}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <View style={styles.fill} />
-            <AppText style={[styles.head, { width: columns.free * fit }]}>{t('lock.free')}</AppText>
-            <AppText style={[styles.head, styles.premium, { width: columns.premium * fit }]}>
-              {t('lock.premium')}
-            </AppText>
-          </View>
-          <Row
-            part="practice"
-            name={t('home.parts.practice')}
-            what={t('purchase.practice')}
-            held={versions.practice}
-          />
-          <Hairline start={64} />
-          <Row
-            part="exam"
-            name={t('home.parts.exam')}
-            what={t('purchase.exam')}
-            held={versions.exam}
-          />
-          <Hairline start={64} />
-          <Row
-            part="book"
-            name={t('home.parts.book')}
-            what={t('purchase.moment')}
-            held={versions.moment}
-          />
-          <Hairline start={64} />
-          {versions.signs.premium === 0 ? null : (
-            <>
-              <Row
-                part="signs"
-                name={t('home.parts.signs')}
-                what={t('purchase.signs')}
-                held={versions.signs}
-              />
-              <Hairline start={64} />
-            </>
-          )}
-          <Row
-            part="coach"
-            name={t('coach.conversations.title')}
-            what={t('purchase.coach')}
-            held={versions.coach}
-          />
-        </WhiteCard>
-      </ScrollView>
-      {access === 'signed out' && apiUrl !== undefined ? (
-        <BookFooter
-          label={t('account.signIn')}
-          onPress={() => {
-            router.push('/sign-in');
-          }}
-          testID="purchase-sign-in"
-        />
-      ) : access === 'none' && account !== undefined ? (
-        <BookFooter
-          label={t('purchase.buy')}
-          disabled={opening}
-          quiet={outcome === undefined ? undefined : t(`purchase.${outcome}`)}
-          onPress={() => {
-            if (apiUrl !== undefined) void buy(apiUrl, account.token);
-          }}
-          testID="purchase-buy"
-        />
-      ) : null}
-    </View>
+    <Way
+      key={road.page}
+      release={release}
+      road={road}
+      lastDay={lastDay}
+      onBuy={shop === undefined ? undefined : buy}
+    />
   );
 }
 
-/** What the free version and premium hold of one part, as two numbers in their columns. */
-function Row({
-  part,
-  name,
-  what,
-  held,
+function Way({
+  release,
+  road: { view, opens, waiting, lastDay: had },
+  lastDay,
+  onBuy,
 }: {
-  part: RowPart;
-  name: string;
-  /** What the numbers count, such as frågor i provet. */
-  what: string;
-  held: Held;
+  release: InstalledRelease;
+  road: Road;
+  /** The last day of the access now. */
+  lastDay: string | undefined;
+  /** Buys an access period, or undefined while nothing can take a purchase. */
+  onBuy: ((months: AccessPeriod, ends: Outcome) => Promise<Outcome>) | undefined;
 }) {
   const { t } = useTranslation();
-  const fit = useFit();
+  const router = useRouter();
+  const { language } = useLanguage();
+  const target = lockedFunctionOf(useLocalSearchParams());
+  const signedOut = useAccess() === 'signed out';
+  const today = useToday();
+  const { name, test } = useSyncExternalStore(learnerAnswers.subscribe, learnerAnswers.get);
+  const versions = useVersions(release);
+  // The learner's own choice, or none, while the one that fits is chosen.
+  const [choice, setChoice] = useState<AccessPeriod>();
+  const [sheet, setSheet] = useState<'testDay' | 'guarantee' | 'buy'>();
+  // The sheets go down as the road opens under them.
+  const [wasOpened, setWasOpened] = useState(opens);
+  if (opens !== wasOpened) {
+    setWasOpened(opens);
+    setSheet(undefined);
+  }
+  function closeSheet() {
+    setSheet(undefined);
+  }
+
+  const testDay = testAhead(test, today);
+  // A new period starts today, or on the last day of the access that the learner had before it.
+  const start = startOf(today, had);
+  const fits = periodFor(testDay, start);
+  const waits = waiting !== undefined;
+  const chosen = waiting ?? choice ?? fits;
+  const periodEnd = lastDayOfPeriod(start, chosen);
+  const price = t('purchase.price', { price: prices[chosen] });
+  const period = t('purchase.months', { count: chosen });
+
+  const words = wordsNow();
+  const openWords = opens
+    ? {
+        title: openedTitle(t, name, view === 'more'),
+        lines: [
+          t(view === 'more' ? 'purchase.openUntil' : 'purchase.opened.until', {
+            date: lastDayWords(lastDay ?? periodEnd, language),
+          }),
+          t('purchase.opened.receipt'),
+        ],
+      }
+    : undefined;
+  const { change, stage } = useOpening(opens, () => {
+    notificationHaptic(Haptics.NotificationFeedbackType.Success);
+    if (openWords === undefined) return;
+    AccessibilityInfo.announceForAccessibility([openWords.title, ...openWords.lines].join(' '));
+  });
+  // Dawn breaks while a purchase waits, and the day breaks from the light that it had.
+  const dusk = useSharedValue(waits ? dawn : 0);
+  useEffect(() => {
+    dusk.set(withTiming(waits ? dawn : 0, { duration: 600 }));
+  }, [dusk, waits]);
+  const byDay = view !== 'offer';
+  const light = useDerivedValue(() => (byDay ? 1 : lightAt(change.get(), dusk.get())));
+  const opened = useSharedValue(1);
+
+  function leave() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }
+  function goOn() {
+    router.dismissTo(target === undefined ? '/' : hrefOf(target));
+  }
+  function signIn() {
+    router.push(signInFromOffer(target));
+  }
+
+  /** What the head says before a purchase opens the road. */
+  function wordsNow(): WayWords {
+    const title = wayTitle(t, name, language);
+    if (waits && view !== 'mine') {
+      return {
+        title: t('purchase.waits.title'),
+        lines: [
+          t('purchase.waits.approve'),
+          t(view === 'more' ? 'purchase.waits.added' : 'purchase.waits.then'),
+        ],
+      };
+    }
+    switch (view) {
+      case 'offer':
+        return { title, lines: [t('purchase.all'), t('purchase.once')] };
+      case 'more':
+        return {
+          title: t('purchase.more.title'),
+          lines: [
+            t('purchase.more.have', { date: lastDayWords(start, language) }),
+            t('purchase.more.added'),
+          ],
+        };
+      case 'mine':
+        return {
+          title,
+          lines:
+            lastDay === undefined
+              ? [t('purchase.all')]
+              : [
+                  t('purchase.openUntil', { date: lastDayWords(lastDay, language) }),
+                  accessReach(t, reachOf(lastDay, testDay)),
+                ],
+        };
+    }
+  }
+
+  /** The page's button, whose word changes as the road opens. */
+  function footer() {
+    if (view === 'mine') {
+      return onBuy === undefined || waits ? null : (
+        <QuietFoot
+          link={{
+            label: t('purchase.more.title'),
+            onPress: () => {
+              router.push('/purchase?time=more');
+            },
+            testID: 'add-time',
+          }}
+        />
+      );
+    }
+    const over =
+      opens && stage !== 'done' ? <WordCover opening={change} kind="button" /> : undefined;
+    if (stage !== 'before') {
+      return (
+        <BookFooter
+          label={goOnWord(t, target)}
+          onPress={goOn}
+          over={over}
+          oneLine
+          testID="opened-go-on"
+        />
+      );
+    }
+    if (waits || onBuy === undefined) {
+      return (
+        <BookFooter
+          label={t(view === 'more' ? 'purchase.goOn.home' : 'purchase.goOnFree')}
+          {...(waits ? {} : { quiet: t('purchase.soon') })}
+          onPress={leave}
+          over={over}
+          oneLine
+          testID="offer-go-on"
+        />
+      );
+    }
+    return (
+      <BookFooter
+        label={t(view === 'more' ? 'purchase.more.add' : 'purchase.choose', { period, price })}
+        onPress={() => {
+          if (opens) return;
+          if (signedOut) signIn();
+          else setSheet('buy');
+        }}
+        over={over}
+        oneLine
+        testID="offer-choose"
+      />
+    );
+  }
+
+  /** What stands over the list of what opens: the access periods, or the one that waits. */
+  function first() {
+    if (waits) return { name: 'waits', content: <WaitCard months={waiting} /> };
+    if (view === 'mine') return undefined;
+    return {
+      name: 'periods',
+      content: (
+        <>
+          <Periods chosen={chosen} fits={fits} onChoose={setChoice} />
+          <Lasts reach={reachOf(periodEnd, testDay)} lastDay={periodEnd} />
+        </>
+      ),
+    };
+  }
+
+  const checked = opens && view === 'offer';
+  const over = first();
   return (
-    <View
-      accessible
-      accessibilityLabel={t('purchase.row', { name, what, ...held })}
-      style={[styles.row, { minHeight: 64 * fit, paddingHorizontal: 12 * fit }]}
-    >
-      <View style={{ marginEnd: 12 * fit }}>
-        <RowArt part={part} />
-      </View>
-      <View style={styles.fill}>
-        <AppText style={styles.name}>{name}</AppText>
-        <AppText style={styles.what}>{what}</AppText>
-      </View>
-      <AppText style={[styles.number, { width: columns.free * fit }]}>{held.free}</AppText>
-      <AppText style={[styles.number, styles.premium, { width: columns.premium * fit }]}>
-        {held.premium}
-      </AppText>
-    </View>
+    <>
+      <WayPage
+        words={words}
+        openWords={openWords}
+        change={change}
+        stage={stage}
+        light={light}
+        opening={byDay ? opened : change}
+        byDay={byDay || stage === 'done'}
+        share={wayShare(
+          today,
+          (opens || view === 'mine' ? lastDay : undefined) ?? periodEnd,
+          testDay,
+        )}
+        atFlag={(look) => (
+          <TestAtFlag
+            testDay={testDay}
+            look={look}
+            onPress={() => {
+              setSheet('testDay');
+            }}
+          />
+        )}
+        onBack={leave}
+        footer={footer()}
+        testID="purchase"
+      >
+        <WayBody
+          {...(over === undefined ? {} : { first: over })}
+          list={
+            <OpensCard
+              title={
+                byDay
+                  ? t('purchase.mine')
+                  : t(stage === 'before' ? 'purchase.opens' : 'purchase.opened.yours')
+              }
+              versions={versions}
+              opening={checked && stage !== 'done' ? change : undefined}
+              checked={checked}
+            />
+          }
+          rest={
+            waits ? null : (
+              <>
+                <ReadyCard />
+                <SureCard
+                  onHow={() => {
+                    setSheet('guarantee');
+                  }}
+                />
+                <KnowCard />
+                <OfferLinks onSignIn={signedOut ? signIn : undefined} />
+              </>
+            )
+          }
+          opens={opens}
+          change={change}
+          stage={stage}
+        />
+      </WayPage>
+      <TestDaySheet open={sheet === 'testDay'} onClose={closeSheet} />
+      <Sheet
+        open={sheet === 'guarantee'}
+        onClose={closeSheet}
+        title={t('purchase.sure.how')}
+        action={{
+          label: t('purchase.sure.close'),
+          onPress: closeSheet,
+          testID: 'guarantee-close',
+        }}
+        testID="guarantee-sheet"
+      >
+        <GuaranteeSteps />
+      </Sheet>
+      {onBuy === undefined ? null : (
+        <BuySheet
+          open={sheet === 'buy'}
+          onClose={closeSheet}
+          months={chosen}
+          lastDay={periodEnd}
+          onBuy={async (ends) => {
+            const ended = await onBuy(chosen, ends);
+            if (ended === 'waits') closeSheet();
+            return ended;
+          }}
+        />
+      )}
+    </>
   );
 }
 
@@ -249,50 +406,5 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colours.background,
-  },
-  title: {
-    fontSize: partSizes.page,
-    fontWeight: '600',
-  },
-  status: {
-    color: colours.mutedText,
-  },
-  // The column of premium stands on a soft ground, which joins its numbers to its name.
-  ground: {
-    position: 'absolute',
-    backgroundColor: colours.selected,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  fill: {
-    flex: 1,
-    minWidth: 0,
-  },
-  head: {
-    color: colours.mutedText,
-    fontSize: 14,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  name: {
-    fontSize: fontSizes.body,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
-  what: {
-    color: colours.mutedText,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  number: {
-    fontSize: 20,
-    lineHeight: 26,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  premium: {
-    color: colours.accent,
   },
 });

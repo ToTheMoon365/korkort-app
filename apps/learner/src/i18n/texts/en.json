@@ -17,7 +17,7 @@
     "firstPictureLeft_one": "Your first picture comes after {{count}} more question.",
     "firstPictureLeft_other": "Your first picture comes after {{count}}\u00a0more questions.",
     "noScore": "Your first picture comes when every area has questions.",
-    "withPremium": "With Premium, you see how close to a pass you are.",
+    "withWholeWay": "With The whole way, you see how close to a pass you are.",
     "scoreOf": "of {{scored}}",
     "scoreLine": "Likely score {{low}}–{{high}} · pass mark {{passMark}}",
     "scoreSpoken": "Likely score {{score}} of {{scored}}, probably between {{low}} and {{high}}. The pass mark is {{passMark}}.",
@@ -86,7 +86,7 @@
       "checks": "The moments behind the mistakes in the exam.",
       "examTraining": "Now you practise with whole exams.",
       "freeExam": "It shows you how a whole exam goes.",
-      "withPremium": "With Premium, the plan goes on here.",
+      "withWholeWay": "With The whole way, the plan goes on here.",
       "examOngoing": "The exam that you have started.",
       "warmUpTestDay": "Good luck today. Only questions you know.",
       "warmUpBack": "Welcome back. We start with what you knew.",
@@ -117,33 +117,33 @@
     "tagline": "The app that helps you pass the theory test"
   },
   "access": {
-    "lockedPremium": "{{name}}. Locked, comes with Premium.",
+    "lockedWholeWay": "{{name}}. Locked, comes with The whole way.",
     "lockedAccount": "{{name}}. Locked, needs an account.",
     "signedOut": "Sign in with your email address to practise. The pilot is open to invited testers.",
     "none": "Your account has no access to the practice right now."
   },
   "lock": {
     "free": "Free",
-    "premium": "Premium",
+    "wholeWay": "The whole way",
     "practice": {
-      "title": "All questions come with Premium",
-      "text": "With Premium, you practise them all."
+      "title": "All {{number}} questions",
+      "text": "You get the explanation of every answer."
     },
     "exam": {
-      "title": "The whole exam comes with Premium",
-      "text": "With Premium, the exam is like the real test."
+      "title": "The whole exam",
+      "text": "{{questions}} questions in {{minutes}} minutes, like the real test."
     },
     "moment": {
-      "title": "This moment comes with Premium",
-      "text": "With Premium, you read them all."
+      "title": "All {{number}} moments",
+      "text": "Read or listen to all that the test covers."
     },
     "signs": {
-      "title": "All signs come with Premium",
-      "text": "With Premium, you practise them all."
+      "title": "All {{number}} road signs",
+      "text": "You see what every sign means."
     },
     "score": {
-      "title": "Your score comes with Premium",
-      "text": "It needs more questions than the free ones."
+      "title": "Your likely score",
+      "text": "It needs more answers than the free questions give."
     },
     "progress": {
       "title": "Progress needs an account",
@@ -155,24 +155,23 @@
     },
     "practiceUsedUp": {
       "title": "The free questions are done",
-      "text": "With Premium, you get many more.",
+      "text": "With The whole way, you get many more.",
       "again": "Practise them again"
     },
     "examUsedUp": {
       "title": "The free exam is done",
-      "text": "With Premium, you get new questions every time.",
+      "text": "With The whole way, you get new questions every time.",
       "again": "Take the free exam again"
     },
     "coachUsedUp": {
       "title": "Today's questions are used up",
-      "text": "New questions tomorrow, and more with Premium.",
+      "text": "You get new ones tomorrow, or more right now.",
       "tomorrow": "You get new questions tomorrow.",
       "ok": "OK"
     },
-    "belongs": "Premium belongs to your account, so sign in.",
     "open": "Unlock",
-    "comesWithPremium": "Comes with Premium",
-    "seePremium": "See Premium",
+    "comesWithWholeWay": "Comes with The whole way",
+    "seeWholeWay": "See The whole way",
     "moments_one": "{{count}} moment",
     "moments_other": "{{count}} moments",
     "aDay_one": "{{count}} a day",
@@ -193,24 +192,151 @@
     "coach_one": "{{count}} question a day to the AI coach",
     "coach_other": "{{count}} questions a day to the AI coach",
     "withAccount": "An account adds your progress and the AI coach.",
-    "withPremium": "With Premium, every part opens in full.",
+    "withWholeWay": "With The whole way, every part opens in full.",
     "goOn": "Continue"
   },
   "purchase": {
-    "title": "Premium",
-    "until": "You have Premium up to and including {{date}}.",
-    "none": "You have the free version.",
-    "practice": "questions to practise",
-    "exam": "questions in the exam",
-    "moment": "moments to read",
-    "signs": "signs to practise",
-    "coach": "questions a day",
-    "row": "{{name}}, {{what}}. Free {{free}}, Premium {{premium}}.",
-    "buy": "Get Premium",
-    "opened": "The purchase opened in the browser. When you have paid and come back here, Premium opens.",
-    "closed": "Premium is not for sale yet.\nIt opens when Teoriproffs launches.",
-    "signedOut": "Your sign-in has expired. Sign in again to buy.",
-    "offline": "The server could not be reached. Check the connection and try again."
+    "title": "The whole way",
+    "way": "Your way to a pass",
+    "wayOf": "{{name}}'s way to a pass",
+    "wayOfS": "{{name}}'s way to a pass",
+    "all": "All questions, whole exams and your own plan.",
+    "once": "You pay once and nothing renews.",
+    "test": "Your test",
+    "chooseTest": "Choose test day",
+    "periods": "How long you want The whole way",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "price": "{{price}} kr",
+    "fits": "Fits you",
+    "lastsExactly": "Lasts just until the test",
+    "lasts_one": "Lasts until the test and {{count}} more day",
+    "lasts_other": "Lasts until the test and {{count}} more days",
+    "ends_one": "Ends the day before your test",
+    "ends_other": "Ends {{count}} days before your test",
+    "noTest": "Choose your test day to see what lasts",
+    "validUntil": "Valid up to and including {{date}}.",
+    "opens": "This is what opens",
+    "part": {
+      "book": "Read the theory or listen to it",
+      "signs": "What every sign means",
+      "practice": "An explanation of every answer",
+      "exam": "Just like the real test",
+      "coach": "Answers when you wonder why"
+    },
+    "ready": {
+      "title": "You know when you are ready",
+      "plan": "Tells you what to do today",
+      "progress": "Shows how often you would pass the test"
+    },
+    "sure": {
+      "title": "Test-ready but did not pass?",
+      "text": "Then you get {{days}} more days, for free.",
+      "until": "It holds until you pass.",
+      "how": "How the guarantee works",
+      "close": "Close",
+      "said": "The app says test-ready",
+      "saidLine": "Within {{days}} days before the test.",
+      "result": "You upload your result",
+      "resultLine": "A picture from Trafikverket is enough.",
+      "more": "You get {{days}} more days",
+      "moreLine": "At once, and again at your next test.",
+      "note": "The guarantee holds for all three periods."
+    },
+    "know": {
+      "title": "Good to know",
+      "kept": "Your progress stays",
+      "keptLine": "Also when the time has run out.",
+      "devices": "Phone and tablet",
+      "devicesLine": "You can sign in on {{devices}} devices.",
+      "young": "Under 18?",
+      "youngLine": "Ask a parent before you buy."
+    },
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "restore": "Restore purchase",
+    "notFound": "We find no purchase on your account.",
+    "restoreOffline": "No connection. Try again.",
+    "have": "Do you already have The whole way? Sign in",
+    "choose": "Buy {{period}} for {{price}}",
+    "soon": "The purchase opens when Teoriproffs launches.",
+    "goOnFree": "Continue with what is free",
+    "mine": "This is yours",
+    "openUntil": "Everything is open up to and including {{date}}.",
+    "afterTest_one": "That is {{count}} day after your test.",
+    "afterTest_other": "That is {{count}} days after your test.",
+    "onTest": "That is the day of your test.",
+    "beforeTest_one": "That is {{count}} day before your test.",
+    "beforeTest_other": "That is {{count}} days before your test.",
+    "openNoTest": "Choose your test day to see if it lasts.",
+    "buy": {
+      "title": "This is what you buy",
+      "until": "Valid up to and including",
+      "renews": "Renews",
+      "never": "Never",
+      "guarantee": "Guarantee",
+      "more_one": "{{count}} more day",
+      "more_other": "{{count}} more days",
+      "total": "To pay, with VAT",
+      "accept": "I want to start at once and know that the 14-day right to withdraw then does not apply.",
+      "missing": "Tick the box to go on.",
+      "pay": "Pay {{price}}",
+      "paying": "Making the purchase",
+      "cancelled": "The purchase was cancelled. Nothing was charged.",
+      "declined": "The purchase was declined. Nothing was charged.",
+      "offline": "No connection. Nothing was charged."
+    },
+    "trial": {
+      "title": "Test purchase",
+      "text": "No money is drawn. Choose how the purchase ends.",
+      "paid": "The purchase goes through",
+      "declined": "The card is declined",
+      "waits": "A parent has to approve",
+      "offline": "No connection",
+      "cancel": "Cancel the purchase"
+    },
+    "waits": {
+      "title": "Your purchase is on its way",
+      "approve": "A parent needs to approve it.",
+      "then": "Then everything opens by itself.",
+      "added": "Then the time is added by itself.",
+      "card": "Waiting for approval"
+    },
+    "opened": {
+      "title": "The road is open",
+      "titleOf": "The road is open, {{name}}",
+      "until": "Everything is unlocked up to and including {{date}}.",
+      "receipt": "You get the receipt by email.",
+      "yours": "This is yours now"
+    },
+    "more": {
+      "title": "Add more time",
+      "have": "You already have up to and including {{date}}.",
+      "added": "The new time is added after that day.",
+      "add": "Add {{period}} for {{price}}",
+      "done": "Now you have more time",
+      "doneOf": "Now you have more time, {{name}}"
+    },
+    "goOn": {
+      "practice": "Continue practising",
+      "exam": "Continue to the exam",
+      "book": "Continue reading",
+      "signs": "Continue with the signs",
+      "coach": "Continue to the coach",
+      "progress": "Continue to Progress",
+      "home": "Continue"
+    },
+    "row": {
+      "opens": "All questions and whole exams",
+      "until": "Up to and including {{date}}"
+    },
+    "lastDays": {
+      "left_one": "{{count}} day left of The whole way",
+      "left_other": "{{count}} days left of The whole way",
+      "today": "The whole way ends today",
+      "kept": "Your progress stays afterwards too.",
+      "lastDay": "Last day"
+    }
   },
   "common": {
     "back": "Back",
@@ -838,8 +964,8 @@
     "signedOut": "Sign in to change the email address."
   },
   "sync": {
-    "endedTitle": "Premium has ended",
-    "accessEnded": "Your Premium for {{package}} is no longer valid. Your answers and your progress are still here.",
+    "endedTitle": "The whole way has ended",
+    "accessEnded": "You no longer have access to {{package}}. Your answers and your progress are still here.",
     "ok": "OK"
   },
   "survey": {

@@ -162,6 +162,107 @@ export function sheetGround(fit: number): ViewStyle {
   };
 }
 
+/** The sheet's main button, whose label never breaks with `oneLine`, but gets smaller. */
+interface SheetAction {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  oneLine?: boolean;
+  testID?: string;
+}
+
+/**
+ * A quiet link under the button, where the screen below has its own: in the
+ * middle in the accent, or at the start in the muted text as a skip.
+ */
+export interface SheetLink {
+  label: string;
+  onPress: () => void;
+  testID?: string;
+  at?: 'middle' | 'start';
+}
+
+/**
+ * The foot of a sheet: its main button where the screen below has its own,
+ * and under it the room of a quiet link, also in a sheet that has none.
+ */
+export function SheetFoot({
+  children,
+  quiet,
+  note,
+}: {
+  /** The main button. */
+  children: ReactNode;
+  quiet?: SheetLink | undefined;
+  /** A short note under the link, in the middle. */
+  note?: string | undefined;
+}) {
+  const insets = useSafeAreaInsets();
+  const fit = useFit();
+  const atStart = quiet?.at === 'start';
+  return (
+    <View
+      style={{
+        paddingHorizontal: pageMargin * fit,
+        paddingBottom: insets.bottom + spacing.s * fit,
+      }}
+    >
+      {children}
+      <View
+        style={[
+          styles.quiet,
+          atStart && styles.start,
+          { minHeight: minTouchSize * fit, marginTop: spacing.s * fit },
+        ]}
+      >
+        {quiet === undefined ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={quiet.label}
+            onPress={quiet.onPress}
+            style={[
+              styles.link,
+              {
+                minHeight: minTouchSize * fit,
+                minWidth: minTouchSize * fit,
+                paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
+              },
+            ]}
+            testID={quiet.testID}
+          >
+            {({ pressed }) => (
+              <>
+                <PressGround
+                  pressed={pressed}
+                  start={atStart ? -spacing.s : 0}
+                  end={atStart ? -spacing.s : 0}
+                />
+                <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
+                  {quiet.label}
+                </AppText>
+              </>
+            )}
+          </Pressable>
+        )}
+      </View>
+      {note === undefined ? null : (
+        <AppText style={[styles.note, { marginTop: 2 * fit }]} testID="sheet-note">
+          {note}
+        </AppText>
+      )}
+    </View>
+  );
+}
+
+/** The room round the content of a sheet, over its foot. */
+export function sheetRoom(fit: number): ViewStyle {
+  return {
+    paddingTop: spacing.l * fit,
+    paddingHorizontal: pageMargin * fit,
+    paddingBottom: spacing.m * fit,
+  };
+}
+
 /**
  * A sheet of the app's own (C31), such as the calendar of the test day or why
  * S31 asks: it comes up from the bottom over a dimmed screen, on the milk
@@ -196,19 +297,8 @@ export function Sheet({
   figure?: ReactNode;
   /** A drawing above the title. */
   art?: ReactNode;
-  /** The sheet's main button, whose label never breaks with `oneLine`, but gets smaller. */
-  action: {
-    label: string;
-    onPress: () => void;
-    disabled?: boolean;
-    oneLine?: boolean;
-    testID?: string;
-  };
-  /**
-   * A quiet link under the button, where the screen below has its own: in the
-   * middle in the accent, or at the start in the muted text as a skip.
-   */
-  quiet?: { label: string; onPress: () => void; testID?: string; at?: 'middle' | 'start' };
+  action: SheetAction;
+  quiet?: SheetLink;
   /** A short note under the link, in the middle. */
   note?: string;
   children: ReactNode;
@@ -217,7 +307,6 @@ export function Sheet({
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const fit = useFit();
-  const atStart = quiet?.at === 'start';
   return (
     <SheetFrame
       open={open}
@@ -227,11 +316,7 @@ export function Sheet({
     >
       <ScrollView
         style={styles.content}
-        contentContainerStyle={{
-          paddingTop: spacing.l * fit,
-          paddingHorizontal: pageMargin * fit,
-          paddingBottom: spacing.m * fit,
-        }}
+        contentContainerStyle={sheetRoom(fit)}
         alwaysBounceVertical={false}
         overScrollMode="never"
       >
@@ -244,12 +329,7 @@ export function Sheet({
         </View>
         {children}
       </ScrollView>
-      <View
-        style={{
-          paddingHorizontal: pageMargin * fit,
-          paddingBottom: insets.bottom + spacing.s * fit,
-        }}
-      >
+      <SheetFoot quiet={quiet} note={note}>
         <Button
           label={action.label}
           onPress={action.onPress}
@@ -257,49 +337,7 @@ export function Sheet({
           oneLine={action.oneLine}
           testID={action.testID}
         />
-        <View
-          style={[
-            styles.quiet,
-            atStart && styles.start,
-            { minHeight: minTouchSize * fit, marginTop: spacing.s * fit },
-          ]}
-        >
-          {quiet === undefined ? null : (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={quiet.label}
-              onPress={quiet.onPress}
-              style={[
-                styles.link,
-                {
-                  minHeight: minTouchSize * fit,
-                  minWidth: minTouchSize * fit,
-                  paddingHorizontal: (atStart ? spacing.xs : spacing.m) * fit,
-                },
-              ]}
-              testID={quiet.testID}
-            >
-              {({ pressed }) => (
-                <>
-                  <PressGround
-                    pressed={pressed}
-                    start={atStart ? -spacing.s : 0}
-                    end={atStart ? -spacing.s : 0}
-                  />
-                  <AppText variant="label" style={atStart ? styles.muted : styles.accent}>
-                    {quiet.label}
-                  </AppText>
-                </>
-              )}
-            </Pressable>
-          )}
-        </View>
-        {note === undefined ? null : (
-          <AppText style={[styles.note, { marginTop: 2 * fit }]} testID="sheet-note">
-            {note}
-          </AppText>
-        )}
-      </View>
+      </SheetFoot>
     </SheetFrame>
   );
 }

@@ -1,6 +1,6 @@
 // The free version from its first start to the last thing that it has
 // (SWR-APP-264 to SWR-APP-266, D-193), and the accounts of the test server,
-// of which three have premium (D-191), each with its own study on the phone
+// of which three have access (D-191), each with its own study on the phone
 // (D-192). The app runs through its real layout, router and store, as a
 // development build without the API's address, which has the test server.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
@@ -9,7 +9,7 @@ import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-st
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
-import { premiumAccounts } from '../account/testServer';
+import { accountsWithAccess } from '../account/testServer';
 import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import {
@@ -156,14 +156,14 @@ describe('TC-APP-221 what the free version holds, once on Home (SWR-APP-265)', (
     expect(screen).toHavePathname('/sign-in');
   });
 
-  it('says it once more to an account, with the coach and the way to Premium', async () => {
+  it('says it once more to an account, with the coach and the way to the offer', async () => {
     signedInAs('amina@exempel.se');
     await open();
 
     expect(screen.getByRole('header', { name: 'Du har gratisversionen' })).toBeOnTheScreen();
     expect(screen.getByText('3 frågor om dagen till AI-coachen')).toBeOnTheScreen();
-    expect(screen.getByText('Med premium öppnas alla delar helt.')).toBeOnTheScreen();
-    await press('Se premium');
+    expect(screen.getByText('Med Hela vägen öppnas alla delar helt.')).toBeOnTheScreen();
+    await press('Se Hela vägen');
     expect(screen).toHavePathname('/purchase');
     await press('Tillbaka');
     await wait(1500);
@@ -204,9 +204,7 @@ describe('TC-APP-222 the free version used up (SWR-APP-264)', () => {
     expect(screen.queryByTestId('lock-sheet')).toBeNull();
     await wait(2000);
     expect(screen.getByRole('header', { name: 'Gratisfrågorna är slut' })).toBeOnTheScreen();
-    expect(screen.getByTestId('lock-text')).toHaveTextContent(
-      'Premium hör till ditt konto, så logga in.',
-    );
+    expect(screen.getByTestId('lock-text')).toHaveTextContent('Med Hela vägen får du många fler.');
 
     await press('Inte nu');
     await wait(500);
@@ -226,7 +224,7 @@ describe('TC-APP-222 the free version used up (SWR-APP-264)', () => {
     expect(await answer(false)).toBe(freeTier.practiceQuestions[0]);
     await press('Se resultatet');
     await wait(2000);
-    expect(screen.getByTestId('lock-text')).toHaveTextContent('Med premium får du många fler.');
+    expect(screen.getByTestId('lock-text')).toHaveTextContent('Med Hela vägen får du många fler.');
     await press('Inte nu');
     await wait(500);
     await press('Klar');
@@ -248,7 +246,7 @@ describe('TC-APP-222 the free version used up (SWR-APP-264)', () => {
 
     expect(screen.getByRole('header', { name: 'Gratisprovet är gjort' })).toBeOnTheScreen();
     expect(screen.getByTestId('lock-text')).toHaveTextContent(
-      'Med premium får du nya frågor varje gång.',
+      'Med Hela vägen får du nya frågor varje gång.',
     );
     await press('Gör om gratisprovet');
     await wait(1000);
@@ -269,12 +267,12 @@ describe('TC-APP-223 the pages count what the free version has, and lead on to t
     expect(screen.getByLabelText(/^Öva härnäst: Gratisfrågorna\. 2 av 5 svar\./)).toBeOnTheScreen();
   });
 
-  it('leads from the result of a free exam on to the whole exam, but not with premium', async () => {
+  it('leads from the result of a free exam on to the whole exam, but not with access', async () => {
     const { id } = takeExam({ right: 9, at: Date.now() - 60_000, free: true });
     signedInAs('amina@exempel.se');
     await open(`/exam/result?id=${id}`);
     await fireEvent.press(screen.getByTestId('exam-unlock'));
-    expect(screen.getByRole('header', { name: 'Hela provet ingår i premium' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Hela provet' })).toBeOnTheScreen();
     await screen.unmount();
 
     signedInAs('haidar@test.se');
@@ -288,7 +286,7 @@ describe('TC-APP-243 Framsteg in the free version (SWR-APP-293)', () => {
   const rowOf = (area: string) =>
     String(screen.getByTestId(`progress-area-${area}`).props.accessibilityLabel);
 
-  it('says that premium shows the score, and how many of the free questions were right', async () => {
+  it('says that Hela vägen shows the score, and how many of the free questions were right', async () => {
     signedInAs('amina@exempel.se');
     await open('/progress');
 
@@ -318,21 +316,21 @@ describe('TC-APP-243 Framsteg in the free version (SWR-APP-293)', () => {
     expect(rowOf('area-3')).toBe(`Testområde 3, ${String(3 - wrongIn('area-3'))} av 4 rätt`);
   });
 
-  it('opens the popup of the lock, with the questions of both versions, and leads to Premium', async () => {
+  it('opens the popup of the lock, with the questions of both versions, and leads to the offer', async () => {
     signedInAs('amina@exempel.se');
     await open('/progress');
-    await press(/^Med premium ser du hur nära godkänt du är\. Du ser också hur ofta/u);
+    await press(/^Med Hela vägen ser du hur nära godkänt du är\. Du ser också hur ofta/u);
 
-    expect(screen.getByRole('header', { name: 'Din poäng ingår i premium' })).toBeOnTheScreen();
-    expect(screen.getByText('Den behöver fler frågor än de som är gratis.')).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Din troliga poäng' })).toBeOnTheScreen();
+    expect(screen.getByText('Den kräver fler svar än gratisfrågorna ger.')).toBeOnTheScreen();
     expect(screen.getByLabelText(/^Gratis.*15/u)).toBeOnTheScreen();
-    expect(screen.getByLabelText(/^Premium.*90/u)).toBeOnTheScreen();
-    await press('Se premium');
+    expect(screen.getByLabelText(/^Hela vägen.*90/u)).toBeOnTheScreen();
+    await press('Se Hela vägen');
     await wait(500);
     expect(screen).toHavePathname('/purchase');
   });
 
-  it('keeps the page of a learner whose premium has ended', async () => {
+  it('keeps the page of a learner whose access has ended', async () => {
     signedInAs('amina@exempel.se');
     practised(testPackage.questions.slice(0, 60).map((question) => question.id));
     await open('/progress');
@@ -373,7 +371,7 @@ describe('TC-APP-224 the plan leads through the free version before it meets a l
     expect(screen.queryByTestId('lock-sheet')).toBeNull();
   });
 
-  it('offers the free questions, then the free exam, and at last says what comes with premium', async () => {
+  it('offers the free questions, then the free exam, and at last says what comes with Hela vägen', async () => {
     // The learner has understood the three free moments.
     const free = [...testPackage.moments].sort((a, b) => a.plan - b.plan).slice(0, 3);
     understood(free.map((moment) => moment.id));
@@ -388,9 +386,9 @@ describe('TC-APP-224 the plan leads through the free version before it meets a l
 
     takeExam({ right: 10, at: Date.now() - 60_000, free: true });
     await open();
-    expect(nextStep()).toMatch(/Testmoment 2 i testområde 1\. Ingår i premium\. Med premium/);
+    expect(nextStep()).toMatch(/Testmoment 2 i testområde 1\. Ingår i Hela vägen\. Med Hela vägen/);
     await press('Lås upp');
-    expect(screen.getByRole('header', { name: 'Momentet ingår i premium' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Alla 9 moment' })).toBeOnTheScreen();
     await press('Inte nu');
     await wait(500);
 
@@ -400,7 +398,7 @@ describe('TC-APP-224 the plan leads through the free version before it meets a l
       screen.getAllByRole('button', { name: /^Testmoment 2 i testområde 1\. Låst/ }),
     ).toHaveLength(2);
     await press('Lås upp');
-    expect(screen.getByRole('header', { name: 'Momentet ingår i premium' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Alla 9 moment' })).toBeOnTheScreen();
   });
 });
 
@@ -424,7 +422,7 @@ async function answerLater() {
 }
 
 describe('TC-APP-226 the accounts of the test server (D-191)', () => {
-  it.each(premiumAccounts)(
+  it.each(accountsWithAccess)(
     'opens the whole package to %s with the code 123456, after the questions to a new learner',
     async (email) => {
       await open('/sign-in');

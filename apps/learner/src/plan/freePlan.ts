@@ -1,7 +1,7 @@
 // Today's session in the free version (SWR-APP-266, D-193). The plan is made
-// for the whole package, so some of its steps come with premium. The learner
+// for the whole package, so some of its steps come with Hela vägen. The learner
 // gets those that the free version has first, then what is left to try in it,
-// and last the steps that come with premium, each with its lock.
+// and last the steps that come with Hela vägen, each with its lock.
 import { freeMoments, type PlanStep } from '@teoriproffs/core';
 import {
   answerEvents,
@@ -46,7 +46,7 @@ export function freeVersionOf(
   };
 }
 
-/** A step as the learner meets it, and whether it comes with premium. */
+/** A step as the learner meets it, and whether it comes with Hela vägen. */
 export interface OfferedStep {
   step: PlanStep;
   locked: boolean;

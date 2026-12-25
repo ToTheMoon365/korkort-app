@@ -1,5 +1,5 @@
 // Whether the learner has seen what the free version holds (C53, SWR-APP-265):
-// once without an account, and once with an account without premium. It
+// once without an account, and once with an account without access. It
 // belongs to the learner whose study shows (D-192).
 import { learnerStorage } from '../store/learnerStorage';
 

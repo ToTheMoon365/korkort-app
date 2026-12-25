@@ -10,17 +10,17 @@ window.SPEC = {
   subtitle: 'The settings, the account with the change of the email address, the legal texts and the open-source notices. Drawn from the learner app as it is today (SettingsScreen.tsx, account/, legal/, ChangeEmailScreen.tsx and OpenSourceScreen.tsx), with the screen IDs of the UX specification. The screens are still plain versions for testing the functions.',
   nodes: [
     { id: 'in', kind: 'connector', cx: MC, y: 0, w: 360, title: 'Home: "Inställningar"', link: '../04-home/flowchart.drawio.svg' },
-    { id: 's24', kind: 'screen', x: MX, below: 'in', gap: 56, w: MW, title: 'S24 "Inställningar"', items: ['"Språk": Swedish, English, Arabic or Somali. Every text and the direction change at once, without a restart (SWR-APP-058, SWR-APP-060)', '"Andra språk", or "Inget": a question switches to it with one tap (SWR-APP-145, SWR-APP-062)', '"Uppläsningshastighet": 0,75×, 1×, 1,25× or 1,5× (SWR-APP-067)', '"Uppdateringar": "Fråga mig före varje uppdatering", the default, or "Uppdatera automatiskt". The next start follows it (SWR-APP-146, D-125)', '"Konto": the email address with "Premium", "Byt e-postadress" and "Logga ut", or "Logga in"', '"Om appen": "Integritetsmeddelande", "Användarvillkor" and "Öppen källkod"'], ux: 'plain' },
+    { id: 's24', kind: 'screen', x: MX, below: 'in', gap: 56, w: MW, title: 'S24 "Inställningar"', items: ['"Språk": Swedish, English, Arabic or Somali. Every text and the direction change at once, without a restart (SWR-APP-058, SWR-APP-060)', '"Andra språk", or "Inget": a question switches to it with one tap (SWR-APP-145, SWR-APP-062)', '"Uppläsningshastighet": 0,75×, 1×, 1,25× or 1,5× (SWR-APP-067)', '"Uppdateringar": "Fråga mig före varje uppdatering", the default, or "Uppdatera automatiskt". The next start follows it (SWR-APP-146, D-125)', '"Konto": the email address, "Hela vägen" with its last day (SWR-APP-107), "Byt e-postadress" and "Logga ut", or "Logga in"', '"Om appen": "Integritetsmeddelande", "Användarvillkor" and "Öppen källkod"'], ux: 'plain' },
 
-    { id: 'dev', kind: 'state', x: RX, alignTop: 's24', dy: 0, w: RW, title: 'Only in the development build', items: ['"Paket": the content package', '"Välkomsttouren": "Visa touren igen"', 'Without the API\'s address, a test server, in which three accounts have premium (SWR-APP-269)', '"Nollställ appen": as on a new phone'] },
+    { id: 'dev', kind: 'state', x: RX, alignTop: 's24', dy: 0, w: RW, title: 'Only in the development build', items: ['"Paket": the content package', '"Välkomsttouren": "Visa touren igen"', 'Without the API\'s address, a test server, in which three accounts have Hela vägen and a purchase costs nothing (SWR-APP-269, SWR-APP-315)', '"Nollställ appen": as on a new phone'] },
     { id: 'toTour', kind: 'connector', cx: RC, below: 'dev', gap: 56, w: 300, title: 'Welcome tour', link: '../01-welcome-tour/flowchart.drawio.svg' },
 
     { id: 'dServer', kind: 'decision', cx: MC, below: 's24', gap: 72, w: 300, h: 120, html: 'Has the build<br>a server?' },
     { id: 'unavailable', kind: 'state', x: RX, alignMid: 'dServer', w: RW, title: '"Inloggningen öppnar när pilotens server är i drift."', text: ['A learner build without the API\'s address.'] },
     { id: 'dSigned', kind: 'decision', cx: MC, below: 'dServer', gap: 64, w: 300, h: 120, html: 'Is anyone<br>signed in?' },
     { id: 'toSignIn', kind: 'connector', cx: RC, alignMid: 'dSigned', w: 340, title: 'Sign-in, from "Logga in"', link: '../02-sign-in/flowchart.drawio.svg' },
-    { id: 'account', kind: 'state', x: MX, below: 'dSigned', gap: 72, w: MW, title: '"Konto": "Inloggad som anna@exempel.se"', items: ['"Premium"', '"Byt e-postadress"', '"Logga ut"'] },
-    { id: 'toPurchase', kind: 'connector', x: RX + 120, alignMid: 'account', w: RW - 120, title: 'Premium (S28)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'account', kind: 'state', x: MX, below: 'dSigned', gap: 72, w: MW, title: '"Konto": "Inloggad som anna@exempel.se"', items: ['"Hela vägen" and "Till och med 20 mars 2027", "Väntar på godkännande" or "Alla frågor och hela prov"', '"Byt e-postadress"', '"Logga ut"'] },
+    { id: 'toPurchase', kind: 'connector', x: RX + 120, alignMid: 'account', w: RW - 120, title: 'Hela vägen (S28)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'signedOut', kind: 'state', x: LX, below: 'account', gap: 70, minY: (N) => N.account.y + N.account.h + 70, w: LW, title: 'Signed out', text: ['The session leaves the phone and the API. The study stays on the phone with its account and goes on showing, until another account signs in and gets its own (SWR-APP-268). "Konto" shows "Logga in".'] },
 
     { id: 's25', kind: 'screen', x: MX, below: 'account', gap: 72, w: MW, title: 'S25 "Byt e-postadress"', items: ['"Skriv din nya e-postadress. Vi skickar en kod dit, och adressen byts först när du har skrivit in koden."', '"Ny e-postadress" and "Skicka kod"', 'Without a session: "Logga in för att byta e-postadress."'], ux: 'plain', ids: 'SWR-APP-088' },
@@ -47,7 +47,7 @@ window.SPEC = {
     { from: 'dServer', fs: 'b', to: 'dSigned', ts: 't', label: { text: 'Yes' } },
     { from: 'dSigned', fs: 'r', to: 'toSignIn', ts: 'l', label: { text: 'No' } },
     { from: 'dSigned', fs: 'b', to: 'account', ts: 't', label: { text: 'Yes' } },
-    { from: 'account', fs: 'r', to: 'toPurchase', ts: 'l', straight: true, label: { text: 'Premium', kind: 'button' } },
+    { from: 'account', fs: 'r', to: 'toPurchase', ts: 'l', straight: true, label: { text: 'Hela vägen', kind: 'button' } },
     { from: 'account', fs: 'l', fa: 0.8, to: 'signedOut', ts: 't', label: { text: 'Logga ut', kind: 'button' } },
     { from: 'account', fs: 'b', to: 's25', ts: 't', label: { text: 'Byt e-postadress', kind: 'button' } },
     { from: 's25', fs: 'r', to: 'p1', ts: 'l', style: 'problem', straight: true },

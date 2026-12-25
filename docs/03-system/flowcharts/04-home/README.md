@@ -41,6 +41,6 @@ Teorikunskap, named Boken until D-163, Teoriproffs' own digital book (D-152, D-1
 
 - [Teorikunskap](#teorikunskap), in this folder, and [05 Practice](../05-practice/README.md), [06 Exam](../06-exam/README.md), [07 Road signs](../07-road-signs/README.md), [08 Progress](../08-progress/README.md) and [11 Settings](../11-settings/README.md), from its entries.
 - [06 Exam](../06-exam/README.md), from the popup of an exam that the learner left (C51): the exam goes on, or its result shows.
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from a lock on Home, on Din plan or on a moment of Teorikunskap, whose popup leads on to the [sign-in](../02-sign-in/README.md) and to Premium.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from a lock on Home, on Din plan or on a moment of Teorikunskap, whose popup leads on to Hela vägen, or to the [sign-in](../02-sign-in/README.md) for what needs only an account.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

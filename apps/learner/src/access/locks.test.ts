@@ -8,11 +8,12 @@ import {
   hrefOf,
   lockedFunctionOf,
   momentLock,
+  offerFor,
   partLock,
-  premiumLock,
-  premiumLockOf,
   progressLock,
   signInFor,
+  signInFromOffer,
+  accountOpens,
   type Locked,
 } from './locks';
 import type { Offer } from './offer';
@@ -44,20 +45,20 @@ describe('which functions show locked (SWR-APP-096)', () => {
 });
 
 describe('what opens behind a lock (SWR-APP-262)', () => {
-  it.each<[Locked, string | undefined]>([
-    ['practice', 'practice'],
-    ['exam', 'exam'],
-    ['moment', 'moment'],
-    ['signs', 'signs'],
-    ['score', 'score'],
-    ['practiceUsedUp', 'practice'],
-    ['examUsedUp', 'exam'],
-    // A free account opens these, and more questions to the coach wait until tomorrow.
-    ['progress', undefined],
-    ['coach', undefined],
-    ['coachUsedUp', undefined],
-  ])('premium opens what is behind %s: %s', (what, opens) => {
-    expect(premiumLock(what)).toBe(opens);
+  it.each<[Locked, boolean]>([
+    ['practice', false],
+    ['exam', false],
+    ['moment', false],
+    ['signs', false],
+    ['score', false],
+    ['practiceUsedUp', false],
+    ['examUsedUp', false],
+    ['coachUsedUp', false],
+    // A free account opens these.
+    ['progress', true],
+    ['coach', true],
+  ])('an account alone opens what is behind %s: %s', (what, opens) => {
+    expect(accountOpens(what)).toBe(opens);
   });
 });
 
@@ -100,18 +101,25 @@ describe('the way from a lock through the sign-in (SWR-APP-152)', () => {
     expect(hrefOf(coach)).toEqual(coach);
   });
 
-  it('carries the lock with premium behind it, so that an account with the free version hears so', () => {
-    const params = { next: '/exam', lock: 'exam' };
-    expect(signInFor({ pathname: '/exam' }, 'exam')).toEqual({ pathname: '/sign-in', params });
-    expect(premiumLockOf(params)).toBe('exam');
-    expect(lockedFunctionOf(params)).toEqual({ pathname: '/exam', params: {} });
-    expect(premiumLockOf({ next: '/progress' })).toBeUndefined();
-    expect(premiumLockOf({ next: '/exam', lock: 'settings' })).toBeUndefined();
+  it('carries the function through the offer, and through the sign-in from it (SWR-APP-308)', () => {
+    const lesson = { pathname: '/book/lesson', params: { moment: 'm4' } } as const;
+    const params = { next: '/book/lesson', moment: 'm4' };
+    const fromOffer = { ...params, from: 'offer' };
+
+    expect(offerFor(lesson)).toEqual({ pathname: '/purchase', params });
+    expect(signInFromOffer(lesson)).toEqual({ pathname: '/sign-in', params: fromOffer });
+    expect(lockedFunctionOf(params)).toEqual(lesson);
+    expect(lockedFunctionOf(fromOffer)).toEqual(lesson);
   });
 
-  it('opens the plain sign-in without a function', () => {
+  it('opens the plain sign-in and the plain offer without a function', () => {
     expect(signInFor(undefined)).toBe('/sign-in');
-    expect(lockedFunctionOf({})).toBeUndefined();
+    expect(offerFor(undefined)).toBe('/purchase');
+    expect(signInFromOffer(undefined)).toEqual({
+      pathname: '/sign-in',
+      params: { from: 'offer' },
+    });
+    expect(lockedFunctionOf({ from: 'offer' })).toBeUndefined();
   });
 
   it('opens no route that no lock leads to, and keeps only single parameters', () => {

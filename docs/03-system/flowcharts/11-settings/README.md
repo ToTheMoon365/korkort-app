@@ -16,7 +16,7 @@ The settings, the account with the change of the email address, the legal texts 
 ## Where it leads
 
 - [02 Sign-in](../02-sign-in/README.md), from "Logga in".
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from "Premium".
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from the row "Hela vägen" of the account.
 - [01 Welcome tour](../01-welcome-tour/README.md), from "Visa touren igen" in the development build.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

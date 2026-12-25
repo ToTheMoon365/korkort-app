@@ -46,7 +46,7 @@ interface ScopeSigns {
   signs: readonly StoredRoadSign[];
   /** The one group whose name the round has as its title. */
   group: SignGroup | undefined;
-  /** Whether every group that the scope names comes with premium (SWR-APP-267). */
+  /** Whether every group that the scope names comes with Hela vägen (SWR-APP-267). */
   locked: boolean;
 }
 

@@ -31,7 +31,7 @@ window.SPEC = {
     { id: 'fSigns', kind: 'subsystem', x: FX(3), alignTop: 'fBook', w: FW, h: 140, title: 'Road signs', text: ['S18, S46, S47, S19, S44'], ux: 'designed', link: '07-road-signs/flowchart.drawio.svg' },
     { id: 'fProgress', kind: 'subsystem', x: FX(4), alignTop: 'fBook', w: FW, h: 140, title: 'Progress', text: ['S16, S21, S48'], ux: 'designed', link: '08-progress/flowchart.drawio.svg' },
     { id: 'fCoach', kind: 'subsystem', x: FX(5), alignTop: 'fBook', w: FW, h: 140, title: 'Coach', text: ['S17. Off until its gate'], ux: 'designed', link: '09-coach/flowchart.drawio.svg' },
-    { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Locks and premium', text: ['C52, C53, S28. Payments are off'], ux: 'plain', link: '10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'fAccess', kind: 'subsystem', x: FX(6), alignTop: 'fBook', w: FW, h: 140, title: 'Hela vägen', text: ['C52, C53, C63, S28, S49, and the locks'], ux: 'designed', link: '10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'fSettings', kind: 'subsystem', x: FX(7), alignTop: 'fBook', w: FW, h: 140, title: 'Settings', text: ['S24 to S27'], ux: 'plain', link: '11-settings/flowchart.drawio.svg' },
 
     // APP: what every function stands on.
@@ -40,7 +40,7 @@ window.SPEC = {
     { id: 'cSignIn', kind: 'step', x: COL[0], y: (N) => bottom(N, ['store', 'voice']) + 30, w: CW, title: 'The sign-in client', text: ['The codes, the session and the change of address'] },
     { id: 'cSync', kind: 'step', x: COL[1], alignTop: 'cSignIn', w: CW, title: 'The sync client', text: ['At the start, on return and while open (SWR-APP-086, SWR-APP-087)'] },
     { id: 'cUpdate', kind: 'step', x: COL[2], alignTop: 'cSignIn', w: CW, title: 'The update client', text: ['A new version at each start, with the content inside (SWR-APP-146 to SWR-APP-149)'] },
-    { id: 'cPurchase', kind: 'step', x: COL[3], alignTop: 'cSignIn', w: CW, title: 'The purchase client', text: ['Asks for a checkout token, which the API refuses while payments are off'] },
+    { id: 'cPurchase', kind: 'step', x: COL[3], alignTop: 'cSignIn', w: CW, title: 'The purchase client', text: ['Buys on the test server of a development build. The app stores come at the launch (ADR-009)'] },
     { id: 'cReports', kind: 'step', x: COL[4], alignTop: 'cSignIn', w: CW, title: 'The reports client', text: ['Error reports, test results, surveys, session events and crashes'] },
     { id: 'cCoach', kind: 'step', x: AIX, alignTop: 'cSignIn', w: AIW, title: 'The coach client', text: ['The learner\'s question about the question on the screen, and the answer'] },
 
@@ -86,7 +86,6 @@ window.SPEC = {
     { from: 'cSignIn', fs: 'b', fa: 0.85, to: 'mSignIn', ts: 't', ta: 0.85, style: 'data' },
     { from: 'cSync', fs: 'b', fa: 0.85, to: 'mSync', ts: 't', ta: 0.85, style: 'data' },
     { from: 'cUpdate', fs: 'b', fa: 0.85, to: 'mContent', ts: 't', ta: 0.85, style: 'data' },
-    { from: 'cPurchase', fs: 'b', fa: 0.85, to: 'mAccess', ts: 't', ta: 0.85, style: 'data' },
     { from: 'cReports', fs: 'b', fa: 0.85, to: 'mReports', ts: 't', ta: 0.85, style: 'data' },
     { from: 'cCoach', fs: 'b', fa: 0.75, to: 'mGate', ts: 't', ta: 0.75, style: 'data' },
 

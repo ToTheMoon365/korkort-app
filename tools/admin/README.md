@@ -60,11 +60,12 @@ pnpm admin report <id> fixed
 
 ```sh
 pnpm admin prices
-pnpm admin price se-b 6 349
-pnpm admin price se-bundle 12 699,50
+pnpm admin price se-b 1 199
+pnpm admin price se-b 3 349
+pnpm admin price se-b 12 599
 ```
 
-`prices` shows the price of each package and of the country bundle for 3, 6 and 12 months, with the VAT in it, or `no price` (SWR-ADM-016). `price` sets one: the product, the months and the price in kronor with VAT. The bundle `se-bundle` gives every package of Sweden. The web checkout offers only the periods that have a price, and every order takes its amount from this table (SWR-API-034). In the pilot all payments are test payments, so no money moves.
+`prices` shows the price of each package for 1, 3 and 12 months, with the VAT in it, or `no price` (SWR-ADM-016). `price` sets one: the product, the months and the price in kronor with VAT. A country with more than one package also has a bundle, such as `se-bundle`, which gives every package of the country. The web checkout offers only the periods that have a price, and every order takes its amount from this table (SWR-API-034). In the pilot all payments are test payments, so no money moves.
 
 ## The coach
 

@@ -28,12 +28,18 @@ export function localDay(day: string): Date {
   return new Date(year, month - 1, date);
 }
 
+/** How many days there are from one day such as 2027-03-31 to another: less than 0 to a day before it. */
+export function daysBetween(from: string, to: string): number {
+  const time = (day: string) => {
+    const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
+    return Date.UTC(year, month - 1, date);
+  };
+  return Math.round((time(to) - time(from)) / 86_400_000);
+}
+
 /** How many days there are from today to a day such as 2027-03-31: 0 on the day itself. */
 export function daysUntil(day: string, now = new Date()): number {
-  const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
-  const then = Date.UTC(year, month - 1, date);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((then - today) / 86_400_000);
+  return daysBetween(dateOf(now), day);
 }
 
 /** A day such as 2027-03-31, as a day and a month in the language, such as 31 mars. */

@@ -3,8 +3,8 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.34
-date: 2026-12-24
+version: 1.36
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
@@ -22,14 +22,14 @@ Each file holds the test cases of one subsystem and has its own change log.
 
 | File | Subsystem | Test cases |
 |---|---|---|
-| [tc-app.md](tc-app.md) | Learner app | 250 |
+| [tc-app.md](tc-app.md) | Learner app | 261 |
 | [tc-api.md](tc-api.md) | Backend | 64 |
 | [tc-ai.md](tc-ai.md) | AI services | 17 |
 | [tc-cms.md](tc-cms.md) | Content system | 39 |
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 9 |
 
-The 387 test cases verify all 549 software requirements in force and 201 of the 225 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 398 test cases verify all 563 software requirements in force and 204 of the 228 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-115, TC-APP-135, TC-APP-147 and TC-APP-154 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -50,11 +50,11 @@ The verification method of a requirement decides the level of its test cases. `t
 
 | Environment | Use |
 |---|---|
-| CI | GitHub Actions on the free plan. PostgreSQL runs in a container, eID sign-in uses a local OIDC test server (ADR-004), and the coach uses recorded model responses. |
+| CI | GitHub Actions on the free plan. PostgreSQL runs in a container, and the coach uses recorded model responses. |
 | Test backend | The API with its own database, started locally or in CI. The emulator and the reference device connect to it. It costs nothing. |
 | Staging | An environment equal to production for the load tests before the launch. Its cost is presented to the PO for approval before it is created (D-039). |
 | Reference devices | The devices in the SyRS, section 5: the Samsung Galaxy A14 for the pilot, and also the iPhone SE (2nd generation) on iOS 16 from the launch. |
-| External test environments | Idura's test environment, Mollie's test mode, Google Play's internal testing and the App Store sandbox from the launch, and the free tier of Azure AI Speech. |
+| External test environments | Mollie's test mode, Google Play's internal testing and the App Store sandbox from the launch, and the free tier of Azure AI Speech. |
 | Live AI | Amazon Bedrock is called only by the evaluation runs and by TC-AI-007, within the monthly cap (D-042, ADR-005). |
 
 ## 5. Test data
@@ -64,7 +64,6 @@ The verification method of a requirement decides the level of its test cases. `t
 | Test package | A synthetic package written only for testing and never shipped. It has 3 test areas with 30 questions and 15 knowledge points each, 12 road signs in 3 road sign categories of 6, 4 and 2 signs, 2 theory sections per area, the wording of the 57 provisions that the items cite, all four content languages, Somali audio files and one question with a video. Its test format has 12 questions, 4 per area, of which 10 are scored, a pass mark of 8, a time limit of 10 minutes and extended limits of 15 and 18 minutes. Its free tier has 5 practice questions and a free exam of 10 other questions with the numbers of the car B free exam: a pass mark of 8, 7 minutes, and extended limits of 11 and 13 minutes. It has 9 moments, 3 in each test area with 5 of its knowledge points each, and a course plan of 10 goals that the moments cover. It is in [packages/test-package](../../packages/test-package/). The development build of the learner app installs a release built from it, and `pnpm check:licences` fails when test content reaches a production bundle. |
 | Content preview | A preview of the car B items in `content/se-b/` that are not withdrawn, drafts included, as the package `se-b-preview` (WP-045). The development build of the learner app installs it besides the release of the test package and practises it, so that the PO can try the app with the real questions while they are written. No test case uses it, because its content changes. `pnpm check:licences` fails when it reaches a production bundle. |
 | Test learners | Generated by a fixture tool with known answer histories, for example 20,000 answer events for the restore tests. |
-| Test identities | The test identities of Idura's test environment and of the local OIDC test server. Real identity numbers are never used. |
 | Test email | A local test mail server catches sign-in codes, invitations and receipts. |
 | Payments | Mollie's test cards and test Swish, and the stores' test accounts. |
 
@@ -148,3 +147,5 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.32 | 2026-12-23 | 373 test cases with TC-APP-232 to TC-APP-236 for the pages of the road signs, Home, Din plan and the end of a check (D-196). |
 | 1.33 | 2026-12-24 | 381 test cases with TC-APP-237 to TC-APP-244 for Framsteg and a test area in its sheet (D-199, D-200). The table counts all 244 test cases of the learner app, of which it had left out the last ten. |
 | 1.34 | 2026-12-24 | 387 test cases with TC-APP-245 to TC-APP-250 for the count of answers, the mix of questions and the pages that show the study now (D-201, D-202). |
+| 1.35 | 2026-12-24 | 398 test cases with TC-APP-251 to TC-APP-261 for the offer of Hela vägen, the purchase and the opened road (D-203, D-204). TC-APP-115, the way to the web checkout, is no longer run. |
+| 1.36 | 2026-12-25 | D-203: no test environment and no test identities for an eID, because no eID is needed (WP-080). |

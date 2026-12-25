@@ -12,7 +12,7 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 |---|---|---|---|
 | [The whole system](system.drawio.svg) | The parts of the pilot that run today and the services outside them: the parts of the app with links to their charts, the API's modules, the coach, the content and the staff's tools, and how they talk. | All the screens below | |
 | [01 Welcome tour](01-welcome-tour/README.md) | From the moment the app opens until the sign-in or Home: the launch screen and the welcome tour, at the first start and at later starts. The folder has the [flowchart](01-welcome-tour/flowchart.drawio.svg) and the [screen flow](01-welcome-tour/screen-flow.drawio.svg). | S29, S30 | Designed |
-| [02 Sign-in](02-sign-in/README.md) | The email address with the terms, the code, every message and problem, and where the sign-in leads: over the tour, from the popup of a lock or of the free version, and from the settings, the coach or Premium. The folder has the [flowchart](02-sign-in/flowchart.drawio.svg) and the [screen flow](02-sign-in/screen-flow.drawio.svg). | S02, S03, S04 | Designed |
+| [02 Sign-in](02-sign-in/README.md) | The email address with the terms, the code, every message and problem, and where the sign-in leads: over the tour, from the popup of a lock or of the free version, and from the settings, the coach or Hela vägen. The folder has the [flowchart](02-sign-in/flowchart.drawio.svg) and the [screen flow](02-sign-in/screen-flow.drawio.svg). | S02, S03, S04 | Designed |
 | [03 Getting to know a new learner](03-new-learner/README.md) | Once for each new account: the welcome, the five optional questions, the end, the sheet that says why S31 asks, and every way out. The folder has the [flowchart](03-new-learner/flowchart.drawio.svg) and the [screen flow](03-new-learner/screen-flow.drawio.svg). | S31 | Designed |
 | [04 Home](04-home/README.md) | What Home shows with the whole package, the free tier or nothing to study, the locks, the popup of an exam that the learner left, the popup of the free version, the notices over Home and the questions at the start. Teorikunskap, its lessons and its checks. | S01, S22, S23, S39 to S41 | Designed, apart from S22 and S23 |
 | [05 Practice](05-practice/README.md) | Övning's page, the question, the answer with its explanation, what opens beside them: the image, the law, the error report and the coach, and the end of a session. | S43, S07 to S10, S20, S44 | Designed |
@@ -20,12 +20,12 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [07 Road signs](07-road-signs/README.md) | The page of the road signs with its groups and its search, a group, a sign with the ones that it is easily taken for, and a round of ten signs to its end. | S18, S19, S46, S47, S44 | Designed |
 | [08 Progress](08-progress/README.md) | Framsteg: where the learner stands before and with the likely score, how it has gone, a test area with the moments behind its mistakes, and the report of an official result. | S16, S48, S21 | Designed, apart from S21 |
 | [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; the pictures of S45 come with WP-153 (#330) |
-| [10 Locks, the free version and premium](10-access-and-purchase/README.md) | What a lock says, what the free version holds and when it is used up, and S28, which compares the free version with premium and starts a purchase that the API refuses while payments are off. | C52, C53, S28 | Designed, apart from S28 |
+| [10 Locks, the free version and Hela vägen](10-access-and-purchase/README.md) | What a lock says, what the free version holds and when it is used up, and what the app says when the access is about to end. The offer, the purchase and the opened road, which end at "Köpet öppnar när Teoriproffs lanseras." until the launch, and the way after the official test. | C52, C53, C63, S28, S49 | Designed. The pages after the official test are approved and come with WP-081 (#211) |
 | [11 Settings](11-settings/README.md) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices. | S24 to S27 | Test version |
 
 ## Not in the app yet
 
-What the app and the system do not have yet, as of 2026-12-24. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
+What the app and the system do not have yet, as of 2026-12-25. Each line names the part it belongs to. The work package that builds a line draws it into the chart of that part, on its own branch.
 
 | Part | What is not there yet | IDs |
 |---|---|---|
@@ -42,10 +42,11 @@ What the app and the system do not have yet, as of 2026-12-24. Each line names t
 | 07 Road signs | The check of the texts of 284 of the 324 signs, without which they are drafts and no release for users holds them (D-195). The answers about signs on another phone. The signs in English, Arabic and Somali. | WP-157, SWR-APP-276, WP-093 |
 | 08 Progress | The design of S21, the report of an official result. | WP-081 |
 | 09 Coach | The quality and safety gate, without which the running API keeps the coach off. | SWR-AI-007, SWR-AI-015 to SWR-AI-017, SWR-AI-019 to SWR-AI-021, WP-016, WP-021 |
-| 10 Locks, the free version and premium | Payments in the running API, which has no Mollie keys. They come with the launch, because the pilot takes no payments (D-145). | WP-028 |
-| 10 Locks, the free version and premium | The design of S28, with the rules of the app stores for purchases, and the extension of premium. | WP-080 |
-| 10 Locks, the free version and premium | The web pages W01 and W02, the checkout and the payment result. They come with the launch (D-145). | SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 to SWR-WEB-006, WP-030 |
-| 10 Locks, the free version and premium | The web pages W03 and W04: the privacy notice with the terms, and the open-source notices. | SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-084 |
+| 10 Locks, the free version and Hela vägen | Payments in the running API, which has no Mollie keys. They come with the launch, because the pilot takes no payments (D-145). | WP-028 |
+| 10 Locks, the free version and Hela vägen | The purchase through the App Store and Google Play. The app has the whole way of a purchase on its test server, and a release says that it opens at the launch (D-145). | ADR-009, SWR-APP-309, SWR-APP-315, EP-016 |
+| 10 Locks, the free version and Hela vägen | The way after the official test: the picture of the result, the 60 free days and Din plan from the result. | WP-081, WP-163 |
+| 10 Locks, the free version and Hela vägen | The web pages W01 and W02, the checkout and the payment result. They come with the launch (D-145). | SWR-WEB-001, SWR-WEB-002, SWR-WEB-004 to SWR-WEB-006, WP-030 |
+| 10 Locks, the free version and Hela vägen | The web pages W03 and W04: the privacy notice with the terms, and the open-source notices. | SWR-WEB-014 to SWR-WEB-018, SWR-WEB-020, WP-029, WP-084 |
 | 11 Settings | The appearance: system, light or dark, with the contrast in both. | SWR-APP-074, SWR-APP-075, WP-033, WP-052 |
 | 11 Settings | The version of the app under "Om appen", as the UX specification shows S24. | UX specification, S24 |
 | 04 to 11 | The design of the screens that are test versions, one screen in each pull request (D-128). | WP-060 to WP-083 |
@@ -57,7 +58,7 @@ What the app and the system do not have yet, as of 2026-12-24. Each line names t
 | The whole system | The pilot exit report and its measures. | SWR-ADM-012, SWR-API-071, WP-035 |
 | The whole system | The security baseline: the EU hosting and the encryption checked, the data inventory, and two-factor authentication and an access log for the staff. | SWR-API-080 to SWR-API-082, SWR-API-086 to SWR-API-090, WP-036 |
 | The whole system | The free plans of the pilot's services, and the pilot's APK. | SWR-API-092, SWR-APP-135, WP-012 |
-| The whole system | For the launch, after the pilot: BankID and other eIDs, in-app purchases and notifications, a web tool for the content, and Klarna in the checkout. | ADR-004, ADR-008, ADR-009, D-127, WP-050 |
+| The whole system | For the launch, after the pilot: in-app purchases and notifications, a web tool for the content, and Klarna in the checkout. | ADR-008, ADR-009, D-127, WP-050 |
 
 SWR-APP-154 to SWR-APP-156 (S31 and its greeting), SWR-API-009 (the email codes) and SWR-API-107 (D-140) are in the app and the charts show them, but their status still says approved, and so do their test cases TC-APP-121, TC-APP-122 and TC-API-063. A `req/` pull request with the PO's approval moves them on.
 

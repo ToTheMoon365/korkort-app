@@ -2,7 +2,7 @@
 // road, how the learner stands with its signs, the lesson about it, and its
 // signs as on a poster, each with the symbol of what the learner knows of it
 // (SWR-APP-280). A sign opens in its sheet (S47), and the button starts a
-// round with the signs of the group. A group that comes with premium says so
+// round with the signs of the group. A group that comes with Hela vägen says so
 // in the free version (SWR-APP-262).
 import { freeMoments } from '@teoriproffs/core';
 import {

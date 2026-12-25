@@ -497,7 +497,7 @@ function MomentRow({ item, now, onLesson, onCheck, onExplain, onLocked }: Moment
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t('access.lockedPremium', { name: name.text })}
+        accessibilityLabel={t('access.lockedWholeWay', { name: name.text })}
         onPress={() => {
           onLocked(id);
         }}

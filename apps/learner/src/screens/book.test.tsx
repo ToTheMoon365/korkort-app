@@ -508,7 +508,7 @@ describe('the free moments (SWR-APP-183)', () => {
     for (const moment of locked) {
       expect(
         screen.getByRole('button', {
-          name: `${moment.name.sv}. Låst, ingår i premium.`,
+          name: `${moment.name.sv}. Låst, ingår i Hela vägen.`,
         }),
       ).toBeOnTheScreen();
     }
@@ -518,9 +518,9 @@ describe('the free moments (SWR-APP-183)', () => {
 
     const [fourth] = locked;
     if (fourth === undefined) throw new Error('The test package has no locked moment.');
-    await press(`${fourth.name.sv}. Låst, ingår i premium.`);
-    expect(screen.getByRole('header', { name: 'Momentet ingår i premium' })).toBeOnTheScreen();
-    await press('Logga in');
-    expect(screen.getByLabelText('E-postadress')).toBeOnTheScreen();
+    await press(`${fourth.name.sv}. Låst, ingår i Hela vägen.`);
+    expect(screen.getByRole('header', { name: 'Alla 9 moment' })).toBeOnTheScreen();
+    await press('Se Hela vägen');
+    expect(screen).toHavePathname('/purchase');
   });
 });

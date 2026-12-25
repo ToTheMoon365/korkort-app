@@ -4,15 +4,15 @@ title: Test Cases - Backend (API)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.18
-date: 2026-12-20
+version: 1.20
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
 
 # Test Cases: Backend (API)
 
-Test cases for the backend. Integration tests run with Vitest against PostgreSQL in CI, the local OIDC test server for eID, Mollie's test mode and the stores' test environments. Load tests run in an environment equal to production. The [test plan](test-plan.md) describes the levels, the test data and the environments. Some API requirements are verified together with the app in [tc-app.md](tc-app.md).
+Test cases for the backend. Integration tests run with Vitest against PostgreSQL in CI, Mollie's test mode and the stores' test environments. Load tests run in an environment equal to production. The [test plan](test-plan.md) describes the levels, the test data and the environments. Some API requirements are verified together with the app in [tc-app.md](tc-app.md).
 
 This file has 64 test cases: 53 integration, 9 review, 2 analysis.
 
@@ -113,7 +113,7 @@ Use a code after 10 minutes; enter 5 wrong codes before the right one; request 6
 ```test
 id: TC-API-008
 title: Sign-in code rules
-verifies: SWR-API-009, SYS-157, SYS-078, SYS-165, SWR-API-010, SWR-API-011
+verifies: SWR-API-009, SYS-157, SYS-078, SYS-073, SWR-API-010, SWR-API-011
 level: integration
 status: passed
 ```
@@ -154,33 +154,33 @@ level: integration
 status: passed
 ```
 
-### TC-API-012 eID sign-in rules
+### TC-API-012 Sign-in without a password
 
-Sign in through the local OIDC test server, then try the flow without a PKCE verifier, an email code for an eID-verified account and a password sign-in. Expected: only the complete eID flow signs in, and no password method exists.
+Sign in to a learner account with the code sent by email, then try a password and every other method of the sign-in library. Expected: only the code signs in, and no password method exists.
 
 ```test
 id: TC-API-012
-title: eID sign-in rules
-verifies: SWR-API-017, SWR-API-023, SYS-073, SWR-API-024
+title: Sign-in without a password
+verifies: SYS-073, SWR-API-024
 level: integration
 status: approved
 ```
 
-### TC-API-013 eID by age
+### TC-API-013 Minimum age
 
-Verify test identities aged 14, 15, 17 and 18 with BankID, and the same identities with Freja eID. Expected: BankID creates accounts from age 15 and refuses the 14-year-old, and Freja eID is accepted only for the 18-year-old.
+Ask the API to create an account with and without the acceptance of the terms of use, which set the minimum age of 15 years. Expected: the account is created only with the acceptance.
 
 ```test
 id: TC-API-013
-title: eID by age
-verifies: SWR-API-018, SYS-163, SYS-070, SWR-API-022, SYS-079
+title: Minimum age
+verifies: SWR-API-022, SYS-079
 level: integration
 status: approved
 ```
 
 ### TC-API-014 Purchases need a verified identity
 
-In production mode, pay a test order for an email-only account, an eID-verified account and a learner linked to a guardian purchase. Expected: only the last two get an entitlement.
+Not run: SWR-API-019, SYS-070 and SYS-164 are deprecated, because the account is enough (D-203). The test case stays for traceability. In production mode, pay a test order for an email-only account, an eID-verified account and a learner linked to a guardian purchase. Expected: only the last two get an entitlement.
 
 ```test
 id: TC-API-014
@@ -190,21 +190,21 @@ level: integration
 status: approved
 ```
 
-### TC-API-015 Identity number as keyed hash
+### TC-API-015 No identity numbers
 
-Sign in 10 test identities, then search the database dump and the logs for their identity numbers. Expected: none is found, and each person is stored with an HMAC-SHA-256 hash made with the key from the secret store.
+Search the database schema, the fields of every request and a dump after a run with the fixtures for a field or a value with a personal identity number. Expected: there is none.
 
 ```test
 id: TC-API-015
-title: Identity number as keyed hash
-verifies: SWR-API-020, SYS-140, SYS-072
+title: No identity numbers
+verifies: SWR-API-020, SYS-140
 level: integration
 status: approved
 ```
 
 ### TC-API-016 One account per person
 
-Verify the same test identity on two devices. Expected: the second verification signs in to the account that the first created.
+Not run: SWR-API-021 and SYS-072 are deprecated, because nothing verifies the person any more (D-203). The test case stays for traceability. Verify the same test identity on two devices. Expected: the second verification signs in to the account that the first created.
 
 ```test
 id: TC-API-016
@@ -216,7 +216,7 @@ status: approved
 
 ### TC-API-017 Device list and limit
 
-Sign in an eID-verified account on 4 devices in turn, and sign out device 2 from device 1. Expected: the list shows name, platform and last use, the fourth sign-in ends the least recently used session, and device 2's session ends at once.
+Sign in a learner account on 4 devices in turn, and sign out device 2 from device 1. Expected: the list shows name, platform and last use, the fourth sign-in ends the least recently used session, and device 2's session ends at once.
 
 ```test
 id: TC-API-017
@@ -228,7 +228,7 @@ status: approved
 
 ### TC-API-018 Guardian-bought access
 
-Sign in a guardian-bought learner on a phone and then on a tablet, then let the learner verify with their own BankID and sign in on 3 devices. Expected: the tablet ends the phone's session; after the own eID, entitlements and answers stay and 3 devices are allowed.
+Not run: SWR-API-027, SWR-API-028, SYS-166 and SYS-167 are deprecated, because every account follows the same rules (D-203). The test case stays for traceability. Sign in a guardian-bought learner on a phone and then on a tablet, then let the learner verify with their own BankID and sign in on 3 devices. Expected: the tablet ends the phone's session; after the own eID, entitlements and answers stay and 3 devices are allowed.
 
 ```test
 id: TC-API-018
@@ -240,7 +240,7 @@ status: approved
 
 ### TC-API-019 Nordic eIDs
 
-Verify test identities with Norwegian BankID, MitID and the Finnish Trust Network for a test package of each country. Expected: each eID is accepted for the package of its country.
+Not run: SWR-API-029 and SYS-071 are deprecated, because no eID is needed (D-203). The test case stays for traceability. Verify test identities with Norwegian BankID, MitID and the Finnish Trust Network for a test package of each country. Expected: each eID is accepted for the package of its country.
 
 ```test
 id: TC-API-019
@@ -266,7 +266,7 @@ status: passed
 
 ### TC-API-020 Guardian invitation and sign-in
 
-Invite a guardian, let them sign in with an email code to the invited address and with BankID, and use another link after 8 days. Expected: both sign-ins work within 7 days, and the old link is refused.
+Invite a guardian, let them sign in with an email code to the invited address, and use another link after 8 days. Expected: the sign-in works within 7 days, and the old link is refused.
 
 ```test
 id: TC-API-020
@@ -280,7 +280,7 @@ status: approved
 
 ### TC-API-021 Price table and bundle
 
-Set prices for the test packages and the bundle for 3, 6 and 12 months in the admin, and buy the 6-month bundle in test mode. Expected: the prices are stored, and the bundle gives every package of the country a 6-month entitlement.
+Set prices for the test packages and the bundle for 1, 3 and 12 months in the admin, and buy the 3-month bundle in test mode. Expected: the prices are stored, a country with one package has no bundle, and the bundle gives every package of the country a 3-month entitlement.
 
 ```test
 id: TC-API-021
@@ -388,7 +388,7 @@ status: approved
 
 ### TC-API-030 Guardian purchase
 
-As a BankID-verified guardian, buy for learners aged 14, 15, 17 and 18, each with an email address and a date of birth. Expected: only the purchases for 15 and 17 are accepted, and each entitlement is linked to the learner account of the email address, which is created when missing.
+Not run: SWR-API-050, SWR-API-051, SWR-WEB-010 and SYS-164 are deprecated, because a guardian buys a gift code, which TC-API-031 tests (D-203). The test case stays for traceability. As a BankID-verified guardian, buy for learners aged 14, 15, 17 and 18, each with an email address and a date of birth. Expected: only the purchases for 15 and 17 are accepted, and each entitlement is linked to the learner account of the email address, which is created when missing.
 
 ```test
 id: TC-API-030
@@ -400,7 +400,7 @@ status: approved
 
 ### TC-API-031 Gift codes
 
-Buy a gift code for 6 months and redeem it with two accounts. Expected: the first account gets the entitlement from the time of redemption, and the second redemption is refused.
+Buy a gift code for 3 months and redeem it with two accounts. Expected: the first account gets the entitlement from the time of redemption, and the second redemption is refused.
 
 ```test
 id: TC-API-031
@@ -831,3 +831,5 @@ status: approved
 | 1.16 | 2026-12-18 | Change request for D-140: TC-API-062 checks that the answers to a new learner's first questions are kept with the account and deleted with it, and TC-API-063 that the answer to a right code says whether it created the account and gives the chosen name. |
 | 1.17 | 2026-12-20 | Change request for the plan (D-152, D-155): TC-API-064 checks that the answers of the checks of the moments come into the sync. The introduction counts every test case. |
 | 1.18 | 2026-12-21 | TC-API-062 and TC-API-063 passed (WP-095): Vitest tests in services/api/test/sync.test.ts and services/api/test/sign-in.test.ts that carry their IDs. |
+| 1.19 | 2026-12-25 | WP-080, change request for D-203: TC-API-021 sets the prices for 1, 3 and 12 months, buys the 3-month bundle, and checks that a country with one package has no bundle. It passes. TC-API-031 buys a gift code for 3 months. |
+| 1.20 | 2026-12-25 | Change request for D-203: TC-API-012, TC-API-013, TC-API-015, TC-API-017 and TC-API-020 test the sign-in, the age and the devices without an eID. TC-API-014, TC-API-016, TC-API-018, TC-API-019 and TC-API-030 are not run, because their requirements are deprecated (WP-080). |

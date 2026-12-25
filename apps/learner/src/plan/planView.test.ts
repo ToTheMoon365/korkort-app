@@ -219,20 +219,20 @@ describe('the plan in the free version (SWR-APP-266, D-193)', () => {
     exam: { questions: 10, minutes: 7, taken: false },
   };
   const freeMoment = { kind: 'moment' as const, moment: 'm2', lesson: true };
-  const premiumMoment = { kind: 'moment' as const, moment: 'm4', lesson: true };
+  const lockedMoment = { kind: 'moment' as const, moment: 'm4', lesson: true };
   const steps = (facts: Parameters<typeof factsOf>[0]) =>
     sessionOf(factsOf(facts)).rows.map((row) =>
       row.kind === 'planned' ? [row.step.kind, row.locked] : row.kind,
     );
 
-  it('TC-APP-224 takes the steps that are free first, and those of premium last with their lock', () => {
+  it('TC-APP-224 takes the steps that are free first, and those of Hela vägen last with their lock', () => {
     const session = sessionOf(
-      factsOf({ free, plan: { session: [premiumMoment, { kind: 'exam' }, freeMoment] } }),
+      factsOf({ free, plan: { session: [lockedMoment, { kind: 'exam' }, freeMoment] } }),
     );
     expect(session.rows).toMatchObject([
       { step: { kind: 'exam' }, first: true, locked: false },
       { step: freeMoment, first: false, locked: false },
-      { step: premiumMoment, first: false, locked: true },
+      { step: lockedMoment, first: false, locked: true },
     ]);
     expect(session).toMatchObject({ start: { kind: 'exam' }, startLocked: false });
   });
@@ -261,7 +261,7 @@ describe('the plan in the free version (SWR-APP-266, D-193)', () => {
   });
 
   it('TC-APP-224 leads to what is left to try before it meets a lock: the questions, and then the exam', () => {
-    const session = [premiumMoment];
+    const session = [lockedMoment];
     expect(steps({ free, plan: { session } })).toEqual([
       ['questions', false],
       ['moment', true],
@@ -272,14 +272,14 @@ describe('the plan in the free version (SWR-APP-266, D-193)', () => {
     ]);
     const tried = { ...free, newQuestions: 0, exam: { ...free.exam, taken: true } };
     expect(sessionOf(factsOf({ free: tried, plan: { session } }))).toMatchObject({
-      rows: [{ step: premiumMoment, first: true, locked: true }],
-      start: premiumMoment,
+      rows: [{ step: lockedMoment, first: true, locked: true }],
+      start: lockedMoment,
       startLocked: true,
     });
   });
 
   it('TC-APP-224 does the same for the learner who wants more once the session is done', () => {
-    const plan = { studiedToday: 21, following: premiumMoment };
+    const plan = { studiedToday: 21, following: lockedMoment };
     expect(sessionOf(factsOf({ free, plan }))).toMatchObject({
       finished: true,
       more: { step: { kind: 'questions', questions: 2 }, minutes: 1 },
@@ -287,7 +287,7 @@ describe('the plan in the free version (SWR-APP-266, D-193)', () => {
     });
     const tried = { ...free, newQuestions: 0, exam: { ...free.exam, taken: true } };
     expect(sessionOf(factsOf({ free: tried, plan }))).toMatchObject({
-      start: premiumMoment,
+      start: lockedMoment,
       startLocked: true,
     });
   });
@@ -551,7 +551,7 @@ describe('the road of the plan (SWR-APP-165, D-166)', () => {
     expect(road?.ahead.map((moment) => moment.step.moment)).toEqual(ids.slice(3, 7));
   });
 
-  it('TC-APP-224 shows the moments of premium locked in the free version (SWR-APP-266)', () => {
+  it('TC-APP-224 shows the moments of Hela vägen locked in the free version (SWR-APP-266)', () => {
     const free = {
       moments: new Set(ids.slice(0, 3)),
       questions: new Set<string>(),

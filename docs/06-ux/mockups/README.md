@@ -16,7 +16,7 @@ The images stand in one folder for each part of the app, numbered in the order t
 | The exam | S33 and S11 to S15 | [06-exam](06-exam/README.md) | [06-exam](../../03-system/flowcharts/06-exam/README.md) |
 | Road signs | S18, S46, S47, S19 and S44 | [07-road-signs](07-road-signs/README.md) | [07-road-signs](../../03-system/flowcharts/07-road-signs/README.md) |
 | Framsteg | S16 and S48 | [08-progress](08-progress/README.md) | [08-progress](../../03-system/flowcharts/08-progress/README.md) |
-| Locks, the free version and premium | C52 and C53 | [10-access-and-purchase](10-access-and-purchase/README.md) | [10-access-and-purchase](../../03-system/flowcharts/10-access-and-purchase/README.md) |
+| Locks, the free version and Hela vägen | C52, C53, S28 and S49 | [10-access-and-purchase](10-access-and-purchase/README.md) | [10-access-and-purchase](../../03-system/flowcharts/10-access-and-purchase/README.md) |
 
 ## An image without a folder
 
@@ -41,6 +41,7 @@ The folder `src` holds the HTML and JavaScript that draw the pictures:
 - `src/home/exam.js` draws S33 Prov and the screens of an exam in the same way, and `src/home/boost.js` what they give the pages already built. `src/home/sheet.html?view=exam`, `?view=examflow`, `?view=examleft` and `?view=boost` lay out their sheets in `06-exam`.
 - `src/home/signs.js` draws S18 Vägmärken with its group, its sign and its round in the same way, with the pictures of `content/se-b/media`. `src/home/sheet.html?view=signs` and `?view=signsflow` lay out their sheets in `07-road-signs`.
 - `src/home/progress.js` draws S16 Framsteg with a test area in its sheet (S48) in the same way. `src/home/sheet.html?view=progress` and `?view=progressflow` lay out their sheets in `08-progress`.
+- `src/home/way.js` draws Hela vägen, S28 with the purchase, S49 and the pages after the official test, in the same way. `src/home/sheet.html?view=way`, `?view=waybuy`, `?view=waytest` and `?view=waylocks` lay out their sheets in `10-access-and-purchase`.
 - `src/sign-in/code-picture.svg` is a picture of the sign-in with a code: a padlock with a code field, a shield and an envelope. It was drawn on 2026-12-17 for the room under the form of S02, and the PO parked it the same day for a later screen, such as S03. Its comment gives its colours and its motion.
 
 To render a page, open it in Chrome. A headless Chrome can also save it as an image. Its own profile keeps it apart from a Chrome that is already open, and the time budget lets the font load first:
@@ -49,6 +50,19 @@ To render a page, open it in Chrome. A headless Chrome can also save it as an im
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$(mktemp -d)" \
   --hide-scrollbars --virtual-time-budget=3000 --force-device-scale-factor=2 --window-size=1100,480 \
   --screenshot=01-welcome-tour/s30-tour-packages-large.png "file://$PWD/src/welcome/paket-showroom.html"
+```
+
+A film of a motion comes from its frames. `?view=wayframes` lays out 16 of them at a time, eight in a row, and ffmpeg takes them apart again (`brew install ffmpeg`):
+
+```sh
+frames="$(mktemp -d)"
+for i in $(seq 0 29); do
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$(mktemp -d)" \
+    --hide-scrollbars --virtual-time-budget=3000 --force-device-scale-factor=2 --window-size=3144,1704 \
+    --screenshot="$frames/$i.png" "file://$PWD/src/home/sheet.html?view=wayframes&from=$((i * 16))&to=$((i * 16 + 16))"
+done
+ffmpeg -framerate 30/16 -i "$frames/%d.png" -vf untile=8x2 -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart \
+  10-access-and-purchase/hela-vagen-purchase.mp4
 ```
 
 The pages load Readex Pro from the learner app's dependency `@expo-google-fonts/readex-pro`, so run `pnpm install` first. The font is under the SIL Open Font License 1.1.

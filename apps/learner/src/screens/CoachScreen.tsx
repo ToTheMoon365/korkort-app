@@ -418,7 +418,7 @@ interface ConversationProps {
  * characters they have used (C24). Leaving the screen ends an answer that is
  * still arriving. The test coach knows from the start how many questions are
  * left today (SWR-APP-229). When the last question of the day has its
- * answer, a popup says that they are used up, and that premium has more
+ * answer, a popup says that they are used up, and that Hela vägen has more
  * (SWR-APP-231).
  */
 function CoachConversation({
@@ -591,11 +591,11 @@ function CoachConversation({
             {shownProblem === 'daily-limit' && access === 'none' && (
               <Button
                 variant="secondary"
-                label={t('lock.seePremium')}
+                label={t('lock.seeWholeWay')}
                 onPress={() => {
                   router.push('/purchase');
                 }}
-                testID="coach-premium"
+                testID="coach-whole-way"
               />
             )}
           </View>

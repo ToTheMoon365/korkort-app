@@ -1,7 +1,8 @@
 // The functions that a learner without access sees but cannot use (D-134,
-// SWR-APP-096). Choosing one says in a popup why it is locked (SWR-APP-262),
-// with the way to the sign-in, which shows the function after the sign-in
-// (SWR-APP-152), or to Premium (S28) when an account has the free version.
+// SWR-APP-096). Choosing one says in a popup why it is locked (SWR-APP-262).
+// What an account opens leads to the sign-in, which shows the function after
+// it (SWR-APP-152). What access opens leads every learner to the offer (S28),
+// which goes on with the function once it is open (D-204).
 import type { Href } from 'expo-router';
 
 import { mayStudy, type Access } from './access';
@@ -51,7 +52,7 @@ export function momentLock(access: Access, free: boolean): Lock {
   return 'hidden';
 }
 
-/** The routes of the locked functions, which the sign-in may open after the sign-in. */
+/** The routes of the locked functions, which the sign-in or the offer may go on with. */
 const lockedPaths = [
   '/progress',
   '/signs',
@@ -78,48 +79,42 @@ function isLockedPath(path: string): path is LockedPath {
 }
 
 /**
- * What the learner meets a lock on: something that comes with premium,
+ * What the learner meets a lock on: something that comes with Hela vägen,
  * something that needs an account, or a part of the free version that they
  * have used up.
  */
 export type Locked =
-  PremiumLock | 'progress' | 'coach' | 'practiceUsedUp' | 'examUsedUp' | 'coachUsedUp';
+  AccessLock | 'progress' | 'coach' | 'practiceUsedUp' | 'examUsedUp' | 'coachUsedUp';
 
-/** What comes with premium, which an account alone does not open. */
-const premiumLocks = ['practice', 'exam', 'moment', 'signs', 'score'] as const;
-export type PremiumLock = (typeof premiumLocks)[number];
+/** What comes with access to the package, which an account alone does not open. */
+export type AccessLock = 'practice' | 'exam' | 'moment' | 'signs' | 'score';
 
-/** What premium opens behind the lock, or undefined when an account alone opens it, which is free. */
-export function premiumLock(what: Locked): PremiumLock | undefined {
-  if (what === 'practiceUsedUp') return 'practice';
-  if (what === 'examUsedUp') return 'exam';
-  return premiumLocks.find((lock) => lock === what);
+/** Whether an account alone opens what is behind the lock, for free. */
+export function accountOpens(what: Locked): boolean {
+  return what === 'progress' || what === 'coach';
 }
 
-/**
- * The sign-in for a locked function, which shows the function after the
- * sign-in (SWR-APP-152).
- *
- * @param lock The lock that led here, when premium opens it: an account with the free version then hears so.
- */
-export function signInFor(target: LockedFunction | undefined, lock?: PremiumLock): Href {
+/** The sign-in for a function that an account opens, which it shows after the sign-in (SWR-APP-152). */
+export function signInFor(target: LockedFunction | undefined): Href {
   if (target === undefined) return '/sign-in';
-  return {
-    pathname: '/sign-in',
-    params: { ...target.params, next: target.pathname, ...(lock === undefined ? {} : { lock }) },
-  };
+  return { pathname: '/sign-in', params: { ...target.params, next: target.pathname } };
 }
 
-/** The lock with premium behind it that led to the sign-in, from the sign-in's parameters. */
-export function premiumLockOf(
-  params: Readonly<Record<string, string | string[] | undefined>>,
-): PremiumLock | undefined {
-  return premiumLocks.find((lock) => lock === params.lock);
+/** The offer (S28), which goes on with the function that the lock stopped once access opens it (SWR-APP-312). */
+export function offerFor(target: LockedFunction | undefined): Href {
+  if (target === undefined) return '/purchase';
+  return { pathname: '/purchase', params: { ...target.params, next: target.pathname } };
+}
+
+/** The sign-in on the way from the offer, which leads back to it, or on to the function (SWR-APP-308). */
+export function signInFromOffer(target: LockedFunction | undefined): Href {
+  const next = target === undefined ? {} : { next: target.pathname };
+  return { pathname: '/sign-in', params: { ...target?.params, ...next, from: 'offer' } };
 }
 
 /**
- * The locked function that the sign-in's parameters name, or undefined when
- * they name none or a route that no lock leads to.
+ * The locked function that the parameters of the sign-in or of the offer
+ * name, or undefined when they name none or a route that no lock leads to.
  */
 export function lockedFunctionOf(
   params: Readonly<Record<string, string | string[] | undefined>>,
@@ -128,8 +123,8 @@ export function lockedFunctionOf(
   if (typeof next !== 'string' || !isLockedPath(next)) return undefined;
   const own: Record<string, string> = {};
   for (const [name, value] of Object.entries(params)) {
-    // `next` and `lock` belong to the sign-in.
-    if (typeof value === 'string' && name !== 'next' && name !== 'lock') own[name] = value;
+    // `next` and `from` belong to the sign-in and the offer.
+    if (typeof value === 'string' && name !== 'next' && name !== 'from') own[name] = value;
   }
   return { pathname: next, params: own };
 }

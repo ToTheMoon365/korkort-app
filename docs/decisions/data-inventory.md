@@ -3,8 +3,8 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.35
-date: 2026-12-24
+version: 0.37
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-019, D-021, D-027, D-037, D-038, D-040, D-043, D-102, D-103, D-110, A-001, ADR-003 to ADR-010
@@ -37,7 +37,7 @@ Claude keeps the register current, and the PO approves each change by merging it
 - Invited people who have not yet created an account.
 - Learners who use the free tier without an account (D-134). Their study stays on their device until they sign in, and before that the app sends nothing to the API, so the system receives no personal data about them.
 - Staff: the business owner and anyone else with a staff account. In the pilot, this is only the PO.
-- From the launch, also buyers, guardians and supervisors (D-043).
+- From the launch, also buyers, guardians and supervisors (D-021, D-203).
 
 **Scope.** The register covers the following parts of the system and the services they use:
 
@@ -59,7 +59,7 @@ The register uses three of the legal bases in Article 6(1) of the GDPR. The pilo
 | Legitimate interest | 6(1)(f) | Uses that the service itself does not need, but that serve the testers and the product. They affect the person little because each one is pseudonymous, short-lived or voluntary. They cover the invitations, the limit on sign-in codes, error reports, surveys, pseudonymous product measures, crash reports, the staff access log and the logs. |
 | Legal obligation | 6(1)(c) | From the launch: purchase records. The Bookkeeping Act (bokföringslagen, 1999:1078, 7 kap. 2 §) requires them to be kept until the end of the seventh year after the calendar year in which the financial year ended. |
 
-From the launch, the system also processes identity numbers. Swedish law allows this without consent only when it is clearly justified by the purpose, the importance of a secure identification, or another considerable reason (lag (2018:218), 3 kap. 10 §). Binding paid access to a verified person (D-019) is such a reason, and the system stores only a keyed hash of the number (SYS-140).
+The system processes no identity numbers. Swedish law allows it without consent only when it is clearly justified by the purpose, the importance of a secure identification, or another considerable reason (lag (2018:218), 3 kap. 10 §), and no function needs one since the account is enough to buy and use a package (D-203, SYS-140). The picture of an official result shows the number, so the phone covers it before it sends the picture (WP-081).
 
 ## 4. Personal data in the pilot
 
@@ -79,7 +79,7 @@ These terms are used in the tables:
 | PD-004 | A request for a code (table `sign_in_code_requests`): the email address and the time. A request for a code to a new address records the new address. | The limit of 5 codes per address and hour, which stops misuse of the emails with codes. | Legitimate interest | API database | 1 hour. Each new request deletes the requests that are older than an hour, and a daily job deletes the rest (G-3). | SWR-API-011, SWR-API-015 |
 | PD-005 | A device session (table `sessions`): a random token, its expiry, and the times of creation and last use. The API stores no IP address or user agent with it. The device keeps the token in expo-secure-store. The admin scripts keep the token of a staff session in a file that only the staff member can read (`tools/admin`). | Keep a device signed in. | Contract | API database; on the device the token only in secure storage (expo-secure-store, SWR-APP-084) | Until the device signs out, until 90 days pass without a request, or until the account moves to another address. A daily job deletes ended sessions (G-3). | SWR-API-014, SWR-API-016, SWR-APP-084 |
 | PD-006 | An entitlement (table `entitlements`): the account, the package, the source, the invitation or the order that gave it, the start, the end date, and the time when the business owner ended it before the end date. | Access to the packages that the account was given or bought. | Contract | API database | With the account. | SWR-API-013, SWR-API-036, SWR-API-037, SWR-API-041, SWR-API-103 |
-| PD-025 | An order (table `orders`): the account, the package or bundle, its packages, the access period, the price with VAT, the VAT, the currency, the status of the payment, Mollie's payment ID, whether Mollie's test key made it, and the times of the order and the payment. A checkout token (table `checkout_tokens`): a hash of a random token, the account and the expiry time. The token itself goes only to the app and the web checkout. Mollie receives the amount, the currency, a description such as "Teoriproffs, behörighet B, 6 månader", the order ID and the two addresses, and no name, email address or account ID (SVC-005). Mollie's answers can hold a card's last four digits, which the API drops. | Sell access, and grant it when Mollie confirms the payment (SYS-085, SYS-088). | Contract | API database | Orders stay when the account is deleted, without the account. In the pilot they are test payments that move no money. Before the launch, the period for which the Bookkeeping Act requires live orders to be kept is set with an accountant. A checkout token holds for 60 minutes and is deleted with the account, or when the account gets a new token after it expired. | SWR-API-033, SWR-API-034, SWR-API-035, SWR-API-036, SWR-APP-099, SWR-WEB-002 |
+| PD-025 | An order (table `orders`): the account, the package or bundle, its packages, the access period, the price with VAT, the VAT, the currency, the status of the payment, Mollie's payment ID, whether Mollie's test key made it, and the times of the order and the payment. A checkout token (table `checkout_tokens`): a hash of a random token, the account and the expiry time. The token itself goes only to the app and the web checkout. Mollie receives the amount, the currency, a description such as "Teoriproffs, behörighet B, 3 månader", the order ID and the two addresses, and no name, email address or account ID (SVC-005). Mollie's answers can hold a card's last four digits, which the API drops. | Sell access, and grant it when Mollie confirms the payment (SYS-085, SYS-088). | Contract | API database | Orders stay when the account is deleted, without the account. In the pilot they are test payments that move no money. Before the launch, the period for which the Bookkeeping Act requires live orders to be kept is set with an accountant. A checkout token holds for 60 minutes and is deleted with the account, or when the account gets a new token after it expired. | SWR-API-033, SWR-API-034, SWR-API-035, SWR-API-036, SWR-APP-099, SWR-WEB-002 |
 
 The tables `users` and `accounts` come from Better Auth. The columns `users.name` and `users.image` stay empty: a new account keeps no name or picture address from the sign-in request (G-2). The answers that a learner gives after the first sign-in, the chosen name and the name of a drawn picture among them, are kept in the table `profiles` with the account (PD-027, SWR-API-106). The table `accounts` stays empty in the pilot, because sign-in with email codes creates no row in it. From the launch, it holds the link to the eID.
 
@@ -149,13 +149,12 @@ Each item gets a full row in section 4 when its work package starts. Retention i
 
 | Data | Purpose | Legal basis | Requirements |
 |---|---|---|---|
-| The identity number as a keyed hash, and the person's ID at the eID broker | One account per person, and paid access bound to a verified person (D-019). | Contract. For the identity number, also lag (2018:218), 3 kap. 10 §. | SWR-API-017, SWR-API-019, SWR-API-020 |
-| The date of birth from the eID | The minimum age of 15, and the choice of eID by age. | Contract | SYS-079, SWR-API-018 |
+| The acceptance of the terms of use, which set the minimum age of 15 | The minimum age (D-021). | Contract | SYS-079, SWR-API-022 |
 | The device list: the device name, the platform and the last use | Let the learner see their devices and sign them out. | Contract | SWR-API-025, SWR-APP-090 |
-| A guardian or supervisor: the email address, the invitation, the link to the learner, and sign-in by eID or email code | The guardian view. | Contract | SWR-API-030, SWR-API-031, SWR-API-032, SWR-APP-093, SWR-APP-094 |
-| A guardian purchase: the learner's email address and date of birth, as the guardian states them | Buy access for a learner aged 15 to 17 (D-043). | Contract | SWR-API-050, SWR-API-051, SWR-WEB-010 |
+| A guardian or supervisor: the email address, the invitation, the link to the learner, and sign-in by email code | The guardian view. | Contract | SWR-API-030, SWR-API-031, SWR-API-032, SWR-APP-093, SWR-APP-094 |
+| A gift code: the account that bought it, the package, the access period and the account that redeemed it | A parent or a relative buys for a learner (D-203). | Contract | SWR-API-052, SWR-WEB-011 |
 | Purchase records beyond the pilot's orders (PD-025): the consent to immediate access, the guarantee conditions, the receipt and the store purchase IDs | Deliver the purchase, the receipt and any refund. | Contract. Legal obligation for the records that the Bookkeeping Act requires, which are kept for its period. | SWR-API-043 to SWR-API-048, SWR-API-056, SWR-APP-102, SWR-APP-105 |
-| The engagement log, and guarantee claims with their decisions | The pass guarantee (D-015). | Contract | SWR-API-055, SWR-API-057, SWR-API-059, SWR-ADM-018 |
+| The engagement log, and guarantee claims with their decisions and the picture of the official result, which is deleted once a person has looked at it | The pass guarantee (D-015, D-203). | Contract | SWR-API-055, SWR-API-057, SWR-API-059, SWR-ADM-018, SWR-APP-111 |
 | Study session events, and answers marked as guesses | The study time per day for the engagement log, and marking guesses. | Contract | SWR-APP-029, SWR-APP-110 |
 | The reason given when deleting the account | Learn why learners leave. | Legitimate interest. Answering is voluntary. | SWR-APP-122 |
 | The data export file | The right of access (SYS-145). | Legal obligation (GDPR, Article 15) | SWR-API-084 |
@@ -177,7 +176,7 @@ These services decide themselves how they use the data they receive. They sign n
 
 | ID | Service | Personal data it receives | Agreement | Processing locations | Transfer basis | Status |
 |---|---|---|---|---|---|---|
-| SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | From the launch. |
+| SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | Not used. The account is enough to buy and use a package, so the launch has no eID broker (D-203). |
 | SVC-005 | Mollie, a hosted checkout with Swish and cards (ADR-007) | None from the system in the pilot. The buyer enters their payment details at Mollie. From the launch, the billing data of a payment by Klarna (section 5). | None. Mollie is the controller of the payment data. | The EU. Mollie's privacy statement allows third parties outside the EEA. | Mollie's own: standard contractual clauses for its third parties. | Test mode in the pilot, where only the team makes test payments. Live from the launch. |
 | SVC-006 | Apple App Store and Google Play (ADR-009) | The account's random purchase ID with each purchase. | None. The stores are the controllers of the purchases. | Their own, worldwide. | Their own, as controllers. Checked again before the launch. | From the launch. |
 | SVC-007 | Klarna, through Mollie (D-127) | The billing data of a payment by Klarna (section 5), and what Klarna itself asks the buyer for. | None. Klarna is the controller of its credit check and of the payment. | Checked before the launch. | Checked before the launch. | From the launch. The privacy notice names it before then. |
@@ -243,3 +242,5 @@ None yet.
 | 0.33 | 2026-12-23 | WP-156 (D-191, D-192): each account that signs in on a device has a store of its own there, with its answers and its small choices, and secure storage holds which account each store belongs to (PD-001, PD-027, PD-030, PD-032). Nothing new is collected, but the data of several accounts can lie on one phone at once, until the app is removed. After a sign-out, the app shows the study of the last account. The privacy notice 1.10 says it. |
 | 0.34 | 2026-12-23 | WP-074 and WP-075 (D-189, D-196): PD-033 is the answers about road signs, which stay on the device. A round of road signs counts as study time (PD-029), as SWR-APP-173 says. The privacy notice 1.11 says what the answers are used for. |
 | 0.35 | 2026-12-24 | WP-158 (D-198): the app is named Teoriproffs, also in the description that Mollie receives. The privacy notice 1.12 and the terms of use 1.1 say the new name. No data changes. |
+| 0.36 | 2026-12-25 | WP-080 (D-203): an order is for 1, 3 or 12 months, and the description that Mollie receives says so (PD-025). |
+| 0.37 | 2026-12-25 | WP-080 (D-203): the system processes no identity numbers and no date of birth from an eID, and Idura (SVC-004) is not used. The data of the launch has the gift code in place of a purchase by a guardian, and the picture of the official result. |

@@ -4,8 +4,8 @@ title: System Requirements - Quality, Privacy and Security
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.5
-date: 2026-12-14
+version: 1.6
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -217,23 +217,24 @@ phase: pilot
 parents: STK-044
 sources: D-027
 verification: inspection
-rationale: GDPR requires an agreement with every processor. Services that are independent controllers of the data they receive, such as the eID broker, the payment provider and the app stores, sign no such agreement; the privacy notice names them as recipients (SYS-144).
+rationale: GDPR requires an agreement with every processor. Services that are independent controllers of the data they receive, such as the payment provider and the app stores, sign no such agreement; the privacy notice names them as recipients (SYS-144).
 ```
 
-### SYS-140 Identity number not readable
+### SYS-140 No identity numbers
 
-The system shall store the personal identity number only as a keyed hash that recognises the same person again, and never in readable form.
+The system shall store no personal identity number.
 
 ```req
 id: SYS-140
-title: Identity number not readable
+title: No identity numbers
 type: constraint
 status: approved
 priority: must
-phase: launch
-parents: STK-045, STK-021
-verification: test
-rationale: The hash is enough to enforce one account per person (SYS-072). Identity numbers arrive with BankID at the public launch (D-102). The school model may need readable numbers later, which would be a change request.
+phase: pilot
+parents: STK-045
+sources: D-203
+verification: inspection
+rationale: No function needs the number, because the account is enough to buy and use a package (D-203). The phone covers it in the picture of an official result before it sends the picture. The school model may need the number later, which would be a change request.
 ```
 
 ### SYS-141 Data inventory
@@ -331,7 +332,7 @@ priority: must
 phase: launch
 parents: STK-053
 verification: test
-rationale: GDPR gives the right to rectification. Data from the eID is corrected at its source.
+rationale: GDPR gives the right to rectification.
 ```
 
 ### SYS-147 Delete account
@@ -509,3 +510,4 @@ rationale: A forged update would run with the app's rights on every device that 
 | 1.3 | 2026-12-08 | Change request for D-107: SYS-169 adds the open-source notices in the learner apps, the web pages and the admin. |
 | 1.4 | 2026-12-10 | Change request for D-113: SYS-171 adds updates over the air, and SYS-172 lets the learner app apply only authentic updates. |
 | 1.5 | 2026-12-14 | Change request for D-132: SYS-130 counts a cold start until the home screen has rendered, even when the launch screen still covers it, because the launch screen plays for about 5 seconds. |
+| 1.6 | 2026-12-25 | Change request for D-203: SYS-140 stores no identity number at all, in place of a keyed hash, and holds from the pilot, because the account is enough. The rationales of SYS-139 and of the right to rectification no longer name the eID. The PO's merge approves it (WP-080). |

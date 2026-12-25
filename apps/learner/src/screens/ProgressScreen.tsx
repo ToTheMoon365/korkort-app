@@ -48,7 +48,7 @@ import { useSyncRevision } from '../sync/SyncProvider';
  * Dina områden (SWR-APP-032), each in its sheet (S48), the report of the real
  * test (SWR-APP-294) and how the app counts (SWR-APP-295). The button starts
  * what Övning's button starts (SWR-APP-291). Before the first 20 answers the
- * page says what comes (SWR-APP-292), and in the free version what premium
+ * page says what comes (SWR-APP-292), and in the free version what Hela vägen
  * shows (SWR-APP-293). The progress belongs to an account, so without one the
  * page says so, with the way to sign in (D-134).
  *
@@ -193,11 +193,11 @@ function Progress({ release, growth }: { release: InstalledRelease; growth: Grow
             accessibilityLabel={t('home.first.title')}
             style={[styles.heading, title]}
           />
-          {standing.kind === 'premium' ? (
+          {standing.kind === 'free' ? (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={words.spoken}
-              accessibilityHint={t('access.lockedPremium', { name: t('start.progress') })}
+              accessibilityHint={t('access.lockedWholeWay', { name: t('start.progress') })}
               onPress={() => {
                 explainLock({ what: 'score', target: { pathname: '/progress' } });
               }}
