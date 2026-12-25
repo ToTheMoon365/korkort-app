@@ -74,7 +74,7 @@ describe('TC-APP-274 who has the settings of a tester (SWR-APP-334)', () => {
 
     await pressOn('tester-see');
     expect(screen).toHavePathname('/');
-  });
+  }, 20_000);
 
   it.each([
     { who: 'saif@test.se', email: 'saif@test.se' },

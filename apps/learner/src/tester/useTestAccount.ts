@@ -1,6 +1,5 @@
 import type { AccessPeriod } from '@teoriproffs/core';
 import { takePurchases, type DeviceEntitlement } from '@teoriproffs/local-store';
-import { useSyncExternalStore } from 'react';
 
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { lastDays } from '../purchase/accessPeriods';
@@ -12,19 +11,18 @@ import { useSyncNow } from '../sync/SyncProvider';
 import { dayFromNow } from '../today';
 
 import {
-  boughtBy,
   chooseLastDay,
   entitlementsOf,
   lastDayAt,
   makeBought,
   makeFree,
-  onTestAccounts,
   purchasesOf,
   sellTo,
   testerAccount,
   type MadeUpEnd,
   type TimeLeft,
 } from './testAccounts';
+import { useBought } from './useBought';
 
 /**
  * The account of the tester on the test server, and the ways to change it. A
@@ -35,12 +33,7 @@ export function useTestAccount() {
   const db = useStore();
   const syncNow = useSyncNow();
   const { packageId = '' } = useStudyPackages();
-  // The time goes on, so what holds now is read anew each time.
-  const bought = JSON.parse(
-    useSyncExternalStore(onTestAccounts, () =>
-      JSON.stringify(boughtBy(testerAccount, Date.now()) ?? null),
-    ),
-  ) as NonNullable<ReturnType<typeof boughtBy>> | null;
+  const bought = useBought();
 
   /** Gives the device what the account has, as a sync does. */
   function give(entitlements: readonly DeviceEntitlement[]) {

@@ -8,7 +8,14 @@ import {
 } from '@teoriproffs/local-store';
 import { useFocusEffect, useIsFocused, useNavigation, useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
 import Animated, {
@@ -80,6 +87,19 @@ import { readSignFacts, signStanding } from '../signs/signFacts';
 import { useStore } from '../store/StoreProvider';
 import { useSyncRevision } from '../sync/SyncProvider';
 import { UpdateNotice } from '../updates/UpdateNotice';
+
+/**
+ * The tag beside the gear that says what a tester has changed (C67,
+ * SWR-APP-346), which only a development build has: Metro drops a require in a
+ * __DEV__ branch from a production build.
+ */
+let TestTag: ComponentType | undefined;
+if (__DEV__) {
+  /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the tag into every build */
+  const { TestTag: Tag } = require('../tester/TestTag') as typeof import('../tester/TestTag');
+  TestTag = Tag;
+  /* eslint-enable @typescript-eslint/no-require-imports */
+}
 
 /**
  * Home (S01) as a hub (D-148, D-157, D-163): the head in the wave's blue with
@@ -534,6 +554,7 @@ function Hub({ release }: { release: InstalledRelease }) {
         onSettings={() => {
           openFromHead('settings');
         }}
+        tag={TestTag === undefined ? undefined : <TestTag />}
       />
       {facts.firstResult !== undefined &&
       facts.standing.kind === 'score' &&

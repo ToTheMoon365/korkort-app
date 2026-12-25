@@ -18,7 +18,7 @@
 // stands in both, and to the settings not the lines of the blue.
 import type { TFunction } from 'i18next';
 import Settings from 'lucide-react-native/icons/settings';
-import { useEffect, useImperativeHandle, useState, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useState, type ReactNode, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import Animated, {
@@ -62,6 +62,12 @@ import { homeGone, homeOpens, wordsGone, type HeadFrame } from './homeFrame';
 
 /** The words' top under the status bar, and the room under the words, in dp at a fit of 1. */
 const wordMeasures = { top: 8, under: 72 } as const;
+
+/** How far the tag of a tester stands from the end side, beside the gear, and in the bar beside the ring. */
+const tagFromEnd = {
+  rest: 70,
+  bar: headMeasures.barRingFromEnd + headMeasures.barCollar / 2 + 8,
+} as const;
 
 /** How large the greeting is in the bar, a fifth smaller than at rest. */
 const helloInBar = 0.78;
@@ -147,6 +153,8 @@ interface HomeHeadProps extends OnCard {
   /** The name that TalkBack reads for the head's action, which says where it leads. */
   openHint: string;
   onSettings: () => void;
+  /** The tag of a tester beside the gear (C67), in a development build. */
+  tag?: ReactNode;
 }
 
 /**
@@ -166,6 +174,7 @@ export function HomeHead({
   onOpen,
   openHint,
   onSettings,
+  tag,
 }: HomeHeadProps) {
   const { t } = useTranslation();
   const { direction } = useLanguage();
@@ -277,15 +286,21 @@ export function HomeHead({
   const lastStyle = useAnimatedStyle(() => ({
     opacity: lineShown(shrunk(scroll.get(), collapse), room, 3) * (1 - wordsGone(homeGone.get())),
   }));
+  // The gear stands in the middle of the bar, which is higher with a large text.
+  const gearDown = barMiddle - (top + (headMeasures.barHeight / 2) * fit);
   const gearStyle = useAnimatedStyle(() => ({
     opacity: 1 - wordsGone(homeGone.get()),
-    transform: [
-      {
-        translateY:
-          (barMiddle - (top + (headMeasures.barHeight / 2) * fit)) * shrunk(scroll.get(), collapse),
-      },
-    ],
+    transform: [{ translateY: gearDown * shrunk(scroll.get(), collapse) }],
   }));
+  // The tag makes room for the ring, and has done so before the ring reaches the bar.
+  const tagAlong = (tagFromEnd.bar - tagFromEnd.rest) * fit * (rtl ? 1 : -1);
+  const tagStyle = useAnimatedStyle(() => {
+    const at = shrunk(scroll.get(), collapse);
+    return {
+      opacity: 1 - wordsGone(homeGone.get()),
+      transform: [{ translateX: tagAlong * Math.min(1, 1.5 * at) }, { translateY: gearDown * at }],
+    };
+  });
 
   useImperativeHandle(ref, () => ({
     frame: () => {
@@ -452,6 +467,17 @@ export function HomeHead({
           </Animated.View>
         </Pressable>
       </Animated.View>
+      {tag === undefined ? null : (
+        <Animated.View
+          style={[
+            styles.gearPlace,
+            tagStyle,
+            { top: top + 2 * fit, end: tagFromEnd.rest * fit, maxWidth: width / 2 },
+          ]}
+        >
+          {tag}
+        </Animated.View>
+      )}
       <Animated.View style={[styles.gearPlace, gearStyle, { top: top + 2 * fit, end: 12 * fit }]}>
         <Pressable
           accessibilityRole="button"

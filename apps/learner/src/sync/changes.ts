@@ -43,6 +43,14 @@ export function onSynced(listener: Listener): () => void {
   return listen(syncListeners, listener);
 }
 
+/** Calls the listener each time the study in the store may have changed, by the learner, the app or a sync. */
+export function onStudy(listener: Listener): () => void {
+  const stops = [onChange(listener), onBehindPages(listener), onSynced(listener)];
+  return () => {
+    for (const stop of stops) stop();
+  };
+}
+
 function listen(to: Set<Listener>, listener: Listener): () => void {
   to.add(listener);
   return () => {

@@ -11,15 +11,10 @@ import { useToday } from '../today';
 import { useUpdates, type UpdateAnswer } from '../updates/UpdatesProvider';
 
 import { changes, useChanges } from './changes';
+import { contents } from './contents';
 import { DaySheets } from './DaySheets';
 import { BoxDrawing, CloudDrawing, PlaneDrawing } from './TesterDrawings';
 import { TestRow } from './TestRow';
-
-/** The packages of the development build, by their IDs. */
-const contents: Partial<Record<string, { name: string; detail: string }>> = {
-  'se-b-preview': { name: 'Bil B', detail: 'Utkasten till det riktiga innehållet' },
-  test: { name: 'Testpaketet', detail: '90 frågor och 9 moment' },
-};
 
 /** What the update server answers. */
 const answers: Record<UpdateAnswer, string> = {

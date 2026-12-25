@@ -3,81 +3,30 @@
 // SWR-APP-349), through the app's real layout, router and local store.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { recordAnswer, unconfirmedEvents } from '@teoriproffs/local-store';
-import Storage from 'expo-sqlite/kv-store';
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
-import { useState, type ReactNode } from 'react';
+import { fireEvent, screen } from 'expo-router/testing-library';
 import { DevSettings } from 'react-native';
 
-import * as config from '../account/config';
 import { dateOf } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
 import { openStore } from '../store/StoreProvider';
 import { noteChange } from '../sync/changes';
-import { clearStoredChoices, deleteStore, lockAsTheApp, setDeviceLanguage } from '../test/device';
 import { takeExam } from '../test/exams';
-import { endsWith, pays, press, signedIn, wait as waitAtOnce } from '../test/offer';
+import { endsWith, pays, press, signedIn } from '../test/offer';
 import { rowSays } from '../test/settings';
-
-import { startClock } from './clock';
+import { phoneOfTester, plain, pressOn, start, startAgain, tester, wait } from '../test/tester';
 
 // A development build loads no updates itself.
 jest.mock('expo-updates', () => ({ isEnabled: false }));
 
-const tester = 'haidar@test.se';
-
-beforeEach(() => {
-  jest.useFakeTimers({ now: new Date('2026-12-25T14:32:00+01:00') });
-  jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
-  clearStoredChoices();
-  deleteStore();
-  learnerAnswers.reload();
-  setDeviceLanguage('sv');
-  lockAsTheApp();
-  signedIn(tester);
-  Storage.setItemSync('studyPackage', 'test');
-});
+beforeEach(phoneOfTester);
 
 afterEach(() => {
   jest.useRealTimers();
   jest.restoreAllMocks();
 });
 
-/** Lets the time pass in short steps, because React runs its effects only when an act() ends. */
-async function wait(ms: number) {
-  for (let left = ms; left > 0; left -= 200) await waitAtOnce(Math.min(200, left));
-}
-
-const pressOn = async (testID: string) => {
-  await fireEvent.press(screen.getByTestId(testID));
-};
-
 /** What a screen reader hears, with plain spaces. */
-const plain = (text: unknown) => String(text).replaceAll('\u00a0', ' ');
 const spoken = (testID: string) => plain(screen.getByTestId(testID).props.accessibilityLabel);
-
-/** The Date of the phone, which every start of the app finds, whatever day the app had before. */
-let phone: DateConstructor;
-
-/** The first line of the app (app/_layout.tsx), which reads the day before anything else runs. */
-function FirstLine({ children }: { children: ReactNode }) {
-  useState(() => {
-    phone = Date;
-    startClock();
-  });
-  return children;
-}
-
-async function start(page: string) {
-  await renderRouter('./app', { initialUrl: page, wrapper: FirstLine });
-  await wait(2000);
-}
-
-/** Starts the app again, as after the learner has closed it. */
-async function startAgain(page: string) {
-  await screen.unmount();
-  globalThis.Date = phone;
-  await start(page);
-}
 
 describe('TC-APP-279 the day of the app (SWR-APP-342)', () => {
   /** Moves the day on the page of the tester. */
@@ -289,11 +238,18 @@ describe('TC-APP-285 the app without a connection (SWR-APP-349)', () => {
     await endsWith('Köpet går igenom');
     expect(screen.getByText('Ingen uppkoppling. Inget har dragits.')).toBeOnTheScreen();
 
-    // What waited goes as soon as the connection is back.
-    await startAgain('/tester');
+    // Home says so too, until the connection is back. What waited goes at once then.
+    await startAgain('/');
+    await wait(600);
+    expect(rowSays('test-tag')).toBe('Test: offline');
+    await pressOn('test-tag');
+    await wait(600);
     await pressOn('tester-offline');
     await wait(3000);
     expect(unconfirmedEvents(openStore())).toEqual([]);
+    await pressOn('tester-see');
+    await wait(600);
+    expect(screen.queryByTestId('test-tag')).toBeNull();
     await startAgain('/settings');
     expect(screen.getByTestId('settings-saved')).toHaveTextContent('Allt är sparat');
   }, 30_000);

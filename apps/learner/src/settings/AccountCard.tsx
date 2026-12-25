@@ -8,13 +8,13 @@ import { Path } from 'react-native-svg';
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
-import { Pressable } from '../design/Pressable';
-import { colours, meaningColours, minTouchSize } from '../design/tokens';
-import { RowGround, WhiteCard } from '../design/WhiteCard';
+import { colours, meaningColours } from '../design/tokens';
+import { WhiteCard } from '../design/WhiteCard';
 import { VerdictMark } from '../exam/VerdictMark';
 import { CornerMark } from '../home/Marked';
 import { useWaitingAnswers } from '../sync/waiting';
 
+import { FootRow } from './FootRow';
 import { MailDrawing, rowArt } from './RowDrawings';
 import { SettingRow } from './SettingRow';
 
@@ -33,7 +33,7 @@ export function AccountCard({ email, onSignOut }: { email: string; onSignOut: ()
     <WhiteCard
       title={t('account.title')}
       end={<Saved />}
-      foot={<SignOutRow onPress={onSignOut} />}
+      foot={<FootRow label={t('account.signOut')} onPress={onSignOut} testID="settings-sign-out" />}
       testID="settings-account"
     >
       <SettingRow
@@ -91,37 +91,6 @@ function Saved() {
   );
 }
 
-/** Logga ut, under a line at the foot of the card. */
-function SignOutRow({ onPress }: { onPress: () => void }) {
-  const { t } = useTranslation();
-  const fit = useFit();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={[
-        styles.signOut,
-        {
-          minHeight: (minTouchSize + 2) * fit,
-          marginTop: 2 * fit,
-          borderTopWidth: fit,
-          paddingHorizontal: 16 * fit,
-        },
-      ]}
-      testID="settings-sign-out"
-    >
-      {({ pressed }) => (
-        <>
-          <RowGround pressed={pressed} lines />
-          <AppText variant="label" style={styles.signOutText}>
-            {t('account.signOut')}
-          </AppText>
-        </>
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   saved: {
     flexShrink: 1,
@@ -133,12 +102,5 @@ const styles = StyleSheet.create({
     color: colours.mutedText,
     fontSize: 14,
     lineHeight: 20,
-  },
-  signOut: {
-    justifyContent: 'center',
-    borderTopColor: '#f0ebe3',
-  },
-  signOutText: {
-    color: colours.accent,
   },
 });
