@@ -6,6 +6,7 @@ The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The l
 |---|---|
 | Screens | S34 Simulator, S36 A situation, S44 The end of a round |
 | Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 comes after the flow (D-142) |
+| A playable idea | Two situations with the right-hand rule, to feel what the flow means. It is not the design of S36. Open [index.html](../../../06-ux/mockups/src/simulator/index.html) in Chrome, on a computer or a phone |
 | Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
 | Decisions | D-142, D-144, D-146 to D-148, D-153, D-161 |
 | Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
