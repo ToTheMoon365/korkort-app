@@ -2,7 +2,7 @@
 // update server answers and the connection (SWR-APP-342, SWR-APP-344,
 // SWR-APP-349), through the app's real layout, router and local store.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { recordAnswer, unconfirmedEvents } from '@teoriproffs/local-store';
+import { recordAnswer, recordSignAnswer, unconfirmedEvents } from '@teoriproffs/local-store';
 import { fireEvent, screen } from 'expo-router/testing-library';
 import { DevSettings } from 'react-native';
 
@@ -130,6 +130,36 @@ describe('TC-APP-279 the day of the app (SWR-APP-342)', () => {
     expect(rowSays('settings-whole-way')).toBe(
       'Du har gratisversionen, Hela vägen tog slut 25 april',
     );
+  }, 20_000);
+
+  it('brings a repetition back on its day', async () => {
+    // Right both ways in two rounds, so the sign is known and comes back the day after (SWR-APP-271).
+    (['sign-to-name', 'name-to-sign'] as const).forEach((direction, index) => {
+      recordSignAnswer(
+        openStore(),
+        {
+          package: 'test',
+          signId: 'test-sign-05',
+          direction,
+          chosenId: 'test-sign-05',
+          roundId: `round-${String(index)}`,
+        },
+        { now: Date.now() - 7_200_000, random: new Uint8Array(10).fill(index) },
+      );
+    });
+    const nextSign = () => {
+      const [first] = screen.getAllByTestId(/^signs-next-test-sign-/, {
+        includeHiddenElements: true,
+      });
+      return String(first?.props.testID);
+    };
+    await start('/signs');
+    expect(nextSign()).toBe('signs-next-test-sign-01');
+
+    await startAgain('/tester');
+    await move('day-tomorrow');
+    await startAgain('/signs');
+    expect(nextSign()).toBe('signs-next-test-sign-05');
   }, 20_000);
 
   it('goes with the study of the tester, and not with another account on the phone', async () => {
