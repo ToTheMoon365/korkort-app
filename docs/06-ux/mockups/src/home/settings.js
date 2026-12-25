@@ -96,7 +96,7 @@ const coneArt = (size = 44) => tile2(ST, (shadow, id) => `<defs><linearGradient 
 const TODAY_SET = '25 december 2026';
 const SET_ELIN = { ...PG_ELIN, way: ['Till och med 20 mars 2027', 1], bought: '349 kr, 20 december 2026', licence: 0, level: 1, day: ['5', '5 februari, om 42 dagar'], app: 'Svenska', other: 'English', speed: 'Normal fart', buzz: true,
   mail: 'elin@exempel.se', waiting: 0, version: 'Senaste versionen' };
-const SET_NOAH = { ...PG_FREE, way: ['Öppnar alla frågor och hela prov', 0], licence: 0, level: 0, day: ['', 'Inget prov bokat än'], app: 'Svenska', other: 'Inget', speed: 'Normal fart', buzz: true,
+const SET_NOAH = { ...PG_FREE, way: ['Se vad som ingår i Hela vägen', 0], licence: 0, level: 0, day: ['', 'Inget prov bokat än'], app: 'Svenska', other: 'Inget', speed: 'Normal fart', buzz: true,
   mail: 'noah@exempel.se', waiting: 0, version: 'Senaste versionen' };
 const SET_NOBODY = { nobody: true, way: SET_NOAH.way, app: 'Svenska', other: 'Inget', speed: 'Normal fart', buzz: true, version: 'Senaste versionen' };
 const LEVEL_NAMES = LEVELS.map(([name]) => name);
@@ -121,8 +121,9 @@ const setCard = (title, rows, { end = '', foot = '', cls = '' } = {}) => `<div c
 // What the account holds: everything saved, or how many answers wait for a connection.
 const savedMark = L => L.waiting ? `<span class="stsaved">${icon('refresh-cw', 15, 'var(--muted)', 2.2)}${L.waiting} svar väntar</span>` : `<span class="stsaved">${markOf(16)}Allt är sparat</span>`;
 const newMark = (size = 44) => cornerMark('var(--accent)', '<path d="M12 7v9.2M8 12.6l4 4 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', size);
-// What the learner has bought stands right under what it opens. A learner who has bought nothing has no such row.
-const wayCard = (L, tap) => setCard('', [setRow(wayArt(44, L.way[1]), 'Hela vägen', L.way[0], { tap: tap === 'way' }), ...(L.bought ? [setRow(receiptArt(), 'Köp och kvitton', L.bought, { tap: tap === 'bought' }).replace('data-tx=".62"', 'data-tx=".86"')] : [])]);
+// The first row says which version the learner has (D-208). What the learner has bought stands right under what it opens,
+// and a learner who has bought nothing has no such row.
+const wayCard = (L, tap) => setCard('', [setRow(wayArt(44, L.way[1]), L.way[1] ? 'Du har Hela vägen' : 'Du har gratisversionen', L.way[0], { tap: tap === 'way' }), ...(L.bought ? [setRow(receiptArt(), 'Köp och kvitton', L.bought, { tap: tap === 'bought' }).replace('data-tx=".62"', 'data-tx=".86"')] : [])]);
 const studyCard = (L, tap) => setCard('Ditt plugg', [
   setRow(licenceArt(44, L.licence), 'Körkort', `${PACKAGES[L.licence].name}, ${PACKAGES[L.licence].licence.toLowerCase().replace(/ (\w+)$/, (_, c) => ` ${c.toUpperCase()}`)}`, { tap: tap === 'licence' }),
   setRow(levelArt(44, L.level), 'Nivå', LEVEL_NAMES[L.level], { tap: tap === 'level' }),
@@ -154,7 +155,7 @@ const boughtIs = line => setCard('', [setRow(receiptArt(), 'Köp och kvitton', l
 const dayIs = (day, line) => setCard('', [setRow(dayArt(44, day), 'Provdag', line)]);
 const versionIs = (line, newer = false) => setCard('', [setRow(appArt() + (newer ? newMark() : ''), 'Version 1.0.0', line, { fresh: newer })]);
 const SET_STATES = [
-  [['Hela vägen', 'with access', wayIs('Till och med 20 mars 2027', 1)], ['Hela vägen', 'in the last week', wayIs('7 dagar kvar, till och med 1 januari', 1)], ['Hela vägen', 'when it has ended', wayIs('Tog slut 20 mars 2027', 0)], ['Hela vägen', 'in the free version', wayIs('Öppnar alla frågor och hela prov', 0)]],
+  [['Hela vägen', 'with access', wayIs('Till och med 20 mars 2027', 1)], ['Hela vägen', 'in the last week', wayIs('7 dagar kvar, till och med 1 januari', 1)], ['Hela vägen', 'when it has ended', wayIs('Hela vägen tog slut 20 mars 2027', 0)], ['Hela vägen', 'in the free version', wayIs('Se vad som ingår i Hela vägen', 0)]],
   [['Provdag', 'booked', dayIs('5', '5 februari, om 42 dagar')], ['Provdag', 'on the day', dayIs('5', 'Idag, 5 februari')], ['Provdag', 'after the test', dayIs('5', 'Var 5 februari')], ['Provdag', 'without a day', dayIs('', 'Inget prov bokat än')]],
   [['Version', 'the newest', versionIs('Senaste versionen')], ['Version', 'when there is a newer one', versionIs('Ny version finns', true)], ['Konto', 'when answers wait, and with a long address', accountCard({ ...SET_LONG, waiting: 12 })]],
 ];
@@ -243,7 +244,7 @@ const textPage = () => readScreen(`<div class="part sttext"><div class="llabel">
     ${TERMS.map(([heading, paragraphs]) => `<h4>${heading}</h4>${paragraphs.map(p => `<p>${p}</p>`).join('')}`).join('')}</div>`);
 // Each package with its version and licence. A press opens the whole licence under the row, as today.
 const OPEN_SOURCE = [['@babel/runtime', '7.29.16', 'MIT'], ['@expo-google-fonts/readex-pro', '0.4.1', 'MIT och OFL-1.1'], ['@expo/dom-webview', '58.0.2', 'MIT'], ['expo', '58.1.0', 'MIT'], ['i18next', '27.2.12', 'MIT'], ['lucide-react-native', '1.91.0', 'ISC'], ['react', '19.3.0', 'MIT'], ['react-native', '0.88.1', 'MIT'], ['zod', '4.6.7', 'MIT']];
-const codePage = (open = 0) => readScreen(`<div class="part sttext"><div class="llabel">75 paket och 187 bibliotek</div><div class="ltitle">Öppen källkod</div><p class="stintro">${rowsOf('Appen är byggd med det här.', 'Licenserna står på originalspråk.')}</p>
+const codePage = (open = 0) => readScreen(`<div class="part sttext"><div class="llabel">77 paket och 189 bibliotek</div><div class="ltitle">Öppen källkod</div><p class="stintro">${rowsOf('Appen är byggd med det här.', 'Licenserna står på originalspråk.')}</p>
     <div class="hcard white prmore stcode">${OPEN_SOURCE.map(([name, version, licence], i) => `<div class="stpack"><div><b>${name}</b><span>${version} · ${licence}</span></div>${icon(i === open ? 'chevron-down' : 'chevron-right', 20, HV_INK, 2.2)}</div>${i === open ? '<div class="stlic">MIT License<br><br>Copyright (c) 2014-present Sebastian McKenzie and other contributors<br><br>Permission is hereby granted, free of charge, to any person obtaining a copy of this software …</div>' : ''}`).join('')}</div></div>`);
 
 // ---------------------------------------------------------------- S51 the purchases and their receipts
@@ -321,9 +322,10 @@ const testSteps = (now, tap = -1) => setCard('Hoppa till', [`<div class="esteps 
 const testAccount = (T, tap) => setCard('Kontot', [`<div class="ttseg">${[['Gratis', !T.bought], ['Köpt', T.bought]].map(([name, on], i) => `<span class="${on ? 'on' : ''}${tap === (i ? 'paid' : 'free') ? ' tap' : ''}">${on ? icon('check', 18, 'var(--accent)', 2.6) : ''}${name}</span>`).join('')}</div>${
   testerRow(wayArt(44, T.bought ? 1 : 0), 'Tid kvar', T.bought ? T.left : ['Bara för ett köpt konto'], { tap: tap === 'left', end: T.bought ? wayChev() : '' }).replace('mrow2', T.bought ? 'mrow2' : 'mrow2 off')}`,
   testerRow(receiptArt(), 'Simulera ett köp', ['Kvitto direkt, utan pengar'], { tap: tap === 'buy' })]);
-const testChange = (T, tap) => setCard('Ändra en sak', [testerRow(dayArt(44, T.day[0]), 'Dag', T.day.slice(1), { tap: tap === 'day' }), testerRow(boxArt(), 'Innehåll', ['Testpaketet'], { tap: tap === 'content' }), testerRow(cloudArt(), 'Uppdatering', T.update, { tap: tap === 'update' })]);
+const testChange = (T, tap) => setCard('Ändra en sak', [testerRow(dayArt(44, T.day[0]), 'Dag', T.day.slice(1), { tap: tap === 'day' }), testerRow(boxArt(), 'Innehåll', ['Testpaketet'], { tap: tap === 'content' }), testerRow(cloudArt(), 'Uppdatering', T.update, { tap: tap === 'update' }),
+  testerRow(planeArt(), 'Utan uppkoppling', ['Som i flygplansläge'], { end: switchOf(false) })]);
 const testAbout = (T, tap) => setCard('Om bygget', [`<div class="ttfacts">${[['Version', '1.0.0, utveckling'], ['Innehåll', 'Testpaketet, 24 december'], ['Svar på telefonen', T.answers[0]], ['Synk', T.answers[1]]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`],
-  { foot: `<div class="stout${tap === 'copy' ? ' tap" data-tx=".3' : ''}">Kopiera</div>` });
+  { foot: `<div class="stout${tap === 'share' ? ' tap" data-tx=".3' : ''}">Dela</div>` });
 const testHead = (T, tap) => { const [cx, cy] = ARC_RING; return `<div class="pghead sthead tthead">${headField(ARC_HEAD, TEST_HEAD, 236)}<div class="stwords"><div class="ptitle">${T.moment < 0 ? 'Appen idag' : MOMENTS_TEST[T.moment][0]}</div>${headAsk('house', 'Se appen', tap === 'see')}</div>
     <div class="collar" style="left:${cx - 51}px;top:${cy - 51}px"></div><div class="ttcone" style="left:${cx - 41}px;top:${cy - 43}px">${coneBig}</div></div>`; };
 const coneBig = coneArt(82).replace(/<rect[^>]*\/>/, '');

@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.67
+version: 0.68
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -649,7 +649,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S27 Open-source notices
 
-- **Shows:** under the slim bar of the settings, "75 paket och 187 bibliotek", the title Öppen källkod and one line on what the page is. A white card has a row for each package with its name, version and licence, and another card each native library of the Android build with its Maven name. The full licence text opens under each row, in its original language, which is usually English, and a library's text ends with the notices of its NOTICE files.
+- **Shows:** under the slim bar of the settings, "77 paket och 189 bibliotek", the title Öppen källkod and one line on what the page is. A white card has a row for each package with its name, version and licence, and another card each native library of the Android build with its Maven name. The full licence text opens under each row, in its original language, which is usually English, and a library's text ends with the notices of its NOTICE files.
 - **Requirements:** SWR-APP-142.
 
 ### S51 Purchases and receipts
@@ -666,13 +666,13 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 
 ### S50 Settings of a tester
 
-- **Purpose:** the PO tests the whole app from the first start to the day after the real test, without waiting and without paying (D-206). Only haidar@test.se has the page, in a development build. A release does not contain it (SWR-APP-334, SWR-APP-335).
+- **Purpose:** the PO tests the whole app from the first start to the day after the real test, without waiting and without paying (D-206). Only haidar@test.se has the page, also once its address has changed, in a development build. A release does not contain it (SWR-APP-334, SWR-APP-335).
 - **Reached from:** the last row of the settings (S24), and the tag on Home (C67).
 - **Shows:** the shape of the settings in their linen, with a road cone in the place of the learner's card. The title is "Appen idag", or the moment that holds, with "Se appen", which leads to Home:
   - "Kontot": Gratis or Köpt with one press, "Tid kvar" with Hela tiden, 7 dagar kvar and Har tagit slut, and "Simulera ett köp" with the package and how it ends, Betalt, Väntar på godkännande or Återbetalt. The receipt (S51) opens at once;
   - "Hoppa till": Första starten, Dag 1, Två veckor in, Provklar, Provdagen and Dagen efter, on a line, with "Nu" at the one that holds. Each asks first and lists what the app will hold;
   - "Ändra en sak": Dag, Innehåll, Uppdatering, and "Utan uppkoppling", whose row is a switch (C65) and puts the app as in flight mode (D-208, SWR-APP-349). What is not as in the real app stands in orange;
-  - "Om bygget": the version, the content with its day, the answers on the phone and whether they are sent, with Kopiera;
+  - "Om bygget": the version, the content with its day, the answers to its questions on the phone and how many wait to be sent, with Dela, which hands them to the phone's own sheet as text (SWR-APP-345);
   - at the foot, "Nollställ appen", which asks first.
 - **Requirements:** SWR-APP-334 to SWR-APP-347, SWR-APP-349.
 
@@ -733,7 +733,8 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Design:** the screenshots of the four pages in [mockups/01-welcome-tour](mockups/01-welcome-tour/README.md), which the PO approved on 2026-12-18 with the labels, the texts and the titles described here.
 - **Motion:** the pages stand side by side and move with the finger. A page that leaves fades out and shrinks a little, while the next fades in. Skip and Get started hand over to S02 in place (D-135).
 - **Notes:** the tour counts as seen as soon as the sign-in opens. A learner who closes the app on the sign-in gets Home without an account at the next start, not the tour.
-- **Requirements:** SWR-APP-151.
+- **From the settings:** "Se touren igen" (S24) opens the same tour. Its last page says Klar in the place of Kom igång, and Skip, Klar and Back all lead back to the settings (SWR-APP-320).
+- **Requirements:** SWR-APP-151, SWR-APP-320.
 
 ### S31 Getting to know a new learner
 
@@ -765,7 +766,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows**, in the order in which a learner asks: where do I stand, what do I do today, what did I do this week, and how far is the way to the test (D-166, D-167):
   - the part's name in the tag of its green next to the back button, as on every page of a part;
   - beside the title, the learner's own test day on the leaf of a calendar in the plan's green, which opens the calendar of the test date until the test day (SWR-APP-256, D-185);
-  - the title, which says what holds now and never forecasts (SWR-APP-194, D-167): "Lycka till idag" on the test day; "Provklar" once the learner is provklar, with since when under it, such as "Sedan 27 december. Provet om 2 dagar." or without a test date "Sedan 22 januari. Inget provdatum än." (D-168); the test date, such as "Provet 5 februari", with "Om 47 dagar." under it; and without a test date "Inget provdatum än", with "Planen säger till när du är provklar." under it;
+  - the title, which says what holds now and never forecasts (SWR-APP-194, D-167): "Lycka till idag" on the test day; "Provklar" once the learner is provklar, with since when under it, such as "Sedan 27 december." and "Provet om 2 dagar.", or without a test date "Sedan 22 januari." and "Inget provdatum än.", each on a line of its own (D-168); the test date, such as "Provet 5 februari", with "Om 47 dagar." under it; and without a test date "Inget provdatum än", with "Planen säger till när du är provklar." under it;
   - the pause (C40), when the learner has studied before but not today or on the 3 days before: Paus as a flag in grey (C42), with two short lines of facts: Du pluggade senast i onsdags. Dagens pass är 20 minuter. Börja at the bottom starts today's session (SWR-APP-193). The plan has no other status: it never says whether the learner will make the test, and never advises the learner against taking it (D-167);
   - the phase, on the plan's green with the wave's contour lines: its name, "Fas 2 av 5", what the learner does in it, and the way through the five phases, the phases done in the plan's green and the phase of now filled as far as the learner has come in it: the answers out of 20 in Kom igång, the moments understood in Momenten, the days of the exam training gone in Provträning, and in full in Håll formen and Provdagen (SWR-APP-191, SWR-APP-192):
     - Kom igång: De första passen visar var du står.
@@ -1029,9 +1030,9 @@ These are the building blocks that the designer specifies with all their variant
 | C62 | What opens (OpensCard) | S28, S49 | A white card with a row for each part that access opens: the drawing of the part, its name, what it gives in one short line, and at the end its number over its unit, such as 60 over "moment". On S49 and for a learner with access, the same rows say what is theirs, on S49 with a green check on the corner of each drawing | SWR-APP-306, SWR-APP-312, SWR-APP-313 |
 | C63 | Popup of the last seven days (LastDaysPrompt) | S01 | A sheet (C31) over Home, once for each last day: the drawing of the road, "7 dagar kvar av Hela vägen", or "Hela vägen tar slut idag" on the last day, "Dina framsteg är kvar också efteråt.", and "Sista dagen" and "Förnyas Aldrig" on a white card. The button is "Lägg till mer tid" with Inte nu quiet under it while a purchase can be made, and otherwise OK | SWR-APP-108 |
 | C64 | Row of the settings (SettingRow) | S24, S50, S51 | A drawing of its own on a linen tile, a name, what holds now in one line, and a chevron or a switch (C65). A mark sits on the corner of the tile: a check after a change of address, and an arrow for a new version. What a tester has changed stands in orange | SWR-APP-316 |
-| C65 | Switch (Switch) | S24 | Filled with a large knob at its end when it is on, and an outline with a small knob at its start when it is off, so that the shape says it as well as the colour. The whole row turns it | SWR-APP-227, SWR-APP-146 |
+| C65 | Switch (Switch) | S24, S50 | Filled with a large knob at its end when it is on, and an outline with a small knob at its start when it is off, so that the shape says it as well as the colour. The whole row turns it | SWR-APP-227, SWR-APP-146 |
 | C66 | Receipt (Receipt) | S51 | A white paper with a torn lower edge: the app's logo, Teoriproffs and Kvitto with the state, "Hela vägen, 3 månader" and its last day, Köpt with the day and the time, Betalsätt and Köpnummer, and under a dashed line Totalt with the VAT in it. The state has a word and a colour: Betalt in green, Återbetalt in grey, Väntar in orange and Test in the orange of a tester | SWR-APP-328, SWR-APP-329 |
-| C67 | Tag of a tester (TesterTag) | S01 | A small orange tag beside the gear on Home as long as a tester has changed anything: "Test: gratis", "Test: dag 14" or "Test: 5 februari". A press leads to S50. No release has it | SWR-APP-346 |
+| C67 | Tag of a tester (TestTag) | S01 | A small orange tag beside the gear on Home as long as a tester has changed anything: "Test: gratis", "Test: dag 14" or "Test: 5 februari". A press leads to S50. No release has it | SWR-APP-346 |
 
 ## 11. The web pages of the pilot
 
@@ -1167,3 +1168,4 @@ Practical notes:
 | 0.65 | 2026-12-25 | WP-080 (#210) builds S28 and S49 in the app. The button of the offer says "Köp 3 månader för 349 kr", as the PO asked for the word on 2026-12-25, while a lock still says "Se Hela vägen". Seven lines are shorter than on the pictures of D-204, so that each stands on one row at 360 dp. S28 also describes more time and a purchase that waits, S24 the row of Hela vägen, S31 the button that leads on, and C63 the last day. Section 9 has what the launch still adds, without BankID (D-203). |
 | 0.66 | 2026-12-25 | WP-076 to WP-079 (#206 to #209), WP-166 (#349) and WP-167 (#350), D-206 and D-207, which the PO approved in chat: S24 is the page of the settings with what holds now in every row, its choices in sheets, the version with its updates and the question before a sign-out. S25 has the two steps of the sign-in, and S26 and S27 the type of a lesson under the slim bar of the settings. S51 (new) has the purchases and their receipts with a file to keep, and S50 (new) the settings of a tester. C64 to C67 are new. |
 | 0.67 | 2026-12-25 | D-208, which the PO asked for in chat while the settings are built: the first row of S24 says whether the learner has the free version or Hela vägen, and S50 has a switch that puts the app without a connection (WP-076, WP-166). |
+| 0.68 | 2026-12-25 | WP-076 to WP-079, WP-166 and WP-167 are built. S30 says how the tour opens from the settings. S50 shares the facts of the build in place of copying them, and its page follows the account to a new address. The title of S32 has a line for each sentence once the learner is provklar. |

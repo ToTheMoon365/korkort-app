@@ -1348,10 +1348,10 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   sub = `S24 for WP-076 to WP-079 (#206 to #209), a proposal in the flow that the PO approved on 2026-12-25 (D-206). Every row says what holds now, so that most visits end without a press. A choice opens in a sheet over the page, and something to read opens as a page. The learners are made up.`;
   [['home', '1', 'Home', `Elin presses the gear.`],
     ['growing', '2', 'halfway', `The blue, the ring and the card stand still. Home's white cards become the first cards of the page, and Home's sheet goes down.`],
-    ['elin', '3', 'Elin', `Her card first, then Hela vägen with what she has paid, and what she answered in the first questions.`],
+    ['elin', '3', 'Elin', `Her card first. Then that she has Hela vägen and what she has paid, and what she answered in the first questions.`],
     ['elinend', '4', 'Elin, at the end', `The head is Home's slim bar. The account, the app and the three texts come last.`],
     ['way', '5', 'Hela vägen (S28)', `The page behind the first row, as the app has it: the last day, and everything that is included.`],
-    ['noah', 'Noah', 'in the free version', `The barrier is closed, and the row says what Hela vägen opens. He has bought nothing, so there is no row for it.`],
+    ['noah', 'Noah', 'in the free version', `The first row says that he has the free version, and a press shows what Hela vägen opens. He has bought nothing, so there is no row for it.`],
     ['nobody', 'Nobody', 'without an account', `The head says what an account is for. What needs an account is not there.`],
   ].forEach(([kind, id, text, note], i) => { framed(SETTINGS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
   // The head alone, with a name that has no room at its full size.
@@ -1479,7 +1479,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   [['day', 'Dag', '', `The whole app follows the day.`],
     ['content', 'Innehåll', '', `As today.`],
     ['update', 'Uppdatering', '', `What the version sheet gets for an answer.`],
-    ['changed', 'S50', 'with two things changed', `Orange says what is changed. Kopiera takes the facts of the build to a report.`],
+    ['changed', 'S50', 'with two things changed', `Orange says what is changed. Dela sends the facts of the build to a report.`],
     ['reset', 'Nollställ appen', '', `As today, for every account on the phone.`]],
   ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = TOP + r * ROW; framed(TESTER_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
   html.push(side(SIDE, SIDE_W, `
