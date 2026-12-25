@@ -11,13 +11,14 @@ import { Easing, makeMutable, withDelay, withSequence, withTiming } from 'react-
 import type { Heights } from './headField';
 
 /**
- * Whether Home stays drawn under the page. Android takes a page off the screen
- * once another covers it, and shows an empty frame as it puts it back, so
- * there the page opens as one that lets Home through, and is ready over it
- * before Home gives way. On an iPhone only an ordinary page has the swipe
- * back, so there the page is made ready beside Home, and takes its place.
+ * Whether the page below stays drawn under one that grows out of it or fades
+ * in over it. Android takes a page off the screen once another covers it, and
+ * shows an empty frame as it puts it back, so there the page opens as one that
+ * lets the one below through, and is ready over Home before Home gives way. On
+ * an iPhone only an ordinary page has the swipe back, so there the page is
+ * made ready beside Home, and takes its place.
  */
-export const homeStaysUnder = Platform.OS === 'android';
+export const pageStaysUnder = Platform.OS === 'android';
 
 /** A page that grows out of the head of Home. */
 export type GrownPage = 'progress' | 'settings';

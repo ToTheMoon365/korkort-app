@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { parseRelease } from '@teoriproffs/content-schema';
 import { recordAnswer } from '@teoriproffs/local-store';
 import { router } from 'expo-router';
-import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import { BackHandler, Platform } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 import type { TestInstance } from 'test-renderer';
@@ -17,6 +17,8 @@ import * as homeFrame from '../home/homeFrame';
 import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
+import { LegalScreen } from './LegalScreen';
+import { OpenSourceScreen } from './OpenSourceScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
@@ -32,6 +34,8 @@ const routes = {
   index: StartScreen,
   progress: ProgressScreen,
   settings: SettingsScreen,
+  legal: LegalScreen,
+  'open-source': OpenSourceScreen,
   other: () => null,
 };
 
@@ -94,23 +98,26 @@ function presentationOf(element: TestInstance | null): unknown {
   return element.props.stackPresentation ?? presentationOf(element.parent);
 }
 
+/** The phones, with how a page opens there that lies over one that stays drawn. */
+const phones = [
+  { phone: 'an iPhone', os: 'ios', presentation: 'push' },
+  { phone: 'Android', os: 'android', presentation: 'transparentModal' },
+] as const;
+
+function runOn(os: 'ios' | 'android') {
+  jest.replaceProperty(Platform, 'OS', os);
+  jest.replaceProperty(homeFrame, 'pageStaysUnder', os === 'android');
+}
+
 /** Each page on each phone. */
-const everyWay = pages.flatMap((page) =>
-  (
-    [
-      { phone: 'an iPhone', os: 'ios', presentation: 'push' },
-      { phone: 'Android', os: 'android', presentation: 'transparentModal' },
-    ] as const
-  ).map((phone) => ({ ...page, ...phone })),
-);
+const everyWay = pages.flatMap((page) => phones.map((phone) => ({ ...page, ...phone })));
 
 describe.each(everyWay)('TC-APP-239 the way between Home and $name on $phone (C57)', (on) => {
   const { opener, address, page } = on;
   const open = () => fireEvent.press(screen.getByTestId(opener));
 
   beforeEach(() => {
-    jest.replaceProperty(Platform, 'OS', on.os);
-    jest.replaceProperty(homeFrame, 'homeStaysUnder', on.os === 'android');
+    runOn(on.os);
   });
 
   it('grows out of the head of Home and goes back into it, time after time', async () => {
@@ -200,5 +207,21 @@ describe.each(pages)('TC-APP-239 the way between Home and $name (C57)', (way) =>
     expect(screen.getByTestId(page)).toHaveProp('pointerEvents', 'auto');
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     await home(page);
+  });
+});
+
+describe.each(phones)('the pages that fade in over the settings on $phone (S26, S27)', (on) => {
+  it.each([
+    { link: 'settings-privacy-notice', page: 'legal' },
+    { link: 'settings-terms-of-use', page: 'legal' },
+    { link: 'open-source', page: 'open-source-page' },
+  ])('keeps the settings drawn under the page of $link', async ({ link, page }) => {
+    runOn(on.os);
+    await renderRouter(routes, { initialUrl: '/settings' });
+    await fireEvent.press(screen.getByTestId(link));
+    const opened = screen.getByTestId(page);
+    expect(presentationOf(opened)).toBe(on.presentation);
+    await fireEvent.press(within(opened).getByTestId('back-button'));
+    expect(screen).toHavePathname('/settings');
   });
 });

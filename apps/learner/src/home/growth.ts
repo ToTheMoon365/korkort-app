@@ -26,7 +26,7 @@ import {
   giveWay,
   hideHome,
   homeFrame,
-  homeStaysUnder,
+  pageStaysUnder,
   refreshHome,
   standReady,
   type CardFrame,
@@ -82,7 +82,7 @@ export function cardsIn({ shape, own }: Growth): number {
 /** Whether the page lets Home through, which stands under it in the very same shape until the page grows and once it is back. */
 export function letsThrough({ shape }: Growth): boolean {
   'worklet';
-  return homeStaysUnder && shape.get() === 0;
+  return pageStaysUnder && shape.get() === 0;
 }
 
 /** The frame of one of Home's cards on its way to a card of the page, or in its place when the page has no such card. */
@@ -199,7 +199,7 @@ function growFrom(page: GrownPage, shape: SharedValue<number>, done: () => void)
     'worklet';
     shape.set(withTiming(1, shapeIn, grown));
   };
-  if (homeStaysUnder) giveWay(page, grow);
+  if (pageStaysUnder) giveWay(page, grow);
   else grow();
 }
 
@@ -210,7 +210,7 @@ function growFrom(page: GrownPage, shape: SharedValue<number>, done: () => void)
  * a little before that.
  */
 function shrinkInto(shape: SharedValue<number>, done: () => void) {
-  if (!homeStaysUnder) {
+  if (!pageStaysUnder) {
     shape.set(withDelay(back.wait, withTiming(0, shapeOut)));
     setTimeout(done, back.home);
     return;
@@ -237,7 +237,7 @@ function afterDrawing(then: () => void): () => void {
       else wait(frames - 1);
     });
   };
-  wait(homeStaysUnder ? 3 : 2);
+  wait(pageStaysUnder ? 3 : 2);
   return () => {
     cancelAnimationFrame(frame);
   };

@@ -8,7 +8,7 @@ import { LockProvider } from '../src/access/LockProvider';
 import { AccountProvider } from '../src/account/AccountProvider';
 import { useTypeface } from '../src/design/fonts';
 import { ExamPrompt } from '../src/exam/ExamPrompt';
-import { homeStaysUnder } from '../src/home/homeFrame';
+import { pageStaysUnder } from '../src/home/homeFrame';
 import { LanguageProvider, useLanguage } from '../src/i18n/LanguageProvider';
 import { LaunchCover } from '../src/launch/LaunchCover';
 import { StudyPackageProvider } from '../src/practice/StudyPackageProvider';
@@ -105,10 +105,10 @@ function fades(name: string, params: object | undefined): boolean {
  * (SWR-APP-060, motion rule 10 in the tools landscape). The search of the
  * road signs fades in, because its field takes the place of the magnifier in
  * the bar of the page below (S18), and so do the texts at the foot of the
- * settings, which have the same slim bar (S26, S27). Framsteg and the settings opened from the
- * head of Home make their own way in, because they grow out of that head
- * (C57), and on Android they let Home through, so that Home stays drawn under
- * them.
+ * settings, which have the same slim bar (S26, S27). Framsteg and the settings
+ * opened from the head of Home make their own way in, because they grow out of
+ * that head (C57). On Android all of these let the page below through, so that
+ * it stays drawn under them.
  */
 function Navigator() {
   const { direction } = useLanguage();
@@ -118,12 +118,13 @@ function Navigator() {
       <Stack
         screenOptions={({ route }) => {
           const grows = growing.has(route.name) && isFrom('home', route.params);
+          const fadesIn = fades(route.name, route.params);
           return {
             headerShown: false,
-            presentation: grows && homeStaysUnder ? 'transparentModal' : 'card',
+            presentation: (grows || fadesIn) && pageStaysUnder ? 'transparentModal' : 'card',
             animation: grows
               ? 'none'
-              : fades(route.name, route.params)
+              : fadesIn
                 ? 'fade'
                 : direction === 'rtl'
                   ? 'slide_from_left'

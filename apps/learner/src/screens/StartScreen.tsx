@@ -58,7 +58,7 @@ import {
   enterHome,
   homeGone,
   homeOpens,
-  homeStaysUnder,
+  pageStaysUnder,
   openInPlace,
   sheetGone,
   showHome,
@@ -261,7 +261,7 @@ function Hub({ release }: { release: InstalledRelease }) {
       // A second tap while Home goes out opens nothing more.
       leaving.current = true;
       const grown = { pathname, params: { from: 'home' } } as const;
-      if (homeStaysUnder) router.push(grown);
+      if (pageStaysUnder) router.push(grown);
       else {
         openInPlace(
           page,
