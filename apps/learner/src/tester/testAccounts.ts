@@ -16,9 +16,12 @@ import { prices } from '../purchase/accessPeriods';
 
 import { phoneNow } from './clock';
 
+/** The account whose settings lead to the page of a tester (SWR-APP-334). */
+export const testerAccount = 'haidar@test.se';
+
 /** The accounts with access to the whole package, which the PO tests with (D-191). */
 export const accountsWithAccess: readonly string[] = [
-  'haidar@test.se',
+  testerAccount,
   'saif@test.se',
   'test_tp@test.se',
 ];
@@ -81,17 +84,12 @@ function keep(email: string, account: TestAccount): void {
   });
 }
 
-/** Calls the listener when an account has changed, for useSyncExternalStore with `testAccounts`. */
+/** Calls the listener when an account has changed, until the returned function is called. */
 export function onTestAccounts(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
   };
-}
-
-/** The accounts as they are kept, which is another text once one has changed. */
-export function testAccounts(): string | null {
-  return Storage.getItemSync(key);
 }
 
 function givenUntil(given: Given | undefined): string | undefined {
@@ -109,17 +107,21 @@ function paidBy({ purchases, first }: TestAccount, time: number): TestPurchase[]
     .filter(({ paidAt, refundedAt }) => paidAt <= time && refundedAt === undefined);
 }
 
-/** The last day of the account's access at the time, or undefined without access. */
-function lastDayIn(account: TestAccount, time: number): string | undefined {
+/** The last day of what the account has been given and has paid by the time, also once it is over, or undefined with nothing. */
+function latestDayIn(account: TestAccount, time: number): string | undefined {
   const given = givenUntil(account.given);
-  const today = dateOf(new Date(time));
   return [
     ...(given === undefined ? [] : [given]),
     ...paidBy(account, time).map(({ endsOn }) => endsOn),
   ]
-    .filter((day) => day >= today)
     .sort()
     .at(-1);
+}
+
+/** The last day of the account's access at the time, or undefined without access. */
+function lastDayIn(account: TestAccount, time: number): string | undefined {
+  const day = latestDayIn(account, time);
+  return day !== undefined && day >= dateOf(new Date(time)) ? day : undefined;
 }
 
 /** The last day of the account's access now, or undefined in the free version. */
@@ -195,10 +197,25 @@ export function sellTo(
   });
 }
 
-/** Whether the account has bought access, also one that a tester has let end, or the free version (SWR-APP-336). */
-export function versionOf(email: string, now: number): 'free' | 'bought' {
+/**
+ * What the account has bought or been given, for the page of a tester
+ * (SWR-APP-336, SWR-APP-337): its last day, which has passed when the time is
+ * over, how much of it the tester has left, and the last day without that
+ * choice. Undefined in the free version.
+ */
+export function boughtBy(
+  email: string,
+  now: number,
+): { lastDay: string; timeLeft: TimeLeft; whole: string } | undefined {
   const account = accountOf(email);
-  return account.whole !== undefined || lastDayIn(account, now) !== undefined ? 'bought' : 'free';
+  const lastDay = latestDayIn(account, now);
+  if (lastDay === undefined) return undefined;
+  if (account.whole === undefined) return { lastDay, timeLeft: 'whole', whole: lastDay };
+  return {
+    lastDay,
+    timeLeft: lastDay < dateOf(new Date(now)) ? 'ended' : 'last days',
+    whole: latestDayIn({ ...account, ...account.whole }, now) ?? lastDay,
+  };
 }
 
 /** Puts the account in the free version. What it has bought waits. */
@@ -213,19 +230,6 @@ export function makeBought(email: string, now: number): void {
   const { purchases } = accountOf(email);
   keep(email, { purchases, first: 0 });
   if (lastDayAt(email, now) === undefined) sellTo(email, 3, { now, ends: 'paid' });
-}
-
-/** How much of the bought time a tester has left (SWR-APP-337). */
-export function timeLeftOf(email: string, now: number): TimeLeft {
-  const account = accountOf(email);
-  if (account.whole === undefined) return 'whole';
-  return lastDayIn(account, now) === undefined ? 'ended' : 'last days';
-}
-
-/** The last day of the bought time without a choice of a tester, or undefined in the free version. */
-export function wholeLastDay(email: string, now: number): string | undefined {
-  const account = accountOf(email);
-  return lastDayIn({ ...account, ...account.whole }, now);
 }
 
 /** Lets the bought time last until the day, or, without one, as long as it was bought for. */
@@ -246,16 +250,16 @@ export function chooseLastDay(email: string, day: string | undefined, now: numbe
 }
 
 /**
- * The purchases of the account as if they had been made so much earlier that
- * the access ends on the day: the one that lasts longest ends then, and each
- * one before it when the next one starts.
+ * The purchases of the account as if they had been made at another time, so
+ * that the access ends on the day: the one that lasts longest ends then, and
+ * each one before it when the next one starts.
  */
 function endingOn(account: TestAccount, day: string, now: number): readonly TestPurchase[] {
   let until = day;
   const moved = new Map<TestPurchase, TestPurchase>();
   const longestFirst = paidBy(account, now).sort((a, b) => (a.endsOn < b.endsOn ? 1 : -1));
   for (const purchase of longestFirst) {
-    if (purchase.endsOn <= until) break;
+    if (moved.size > 0 && purchase.endsOn <= until) break;
     const start = lastDayOfPeriod(until, -purchase.months);
     const paidAt = sameTimeOn(start, purchase.paidAt);
     const orderedAt = paidAt - (purchase.paidAt - purchase.orderedAt);

@@ -18,6 +18,8 @@ interface ChoiceProps {
   onPress: () => void;
   /** What stands before the check mark, such as how many times faster a speed reads. */
   end?: ReactNode;
+  /** What stands in the place of the check mark until it is chosen, such as the chevron of an option that opens more. */
+  mark?: ReactNode;
   /** Whether it is one of a few in a sheet, where every option is as high and keeps the place of its check mark. */
   inSheet?: boolean;
   /** What a screen reader says instead of the label, when the label alone is unclear. */
@@ -44,6 +46,7 @@ export function Choice({
   checked,
   onPress,
   end,
+  mark,
   inSheet = false,
   accessibilityLabel,
   testID,
@@ -83,9 +86,9 @@ export function Choice({
       {end}
       {checked ? (
         <Icon icon={Check} colour={colours.accent} testID={`${testID ?? role}-chosen`} />
-      ) : inSheet ? (
-        <View style={{ width: iconSize * fit }} />
-      ) : null}
+      ) : (
+        (mark ?? (inSheet ? <View style={{ width: iconSize * fit }} /> : null))
+      )}
     </Pressable>
   );
 }

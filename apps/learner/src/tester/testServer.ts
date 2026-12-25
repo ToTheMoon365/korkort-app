@@ -22,12 +22,15 @@
 //   that waits is approved after a while, and its access then comes with the
 //   sync, as its receipt does.
 // - It takes the learner's answers and reports without keeping them.
+// - Nothing of a tester's reaches it while the tester has put the app without
+//   a connection (SWR-APP-349).
 import { accessPeriods } from '@teoriproffs/core';
 import Storage from 'expo-sqlite/kv-store';
 
 import type { Fetch } from '../account/client';
 
-import { entitlementsOf, purchasesOf, sellTo } from './testAccounts';
+import { changes } from './changes';
+import { entitlementsOf, purchasesOf, sellTo, testerAccount } from './testAccounts';
 
 let shared: Fetch | undefined;
 
@@ -88,6 +91,17 @@ function accountOf(authorization: string | undefined): string | undefined {
     : undefined;
 }
 
+/**
+ * Fails as a phone without a connection while a tester has put the app
+ * without one (SWR-APP-349). Without a session there is nothing of the
+ * tester's to keep from the server, so they can still sign in again.
+ */
+function unlessOffline(authorization: string | undefined): void {
+  if (changes.get().offline === true && accountOf(authorization) === testerAccount) {
+    throw new TypeError('Network request failed');
+  }
+}
+
 /** What the account of the session has: its access to the packages of the build, with the last day, and its purchases. */
 function hasNow(authorization: string | undefined, now: number) {
   const email = accountOf(authorization);
@@ -140,7 +154,9 @@ export function createTestServer({
   }
 
   return async (url, { body, headers }) => {
+    unlessOffline(headers.authorization);
     await wait(answerTime);
+    unlessOffline(headers.authorization);
     switch (url.slice(testServerUrl.length)) {
       case '/api/auth/email-otp/send-verification-otp':
         return sendCode(field(body, 'email'));

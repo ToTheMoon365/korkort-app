@@ -19,6 +19,15 @@ import { SyncProvider } from '../src/sync/SyncProvider';
 import { TelemetryProvider } from '../src/telemetry/TelemetryProvider';
 import { UpdatesProvider } from '../src/updates/UpdatesProvider';
 
+// A tester moves the day of a development build (SWR-APP-342), and nothing may
+// read the time before that. No release contains it (SWR-APP-335).
+if (__DEV__) {
+  /* eslint-disable @typescript-eslint/no-require-imports -- an import would put it into every build */
+  const { startClock } = require('../src/tester/clock') as typeof import('../src/tester/clock');
+  /* eslint-enable @typescript-eslint/no-require-imports */
+  startClock();
+}
+
 // The native splash screen stays until the launch screen has rendered and
 // hides it (S29). It fades out in 0.2 s, so the brand wave of the launch
 // screen shows softly on the same background. Android always fades it, and

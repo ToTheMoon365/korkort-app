@@ -14,6 +14,8 @@ export interface Option<Value> {
   detail?: string;
   /** What stands at its end, before the check mark. */
   end?: ReactNode;
+  /** What stands in the place of the check mark, for an option that opens more. */
+  mark?: ReactNode;
   /** What screen readers say instead of its name. */
   spoken?: string;
   testID: string;
@@ -63,7 +65,7 @@ export function ChoiceSheet<Value>({
         accessibilityLabel={title}
         style={{ gap: 10 * fit, marginTop: 16 * fit }}
       >
-        {options.map(({ value, label, detail, end, spoken, testID: optionID }) => (
+        {options.map(({ value, label, detail, end, mark, spoken, testID: optionID }) => (
           <Choice
             key={optionID}
             inSheet
@@ -72,6 +74,7 @@ export function ChoiceSheet<Value>({
             {...(detail === undefined ? {} : { detail })}
             {...(spoken === undefined ? {} : { accessibilityLabel: spoken })}
             end={end}
+            mark={mark}
             checked={value === chosen}
             onPress={() => {
               onChoose(value);

@@ -5,35 +5,37 @@ import { View } from 'react-native';
 import { useFit } from '../design/fit';
 import { sheetLeaving } from '../design/Sheet';
 import { Hairline, WhiteCard } from '../design/WhiteCard';
+import { lastDays } from '../purchase/accessPeriods';
 import { useAskWhile } from '../purchase/waitingPurchase';
 import { WayDrawing } from '../purchase/WayDrawing';
 import { lastDayWords } from '../purchase/wayWords';
 import { ChoiceSheet } from '../settings/ChoiceSheet';
 import { ReceiptDrawing, rowArt } from '../settings/RowDrawings';
 import { usePurchases } from '../sync/SyncProvider';
+import { dayFromNow } from '../today';
 
 import { MadeUpPurchaseSheet } from './MadeUpPurchaseSheet';
 import { Segment } from './Segment';
 import type { TimeLeft } from './testAccounts';
 import { TestRow } from './TestRow';
-import { dayFromNow, useTestAccount } from './useTestAccount';
+import { useTestAccount } from './useTestAccount';
 
-const until = (day: string) => `Till och med ${lastDayWords(day, 'sv')}`;
-const ended = (day: string) => `Tog slut ${lastDayWords(day, 'sv')}`;
+/** Says how long a time that lasts until the day lasts, or when it ended. */
+const lasts = (day: string) =>
+  `${day < dayFromNow(0) ? 'Tog slut' : 'Till och med'} ${lastDayWords(day, 'sv')}`;
 
 /** Kontot: the free version or a bought account, how much time is left, and a purchase that is made up (SWR-APP-336 to SWR-APP-338). */
 export function AccountCard() {
   const fit = useFit();
   const router = useRouter();
   const account = useTestAccount();
-  const { version, timeLeft, lastDay, whole } = account;
+  const { bought } = account;
   const [open, setOpen] = useState<'time' | 'purchase'>();
   const close = () => {
     setOpen(undefined);
   };
   // A purchase that waits is approved while the tester looks at the page.
   useAskWhile(usePurchases().some(({ status }) => status === 'waiting'));
-  const bought = version === 'bought';
 
   return (
     <>
@@ -45,27 +47,21 @@ export function AccountCard() {
               { value: 'free', label: 'Gratis', testID: 'version-free' },
               { value: 'bought', label: 'Köpt', testID: 'version-bought' },
             ]}
-            chosen={version}
+            chosen={bought === null ? 'free' : 'bought'}
             onChoose={account.chooseVersion}
           />
         </View>
         <TestRow
-          art={<WayDrawing size={rowArt * fit} open={bought} />}
+          art={<WayDrawing size={rowArt * fit} open={bought !== null} />}
           name="Tid kvar"
-          line={
-            !bought
-              ? 'Bara för ett köpt konto'
-              : lastDay === undefined
-                ? ended(dayFromNow(-1))
-                : until(lastDay)
-          }
-          changed={bought && timeLeft !== 'whole'}
+          line={bought === null ? 'Bara för ett köpt konto' : lasts(bought.lastDay)}
+          changed={bought !== null && bought.timeLeft !== 'whole'}
           onPress={
-            bought
-              ? () => {
+            bought === null
+              ? undefined
+              : () => {
                   setOpen('time');
                 }
-              : undefined
           }
           testID="tester-time-left"
         />
@@ -89,23 +85,23 @@ export function AccountCard() {
           {
             value: 'whole',
             label: 'Hela tiden',
-            detail: whole === undefined ? '' : until(whole),
+            detail: bought === null ? '' : lasts(bought.whole),
             testID: 'time-whole',
           },
           {
             value: 'last days',
             label: '7 dagar kvar',
-            detail: until(dayFromNow(7)),
+            detail: lasts(dayFromNow(lastDays)),
             testID: 'time-last-days',
           },
           {
             value: 'ended',
             label: 'Har tagit slut',
-            detail: ended(dayFromNow(-1)),
+            detail: lasts(dayFromNow(-1)),
             testID: 'time-ended',
           },
         ]}
-        chosen={timeLeft}
+        chosen={bought?.timeLeft ?? 'whole'}
         onChoose={account.chooseTimeLeft}
         testID="time-left-sheet"
       />

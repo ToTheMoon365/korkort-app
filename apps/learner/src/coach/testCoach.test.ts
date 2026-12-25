@@ -16,7 +16,8 @@ async function updatesOf(answer: string, at: Date, limit = freeQuestions) {
   const { signal } = new AbortController();
   const updates: CoachUpdate[] = [];
   const asking = (async () => {
-    for await (const update of askTestCoach(answer, limit, signal, () => at)) updates.push(update);
+    for await (const update of askTestCoach(answer, limit, signal, { now: () => at }))
+      updates.push(update);
   })();
   await jest.advanceTimersByTimeAsync(thinkingTime + 10 * wordTime);
   await asking;
@@ -70,6 +71,17 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
     expect(testQuestionsLeft(freeQuestions, morning)).toBe(1);
   });
 
+  it('is unavailable without a connection, and the question does not count (SWR-APP-042)', async () => {
+    const updates: CoachUpdate[] = [];
+    const { signal } = new AbortController();
+    const reach = () => Promise.reject(new TypeError('Network request failed'));
+    for await (const update of askTestCoach('Ett svar.', freeQuestions, signal, { reach })) {
+      updates.push(update);
+    }
+    expect(updates).toEqual([{ type: 'failure', failure: 'unavailable' }]);
+    expect(testQuestionsLeft(freeQuestions)).toBe(freeQuestions);
+  });
+
   it('ends its answer when the learner leaves, and the question still counts', async () => {
     const leaving = new AbortController();
     const updates: CoachUpdate[] = [];
@@ -78,7 +90,7 @@ describe('the test coach (SWR-APP-228, SWR-APP-229)', () => {
         'Ett svar i flera ord.',
         freeQuestions,
         leaving.signal,
-        () => morning,
+        { now: () => morning },
       )) {
         updates.push(update);
       }

@@ -1,7 +1,6 @@
 import { useAccount } from '../account/AccountProvider';
 
-/** The account whose settings lead to the page of a tester (SWR-APP-334). */
-export const testerAccount = 'haidar@test.se';
+import { testerAccount } from './testAccounts';
 
 /** Whether the learner is the tester, in a development build that signs in with the test server. */
 export function useTester(): boolean {

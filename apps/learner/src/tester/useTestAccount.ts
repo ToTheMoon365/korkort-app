@@ -2,7 +2,6 @@ import type { AccessPeriod } from '@teoriproffs/core';
 import { takePurchases, type DeviceEntitlement } from '@teoriproffs/local-store';
 import { useSyncExternalStore } from 'react';
 
-import { dateOf } from '../dates';
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { lastDays } from '../purchase/accessPeriods';
 import { lastDaysTold } from '../purchase/lastDaysTold';
@@ -10,8 +9,10 @@ import { forgetWaiting, noteWaiting } from '../purchase/waitingPurchase';
 import { useStore } from '../store/StoreProvider';
 import { noteBehindPages } from '../sync/changes';
 import { useSyncNow } from '../sync/SyncProvider';
+import { dayFromNow } from '../today';
 
 import {
+  boughtBy,
   chooseLastDay,
   entitlementsOf,
   lastDayAt,
@@ -20,42 +21,10 @@ import {
   onTestAccounts,
   purchasesOf,
   sellTo,
-  timeLeftOf,
-  versionOf,
-  wholeLastDay,
+  testerAccount,
   type MadeUpEnd,
   type TimeLeft,
 } from './testAccounts';
-import { testerAccount } from './tester';
-
-/** What the account of the tester has on the test server now (SWR-APP-336, SWR-APP-337). */
-interface Standing {
-  version: 'free' | 'bought';
-  timeLeft: TimeLeft;
-  /** The last day of the access now, or undefined without access. */
-  lastDay?: string;
-  /** The last day of what is bought, without the tester's choice of how much is left. */
-  whole?: string;
-}
-
-function standingNow(): Standing {
-  const now = Date.now();
-  const lastDay = lastDayAt(testerAccount, now);
-  const whole = wholeLastDay(testerAccount, now);
-  return {
-    version: versionOf(testerAccount, now),
-    timeLeft: timeLeftOf(testerAccount, now),
-    ...(lastDay === undefined ? {} : { lastDay }),
-    ...(whole === undefined ? {} : { whole }),
-  };
-}
-
-/** A day so many days from today. */
-export function dayFromNow(days: number): string {
-  const day = new Date();
-  day.setDate(day.getDate() + days);
-  return dateOf(day);
-}
 
 /**
  * The account of the tester on the test server, and the ways to change it. A
@@ -67,9 +36,11 @@ export function useTestAccount() {
   const syncNow = useSyncNow();
   const { packageId = '' } = useStudyPackages();
   // The time goes on, so what holds now is read anew each time.
-  const standing = JSON.parse(
-    useSyncExternalStore(onTestAccounts, () => JSON.stringify(standingNow())),
-  ) as Standing;
+  const bought = JSON.parse(
+    useSyncExternalStore(onTestAccounts, () =>
+      JSON.stringify(boughtBy(testerAccount, Date.now()) ?? null),
+    ),
+  ) as NonNullable<ReturnType<typeof boughtBy>> | null;
 
   /** Gives the device what the account has, as a sync does. */
   function give(entitlements: readonly DeviceEntitlement[]) {
@@ -96,10 +67,11 @@ export function useTestAccount() {
   };
 
   return {
-    ...standing,
+    /** What it has bought, or null in the free version. */
+    bought,
     /** Moves the account between the free version and what it has bought (SWR-APP-336). */
     chooseVersion: (version: 'free' | 'bought') => {
-      if (version === standing.version) return;
+      if ((version === 'bought') === (bought !== null)) return;
       if (version === 'free') makeFree(testerAccount);
       else makeBought(testerAccount, Date.now());
       forgetWaiting();

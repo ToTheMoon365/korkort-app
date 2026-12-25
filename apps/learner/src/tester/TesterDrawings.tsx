@@ -107,3 +107,95 @@ export function BoxDrawing({ size }: { size: number }) {
     </Tile>
   );
 }
+
+const cloud =
+  'M14.4 31.4C9.6 31.4 6 27.9 6 23.4C6 19.2 9.1 15.9 13.2 15.4C14.6 10.6 18.9 7.4 24.2 7.4C30.1 7.4 34.7 11.3 35.7 16.7C39.6 17.2 42.4 20.2 42.4 24C42.4 28.2 39.1 31.4 34.8 31.4Z';
+
+/** Uppdatering: a cloud that another version comes down from. */
+export function CloudDrawing({ size }: { size: number }) {
+  return (
+    <Tile size={size} colours={linen}>
+      {(shadow, id) => (
+        <>
+          <Defs>
+            <Down id={`${id}a`} from="#ffffff" to="#dbe7f5" />
+            <Down id={`${id}b`} from="#6fa3da" to="#2b5c93" />
+          </Defs>
+          <Ellipse cx="24" cy="41.6" rx="13" ry="2" fill={shadow} />
+          <Path d={cloud} fill="#1e2a3b" opacity={0.08} transform="translate(.6 1.5)" />
+          <Path d={cloud} fill={`url(#${id}a)`} />
+          <Path
+            d="M24 18.6V37M17.4 31L24 37.6L30.6 31"
+            fill="none"
+            stroke="#3f78b8"
+            strokeWidth={4.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      )}
+    </Tile>
+  );
+}
+
+/** The airplane from above, on its way up to the right. */
+function Plane({
+  move,
+  left,
+  right,
+  body,
+  opacity,
+}: {
+  move: string;
+  left: string;
+  right: string;
+  body: string;
+  opacity?: number;
+}) {
+  return (
+    <G
+      transform={`${move} translate(1.2 -2.2) rotate(45 24 24) translate(24 24) scale(.86) translate(-24 -24)`}
+      opacity={opacity}
+    >
+      <Path d="M22 17.6L5 29.8C4.4 30.3 4 31 4 31.8V34.4L22 30.2Z" fill={left} />
+      <Path d="M26 17.6L43 29.8C43.6 30.3 44 31 44 31.8V34.4L26 30.2Z" fill={right} />
+      <Path d="M22.4 35.4L16.2 40.2C15.8 40.5 15.6 41 15.6 41.5V43.2L22.4 41.4Z" fill={left} />
+      <Path d="M25.6 35.4L31.8 40.2C32.2 40.5 32.4 41 32.4 41.5V43.2L25.6 41.4Z" fill={right} />
+      <Path
+        d="M24 3.6C26.6 3.6 28.2 7.6 28.2 12V33.6C28.2 38.4 26 44.4 24 44.4C22 44.4 19.8 38.4 19.8 33.6V12C19.8 7.6 21.4 3.6 24 3.6Z"
+        fill={body}
+      />
+      {opacity === undefined && (
+        <Path
+          d="M21.6 11.4C22 9.6 22.8 8.6 24 8.6C25.2 8.6 26 9.6 26.4 11.4C24.9 12.2 23.1 12.2 21.6 11.4Z"
+          fill="#1b3a60"
+        />
+      )}
+    </G>
+  );
+}
+
+/** Utan uppkoppling: an airplane, as for the flight mode of a phone. */
+export function PlaneDrawing({ size }: { size: number }) {
+  return (
+    <Tile size={size} colours={linen}>
+      {(shadow, id) => (
+        <>
+          <Defs>
+            <Down id={`${id}a`} from="#ffffff" to="#dbe7f5" />
+            <Down id={`${id}b`} from="#8bb8e6" to="#4a83c2" />
+          </Defs>
+          <Ellipse cx="24" cy="42" rx="12.5" ry="1.9" fill={shadow} />
+          <Plane
+            move="translate(.8 1.9)"
+            left="#1e2a3b"
+            right="#1e2a3b"
+            body="#1e2a3b"
+            opacity={0.1}
+          />
+          <Plane move="" left={`url(#${id}b)`} right="#2f659f" body={`url(#${id}a)`} />
+        </>
+      )}
+    </Tile>
+  );
+}

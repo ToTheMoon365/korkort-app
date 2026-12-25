@@ -31,6 +31,22 @@ interface UpdatesValue {
   later: () => void;
 }
 
+/**
+ * What updates the app. A development build loads no updates, so a tester
+ * chooses there what the update server answers (SWR-APP-344), and no release
+ * contains that (SWR-APP-335).
+ */
+function buildUpdater(): Updater {
+  if (__DEV__) {
+    /* eslint-disable @typescript-eslint/no-require-imports -- an import would put it into every build */
+    const { testUpdater } =
+      require('../tester/testUpdater') as typeof import('../tester/testUpdater');
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    if (!expoUpdater.enabled) return testUpdater;
+  }
+  return expoUpdater;
+}
+
 const UpdatesContext = createContext<UpdatesValue>({
   state: 'none',
   newer: false,
@@ -52,11 +68,12 @@ const UpdatesContext = createContext<UpdatesValue>({
  */
 export function UpdatesProvider({
   children,
-  updater = expoUpdater,
+  updater: given,
 }: {
   children: ReactNode;
   updater?: Updater;
 }) {
+  const [updater] = useState(() => given ?? buildUpdater());
   const [state, setState] = useState<UpdateState>('none');
   const [newer, setNewer] = useState(false);
 

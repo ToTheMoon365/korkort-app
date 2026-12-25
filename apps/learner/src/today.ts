@@ -56,3 +56,10 @@ function subscribe(listener: () => void): () => void {
 export function useToday(): string {
   return useSyncExternalStore(subscribe, () => dateOf(new Date()));
 }
+
+/** The day so many days from today, or before it with a number below 0. */
+export function dayFromNow(days: number): string {
+  const day = new Date();
+  day.setDate(day.getDate() + days);
+  return dateOf(day);
+}
