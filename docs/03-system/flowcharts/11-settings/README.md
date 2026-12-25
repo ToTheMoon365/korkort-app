@@ -1,13 +1,13 @@
 # Settings
 
-The settings of a learner, with the account, Hela vägen, the updates and the texts to read, and the settings of a tester, who can test the whole app without waiting. Both flows are proposals that wait for the PO's approval, and the app still has a plain page for testing the functions.
+The settings of a learner, with the account, Hela vägen, the updates and the texts to read, and the settings of a tester, who can test the whole app without waiting. The PO approved both flows on 2026-12-25 (D-206), and none of them is built yet: the app still has a plain page for testing the functions.
 
 | | |
 |---|---|
 | Screens | S24 Settings, S25 Change the email address, S26 Privacy notice and terms, S27 Open-source notices, S50 Settings of a tester |
 | Design | Test version: a plain version for testing the functions, until its design is made in WP-076 to WP-079 (#206 to #209) and WP-166 (#349) |
 | Requirements | SWR-APP-049, SWR-APP-058, SWR-APP-060, SWR-APP-062, SWR-APP-067, SWR-APP-082, SWR-APP-083, SWR-APP-088, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-268, SWR-APP-269, SWR-APP-315, SWR-API-068 |
-| Decisions | D-117, D-125, D-137, D-140, D-191, D-192, D-203, D-205 |
+| Decisions | D-117, D-125, D-137, D-140, D-191, D-192, D-203, D-205, D-206 |
 
 ## The settings of a learner
 

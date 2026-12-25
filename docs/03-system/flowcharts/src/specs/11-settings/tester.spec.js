@@ -1,5 +1,5 @@
-// The settings of a tester (S50): the whole app from the first start to the day after the test, without waiting. A proposal
-// on 2026-12-25, after the PO asked for settings of a tester beside those of a real learner, for haidar@test.se.
+// The settings of a tester (S50): the whole app from the first start to the day after the test, without waiting. The PO
+// asked for settings of a tester beside those of a real learner, for haidar@test.se, and approved the flow on 2026-12-25 (D-206).
 const LX = 60, PW = 1520; // the page
 const MW = 600, MX = LX + (PW - MW) / 2, MC = MX + MW / 2; // the page of the tester
 const GAP = 28, SW = (PW - 5 * GAP) / 6; // the six moments, side by side
@@ -10,7 +10,7 @@ window.SPEC = {
   id: 'tester-settings',
   name: 'Tester settings',
   title: 'The settings of a tester (S50)',
-  subtitle: 'A proposal for the PO, not built (WP-166). haidar@test.se can test the whole app from the first start to the day after the real test, without waiting for the days to pass. No learner ever sees this page.',
+  subtitle: 'The flow that the PO approved in chat on 2026-12-25 (D-206), not built yet (WP-166). haidar@test.se can test the whole app from the first start to the day after the real test, without waiting for the days to pass. No learner ever sees this page.',
   nodes: [
     { id: 'in', kind: 'connector', cx: MC, y: 0, w: 420, title: 'The settings (S24): the last row, "Test och utveckling"', link: 'flowchart.drawio.svg' },
     { id: 'dTester', kind: 'decision', cx: MC, below: 'in', gap: 56, w: 320, h: 132, html: 'A tester\'s account, in a<br>development build?' },
@@ -22,7 +22,7 @@ window.SPEC = {
       '"Servern svarar": what an update and a purchase end with',
       '"Om bygget": the version and what is on the phone, to copy into a report',
       '"Nollställ appen", which asks first',
-    ], ux: 'proposed' },
+    ], ux: 'approved' },
 
     { id: 'm1', kind: 'step', x: step(0), below: 's50', gap: 128, w: SW, title: '1. "Första starten"', text: ['As on a new phone: the tour, the sign-in and the five questions.'] },
     { id: 'm2', kind: 'step', x: step(1), alignTop: 'm1', w: SW, title: '2. "Dag 1"', text: ['An account with its answers, the first step and nothing studied.'] },
@@ -31,11 +31,11 @@ window.SPEC = {
     { id: 'm5', kind: 'step', x: step(4), alignTop: 'm1', w: SW, title: '5. "Provdagen"', text: ['The warm-up, and then Home asks "Hur gick provet?" (WP-081).'] },
     { id: 'm6', kind: 'step', x: step(5), alignTop: 'm1', w: SW, title: '6. "Dagen efter"', text: ['How the test went, the result and the plan that goes on from it (WP-081).'] },
 
-    { id: 'one', kind: 'screen', x: third(0), below: ['m1', 'm3', 'm6'], gap: 124, w: TW, title: '"Ändra en sak"', items: ['"Åtkomst": "Hela vägen", "7 dagar kvar", "Har tagit slut" or "Gratisversionen"', '"Dag": "Imorgon", "Om en vecka" or a day in the calendar. The whole app follows', '"Innehåll": "Bil B" or "Testpaketet", as today'], ux: 'proposed' },
-    { id: 'server', kind: 'screen', x: third(1), alignTop: 'one', w: TW, title: '"Servern svarar"', items: ['"Uppdatering": "Senaste versionen", "Ny version" or "Ingen uppkoppling", because Expo Go loads no updates', '"Köp": chosen at the payment, as today', '"Provresultat": what the picture shows, with WP-081'], ux: 'proposed', ids: 'SWR-APP-315' },
-    { id: 'about', kind: 'screen', x: third(2), alignTop: 'one', w: TW, title: '"Om bygget"', text: ['The version, the content and its day, how many answers are on the phone and when they were last sent. "Kopiera" takes it all to a message, without the learner\'s answers.'], ux: 'proposed' },
+    { id: 'one', kind: 'screen', x: third(0), below: ['m1', 'm3', 'm6'], gap: 124, w: TW, title: '"Ändra en sak"', items: ['"Åtkomst": "Hela vägen", "7 dagar kvar", "Har tagit slut" or "Gratisversionen"', '"Dag": "Imorgon", "Om en vecka" or a day in the calendar. The whole app follows', '"Innehåll": "Bil B" or "Testpaketet", as today'], ux: 'approved' },
+    { id: 'server', kind: 'screen', x: third(1), alignTop: 'one', w: TW, title: '"Servern svarar"', items: ['"Uppdatering": "Senaste versionen", "Ny version" or "Ingen uppkoppling", because Expo Go loads no updates', '"Köp": chosen at the payment, as today', '"Provresultat": what the picture shows, with WP-081'], ux: 'approved', ids: 'SWR-APP-315' },
+    { id: 'about', kind: 'screen', x: third(2), alignTop: 'one', w: TW, title: '"Om bygget"', text: ['The version, the content and its day, how many answers are on the phone and when they were last sent. "Kopiera" takes it all to a message, without the learner\'s answers.'], ux: 'approved' },
 
-    { id: 'home', kind: 'screen', cx: MC, below: ['one', 'server', 'about'], gap: 84, w: MW, title: 'S01 Home, with a small tag: "Test: 5 februari"', text: ['The tag is there as long as something is changed, so that nobody takes it for the real app. A tap on it leads back here.'], ux: 'proposed' },
+    { id: 'home', kind: 'screen', cx: MC, below: ['one', 'server', 'about'], gap: 84, w: MW, title: 'S01 Home, with a small tag: "Test: 5 februari"', text: ['The tag is there as long as something is changed, so that nobody takes it for the real app. A tap on it leads back here.'], ux: 'approved' },
 
     { id: 'nOwn', kind: 'note', x: third(0), below: 'home', gap: 72, w: TW - 20, title: 'Only this account', text: ['A moment takes the place of what haidar@test.se has done on the phone, so the app asks first. What the other accounts have done stays.'] },
     { id: 'nDay', kind: 'note', x: third(1), alignTop: 'nOwn', w: TW - 20, title: 'The day only goes forward', text: ['Answers from a day that has not come would confuse the plan. A new moment, or "Nollställ appen", brings today back.'] },
