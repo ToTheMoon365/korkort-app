@@ -14,11 +14,11 @@ What a lock says when the learner presses it, what the free version holds and wh
 
 [![The flowchart of the locks, the free version and Hela vägen](flowchart.drawio.svg)](flowchart.drawio.svg)
 
-## The offer, the purchase and the guarantee
+## The offer and the purchase
 
-The way from a lock to the opened road, as the app has it, and on to the official test and the guarantee, whose pages WP-081 (#211) builds. The PO approved the whole flow and its design on 2026-12-24 (D-203, D-204). A box marked Approved is not in the app yet.
+The way from a lock to the opened road, as the app has it. The PO approved the flow and its design on 2026-12-24 (D-203, D-204).
 
-[![The flowchart of the offer, the purchase and the guarantee](purchase.drawio.svg)](purchase.drawio.svg)
+[![The flowchart of the offer and the purchase](purchase.drawio.svg)](purchase.drawio.svg)
 
 ## Three kinds of learner
 
@@ -41,5 +41,6 @@ The numbers come from the package's release, so a new release changes them witho
 - [02 Sign-in](../02-sign-in/README.md), when nobody is signed in, and then what was locked, or back to the offer.
 - [03 Getting to know a new learner](../03-new-learner/README.md), when the sign-in on the way to a purchase makes a new account, and then back to the offer.
 - [04 Home](../04-home/README.md), [05 Practice](../05-practice/README.md), [06 Exam](../06-exam/README.md), [07 Road signs](../07-road-signs/README.md), [08 Progress](../08-progress/README.md) and [09 Coach](../09-coach/README.md), back to the page with the lock, or on to what it had stopped once Hela vägen is open.
+- [12 After the real test](../12-after-the-test/README.md), for the guarantee once the official test is taken.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).
