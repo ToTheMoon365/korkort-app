@@ -252,11 +252,19 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.getByText('Inget prov bokat än')).toBeOnTheScreen();
   });
 
-  it.each(['development', 'production'])(
-    'TC-APP-265 shows the tour again from the settings of a %s build, and every way out leads back',
-    async (build) => {
+  it.each([
+    { build: 'development', who: 'nobody', email: undefined },
+    { build: 'production', who: 'nobody', email: undefined },
+    { build: 'development', who: 'a learner', email: 'learner@example.org' },
+  ])(
+    'TC-APP-265 shows the tour again from the settings of a $build build with $who signed in, and every way out leads back',
+    async ({ build, email }) => {
       setDevelopmentBuild(build === 'development');
       tourStore.markSeen();
+      if (email !== undefined) {
+        secureItems().set('session.token', 'session-token');
+        secureItems().set('session.email', email);
+      }
       await startApp();
       await openSettings();
       const openTour = async () => {
@@ -270,6 +278,7 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
       const isBack = () => {
         expect(screen).toHavePathname('/settings');
         expect(screen.getByTestId('settings-page')).toHaveProp('pointerEvents', 'auto');
+        expect(screen.queryAllByTestId('settings-email')).toHaveLength(email === undefined ? 0 : 1);
       };
 
       await openTour();
