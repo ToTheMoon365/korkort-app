@@ -2,11 +2,11 @@
 // uploads its new answer events, changed settings and changed answers of the
 // first questions, and gets back what changed on the account since its
 // previous sync, with the valid entitlements (SWR-API-006, SWR-API-007,
-// SWR-API-064 to SWR-API-066, SWR-API-068, SWR-API-106) and a survey for the
-// learner (SWR-API-072). A sync without a
-// cursor is a restore: it returns everything. The first sync after sign-in
-// also brings the answers that the device made without an account, of which
-// only those to free-tier questions join the account (SWR-API-063,
+// SWR-API-064 to SWR-API-066, SWR-API-068, SWR-API-106), the account's
+// purchases (SWR-API-110) and a survey for the learner (SWR-API-072). A sync
+// without a cursor is a restore: it returns everything. The first sync after
+// sign-in also brings the answers that the device made without an account, of
+// which only those to free-tier questions join the account (SWR-API-063,
 // SWR-API-105).
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -15,6 +15,7 @@ import { isFreeQuestion, type ContentReleases } from './content.ts';
 import type { Database } from './db/database.ts';
 import { answerEvents, profiles, settings } from './db/schema.ts';
 import { validEntitlements, type ValidEntitlement } from './entitlements.ts';
+import { purchasesOf, type SyncedPurchase } from './purchases.ts';
 import { surveyFor, type SurveyForApp } from './surveys.ts';
 
 /** The most answer events in one sync. The app sends more in several. */
@@ -147,6 +148,8 @@ export interface SyncResponse {
   profile: z.output<typeof changedProfile> | null;
   /** The entitlements that hold now, with their packages and end dates (SWR-API-007). */
   entitlements: ValidEntitlement[];
+  /** The purchases that are paid or wait for their payment, the latest first (SWR-API-110). */
+  purchases: SyncedPurchase[];
   /** A survey of the account's group that it has not replied to yet, or null (SWR-API-072). */
   survey: SurveyForApp | null;
 }
@@ -282,6 +285,7 @@ export async function sync(
     synced: {
       ...response,
       entitlements: await validEntitlements(db, userId, now),
+      purchases: await purchasesOf(db, userId),
       survey: await surveyFor(db, userId, now),
     },
   };

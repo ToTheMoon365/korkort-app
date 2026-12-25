@@ -15,6 +15,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   deviceEntitlements,
+  devicePurchases,
+  endedAccess,
   httpConnection,
   installRelease,
   migrate,
@@ -442,7 +444,140 @@ describe('reports and entitlements', () => {
       (await adminRequest(api, owner, 'POST', `/entitlements/${entitlement.id}/end`)).status,
     ).toBe(200);
 
+    expect(endedAccess(phone)).toEqual([]);
+    const ended = Date.now();
     expect((await sync(phone)).endedPackages).toEqual(['se-b']);
     expect(deviceEntitlements(phone)).toEqual([]);
+    // The device remembers when the access went, for the settings (SWR-APP-348).
+    const [gone] = endedAccess(phone);
+    expect(gone).toMatchObject({ package: 'se-b', endsOn: '2099-06-30' });
+    expect(gone?.goneAt).toBeGreaterThanOrEqual(ended);
+    expect((await sync(phone)).endedPackages).toEqual([]);
+    expect(endedAccess(phone)).toEqual([gone]);
+
+    // New access takes its place.
+    const [user] = await api.db.select().from(schema.users);
+    if (user === undefined) throw new Error('No account.');
+    await api.db.insert(schema.entitlements).values({
+      userId: user.id,
+      package: 'se-b',
+      source: 'store-purchase',
+      startsAt: new Date(),
+      endsOn: '2099-12-31',
+      createdAt: new Date(),
+    });
+    await sync(phone);
+    expect(deviceEntitlements(phone)).toEqual([{ package: 'se-b', endsOn: '2099-12-31' }]);
+    expect(endedAccess(phone)).toEqual([]);
+  });
+});
+
+describe('the purchases of the account (SWR-APP-332)', () => {
+  const paidAt = new Date('2026-12-20T13:32:00Z');
+
+  /** Puts an order of the learner in the API, as the web checkout makes them. */
+  async function order(id: string, change: Partial<typeof schema.orders.$inferInsert> = {}) {
+    const [user] = await api.db.select().from(schema.users);
+    await api.db.insert(schema.orders).values({
+      id,
+      userId: user?.id,
+      product: 'se-b',
+      packages: ['se-b'],
+      months: 3,
+      amount: 34_900,
+      vat: 6_980,
+      currency: 'SEK',
+      status: 'paid',
+      mode: 'live',
+      createdAt: paidAt,
+      paidAt,
+      ...change,
+    });
+  }
+
+  it('TC-APP-272 keeps them on the device, the latest first, until the next sync', async () => {
+    await order('7f3a21c9-0000-4000-8000-000000000001');
+    await order('58d0e4b7-0000-4000-8000-000000000002', {
+      months: 1,
+      amount: 19_900,
+      vat: 3_980,
+      status: 'pending',
+      createdAt: new Date('2026-12-21T08:00:00Z'),
+      paidAt: null,
+    });
+    const phone = newDevice();
+    expect(devicePurchases(phone)).toEqual([]);
+    await sync(phone);
+
+    const bought = [
+      {
+        id: '58d0e4b7-0000-4000-8000-000000000002',
+        number: '58D0 E4B7',
+        soldBy: 'web',
+        packages: ['se-b'],
+        months: 1,
+        endsOn: null,
+        amount: 19_900,
+        vat: 3_980,
+        currency: 'SEK',
+        status: 'waiting',
+        orderedAt: Date.parse('2026-12-21T08:00:00Z'),
+        paidAt: null,
+        refundedAt: null,
+        test: false,
+      },
+      {
+        id: '7f3a21c9-0000-4000-8000-000000000001',
+        number: '7F3A 21C9',
+        soldBy: 'web',
+        packages: ['se-b'],
+        months: 3,
+        endsOn: null,
+        amount: 34_900,
+        vat: 6_980,
+        currency: 'SEK',
+        status: 'paid',
+        orderedAt: paidAt.getTime(),
+        paidAt: paidAt.getTime(),
+        refundedAt: null,
+        test: false,
+      },
+    ];
+    expect(devicePurchases(phone)).toEqual(bought);
+
+    // Without a connection, and with an API that does not give them, the device keeps what it has.
+    const unreachable = httpConnection({
+      apiUrl: 'http://localhost',
+      token,
+      fetch: () => Promise.reject(new TypeError('Network request failed')),
+    });
+    expect((await sync(phone, settingsOf(null).port, unreachable)).completed).toBe(false);
+    expect(devicePurchases(phone)).toEqual(bought);
+    await sync(phone, settingsOf(null).port, {
+      ...connection(),
+      sync: async (request) => {
+        const response = await connection().sync(request);
+        return response === 'offline' ? response : { ...response, purchases: undefined };
+      },
+    });
+    expect(devicePurchases(phone)).toEqual(bought);
+
+    // A refund, which the API gives once it has one (SWR-API-049), goes with its purchase.
+    const refundedAt = Date.parse('2026-12-22T09:00:00Z');
+    await sync(phone, settingsOf(null).port, {
+      ...connection(),
+      sync: async (request) => {
+        const response = await connection().sync(request);
+        if (response === 'offline') return response;
+        const purchases = response.purchases?.map((purchase) =>
+          purchase.status === 'paid' ? { ...purchase, refundedAt } : purchase,
+        );
+        return { ...response, purchases };
+      },
+    });
+    expect(devicePurchases(phone).map((purchase) => purchase.refundedAt)).toEqual([
+      null,
+      refundedAt,
+    ]);
   });
 });

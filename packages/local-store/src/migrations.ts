@@ -317,6 +317,34 @@ export const steps: readonly string[] = [
     SELECT RAISE(ABORT, 'An answer about a road sign cannot be deleted.');
   END;
   `,
+  // 13: the purchases of the account, for their receipts without a connection
+  // (WP-167, D-207, SWR-APP-332), which every sync replaces; and the access
+  // that has gone since the device had it, so that the settings can say when
+  // it ended (SWR-APP-348).
+  `
+  CREATE TABLE purchases (
+    id TEXT NOT NULL PRIMARY KEY,
+    number TEXT NOT NULL,
+    sold_by TEXT NOT NULL,
+    packages TEXT NOT NULL,
+    months INTEGER NOT NULL,
+    ends_on TEXT,
+    amount INTEGER NOT NULL,
+    vat INTEGER NOT NULL,
+    currency TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('paid', 'waiting')),
+    ordered_at INTEGER NOT NULL,
+    paid_at INTEGER,
+    refunded_at INTEGER,
+    test INTEGER NOT NULL CHECK (test IN (0, 1))
+  ) STRICT;
+
+  CREATE TABLE ended_access (
+    package TEXT NOT NULL PRIMARY KEY,
+    ends_on TEXT NOT NULL,
+    gone_at INTEGER NOT NULL
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */
