@@ -1231,9 +1231,9 @@
       "none": "Planen säger till när du är provklar.",
       "days_one": "Om {{count}} dag.",
       "days_other": "Om {{count}} dagar.",
-      "sinceDays_one": "Sedan {{date}}. Provet om {{count}} dag.",
-      "sinceDays_other": "Sedan {{date}}. Provet om {{count}} dagar.",
-      "sinceNoDate": "Sedan {{date}}. Inget provdatum än.",
+      "sinceDays_one": "Sedan {{date}}.\nProvet om {{count}} dag.",
+      "sinceDays_other": "Sedan {{date}}.\nProvet om {{count}} dagar.",
+      "sinceNoDate": "Sedan {{date}}.\nInget provdatum än.",
       "sinceTestDay": "Du är provklar sedan {{date}}."
     },
     "pause": {

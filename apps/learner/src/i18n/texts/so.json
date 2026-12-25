@@ -1231,9 +1231,9 @@
       "none": "Qorshuhu wuu ku ogeysiinayaa marka aad diyaar u noqoto imtixaanka.",
       "days_one": "{{count}} maalin kadib.",
       "days_other": "{{count}} maalmood kadib.",
-      "sinceDays_one": "Laga bilaabo {{date}}. Imtixaanku waa {{count}} maalin kadib.",
-      "sinceDays_other": "Laga bilaabo {{date}}. Imtixaanku waa {{count}} maalmood kadib.",
-      "sinceNoDate": "Laga bilaabo {{date}}. Weli taariikh imtixaan ma jirto.",
+      "sinceDays_one": "Laga bilaabo {{date}}.\nImtixaanku waa {{count}} maalin kadib.",
+      "sinceDays_other": "Laga bilaabo {{date}}.\nImtixaanku waa {{count}} maalmood kadib.",
+      "sinceNoDate": "Laga bilaabo {{date}}.\nWeli taariikh imtixaan ma jirto.",
       "sinceTestDay": "Waxaad diyaar u ahayd imtixaanka laga bilaabo {{date}}."
     },
     "pause": {

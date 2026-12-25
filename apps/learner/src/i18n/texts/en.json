@@ -1231,9 +1231,9 @@
       "none": "The plan tells you when you are test-ready.",
       "days_one": "In {{count}} day.",
       "days_other": "In {{count}} days.",
-      "sinceDays_one": "Since {{date}}. The test is in {{count}} day.",
-      "sinceDays_other": "Since {{date}}. The test is in {{count}} days.",
-      "sinceNoDate": "Since {{date}}. No test date yet.",
+      "sinceDays_one": "Since {{date}}.\nThe test is in {{count}} day.",
+      "sinceDays_other": "Since {{date}}.\nThe test is in {{count}} days.",
+      "sinceNoDate": "Since {{date}}.\nNo test date yet.",
       "sinceTestDay": "You have been test-ready since {{date}}."
     },
     "pause": {
