@@ -6,7 +6,7 @@ The sign-in with an email code: S02 with the terms of S04, and S03, in the two p
 |---|---|
 | Screens | S02 Sign-in: email address, with S04 Accept the terms in it; S03 Sign-in: code |
 | Design | Built with its design |
-| Requirements | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-APP-262, SWR-APP-268, SWR-APP-269, SWR-API-009 to SWR-API-012 |
+| Requirements | SWR-APP-081, SWR-APP-082, SWR-APP-085, SWR-APP-152, SWR-APP-153, SWR-APP-156, SWR-APP-262, SWR-APP-268, SWR-APP-269, SWR-APP-318, SWR-API-009 to SWR-API-012 |
 | Decisions | D-116, D-134, D-135, D-138, D-191 to D-193 |
 | Work packages | WP-057, WP-058 |
 | Images | [docs/06-ux/mockups/02-sign-in](../../../06-ux/mockups/02-sign-in/README.md) |
@@ -28,5 +28,6 @@ The screens as the app shows them, in the order that the learner meets them, wit
 - [03 Getting to know a new learner](../03-new-learner/README.md), after the right code of a new account.
 - [04 Home](../04-home/README.md), signed in, and after "Prova gratis utan konto".
 - [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), back to the offer that the sign-in opened from, when the account has no access.
+- [11 Settings](../11-settings/README.md), back to the settings that the sign-in opened from.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

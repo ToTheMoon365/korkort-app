@@ -22,7 +22,7 @@ window.SPEC = {
     { id: 'home3', kind: 'connector', x: RX, alignMid: 's31', w: RW, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
 
     { id: 'nSession', kind: 'note', x: 60, alignTop: 'd1', dy: -6, w: 300, text: ['The session is kept on the phone. Until the app has read it, nothing shows, so that neither screen flashes by.'] },
-    { id: 'nTour', kind: 'note', x: 60, alignTop: 'd2', dy: 4, w: 300, text: ['"Left the tour" means that the learner tapped "Hoppa över" or "Kom igång" on this phone. The development build\'s settings can forget it with "Visa touren igen", which learners never see.'] },
+    { id: 'nTour', kind: 'note', x: 60, alignTop: 'd2', dy: 4, w: 300, text: ['"Left the tour" means that the learner tapped "Hoppa över" or "Kom igång" on this phone. The settings show the tour again with "Se touren igen", and come back when the learner leaves it (SWR-APP-320).'] },
     { id: 'nSeen', kind: 'note', x: 60, alignTop: 'seen', dy: -8, w: 300, text: ['The tour counts as seen as soon as the sign-in opens. A learner who closes the app during the sign-in gets Home without an account at the next start, not the tour or the sign-in.'] },
     { id: 'nS31', kind: 'note', x: 60, alignTop: 's31', dy: -6, w: 300, text: ['If the app closes during S31, the next start opens Home, signed in, with the answers given so far.'] },
     { id: 'nHome', kind: 'note', x: 1320, alignTop: 'home1', dy: -4, w: 260, text: ['Over the first screen, the popup of an exam in progress (C51) or a prompt (S22, S23) may open after the launch screen. The Home chart shows them.'] },

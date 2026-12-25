@@ -40,7 +40,7 @@ window.SPEC = {
     { id: 'restore', kind: 'step', x: MX, below: 'dNew', gap: 64, w: MW, text: ['The app goes straight on, and the first sync brings the access, the settings, the answers of S31 and the progress back in the background.'], ids: 'SWR-APP-085' },
     { id: 'dWhere', kind: 'decision', cx: MC, below: 'restore', gap: 64, w: 270, h: 124, html: 'Where did the<br>sign-in open?' },
     { id: 'homeTour', kind: 'connector', x: LX, alignMid: 'dWhere', w: LW, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
-    { id: 'homeOther', kind: 'connector', x: RX, alignMid: 'dWhere', w: 320, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
+    { id: 'homeOther', kind: 'connector', x: RX, alignMid: 'dWhere', w: 320, title: 'Home (S01), signed in, or the settings again (SWR-APP-318)', link: '../04-home/flowchart.drawio.svg' },
     { id: 'sync', kind: 'step', x: MX, below: 'dWhere', gap: 64, w: MW, text: ['Waits until the first sync has brought the account\'s access, and then opens what the lock had stopped in place of the sign-in (SWR-APP-152). From the offer, an account without access comes back to it, with the same access period chosen (SWR-APP-308).'] },
     { id: 'access', kind: 'connector', cx: MC, below: 'sync', gap: 56, w: 320, title: 'Locks, the free version and Hela vägen', link: '../10-access-and-purchase/flowchart.drawio.svg' },
   ],
