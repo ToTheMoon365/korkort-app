@@ -77,7 +77,7 @@ async function setPrice(product: string, months: number, amount: number) {
   expect(response.status).toBe(200);
 }
 
-/** A checkout token for the learner, as the app gets it (SWR-APP-099). */
+/** A checkout token for the learner (SWR-WEB-002). */
 async function checkoutToken(token: string | null = learner): Promise<Response> {
   return api.app.request('/api/checkout-tokens', {
     method: 'POST',
@@ -294,7 +294,7 @@ describe('the confirmation of a payment (SWR-API-035 to SWR-API-037)', () => {
 });
 
 describe('the order', () => {
-  it('gives the app the web checkout with a token for the signed-in account (SWR-APP-099)', async () => {
+  it('gives the address of the web checkout with a token for the signed-in account (SWR-WEB-002)', async () => {
     const response = await checkoutToken();
     expect(response.status).toBe(201);
     const { token, expiresAt, url } = (await response.json()) as {

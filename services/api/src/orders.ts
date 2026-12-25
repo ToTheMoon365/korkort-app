@@ -1,6 +1,6 @@
-// Orders and their payments (ADR-007, section 2). In the pilot, the app gets
-// a short-lived checkout token for the signed-in account (SWR-APP-099), and
-// the web checkout creates the order with it (SWR-WEB-002). The API takes
+// Orders and their payments (ADR-007, section 2). A signed-in account gets a
+// short-lived checkout token, and the web checkout creates the order with it
+// (SWR-WEB-002). The app never leads there (D-204). The API takes
 // the amount only from its price table (SWR-API-034) and creates the
 // payment at Mollie. Mollie then calls the webhook with the payment's ID
 // only. The API fetches the payment and trusts nothing else, and it grants
@@ -40,7 +40,7 @@ export interface PaymentOptions {
   webhookUrl: string;
   /** The web checkout's result page, to which Mollie sends the buyer back with ?order=<id> (SWR-WEB-006). */
   resultUrl: string;
-  /** The web checkout's first page (W01), which the app opens with a checkout token (SWR-APP-099). */
+  /** The web checkout's first page (W01), which opens with a checkout token (SWR-WEB-002). */
   checkoutUrl: string;
 }
 
@@ -66,8 +66,8 @@ async function createCheckoutToken(
 }
 
 /**
- * The address at which the app opens the web checkout: its first page, with
- * the token in the fragment, as #token=<token>. A browser never sends the
+ * The address at which the web checkout opens: its first page, with the
+ * token in the fragment, as #token=<token>. A browser never sends the
  * fragment to a server, so the token reaches no server log and no Referer
  * header. The checkout reads it in the browser and sends it with the order
  * (D-126).
@@ -291,9 +291,8 @@ export function orderRoutes({ db, auth, catalogue, payments, log }: OrderOptions
     });
   });
 
-  // A checkout token for the signed-in account, with the address at which the app opens the
-  // web checkout (SWR-APP-099). While payments are off, there is nothing to buy, and the app
-  // says so.
+  // A checkout token for the signed-in account, with the address at which the web checkout
+  // opens (SWR-WEB-002). While payments are off, there is nothing to buy.
   routes.post('/checkout-tokens', async (c) => {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });
     if (session === null) return c.json({ error: 'Sign in first.' }, 401);

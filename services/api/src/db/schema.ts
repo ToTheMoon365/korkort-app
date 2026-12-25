@@ -225,9 +225,8 @@ export const orders = pgTable(
 );
 
 /**
- * The short-lived tokens with which the app opens the web checkout for the
- * signed-in account in the pilot (SWR-APP-099, SWR-WEB-002). The API keeps
- * only a hash of each token.
+ * The short-lived tokens that tell the web checkout which account buys
+ * (SWR-WEB-002). The API keeps only a hash of each token.
  */
 export const checkoutTokens = pgTable(
   'checkout_tokens',
