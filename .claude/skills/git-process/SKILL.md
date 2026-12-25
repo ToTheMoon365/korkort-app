@@ -44,7 +44,7 @@ Refs: SWR-APP-010, WP-012
 
 1. Find the next number: `git branch -a --list "*release/RB*"`.
 2. Create the branch from `main`: `git switch -c release/RB001 main`.
-3. Set the version in `package.json` and write `RELEASE.md` with the version, the included work packages, the requirement IDs and the demo steps.
+3. Set the version in `package.json` and in `apps/learner/app.json`, and write `RELEASE.md` with the version, the included work packages, the requirement IDs and the demo steps.
 4. Push and confirm that CI builds the branch.
 5. Fix bugs on `main` first and cherry-pick with `git cherry-pick -x`.
 6. When the PO accepts the delivery, tag it: `git tag -a v0.1.0 -m "RB001"` and push the tag.
