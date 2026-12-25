@@ -14,6 +14,8 @@
 //   sign-ins find the account, until the reset in the settings. No account
 //   has a chosen name, because the server keeps nothing of the learner's
 //   (SWR-API-108).
+// - An account that changes its address keeps all that it has, and no code
+//   moves it to the address of another account (SWR-API-015).
 // - Three accounts have access to every package of the build.
 //   Every other account studies the free version.
 // - It sells the access periods without money (SWR-APP-315), and keeps what
@@ -30,7 +32,7 @@ import Storage from 'expo-sqlite/kv-store';
 import type { Fetch } from '../account/client';
 
 import { changes } from './changes';
-import { entitlementsOf, purchasesOf, sellTo, testerAccount } from './testAccounts';
+import { entitlementsOf, isTester, moveAccount, purchasesOf, sellTo } from './testAccounts';
 
 let shared: Fetch | undefined;
 
@@ -62,10 +64,13 @@ function knownAccounts(): string[] {
   return JSON.parse(Storage.getItemSync(accountsKey) ?? '[]') as string[];
 }
 
+function knowAccounts(emails: readonly string[]): void {
+  Storage.setItemSync(accountsKey, JSON.stringify(emails));
+}
+
 /** Forgets that the account has signed in, so that its next sign-in creates it again (SWR-APP-339). */
 export function forgetAccount(email: string): void {
-  const others = knownAccounts().filter((known) => known !== email);
-  Storage.setItemSync(accountsKey, JSON.stringify(others));
+  knowAccounts(knownAccounts().filter((known) => known !== email));
 }
 
 /** An answer with a status and a body. */
@@ -89,12 +94,26 @@ function field(body: string, name: string): string {
 const sessionPrefix = 'test-session:';
 const tokenOf = (email: string): string => `${sessionPrefix}${email}`;
 
+/** The address of the session's account since it changed. The phone has one session, so the next sign-in begins without it. */
+const newAddressKey = 'testServer.newAddress';
+
 /** The address of the session's account, or undefined without a session. */
 function accountOf(authorization: string | undefined): string | undefined {
   const bearer = `Bearer ${sessionPrefix}`;
-  return authorization?.startsWith(bearer) === true
-    ? authorization.slice(bearer.length)
-    : undefined;
+  if (authorization?.startsWith(bearer) !== true) return undefined;
+  return Storage.getItemSync(newAddressKey) ?? authorization.slice(bearer.length);
+}
+
+/** Gives the account of the session a new address, unless another account has it: no code has gone there. */
+function changeAddress(authorization: string | undefined, to: string) {
+  const from = accountOf(authorization);
+  if (from === undefined) return answer(401);
+  const known = knownAccounts();
+  if (known.includes(to)) return answer(400);
+  knowAccounts([...known.filter((email) => email !== from), to]);
+  moveAccount(from, to);
+  Storage.setItemSync(newAddressKey, to);
+  return answer(200, { success: true });
 }
 
 /**
@@ -103,7 +122,8 @@ function accountOf(authorization: string | undefined): string | undefined {
  * tester's to keep from the server, so they can still sign in again.
  */
 function unlessOffline(authorization: string | undefined): void {
-  if (changes.get().offline === true && accountOf(authorization) === testerAccount) {
+  const email = accountOf(authorization);
+  if (changes.get().offline === true && email !== undefined && isTester(email)) {
     throw new TypeError('Network request failed');
   }
 }
@@ -169,14 +189,18 @@ export function createTestServer({
       case '/api/auth/email-otp/request-email-change':
         return sendCode(field(body, 'newEmail'));
       case '/api/auth/email-otp/change-email':
-        return refusalOf(field(body, 'otp')) ?? answer(200, { success: true });
+        return (
+          refusalOf(field(body, 'otp')) ??
+          changeAddress(headers.authorization, field(body, 'newEmail'))
+        );
       case '/api/auth/sign-in/email-otp': {
         const refusal = refusalOf(field(body, 'otp'));
         if (refusal !== undefined) return refusal;
         const email = field(body, 'email');
         const known = knownAccounts();
         const newAccount = !known.includes(email);
-        if (newAccount) Storage.setItemSync(accountsKey, JSON.stringify([...known, email]));
+        if (newAccount) knowAccounts([...known, email]);
+        Storage.removeItemSync(newAddressKey);
         return answer(200, {
           token: tokenOf(email),
           newAccount,

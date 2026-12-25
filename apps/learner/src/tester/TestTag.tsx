@@ -40,7 +40,7 @@ export function TestTag() {
   const fit = useFit();
   const tester = useTester();
   const what = useWhatIsChanged();
-  if (!tester || what === undefined) return null;
+  if (tester === undefined || what === undefined) return null;
   const label = `Test: ${what}`;
   return (
     <Pressable

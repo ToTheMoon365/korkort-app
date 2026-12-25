@@ -28,15 +28,15 @@ import { testerTag } from './testerLook';
 
 /**
  * S50 Test och utveckling (D-206, D-207): the settings of a tester, which only
- * haidar@test.se has, in a development build that signs in with the test
- * server (SWR-APP-334). Its texts are in Swedish only, since no learner reads
- * them.
+ * the account of haidar@test.se has, in a development build that signs in with
+ * the test server (SWR-APP-334). Its texts are in Swedish only, since no
+ * learner reads them.
  */
 export function TesterPage() {
   const { state } = useAccount();
   const tester = useTester();
   if (state.status === 'loading') return null;
-  if (!tester) return <Redirect href="/settings" />;
+  if (tester === undefined) return <Redirect href="/settings" />;
   return (
     <Fit>
       <Page />

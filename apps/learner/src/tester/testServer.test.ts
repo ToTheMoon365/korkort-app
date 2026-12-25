@@ -2,10 +2,10 @@
 // D-191): it answers as the API does, and never reaches the network.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { requestCode, signInWithCode } from '../account/client';
+import { changeEmail, requestCode, requestEmailChange, signInWithCode } from '../account/client';
 import { clearStoredChoices } from '../test/device';
 
-import { accountsWithAccess } from './testAccounts';
+import { accountsWithAccess, isTester } from './testAccounts';
 import { createTestServer, testCodes, testPurchaseRoute, testServerUrl } from './testServer';
 
 /** A test server that answers at once, on a clock that the test moves. */
@@ -270,5 +270,62 @@ describe('the purchases of the test server (SWR-APP-315)', () => {
     expect(await account('elin@exempel.se', server(noon)).lastDay()).toBe('2027-12-23');
     clearStoredChoices();
     expect(await account('elin@exempel.se', server(noon)).lastDay()).toBeUndefined();
+  });
+});
+
+describe('a change of address at the test server (SWR-API-015)', () => {
+  /** The tester signs in with their own address, and changes it to another one with the code. */
+  async function moved(to: string) {
+    const { fetch } = server(noon);
+    const signIn = (email: string) => signInWithCode(fetch, testServerUrl, email, testCodes.right);
+    const session = await signIn('haidar@test.se');
+    if (!('token' in session)) throw new Error('The test server did not sign the tester in.');
+    const { token } = session;
+    const post = async (path: string, body: unknown, as = token) => {
+      const response = await fetch(`${testServerUrl}${path}`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${as}` },
+        body: JSON.stringify(body),
+      });
+      return (await response.json()) as {
+        entitlements: { endsOn: string }[];
+        purchases: { number: string }[];
+      };
+    };
+    await post(testPurchaseRoute, { months: 1, immediateAccess: true, outcome: 'paid' });
+    expect(await requestEmailChange(fetch, testServerUrl, token, to)).toBe('sent');
+    const change = (code: string) => changeEmail(fetch, testServerUrl, token, to, code);
+    /** The last day and the purchases of the session's account. */
+    const has = async (as?: string) => {
+      const { entitlements, purchases } = await post('/api/sync', { events: [] }, as);
+      return [entitlements[0]?.endsOn, purchases.map(({ number }) => number)];
+    };
+    return { change, has, signIn };
+  }
+
+  it('keeps all that the account has, also after the next sign-in, and leaves the old address free', async () => {
+    const { change, has, signIn } = await moved('elin@exempel.se');
+    expect(await change('654321')).toBe('wrong code');
+    expect(isTester('elin@exempel.se')).toBe(false);
+
+    expect(await change(testCodes.right)).toBe('changed');
+    const all = ['2027-04-23', ['TEST 0001']];
+    expect(await has()).toEqual(all);
+    expect(isTester('elin@exempel.se')).toBe(true);
+
+    const again = await signIn('elin@exempel.se');
+    expect(again).toMatchObject({ newAccount: false });
+    expect(await has('token' in again ? again.token : '')).toEqual(all);
+    // Another account at the old address starts as that address does.
+    const other = await signIn('haidar@test.se');
+    expect(other).toMatchObject({ newAccount: true });
+    expect(await has('token' in other ? other.token : '')).toEqual(['2027-03-23', []]);
+  });
+
+  it('moves no account to the address of another', async () => {
+    await signInWithCode(server().fetch, testServerUrl, 'saif@test.se', testCodes.right);
+    const { change } = await moved('saif@test.se');
+    expect(await change(testCodes.right)).toBe('wrong code');
+    expect(isTester('saif@test.se')).toBe(false);
   });
 });

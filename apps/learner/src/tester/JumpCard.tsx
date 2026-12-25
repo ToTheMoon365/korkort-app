@@ -19,7 +19,7 @@ import { useChanges } from './changes';
 import { useJump } from './jump';
 import { factsAt } from './jumpFacts';
 import { moments, type Moment } from './moments';
-import { testerAccount } from './testAccounts';
+import { useTesterAddress } from './tester';
 import { ConeDrawing } from './TesterDrawings';
 import { changed } from './testerLook';
 import { useBought } from './useBought';
@@ -44,6 +44,7 @@ export function JumpCard() {
   const free = useBought() === null;
   const { moment: now } = useChanges();
   const jump = useJump();
+  const email = useTesterAddress();
   // The question keeps its words while its sheet goes out.
   const [question, setQuestion] = useState<Question>();
   const [open, setOpen] = useState(false);
@@ -92,7 +93,7 @@ export function JumpCard() {
           open={open}
           onClose={close}
           title={`Hoppa till ${question.moment.name}?`}
-          line={`Ersätter det ${testerAccount} har gjort här.`}
+          line={`Ersätter det ${email} har gjort här.`}
           art={
             <Marked size={artSize * fit}>
               <ConeDrawing size={artSize * fit} />

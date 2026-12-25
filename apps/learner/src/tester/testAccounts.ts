@@ -16,12 +16,12 @@ import { prices } from '../purchase/accessPeriods';
 
 import { phoneNow } from './clock';
 
-/** The account whose settings lead to the page of a tester (SWR-APP-334). */
-export const testerAccount = 'haidar@test.se';
+/** The address whose account has the settings of a tester (SWR-APP-334). */
+const testerAddress = 'haidar@test.se';
 
 /** The accounts with access to the whole package, which the PO tests with (D-191). */
 export const accountsWithAccess: readonly string[] = [
-  testerAccount,
+  testerAddress,
   'saif@test.se',
   'test_tp@test.se',
 ];
@@ -56,6 +56,8 @@ interface TestAccount {
   given?: Given | undefined;
   /** What it had before a tester chose how much time is left. */
   whole?: Pick<TestAccount, 'purchases' | 'given'> | undefined;
+  /** Whether it was the tester's before its address changed. */
+  tester?: boolean | undefined;
 }
 
 /** How a purchase that is made up ends (SWR-APP-338). */
@@ -77,11 +79,29 @@ function accountOf(email: string): TestAccount {
   return everyAccount()[email] ?? { purchases: [], first: 0, given };
 }
 
-function keep(email: string, account: TestAccount): void {
-  Storage.setItemSync(key, JSON.stringify({ ...everyAccount(), [email]: account }));
+/** Whether the account at the address is the tester's: the one of haidar@test.se, also once its address has changed. */
+export function isTester(email: string): boolean {
+  return email === testerAddress || accountOf(email).tester === true;
+}
+
+/** Changes what the account has, which stays the tester's or a learner's. */
+function change(email: string, has: Omit<TestAccount, 'tester'>): void {
+  const { tester } = accountOf(email);
+  keep({ ...everyAccount(), [email]: { ...has, tester } });
+}
+
+function keep(accounts: Record<string, TestAccount>): void {
+  Storage.setItemSync(key, JSON.stringify(accounts));
   listeners.forEach((listener) => {
     listener();
   });
+}
+
+/** Gives the account a new address, with all that it has. The old one is free for another account. */
+export function moveAccount(from: string, to: string): void {
+  const account = { ...accountOf(from), tester: isTester(from) };
+  const others = Object.entries(everyAccount()).filter(([email]) => email !== from);
+  keep({ ...Object.fromEntries(others), [to]: account });
 }
 
 /** Calls the listener when an account has changed, until the returned function is called. */
@@ -190,7 +210,7 @@ export function sellTo(
   const purchases = [...account.purchases, purchase];
   // The access goes with the money, also what the account had before.
   const rest = ends === 'refunded' ? { first: purchases.length - 1 } : account;
-  keep(email, {
+  change(email, {
     first: rest.first,
     purchases,
     given: ends === 'refunded' ? undefined : account.given,
@@ -222,13 +242,13 @@ export function boughtBy(
 export function makeFree(email: string): void {
   const { purchases, whole } = accountOf(email);
   const all = whole?.purchases ?? purchases;
-  keep(email, { purchases: all, first: all.length });
+  change(email, { purchases: all, first: all.length });
 }
 
 /** Brings back what the account has bought, or sells it 3 months when none of that lasts today. */
 export function makeBought(email: string, now: number): void {
   const { purchases } = accountOf(email);
-  keep(email, { purchases, first: 0 });
+  change(email, { purchases, first: 0 });
   if (lastDayAt(email, now) === undefined) sellTo(email, 3, { now, ends: 'paid' });
 }
 
@@ -237,11 +257,11 @@ export function chooseLastDay(email: string, day: string | undefined, now: numbe
   const account = accountOf(email);
   const whole = account.whole ?? { purchases: account.purchases, given: account.given };
   if (day === undefined) {
-    keep(email, { ...account, ...whole, whole: undefined });
+    change(email, { ...account, ...whole, whole: undefined });
     return;
   }
   const given = whole.given === undefined ? undefined : { until: day };
-  keep(email, {
+  change(email, {
     first: account.first,
     given,
     purchases: endingOn({ ...account, ...whole }, day, now),
@@ -262,7 +282,7 @@ export function backToToday(email: string): void {
   const whole = account.whole ?? account;
   const purchases = whole.purchases.filter(({ orderedAt }) => orderedAt <= now);
   const first = Math.min(account.first, purchases.length);
-  keep(email, { purchases, first, given: whole.given });
+  change(email, { purchases, first, given: whole.given });
   if (bought && lastDayAt(email, now) === undefined) makeBought(email, now);
 }
 

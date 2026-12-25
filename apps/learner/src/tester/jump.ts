@@ -25,7 +25,8 @@ import { phoneToday } from './clock';
 import { giveAccount } from './giveAccount';
 import { daysToTest, madeUpStudy, provklarFrom, studyContentOf } from './madeUpStudy';
 import type { Moment } from './moments';
-import { backToToday, entitlementsOf, testerAccount } from './testAccounts';
+import { backToToday, entitlementsOf } from './testAccounts';
+import { useTesterAddress } from './tester';
 import { forgetAccount } from './testServer';
 import { writeStudy } from './writeStudy';
 
@@ -48,21 +49,22 @@ function dayAfter(day: string, days: number): string {
 
 /** The way to put the account of the tester at a moment, which the app shows once it is there. */
 export function useJump(): (moment: Moment) => Promise<void> {
+  const email = useTesterAddress();
   const db = useStore();
   const showStore = useShowStore();
   return async ({ id, days }) => {
     if (days === undefined) {
-      await startOver();
+      await startOver(email);
       return;
     }
     const studies = studiesIn(db, days);
     const { name, picture } = learnerAnswers.get();
-    const store = await replaceStoreOf(testerAccount, testerAccount);
-    backToToday(testerAccount);
+    const store = await replaceStoreOf(email, email);
+    backToToday(email);
 
     // The small choices from here on are those of the new study, which begins today on the phone.
     rememberStore(store);
-    learnerAnswers.begin(testerAccount);
+    learnerAnswers.begin(email);
     changes.set({ moment: id });
     learnerAnswers.set({
       name: name === '' ? 'Testare' : name,
@@ -72,7 +74,7 @@ export function useJump(): (moment: Moment) => Promise<void> {
       test: dayAfter(phoneToday(), daysToTest - days),
     });
     const next = openStore(store);
-    giveAccount(next, testerAccount, entitlementsOf(testerAccount, Date.now()));
+    giveAccount(next, email, entitlementsOf(email, Date.now()));
     for (const { content, study } of studies) {
       writeStudy(next, content, study);
       const last = study.checks.at(-1);
@@ -83,7 +85,7 @@ export function useJump(): (moment: Moment) => Promise<void> {
       freeVersionTold.note('signed out');
       freeVersionTold.note('none');
       keepPlan({
-        account: testerAccount,
+        account: email,
         order: undefined,
         goal: undefined,
         provklarSince: days < provklarFrom ? '' : dayAfter(phoneToday(), provklarFrom - days),
@@ -96,11 +98,11 @@ export function useJump(): (moment: Moment) => Promise<void> {
 }
 
 /** Starts the app as on a new phone, for the tester alone: the other accounts find their study when they sign in. */
-async function startOver(): Promise<void> {
+async function startOver(email: string): Promise<void> {
   await clearSession();
-  const store = await replaceStoreOf(testerAccount);
-  backToToday(testerAccount);
-  forgetAccount(testerAccount);
+  const store = await replaceStoreOf(email);
+  backToToday(email);
+  forgetAccount(email);
   rememberStore(store);
   tourStore.reset();
   DevSettings.reload();

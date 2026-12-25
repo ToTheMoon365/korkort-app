@@ -19,10 +19,10 @@ import {
   makeFree,
   purchasesOf,
   sellTo,
-  testerAccount,
   type MadeUpEnd,
   type TimeLeft,
 } from './testAccounts';
+import { useTesterAddress } from './tester';
 import { useBought } from './useBought';
 
 /**
@@ -31,6 +31,7 @@ import { useBought } from './useBought';
  * when the tester has put the app without a connection.
  */
 export function useTestAccount() {
+  const email = useTesterAddress();
   const db = useStore();
   const syncNow = useSyncNow();
   const { packageId = '' } = useStudyPackages();
@@ -38,7 +39,7 @@ export function useTestAccount() {
 
   /** Gives the device what the account has, as a sync does. */
   function give(entitlements: readonly DeviceEntitlement[]) {
-    giveAccount(db, testerAccount, entitlements);
+    giveAccount(db, email, entitlements);
     noteBehindPages();
   }
 
@@ -49,7 +50,7 @@ export function useTestAccount() {
   }
 
   const giveAll = () => {
-    give(entitlementsOf(testerAccount, Date.now()));
+    give(entitlementsOf(email, Date.now()));
   };
 
   return {
@@ -58,8 +59,8 @@ export function useTestAccount() {
     /** Moves the account between the free version and what it has bought (SWR-APP-336). */
     chooseVersion: (version: 'free' | 'bought') => {
       if ((version === 'bought') === (bought !== null)) return;
-      if (version === 'free') makeFree(testerAccount);
-      else makeBought(testerAccount, Date.now());
+      if (version === 'free') makeFree(email);
+      else makeBought(email, Date.now());
       forgetWaiting();
       giveAll();
     },
@@ -68,7 +69,7 @@ export function useTestAccount() {
       const day = { whole: undefined, 'last days': dayFromNow(lastDays), ended: dayFromNow(-1) }[
         left
       ];
-      chooseLastDay(testerAccount, day, Date.now());
+      chooseLastDay(email, day, Date.now());
       // The popup of the last days comes each time that the tester chooses them.
       lastDaysTold.note('');
       if (left === 'ended') giveUntil(dayFromNow(-1));
@@ -76,10 +77,10 @@ export function useTestAccount() {
     },
     /** Makes up a purchase, whose receipt the device has at once (SWR-APP-338). */
     buy: (months: AccessPeriod, ends: MadeUpEnd) => {
-      const before = lastDayAt(testerAccount, Date.now());
-      sellTo(testerAccount, months, { now: Date.now(), ends });
+      const before = lastDayAt(email, Date.now());
+      sellTo(email, months, { now: Date.now(), ends });
       if (ends === 'waits') noteWaiting({ packageId, months }, before);
-      const [latest] = purchasesOf(testerAccount, Date.now());
+      const [latest] = purchasesOf(email, Date.now());
       const endsOn = latest?.endsOn;
       // The money came back after the access had come.
       if (ends === 'refunded' && typeof endsOn === 'string') giveUntil(endsOn);

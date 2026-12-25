@@ -9,7 +9,9 @@ import { DevSettings } from 'react-native';
 
 import * as config from '../account/config';
 import { languageStore } from '../i18n/languageStore';
+import { learnerAnswers } from '../newLearner/answers';
 import { openStore } from '../store/StoreProvider';
+import { shownStore, storeOf } from '../store/stores';
 import {
   clearStoredChoices,
   deleteStore,
@@ -74,6 +76,30 @@ describe('TC-APP-274 who has the settings of a tester (SWR-APP-334)', () => {
 
     await pressOn('tester-see');
     expect(screen).toHavePathname('/');
+  }, 20_000);
+
+  it('leaves them with the account once its address has changed (SWR-APP-088)', async () => {
+    signedInAs(tester);
+    await start('/settings');
+    await pressOn('settings-email');
+    await wait(500);
+    await fireEvent.changeText(screen.getByLabelText('Ny e-postadress'), 'elin@exempel.se');
+    await fireEvent.press(screen.getByRole('button', { name: 'Skicka kod' }));
+    await wait(2000);
+    await fireEvent.changeText(screen.getByTestId('sign-in-code'), '123456');
+    await wait(4000);
+    expect(rowSays('settings-email')).toBe('E-postadress, elin@exempel.se');
+    expect(rowSays('settings-whole-way')).toBe('Du har Hela vägen, Till och med 25 mars 2027');
+
+    await pressOn('settings-tester-row');
+    await wait(500);
+    await pressOn('jump-day-1');
+    expect(screen.getByText('Ersätter det elin@exempel.se har gjort här.')).toBeOnTheScreen();
+    await pressOn('confirm-jump');
+    await wait(3000);
+    expect(screen.getByRole('header', { name: 'Dag 1' })).toBeOnTheScreen();
+    expect(await storeOf('elin@exempel.se')).toBe(shownStore());
+    expect(learnerAnswers.get().account).toBe('elin@exempel.se');
   }, 20_000);
 
   it.each([

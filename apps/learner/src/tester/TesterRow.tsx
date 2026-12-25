@@ -12,7 +12,7 @@ import { ConeDrawing } from './TesterDrawings';
 export function TesterRow() {
   const router = useRouter();
   const fit = useFit();
-  if (!useTester()) return null;
+  if (useTester() === undefined) return null;
   return (
     <WhiteCard testID="settings-tester">
       <SettingRow
