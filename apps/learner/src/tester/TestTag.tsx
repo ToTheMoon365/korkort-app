@@ -9,13 +9,14 @@ import { minTouchSize } from '../design/tokens';
 import { useToday } from '../today';
 
 import { useChanges } from './changes';
+import { momentOf } from './moments';
 import { useTester } from './tester';
 import { changed } from './testerLook';
 import { useBought } from './useBought';
 
 /** The one change that the tag names: the one that Home shows most of. */
 function useWhatIsChanged(): string | undefined {
-  const { daysAhead = 0, updates, offline = false } = useChanges();
+  const { moment, daysAhead = 0, updates, offline = false } = useChanges();
   const bought = useBought();
   const today = useToday();
   if (offline) return 'offline';
@@ -26,7 +27,7 @@ function useWhatIsChanged(): string | undefined {
     const left = daysBetween(today, bought.lastDay);
     return left === 1 ? '1 dag kvar' : `${String(left)} dagar kvar`;
   }
-  return updates === undefined ? undefined : 'uppdatering';
+  return updates === undefined ? momentOf(moment)?.tag : 'uppdatering';
 }
 
 /**

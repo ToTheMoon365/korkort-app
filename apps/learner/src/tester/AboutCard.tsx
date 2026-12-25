@@ -16,11 +16,11 @@ import { appVersion } from '../updates/version';
 
 import { contents } from './contents';
 
-/** How many answers to questions the store has, which are those that a sync sends. */
-function answersIn(db: Database): number {
+/** How many answers to the questions of the package the store has. */
+function answersIn(db: Database, packageId: string | undefined): number {
   const [row] = db.getAllSync<{ answers: number }>(
-    'SELECT COUNT(*) AS answers FROM answer_events',
-    [],
+    'SELECT COUNT(*) AS answers FROM answer_events WHERE package = ?',
+    [packageId ?? ''],
   );
   return row?.answers ?? 0;
 }
@@ -36,7 +36,7 @@ export function AboutCard() {
   const fit = useFit();
   const db = useStore();
   const release = useStudyPackage();
-  const answers = useSyncExternalStore(onStudy, () => answersIn(db));
+  const answers = useSyncExternalStore(onStudy, () => answersIn(db, release?.package));
   const waiting = useWaitingAnswers();
   const content =
     release === undefined

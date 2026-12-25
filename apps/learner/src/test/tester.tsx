@@ -8,7 +8,7 @@ import { useState, type ReactNode } from 'react';
 
 import * as config from '../account/config';
 import { learnerAnswers } from '../newLearner/answers';
-import { startClock } from '../tester/clock';
+import { startTester } from '../tester/start';
 
 import { clearStoredChoices, deleteStore, lockAsTheApp, setDeviceLanguage } from './device';
 import { signedIn, wait as waitAtOnce } from './offer';
@@ -47,7 +47,7 @@ let phone: DateConstructor;
 function FirstLine({ children }: { children: ReactNode }) {
   useState(() => {
     phone = Date;
-    startClock();
+    startTester();
   });
   return children;
 }

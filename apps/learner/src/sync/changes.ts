@@ -38,14 +38,13 @@ export function noteSynced(): void {
   for (const listener of syncListeners) listener();
 }
 
-/** Calls the listener after each sync, until the returned function is called. */
-export function onSynced(listener: Listener): () => void {
-  return listen(syncListeners, listener);
-}
-
-/** Calls the listener each time the study in the store may have changed, by the learner, the app or a sync. */
+/**
+ * Calls the listener each time the study in the store may have changed, by
+ * the learner, the app or a sync that has ended, until the returned function
+ * is called.
+ */
 export function onStudy(listener: Listener): () => void {
-  const stops = [onChange(listener), onBehindPages(listener), onSynced(listener)];
+  const stops = [onChange(listener), onBehindPages(listener), listen(syncListeners, listener)];
   return () => {
     for (const stop of stops) stop();
   };

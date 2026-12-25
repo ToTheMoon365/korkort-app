@@ -27,6 +27,13 @@ export function rememberStore(name: string): void {
 /** The address of the account that a store belongs to, by the store's name. */
 type Owners = Readonly<Record<string, string>>;
 
+/**
+ * The owner of a store that belongs to no account, once a tester has jumped
+ * in a development build (SWR-APP-339): the one that shows waits for the next
+ * account, and the app deletes the others at its next start.
+ */
+const nobody = '';
+
 async function readOwners(): Promise<Owners> {
   const stored = await SecureStore.getItemAsync(ownersKey);
   return stored === null ? {} : (JSON.parse(stored) as Owners);
@@ -35,6 +42,16 @@ async function readOwners(): Promise<Owners> {
 async function writeOwners(owners: Owners): Promise<void> {
   await SecureStore.setItemAsync(ownersKey, JSON.stringify(owners));
 }
+
+/** The first name that no store has. */
+function newName(owners: Owners): string {
+  const taken = new Set([firstStore, shownStore(), ...Object.keys(owners)]);
+  let number = 2;
+  while (taken.has(nameOf(number))) number += 1;
+  return nameOf(number);
+}
+
+const nameOf = (number: number) => `teoriproffs-${String(number)}.db`;
 
 /**
  * The store of the account at the address. An account that is new on the
@@ -47,10 +64,7 @@ export async function storeOf(email: string): Promise<string> {
   const own = Object.keys(owners).find((name) => owners[name] === email);
   if (own !== undefined) return own;
   const shown = shownStore();
-  const name =
-    owners[shown] === undefined
-      ? shown
-      : `teoriproffs-${String(Object.keys(owners).length + 1)}.db`;
+  const name = (owners[shown] ?? nobody) === nobody ? shown : newName(owners);
   await writeOwners({ ...owners, [name]: email });
   return name;
 }
@@ -60,6 +74,38 @@ export async function followAddress(from: string, to: string): Promise<void> {
   const owners = await readOwners();
   const own = Object.keys(owners).find((name) => owners[name] === from);
   if (own !== undefined) await writeOwners({ ...owners, [own]: to });
+}
+
+/**
+ * The name of a new store in the place of the account's own, for the jumps of
+ * a tester in a development build (SWR-APP-339). It belongs to the account at
+ * `owner`, or without one to the next account that signs in, as on a new
+ * phone. The replaced store stays until the next start of the app, because
+ * the pages may still read it.
+ */
+export async function replaceStoreOf(email: string, owner = nobody): Promise<string> {
+  const owners = await readOwners();
+  const name = newName(owners);
+  const others = Object.entries(owners).map(([store, whose]) => [
+    store,
+    whose === email ? nobody : whose,
+  ]);
+  await writeOwners(Object.fromEntries([...others, [name, owner]]) as Owners);
+  return name;
+}
+
+/** The stores that belong to no account and do not show, such as those that jumps have replaced. */
+export async function storesOfNobody(): Promise<string[]> {
+  const shown = shownStore();
+  return Object.entries(await readOwners())
+    .filter(([name, owner]) => owner === nobody && name !== shown)
+    .map(([name]) => name);
+}
+
+/** Forgets the stores with the names, whose files the app has deleted. */
+export async function forgetOwnersOf(names: readonly string[]): Promise<void> {
+  const left = Object.entries(await readOwners()).filter(([name]) => !names.includes(name));
+  await writeOwners(Object.fromEntries(left));
 }
 
 /** Forgets every account's store, and returns the names of all stores, for the development build's reset. */

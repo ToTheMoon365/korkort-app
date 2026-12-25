@@ -12,7 +12,7 @@ import { learnerAnswers } from '../newLearner/answers';
 
 import { rememberStore, shownStore, storeOf } from './stores';
 
-/** The stores that the app has opened, which the development build's reset closes before it deletes the files. */
+/** The stores that the app has opened, which it closes before it deletes their files. */
 const opened = new Map<string, SQLiteDatabase>();
 
 /**
@@ -32,17 +32,24 @@ export function openStore(name = shownStore()): Database {
 
 /**
  * Closes the stores and deletes them from the device, for the development
- * build's reset, which starts the app again at once. The answer events can
- * never be deleted one by one (SWR-APP-077), so the reset deletes the files.
+ * build: its reset, which starts the app again at once, and the stores that
+ * the jumps of a tester have replaced. The answer events can never be deleted
+ * one by one (SWR-APP-077), so the files go.
  */
 export function deleteStoresFromDevice(names: readonly string[]): void {
-  for (const db of opened.values()) db.closeSync();
-  opened.clear();
-  for (const name of names) deleteDatabaseSync(name);
+  for (const name of names) {
+    // Opening a store makes its file when a jump has deleted it before.
+    const db = opened.get(name) ?? openDatabaseSync(name);
+    db.closeSync();
+    opened.delete(name);
+    deleteDatabaseSync(name);
+  }
 }
 
 interface OpenStore {
   db: Database;
+  /** Shows the study in the store with the name. */
+  showStore: (name: string) => void;
   /** Shows the study of the account at the address, in the account's own store (D-192). */
   openStudyOf: (email: string) => Promise<void>;
 }
@@ -52,16 +59,22 @@ const StoreContext = createContext<OpenStore | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState(() => openStore());
 
-  const openStudyOf = useCallback(async (email: string) => {
-    const name = await storeOf(email);
-    if (name === shownStore()) return;
+  const showStore = useCallback((name: string) => {
     rememberStore(name);
     learnerAnswers.reload();
     // The store of an account that has signed in before in this run is still open.
     setDb(opened.get(name) ?? openStore(name));
   }, []);
 
-  return <StoreContext value={{ db, openStudyOf }}>{children}</StoreContext>;
+  const openStudyOf = useCallback(
+    async (email: string) => {
+      const name = await storeOf(email);
+      if (name !== shownStore()) showStore(name);
+    },
+    [showStore],
+  );
+
+  return <StoreContext value={{ db, showStore, openStudyOf }}>{children}</StoreContext>;
 }
 
 function useOpenStore(): OpenStore {
@@ -73,6 +86,11 @@ function useOpenStore(): OpenStore {
 /** The local store of the learner whose study shows, for the screens below the StoreProvider. */
 export function useStore(): Database {
   return useOpenStore().db;
+}
+
+/** The way to show the study in another store, for the jumps of a tester (SWR-APP-339). */
+export function useShowStore(): OpenStore['showStore'] {
+  return useOpenStore().showStore;
 }
 
 /** The way to show the study of an account that signs in (D-192). */

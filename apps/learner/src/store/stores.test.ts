@@ -8,10 +8,13 @@ import { learnerStorage } from './learnerStorage';
 import {
   firstStore,
   followAddress,
+  forgetOwnersOf,
   forgetStores,
   rememberStore,
+  replaceStoreOf,
   shownStore,
   storeOf,
+  storesOfNobody,
 } from './stores';
 
 beforeEach(() => {
@@ -74,5 +77,42 @@ describe('TC-APP-218: each account has its own study on the phone', () => {
 
     expect(await forgetStores()).toEqual([firstStore, omar]);
     expect([...secureItems().values()].join()).not.toContain('exempel.se');
+  });
+});
+
+describe('TC-APP-278: the stores that the jumps of a tester replace (SWR-APP-339, SWR-APP-341)', () => {
+  it('gives the account another store, and leaves the others theirs', async () => {
+    const amina = await signIn('amina@exempel.se');
+    const before = await signIn('testare@exempel.se');
+    learnerStorage.setItemSync('name', 'Testare');
+    const next = await replaceStoreOf('testare@exempel.se', 'testare@exempel.se');
+    expect([firstStore, amina, before]).not.toContain(next);
+    expect(await signIn('testare@exempel.se')).toBe(next);
+    expect(learnerStorage.getItemSync('name')).toBeNull();
+    expect(await storeOf('amina@exempel.se')).toBe(amina);
+
+    // Once the replaced store is gone, another account can have its name, and finds nothing there.
+    expect(await storesOfNobody()).toEqual([before]);
+    learnerStorage.forget(before);
+    await forgetOwnersOf([before]);
+    expect(await storesOfNobody()).toEqual([]);
+    expect(await signIn('omar@exempel.se')).toBe(before);
+    expect(learnerStorage.getItemSync('name')).toBeNull();
+  });
+
+  it('gives a first start a store that the next new account takes over', async () => {
+    const amina = await signIn('amina@exempel.se');
+    const before = await signIn('testare@exempel.se');
+    const waiting = await replaceStoreOf('testare@exempel.se');
+    rememberStore(waiting);
+    expect(await storesOfNobody()).toEqual([before]);
+    expect(await storeOf('omar@exempel.se')).toBe(waiting);
+
+    // An account with a store of its own does not take it, so nothing keeps it.
+    rememberStore(await replaceStoreOf('omar@exempel.se'));
+    const left = shownStore();
+    expect(await signIn('amina@exempel.se')).toBe(amina);
+    expect(await storesOfNobody()).toEqual([before, waiting, left]);
+    expect([amina, before, waiting, left]).not.toContain(await storeOf('sam@exempel.se'));
   });
 });

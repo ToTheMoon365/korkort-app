@@ -21,6 +21,11 @@ export function phoneNow(): number {
   return phoneDate().now();
 }
 
+/** Today on the phone itself, such as 2026-12-25. */
+export function phoneToday(): string {
+  return dateOf(new (phoneDate())());
+}
+
 /** A Date that is the phone's, but for the time that it calls now. */
 function dateAhead(phone: DateConstructor, days: number): DateConstructor {
   // The same time of the day, so many days later, also when the clocks have changed in between.

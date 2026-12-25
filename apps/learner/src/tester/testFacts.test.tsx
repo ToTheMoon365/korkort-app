@@ -137,6 +137,19 @@ describe('TC-APP-282 the tag on Home (SWR-APP-346)', () => {
     expect(says()).toBe('Test: 1 januari');
   }, 30_000);
 
+  it('says the moment that the tester has jumped to, until they change something else', async () => {
+    await start('/tester');
+    await pressOn('jump-two-weeks');
+    await pressOn('confirm-jump');
+    await wait(1000);
+    await seesApp();
+    expect(says()).toBe('Test: dag 14');
+    await pressesTag();
+    await pressOn('version-free');
+    await seesApp();
+    expect(says()).toBe('Test: gratis');
+  });
+
   it('is not there for another account on the phone', async () => {
     await start('/tester');
     await pressOn('version-free');

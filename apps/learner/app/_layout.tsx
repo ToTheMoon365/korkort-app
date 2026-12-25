@@ -23,9 +23,9 @@ import { UpdatesProvider } from '../src/updates/UpdatesProvider';
 // read the time before that. No release contains it (SWR-APP-335).
 if (__DEV__) {
   /* eslint-disable @typescript-eslint/no-require-imports -- an import would put it into every build */
-  const { startClock } = require('../src/tester/clock') as typeof import('../src/tester/clock');
+  const { startTester } = require('../src/tester/start') as typeof import('../src/tester/start');
   /* eslint-enable @typescript-eslint/no-require-imports */
-  startClock();
+  startTester();
 }
 
 // The native splash screen stays until the launch screen has rendered and

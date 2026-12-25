@@ -1,5 +1,5 @@
 import type { AccessPeriod } from '@teoriproffs/core';
-import { takePurchases, type DeviceEntitlement } from '@teoriproffs/local-store';
+import type { DeviceEntitlement } from '@teoriproffs/local-store';
 
 import { useStudyPackages } from '../practice/StudyPackageProvider';
 import { lastDays } from '../purchase/accessPeriods';
@@ -10,6 +10,7 @@ import { noteBehindPages } from '../sync/changes';
 import { useSyncNow } from '../sync/SyncProvider';
 import { dayFromNow } from '../today';
 
+import { giveAccount } from './giveAccount';
 import {
   chooseLastDay,
   entitlementsOf,
@@ -37,15 +38,7 @@ export function useTestAccount() {
 
   /** Gives the device what the account has, as a sync does. */
   function give(entitlements: readonly DeviceEntitlement[]) {
-    const purchases = purchasesOf(testerAccount, Date.now());
-    db.withTransactionSync(() => {
-      db.runSync('DELETE FROM entitlements', []);
-      db.runSync('DELETE FROM ended_access', []);
-      for (const { package: id, endsOn } of entitlements) {
-        db.runSync('INSERT INTO entitlements (package, ends_on) VALUES (?, ?)', [id, endsOn]);
-      }
-      takePurchases(db, purchases);
-    });
+    giveAccount(db, testerAccount, entitlements);
     noteBehindPages();
   }
 

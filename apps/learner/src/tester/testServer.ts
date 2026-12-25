@@ -62,6 +62,12 @@ function knownAccounts(): string[] {
   return JSON.parse(Storage.getItemSync(accountsKey) ?? '[]') as string[];
 }
 
+/** Forgets that the account has signed in, so that its next sign-in creates it again (SWR-APP-339). */
+export function forgetAccount(email: string): void {
+  const others = knownAccounts().filter((known) => known !== email);
+  Storage.setItemSync(accountsKey, JSON.stringify(others));
+}
+
 /** An answer with a status and a body. */
 function answer(status: number, body: unknown = {}) {
   return { status, json: () => Promise.resolve(body) };

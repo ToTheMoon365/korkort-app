@@ -18,6 +18,9 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { AboutCard } from './AboutCard';
 import { AccountCard } from './AccountCard';
 import { ChangeCard } from './ChangeCard';
+import { useChanges } from './changes';
+import { JumpCard } from './JumpCard';
+import { momentOf } from './moments';
 import { ResetSheet } from './ResetSheet';
 import { useTester } from './tester';
 import { TesterHead } from './TesterHead';
@@ -54,7 +57,7 @@ function Page() {
   const heading = { top: insets.top + 62 * fit, height: 36 * fit };
   const [pressed, setPressed] = useState(false);
   const [resetting, setResetting] = useState(false);
-  const title = 'Appen idag';
+  const title = momentOf(useChanges().moment)?.name ?? 'Appen idag';
 
   return (
     <View style={[styles.screen, { direction }]} testID="tester-page">
@@ -90,6 +93,7 @@ function Page() {
         </View>
         <View style={{ paddingHorizontal: pageMargin * fit }}>
           <AccountCard />
+          <JumpCard />
           <ChangeCard />
           <AboutCard />
           <View

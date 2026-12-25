@@ -22,4 +22,10 @@ export const learnerStorage = {
   removeItemSync: (key: string): void => {
     Storage.removeItemSync(own(key));
   },
+  /** Forgets all that belongs to the learner of a store that is gone. The first store never comes back, so it needs no name here. */
+  forget: (store: string): void => {
+    for (const key of Storage.getAllKeysSync()) {
+      if (key.startsWith(`${store}/`)) Storage.removeItemSync(key);
+    }
+  },
 };

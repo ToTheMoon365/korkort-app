@@ -250,6 +250,23 @@ export function chooseLastDay(email: string, day: string | undefined, now: numbe
 }
 
 /**
+ * Takes the account back to today on the phone, for the jumps of a tester
+ * (SWR-APP-339): all of its time is left again, and what it bought on a day
+ * that has not come is not bought. An account that is bought by the day of
+ * the app stays so, also when that was all that it had.
+ */
+export function backToToday(email: string): void {
+  const account = accountOf(email);
+  const bought = latestDayIn(account, Date.now()) !== undefined;
+  const now = phoneNow();
+  const whole = account.whole ?? account;
+  const purchases = whole.purchases.filter(({ orderedAt }) => orderedAt <= now);
+  const first = Math.min(account.first, purchases.length);
+  keep(email, { purchases, first, given: whole.given });
+  if (bought && lastDayAt(email, now) === undefined) makeBought(email, now);
+}
+
+/**
  * The purchases of the account as if they had been made at another time, so
  * that the access ends on the day: the one that lasts longest ends then, and
  * each one before it when the next one starts.
