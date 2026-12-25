@@ -4,7 +4,7 @@ title: System Requirements - Accounts and Purchases
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.12
+version: 1.13
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -300,7 +300,7 @@ The system shall offer each package with access periods of 1, 3 and 12 months at
 id: SYS-084
 title: Package offer
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-026
@@ -334,7 +334,7 @@ The system shall show the end date of each access and notify the learner 7 days 
 id: SYS-086
 title: Access end notice
 type: functional
-status: review
+status: approved
 priority: should
 phase: pilot
 parents: STK-026
@@ -586,7 +586,7 @@ The system shall recommend one access period to the learner: one that lasts unti
 id: SYS-230
 title: Recommended access period
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-026
@@ -603,7 +603,7 @@ For the access period that the learner chooses, the system shall show its last d
 id: SYS-231
 title: Access period against the test date
 type: functional
-status: review
+status: approved
 priority: must
 phase: pilot
 parents: STK-026
@@ -620,7 +620,7 @@ After a purchase, the system shall show what the purchase opened and until when,
 id: SYS-232
 title: Way on after a purchase
 type: functional
-status: review
+status: approved
 priority: should
 phase: launch
 parents: STK-026
@@ -873,3 +873,4 @@ rationale: Learners often get BankID later, for example at 18, and shall lose no
 | 1.10 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
 | 1.11 | 2026-12-24 | Change request for D-203 and D-204: SYS-084 offers 1, 3 and 12 months in place of 3, 6 and 12, without a bundle until there is more than one package, and moves to the pilot, which shows the offer without taking payments. SYS-086 moves to the pilot, because the access of an invitation ends too. SYS-230 recommends an access period, SYS-231 shows whether it lasts until the test, and SYS-232 leads the learner on after a purchase. They are in review until the PO has accepted them (WP-080). |
 | 1.12 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. SYS-070 to SYS-072 and SYS-163 to SYS-167 are deprecated. SYS-073 signs in with a code by email, SYS-076 limits the devices of every account, SYS-079 asks the learner to confirm the age, and SYS-082 needs no BankID. SYS-099 to SYS-101 take the picture of the result, and SYS-094 no longer serves the guarantee. SYS-097 moves to the launch, because a guardian buys a gift code on the web. The PO's merge approves them (WP-080). |
+| 1.13 | 2026-12-25 | SYS-084, SYS-086 and SYS-230 to SYS-232 are approved, as the PO approved the flow and the design of Hela vägen in chat (D-203, D-204). The PO's merge baselines them (WP-080). |

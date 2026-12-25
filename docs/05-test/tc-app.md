@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.91
+version: 1.92
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1539,7 +1539,7 @@ id: TC-APP-073
 title: Free tier without an account
 verifies: SWR-APP-095, SYS-080, SWR-APP-096, SYS-095, SWR-APP-152
 level: system
-status: draft
+status: passed
 ```
 
 ### TC-APP-074 Free progress kept
@@ -1599,7 +1599,7 @@ id: TC-APP-220
 title: Lock explained
 verifies: SWR-APP-262, SWR-APP-152
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-221 What the free version holds
@@ -1635,7 +1635,7 @@ id: TC-APP-223
 title: Free version and Hela vägen in numbers
 verifies: SWR-APP-263, SWR-APP-213, SWR-APP-033
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-224 Plan in the free version
@@ -1817,7 +1817,7 @@ id: TC-APP-251
 title: Access period that fits and its last day
 verifies: SWR-APP-302, SWR-APP-303, SYS-230
 level: unit
-status: draft
+status: passed
 ```
 
 ### TC-APP-252 Access periods and the test date on the offer
@@ -1829,7 +1829,7 @@ id: TC-APP-252
 title: Access periods and the test date on the offer
 verifies: SWR-APP-301, SWR-APP-302, SWR-APP-304, SWR-APP-305, SYS-084, SYS-231
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-253 What access opens and the guarantee
@@ -1841,7 +1841,7 @@ id: TC-APP-253
 title: What access opens and the guarantee
 verifies: SWR-APP-306, SWR-APP-307
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-254 From a lock through the offer to the sign-in and back
@@ -1853,7 +1853,7 @@ id: TC-APP-254
 title: From a lock through the offer to the sign-in and back
 verifies: SWR-APP-308, SWR-APP-152
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-255 Purchase not open yet
@@ -1865,7 +1865,7 @@ id: TC-APP-255
 title: Purchase not open yet
 verifies: SWR-APP-309
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-256 What the learner buys, and the consent
@@ -1877,7 +1877,7 @@ id: TC-APP-256
 title: What the learner buys, and the consent
 verifies: SWR-APP-104, SWR-APP-105
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-257 Purchase that stops or waits
@@ -1889,7 +1889,7 @@ id: TC-APP-257
 title: Purchase that stops or waits
 verifies: SWR-APP-310, SWR-APP-311
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-258 Opened road
@@ -1901,7 +1901,7 @@ id: TC-APP-258
 title: Opened road
 verifies: SWR-APP-312, SYS-232
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-259 Page of a learner with access, and more time
@@ -1913,7 +1913,7 @@ id: TC-APP-259
 title: Page of a learner with access, and more time
 verifies: SWR-APP-107, SWR-APP-313, SWR-APP-314, SYS-086, SYS-087
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-260 Purchase on the test server
@@ -1925,7 +1925,7 @@ id: TC-APP-260
 title: Purchase on the test server
 verifies: SWR-APP-315, SYS-085
 level: component
-status: draft
+status: passed
 ```
 
 ### TC-APP-261 Seven days left
@@ -1937,7 +1937,7 @@ id: TC-APP-261
 title: Seven days left
 verifies: SWR-APP-108, SYS-086
 level: component
-status: draft
+status: passed
 ```
 
 ## 14. Content updates
@@ -3288,3 +3288,4 @@ status: passed
 | 1.89 | 2026-12-24 | TC-APP-020 to TC-APP-022, TC-APP-024 to TC-APP-027, TC-APP-174 and TC-APP-237 to TC-APP-250 passed: their automated tests pass locally and in the pipeline, and the PO approved Framsteg and the mix in chat (WP-073, WP-162). |
 | 1.90 | 2026-12-24 | WP-080, D-203, D-204: TC-APP-251 to TC-APP-261 test the offer, the way through the sign-in, what the learner buys, a purchase that stops or waits, the opened road, more time, the test server's purchase and the last seven days (SWR-APP-301 to SWR-APP-315, SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108). TC-APP-073, TC-APP-220 and TC-APP-223 follow the changed SWR-APP-152, SWR-APP-262 and SWR-APP-263. TC-APP-115 is not run, because SWR-APP-099 is deprecated, and TC-APP-076 tests the web checkout without the app. Hela vägen replaces premium in the others. |
 | 1.91 | 2026-12-25 | Change request for D-203: TC-APP-069 is not run, because SWR-APP-089 is deprecated (WP-080). |
+| 1.92 | 2026-12-25 | TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 are passed (WP-080). |

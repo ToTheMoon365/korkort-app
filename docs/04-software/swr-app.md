@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.93
+version: 1.94
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -2954,7 +2954,7 @@ When the learner signs in on the way to a locked function, from the popup of a l
 id: SWR-APP-152
 title: Way through the sign-in to a locked function
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -3177,7 +3177,7 @@ When the learner chooses something that is locked, the app shall say in a popup 
 id: SWR-APP-262
 title: Lock explained
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -3194,7 +3194,7 @@ The popup of a lock that access to the package opens shall show side by side how
 id: SWR-APP-263
 title: Free version and Hela vägen in numbers
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-095
@@ -3279,7 +3279,7 @@ The offer (S28) shall show the access periods of 1, 3 and 12 months to the packa
 id: SWR-APP-301
 title: Access periods on the offer
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -3296,7 +3296,7 @@ The offer shall choose in advance, and mark as the one that fits, the access per
 id: SWR-APP-302
 title: Recommended access period
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-230
@@ -3313,7 +3313,7 @@ The core shall give the last day of an access period of a number of months as th
 id: SWR-APP-303
 title: Last day of an access period
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-231
@@ -3330,7 +3330,7 @@ For the chosen access period, the offer shall show its last day and how many day
 id: SWR-APP-304
 title: Access period against the test date
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-231
@@ -3347,7 +3347,7 @@ The offer shall show the planned test date at the flag of the road, and shall le
 id: SWR-APP-305
 title: Test date from the offer
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-231, SYS-052
@@ -3364,7 +3364,7 @@ The offer shall list every part of the app that access to the package opens in f
 id: SWR-APP-306
 title: What access opens
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -3381,7 +3381,7 @@ The offer shall say that a learner who was provklar and does not pass gets 60 mo
 id: SWR-APP-307
 title: Pass guarantee on the offer
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084, SYS-091
@@ -3398,7 +3398,7 @@ When a learner who is not signed in chooses an access period to buy, or says tha
 id: SWR-APP-308
 title: Way from the offer through the sign-in
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084, SYS-090
@@ -3415,7 +3415,7 @@ While the app can take no purchase, the offer shall say that the purchase opens 
 id: SWR-APP-309
 title: Purchase not open yet
 type: functional
-status: review
+status: verified
 priority: must
 phase: pilot
 parents: SYS-084
@@ -3432,7 +3432,7 @@ When a purchase is cancelled, is declined or finds no connection, the app shall 
 id: SWR-APP-310
 title: Purchase that did not go through
 type: functional
-status: review
+status: verified
 priority: must
 phase: launch
 parents: SYS-089
@@ -3449,7 +3449,7 @@ While a purchase waits for someone else's approval, the app shall say so on the 
 id: SWR-APP-311
 title: Purchase that waits for approval
 type: functional
-status: review
+status: verified
 priority: should
 phase: launch
 parents: SYS-089
@@ -3466,7 +3466,7 @@ When a purchase has opened a package, the app shall show a page (S49) with what 
 id: SWR-APP-312
 title: Opened road
 type: functional
-status: review
+status: verified
 priority: should
 phase: launch
 parents: SYS-232
@@ -3483,7 +3483,7 @@ For a learner with access to the package, the page of the offer shall show what 
 id: SWR-APP-313
 title: Page of a learner with access
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-086
@@ -3500,7 +3500,7 @@ When a learner with access chooses to add time, the offer shall count every acce
 id: SWR-APP-314
 title: More time
 type: functional
-status: review
+status: verified
 priority: should
 phase: launch
 parents: SYS-087
@@ -3517,7 +3517,7 @@ In a development build without the API's address, the app shall let the learner 
 id: SWR-APP-315
 title: Purchase on the test server
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-159
@@ -3585,7 +3585,7 @@ Before the store's payment sheet opens, the app shall show in a sheet over the o
 id: SWR-APP-104
 title: Information before an in-app purchase
 type: functional
-status: review
+status: verified
 priority: must
 phase: launch
 parents: SYS-091
@@ -3602,7 +3602,7 @@ Before the store's payment sheet opens, the app shall ask the buyer to agree to 
 id: SWR-APP-105
 title: Consent before an in-app purchase
 type: functional
-status: review
+status: verified
 priority: must
 phase: launch
 parents: SYS-092
@@ -3636,7 +3636,7 @@ The app shall show the last day of the access to the package in its settings.
 id: SWR-APP-107
 title: Access end date
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-086
@@ -3653,7 +3653,7 @@ When Home opens within the last 7 days of the access to the package, the app sha
 id: SWR-APP-108
 title: Access end notice
 type: functional
-status: review
+status: verified
 priority: should
 phase: pilot
 parents: SYS-086
@@ -5467,3 +5467,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.91 | 2026-12-24 | The PO approved Framsteg, the mix and the changed requirements in chat, and their test cases pass: SWR-APP-023, SWR-APP-025 to SWR-APP-028, SWR-APP-031 to SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-272 and SWR-APP-286 to SWR-APP-300 are verified (WP-073, WP-162). |
 | 1.92 | 2026-12-24 | Change request for Hela vägen (D-203, D-204, WP-080). SWR-APP-301 to SWR-APP-315 describe the offer with its three access periods, the one that fits the test date, what access opens, the guarantee, the way through the sign-in, a purchase that is not open, did not go through or waits, the opened road, the page of a learner with access and the purchase on the test server. SWR-APP-099, the pilot's way to the web checkout, is deprecated. SWR-APP-104 and SWR-APP-105 put what the learner buys and the consent on a sheet, SWR-APP-107 and SWR-APP-108 move to the pilot and say the last day in the settings and once in a popup, and SWR-APP-152, SWR-APP-262 and SWR-APP-263 lead a lock to the offer, which no longer shows the free version. They are in review until the PO has tested them on the phone. Hela vägen replaces premium in SWR-APP-033, SWR-APP-175, SWR-APP-231, SWR-APP-264 to SWR-APP-266, SWR-APP-269 and SWR-APP-293, whose meaning stays. |
 | 1.93 | 2026-12-25 | Change request for D-203: SWR-APP-089 is deprecated, because no eID is needed, and SWR-APP-111 claims the guarantee with a picture of the result. SWR-APP-081 refines SYS-073 in place of SYS-165, and SWR-APP-091 no longer refines SYS-166 (WP-080). |
+| 1.94 | 2026-12-25 | SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108, SWR-APP-152, SWR-APP-262, SWR-APP-263 and SWR-APP-301 to SWR-APP-315 are verified, because the automated tests of TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 pass (WP-080). The purchase in the stores themselves is tested at the launch (TC-APP-079). |

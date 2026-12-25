@@ -3,7 +3,7 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.13
+version: 1.14
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -674,7 +674,7 @@ The learner shall be able to buy access to a package for 1, 3 or 12 months, with
 id: STK-026
 title: Time-limited packages
 type: functional
-status: review
+status: approved
 priority: must
 phase: launch
 parents: BG-002
@@ -1311,3 +1311,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.11 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
 | 1.12 | 2026-12-24 | Change request for D-203: STK-026 sells a package for 1, 3 or 12 months in place of 3, 6 or 12, and a purchase of all packages waits until there is more than one. It is in review until the PO has accepted it (WP-080). |
 | 1.13 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. STK-021 ties paid access to the account alone, STK-029 gives 60 free days, STK-030 checks the uploaded result, and a guardian of STK-058 needs no BankID. The PO's merge approves them (WP-080). |
+| 1.14 | 2026-12-25 | STK-026 is approved, as the PO decided the access periods in chat (D-203). The PO's merge baselines it (WP-080). |
