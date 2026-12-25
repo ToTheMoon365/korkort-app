@@ -349,11 +349,11 @@
       "yours": "Waxaad haysataa Jidka oo dhan",
       "opens": "Eeg waxa ku jira Jidka oo dhan",
       "waits": "Iibsigu wuxuu sugayaa oggolaansho",
+      "ended": "Jidka oo dhan wuxuu dhammaaday {{date}}",
       "until": "Ilaa iyo {{date}}",
       "left_one": "{{count}} maalin ayaa hartay, ilaa {{date}}",
       "left_other": "{{count}} maalmood ayaa haray, ilaa {{date}}",
-      "today": "Maanta ayuu dhammaanayaa",
-      "ended": "Jidka oo dhan wuxuu dhammaaday {{date}}"
+      "today": "Maanta ayuu dhammaanayaa"
     },
     "study": "Waxbarashadaada",
     "licence": "Liisanka",
@@ -1422,6 +1422,58 @@
       "mistakes": "Khaladaadkaaga",
       "saved": "Su'aalaha la keydiyay",
       "none": "Weli midna"
+    }
+  },
+  "receipts": {
+    "title": "Iibka iyo rasiidyada",
+    "waits": "Oggolaansho ayaa la sugayaa",
+    "refundedOn": "Lacagta waa la celiyay {{date}}",
+    "priceAndDay": "{{price}}, {{date}}",
+    "once": "Hal mar ayaa la bixiyay, waxna ma cusboonaadaan",
+    "one": "Iibkaaga",
+    "many": "Iibyadaada",
+    "receipt": "Rasiid",
+    "state": {
+      "paid": "La bixiyay",
+      "waiting": "Waa la sugayaa",
+      "refunded": "La celiyay",
+      "test": "Tijaabo"
+    },
+    "item": "Jidka oo dhan, {{period}}",
+    "lasts": "Waxay shaqaynaysaa ilaa iyo {{date}}",
+    "lasted": "Waxay shaqaynaysay ilaa iyo {{date}}",
+    "comes": "Rasiidku wuxuu imanayaa marka iibka la oggolaado",
+    "bought": "La iibsaday",
+    "ordered": "La dalbaday",
+    "at": "{{day}}, {{time}}",
+    "paidWith": "Habka lacag bixinta",
+    "web": "Shabakadda",
+    "number": "Lambarka iibka",
+    "total": "Wadarta",
+    "vat": "Waxaa ku jira VAT {{percent}} %: {{price}}",
+    "noMoney": "Lacag lagama jarin",
+    "earlier": "Iibyadii hore",
+    "others": "Iibyo kale",
+    "keep": "Soo deji rasiidka",
+    "making": "Rasiidka waa la samaynayaa",
+    "failed": "Rasiidka lama samayn karin. Isku day mar kale.",
+    "inStore": "Ka eeg iibka {{store}}",
+    "file": {
+      "name": "Rasiid Teoriproffs {{day}}",
+      "seller": "Iibiyaha",
+      "buyer": "Iibsadaha",
+      "item": "Jidka oo dhan, baabuur, {{period}}",
+      "until": "Ilaa iyo {{date}}",
+      "vat": "VAT {{percent}} %",
+      "clock": "saacadda {{time}}",
+      "paidWith": "Waxaa lagu bixiyay {{way}} {{day}} saacadda {{time}}.",
+      "paidOnWeb": "Waxaa lagu bixiyay shabakadda {{day}} saacadda {{time}}.",
+      "refunded": "Lacagta waa la celiyay {{day}}.",
+      "noMoney": "Iib tijaabo ah. Lacag lagama jarin.",
+      "holds": "Waxa khuseeya",
+      "renews": "Iibka hal mar ayaa la bixiyaa, mana cusboonaado.",
+      "withdrawal": "Waxaad rabtay inaad isla markiiba bilowdo, waana ogtahay in xaqa ka noqoshada ee 14 maalmood markaas aanu shaqaynayn.",
+      "guarantee": "Dammaanaddu waxay bixisaa {{days}} maalmood oo bilaash ah haddii aad diyaar ahayd laakiin aadan imtixaanka ka gudbin."
     }
   }
 }

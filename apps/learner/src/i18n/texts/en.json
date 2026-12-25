@@ -349,11 +349,11 @@
       "yours": "You have The whole way",
       "opens": "See what The whole way includes",
       "waits": "The purchase waits for approval",
+      "ended": "The whole way ended {{date}}",
       "until": "Up to and including {{date}}",
       "left_one": "{{count}} day left, to {{date}}",
       "left_other": "{{count}} days left, to {{date}}",
-      "today": "Ends today",
-      "ended": "The whole way ended {{date}}"
+      "today": "Ends today"
     },
     "study": "Your studies",
     "licence": "Licence",
@@ -1422,6 +1422,58 @@
       "mistakes": "Your mistakes",
       "saved": "Saved questions",
       "none": "None yet"
+    }
+  },
+  "receipts": {
+    "title": "Purchases and receipts",
+    "waits": "Waiting for approval",
+    "refundedOn": "Refunded {{date}}",
+    "priceAndDay": "{{price}}, {{date}}",
+    "once": "Paid once, nothing renews",
+    "one": "Your purchase",
+    "many": "Your purchases",
+    "receipt": "Receipt",
+    "state": {
+      "paid": "Paid",
+      "waiting": "Waiting",
+      "refunded": "Refunded",
+      "test": "Test"
+    },
+    "item": "The whole way, {{period}}",
+    "lasts": "Valid up to and including {{date}}",
+    "lasted": "Was valid up to and including {{date}}",
+    "comes": "The receipt comes once it is approved",
+    "bought": "Bought",
+    "ordered": "Ordered",
+    "at": "{{day}}, {{time}}",
+    "paidWith": "Paid with",
+    "web": "On the web",
+    "number": "Purchase number",
+    "total": "Total",
+    "vat": "Of which VAT {{percent}}%: {{price}}",
+    "noMoney": "No money was charged",
+    "earlier": "Earlier purchases",
+    "others": "Other purchases",
+    "keep": "Download receipt",
+    "making": "Making the receipt",
+    "failed": "The receipt could not be made. Try again.",
+    "inStore": "See the purchase in {{store}}",
+    "file": {
+      "name": "Receipt Teoriproffs {{day}}",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "item": "The whole way, car, {{period}}",
+      "until": "Up to and including {{date}}",
+      "vat": "VAT {{percent}}%",
+      "clock": "at {{time}}",
+      "paidWith": "Paid with {{way}} on {{day}} at {{time}}.",
+      "paidOnWeb": "Paid on the web on {{day}} at {{time}}.",
+      "refunded": "Refunded on {{day}}.",
+      "noMoney": "A test purchase. No money was charged.",
+      "holds": "What applies",
+      "renews": "The purchase is paid once and does not renew.",
+      "withdrawal": "You wanted to start at once and know that the 14-day right to withdraw then does not apply.",
+      "guarantee": "The guarantee gives {{days}} days for free if you were test-ready but did not pass the test."
     }
   }
 }

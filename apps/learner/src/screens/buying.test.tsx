@@ -288,7 +288,7 @@ function clearBought() {
   const { default: Storage } = jest.requireMock<{
     default: { removeItemSync: (key: string) => void };
   }>('expo-sqlite/kv-store');
-  Storage.removeItemSync('testServer.bought');
+  Storage.removeItemSync('testServer.purchases');
 }
 
 describe('TC-APP-258 the opened road (SWR-APP-312)', () => {

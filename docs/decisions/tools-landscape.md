@@ -3,7 +3,7 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.27
+version: 1.28
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -131,6 +131,9 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | Zod 4 | Adopt | JS | Validation at every boundary | Content bundles, API responses and stored preferences are parsed, never trusted. `parseRelease` in the content schema reads every content release, and the local store reads back only what it wrote from a parsed release. |
 | Own event sync | Adopt | JS | Sync of answers | Append-only events with time-ordered UUIDv7 IDs and idempotent upload (ADR-001, principle 3). |
 | expo-crypto and @noble/curves | Adopt | built in, JS | Random bytes for the IDs of answers and sessions, and checking signed content releases | Random bytes from the platform's secure generator. SHA-256 hashes natively, and Ed25519 signatures with an audited library without dependencies. |
+| expo-print | Adopt | built in | The receipt of a purchase as a PDF (SWR-APP-330) | The phone's own web view prints a page of HTML that the app writes, so the file is made on the phone and nothing is sent. It lays the page out 793 pixels wide on Android and in points on iOS, so every length on the page follows its width. |
+| expo-file-system | Adopt | built in | The receipt's file with its name, in the app's cache | The app writes the PDF from the content that expo-print gives. In Expo Go on Android, no app inside it may read the file that expo-print keeps. |
+| expo-sharing | Adopt | built in | Handing a file to the phone's own sheet, which saves, sends or prints it (SWR-APP-330) | React Native's `Share` takes a text or an address, and on Android no file. The learner chooses who gets the file. |
 | react-hook-form | Trial | JS | Forms: sign-in code, error report and survey | Exit: kept if it makes validation with Zod simpler than plain state. |
 | react-native-mmkv | Hold | no | Fast key-value store | Needs our own build. The SQLite key-value store is enough. |
 | PowerSync, ElectricSQL, WatermelonDB | Hold | – | Sync engines and offline databases | They add a vendor or native code for a problem that append-only events already solve. |
@@ -366,3 +369,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.25 | 2026-12-22 | D-182: the Google libraries that expo-notifications brings to the Android build ship under the Android SDK License, as exceptions for those libraries only. |
 | 1.26 | 2026-12-24 | D-198: the name in the logo is drawn from the PO's picture and no longer from Readex Pro. The launch screen keeps the time of D-132 (WP-158). |
 | 1.27 | 2026-12-25 | D-203: Idura Verify, Signicat and Scrive eID Hub move to Hold, because the account is enough and nothing needs an eID (WP-080). |
+| 1.28 | 2026-12-25 | WP-167 adds expo-print 58.0.9, expo-file-system 58.0.15 and expo-sharing 58.0.24 to the learner app for the receipt as a PDF. All three are built into Expo Go, under the MIT License, and expo-file-system already came with Expo. |

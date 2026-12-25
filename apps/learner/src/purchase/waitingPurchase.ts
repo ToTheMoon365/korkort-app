@@ -6,7 +6,7 @@
 // learner who has signed out sees the offer.
 import type { AccessPeriod } from '@teoriproffs/core';
 import { useIsFocused } from 'expo-router';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { useAccount } from '../account/AccountProvider';
 import { learnerStorage } from '../store/learnerStorage';
@@ -62,9 +62,7 @@ export function useWaitingPurchase(
   packageId: string,
   lastDay: string | undefined,
 ): AccessPeriod | undefined {
-  const syncNow = useSyncNow();
   const signedIn = useAccount().state.status === 'signed in';
-  const inView = useIsFocused();
   const stored = useSyncExternalStore(subscribe, () => learnerStorage.getItemSync(key));
   const [now, setNow] = useState(() => Date.now());
   const waiting = stored === null ? undefined : (JSON.parse(stored) as WaitingPurchase);
@@ -75,15 +73,29 @@ export function useWaitingPurchase(
   useEffect(() => {
     if (over) forgetWaiting();
   }, [over]);
+  useAskWhile(waits, setNow);
+  return waits ? own.months : undefined;
+}
+
+/**
+ * Asks for what the account has every few seconds, while something waits and
+ * the page that shows it is in view, and says the time of each question.
+ */
+export function useAskWhile(waits: boolean, onAsk?: (now: number) => void): void {
+  const syncNow = useSyncNow();
+  const inView = useIsFocused();
+  const asked = useRef(onAsk);
+  useEffect(() => {
+    asked.current = onAsk;
+  });
   useEffect(() => {
     if (!waits || !inView) return undefined;
     const timer = setInterval(() => {
-      setNow(Date.now());
+      asked.current?.(Date.now());
       void syncNow();
     }, askEvery);
     return () => {
       clearInterval(timer);
     };
   }, [waits, inView, syncNow]);
-  return waits ? own.months : undefined;
 }

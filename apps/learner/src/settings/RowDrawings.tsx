@@ -43,6 +43,62 @@ export function Down({ id, from, to }: { id: string; from: string; to: string })
   );
 }
 
+/** The torn lower edge of the receipt, tooth by tooth from its end to its start. */
+const teeth = Array.from(
+  { length: 6 },
+  (_, tooth) => `L${f(32.4 - tooth * 4)} 36.4L${f(30.4 - tooth * 4)} 39.6`,
+).join('');
+const receipt = `M10.4 10.4C10.4 8.4 11.8 7 13.8 7H31C33 7 34.4 8.4 34.4 10.4V39.6${teeth}Z`;
+
+/** The lines on the receipt: where each starts, and how wide and high it is. */
+const receiptLines = [
+  { x: 14.4, y: 11.4, width: 10, height: 3, colour: blues.ink },
+  { x: 14.4, y: 18, width: 9, height: 2, colour: '#b9cbe0' },
+  { x: 26.4, y: 18, width: 4, height: 2, colour: '#b9cbe0' },
+  { x: 14.4, y: 22.4, width: 7, height: 2, colour: '#b9cbe0' },
+  { x: 26.4, y: 22.4, width: 4, height: 2, colour: '#b9cbe0' },
+  { x: 14.4, y: 30, width: 6, height: 2.8, colour: blues.ink },
+  { x: 23.4, y: 30, width: 7, height: 2.8, colour: blues.mid },
+] as const;
+
+/** Köp och kvitton: a paper receipt, torn off at its lower edge. */
+export function ReceiptDrawing({ size }: { size: number }) {
+  return (
+    <Tile size={size} colours={linen}>
+      {(shadow, id) => (
+        <>
+          <Defs>
+            <Down id={`${id}p`} from="#ffffff" to="#eef3fa" />
+          </Defs>
+          <Ellipse cx="24.6" cy="42.2" rx="13" ry="1.9" fill={shadow} />
+          <G transform="rotate(5 24 24) translate(1.4 0)">
+            <G transform="translate(0.8 1.2)" opacity={0.1}>
+              <Path d={receipt} fill="#1e2a3b" />
+            </G>
+            <Path d={receipt} fill={`url(#${id}p)`} />
+            {receiptLines.map(({ x, y, width, height, colour }) => (
+              <Rect
+                key={`${String(x)},${String(y)}`}
+                transform={`translate(${f(x)} ${f(y)})`}
+                width={width}
+                height={height}
+                rx={height / 2}
+                fill={colour}
+              />
+            ))}
+            <Path
+              d="M14.4 27.4H30.4"
+              stroke="#b9cbe0"
+              strokeWidth={1.1}
+              strokeDasharray="1.9 1.5"
+            />
+          </G>
+        </>
+      )}
+    </Tile>
+  );
+}
+
 /** Körkort: the vehicle of the licence, as on the tour and on the learner's card. */
 export function LicenceDrawing({
   size,

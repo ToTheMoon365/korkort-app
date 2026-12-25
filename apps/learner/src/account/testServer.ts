@@ -17,17 +17,18 @@
 // - Three accounts have access to every package of the build.
 //   Every other account studies the free version.
 // - It sells the access periods without money (SWR-APP-315), and keeps what
-//   each account has bought until the reset. The learner chooses how a
-//   purchase ends, since no store shows its own sheet here. One that waits is
-//   approved after a while, and its access then comes with the sync.
+//   each account has bought until the reset (testPurchases.ts). The learner
+//   chooses how a purchase ends, since no store shows its own sheet here. One
+//   that waits is approved after a while, and its access then comes with the
+//   sync, as its receipt does.
 // - It takes the learner's answers and reports without keeping them.
-import { accessPeriods, lastDayOfPeriod, type AccessPeriod } from '@teoriproffs/core';
+import { accessPeriods } from '@teoriproffs/core';
 import Storage from 'expo-sqlite/kv-store';
 
 import { developmentPackageNames } from '../content/releases';
-import { dateOf } from '../dates';
 
 import type { Fetch } from './client';
+import { keepPurchase, lastDayAt, purchasesOf } from './testPurchases';
 
 /** Whether the app is a development build, which uses the test server when it has no API address. */
 export function inDevelopment(): boolean {
@@ -51,20 +52,11 @@ export const testPurchaseRoute = '/api/test-purchases';
 /** The codes that the test server knows, by what they do. */
 export const testCodes = { right: '123456', blocked: '000000', offline: '111111' } as const;
 
-/** The accounts with access to the whole package, which the PO tests with (D-191). */
-export const accountsWithAccess: readonly string[] = [
-  'haidar@test.se',
-  'saif@test.se',
-  'test_tp@test.se',
-];
-
 /** How long the test server takes to answer, so that the waiting shows. */
 const answerTime = 800;
 /** At most this many codes in an hour, as at the API. */
 const codesPerHour = 5;
 const hour = 60 * 60 * 1000;
-/** How many days such an account has left, which stays the same every day. */
-const accessDays = 90;
 
 /** How long a purchase waits before someone approves it, so that the waiting shows. */
 const approvalTime = 20_000;
@@ -74,66 +66,6 @@ const accountsKey = 'testServer.accounts';
 
 function knownAccounts(): string[] {
   return JSON.parse(Storage.getItemSync(accountsKey) ?? '[]') as string[];
-}
-
-/** What an account has bought. */
-interface Bought {
-  /** The last day of its access to each package. */
-  endsOn: Record<string, string>;
-  /** The purchases that wait for approval, and when each gets it. */
-  waiting: { packageId: string; months: AccessPeriod; approvedAt: number }[];
-}
-
-/** What every account has bought, by its address. */
-const boughtKey = 'testServer.bought';
-
-function everyBought(): Record<string, Bought> {
-  return JSON.parse(Storage.getItemSync(boughtKey) ?? '{}') as Record<string, Bought>;
-}
-
-/** What the account has bought by now, with the purchases that have been approved meanwhile. */
-function boughtBy(email: string, now: number): Bought {
-  const kept = everyBought()[email] ?? { endsOn: {}, waiting: [] };
-  return kept.waiting
-    .filter(({ approvedAt }) => approvedAt <= now)
-    .reduce((bought, { packageId, months, approvedAt }) => {
-      const waiting = bought.waiting.filter((other) => other.approvedAt > now);
-      return { ...extended(email, bought, packageId, months, approvedAt), waiting };
-    }, kept);
-}
-
-function keepBought(email: string, bought: Bought): void {
-  Storage.setItemSync(boughtKey, JSON.stringify({ ...everyBought(), [email]: bought }));
-}
-
-/** The last day of the account's access to the package on a day, or undefined without access. */
-function lastDayAt(email: string, bought: Bought, packageId: string, now: number) {
-  const today = dateOf(new Date(now));
-  const given = new Date(now);
-  given.setDate(given.getDate() + accessDays);
-  const days = [
-    ...(accountsWithAccess.includes(email) ? [dateOf(given)] : []),
-    ...(bought.endsOn[packageId] === undefined ? [] : [bought.endsOn[packageId]]),
-  ];
-  return days
-    .filter((day) => day >= today)
-    .sort()
-    .at(-1);
-}
-
-/** The purchase with the access that it gives: from today, or from the last day of the access that the account has. */
-function extended(
-  email: string,
-  bought: Bought,
-  packageId: string,
-  months: AccessPeriod,
-  now: number,
-): Bought {
-  const start = lastDayAt(email, bought, packageId, now) ?? dateOf(new Date(now));
-  return {
-    ...bought,
-    endsOn: { ...bought.endsOn, [packageId]: lastDayOfPeriod(start, months) },
-  };
 }
 
 /** An answer with a status and a body. */
@@ -165,15 +97,15 @@ function accountOf(authorization: string | undefined): string | undefined {
     : undefined;
 }
 
-/** The packages of the build that the account of the session has access to, with the last day. */
-function entitlementsOf(authorization: string | undefined, now: number) {
+/** What the account of the session has: its access to the packages of the build, with the last day, and its purchases. */
+function hasNow(authorization: string | undefined, now: number) {
   const email = accountOf(authorization);
-  if (email === undefined) return [];
-  const bought = boughtBy(email, now);
-  return Object.keys(developmentPackageNames()).flatMap((id) => {
-    const endsOn = lastDayAt(email, bought, id, now);
+  if (email === undefined) return { entitlements: [], purchases: [] };
+  const entitlements = Object.keys(developmentPackageNames()).flatMap((id) => {
+    const endsOn = lastDayAt(email, id, now);
     return endsOn === undefined ? [] : [{ package: id, endsOn }];
   });
+  return { entitlements, purchases: purchasesOf(email, now) };
 }
 
 /** Sells an access period without money, with the end that the learner chose for the purchase. */
@@ -187,14 +119,10 @@ function sell(authorization: string | undefined, body: string, now: number) {
   const outcome = field(body, 'outcome');
   if (outcome === 'offline') throw new Error('The test server does not answer.');
   if (outcome === 'declined') return answer(402);
-  const bought = boughtBy(email, now);
-  if (outcome === 'waits') {
-    const waiting = [...bought.waiting, { packageId, months, approvedAt: now + approvalTime }];
-    keepBought(email, { ...bought, waiting });
-    return answer(202);
-  }
-  keepBought(email, extended(email, bought, packageId, months, now));
-  return answer(201);
+  const waits = outcome === 'waits';
+  const paidAt = waits ? now + approvalTime : now;
+  keepPurchase(email, { packageId, months, orderedAt: now, paidAt });
+  return answer(waits ? 202 : 201);
 }
 
 /**
@@ -261,7 +189,7 @@ export function createTestServer({
           confirmed,
           events: [],
           settings: null,
-          entitlements: entitlementsOf(headers.authorization, now()),
+          ...hasNow(headers.authorization, now()),
         });
       }
       case testPurchaseRoute:

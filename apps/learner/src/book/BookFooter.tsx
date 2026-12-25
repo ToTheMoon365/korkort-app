@@ -19,6 +19,8 @@ import {
   spacing,
 } from '../design/tokens';
 
+import { MainButton } from '../signIn/MainButton';
+
 import { bookColours } from './bookColours';
 
 /** A button that opens when the learner has read to the end of a lesson (SWR-APP-185, D-160). */
@@ -43,6 +45,8 @@ export function footRoom(bottom: number, fit: number) {
 interface FooterLink {
   label: string;
   onPress: () => void;
+  /** Whether it leads out of the app, to a page on the web. */
+  out?: boolean;
   testID: string;
 }
 
@@ -58,7 +62,9 @@ interface BookFooterProps {
   oneLine?: boolean;
   /** What lies over the button for a moment, such as while Framsteg grows out of Home (C57). */
   over?: ReactNode;
-  /** A quiet line under the button, such as how long the check takes. */
+  /** What the button says while the app works on what it started, and whether it does now. */
+  working?: { label: string; now: boolean };
+  /** A quiet line over the button, such as how long the check takes. */
   quiet?: string;
   /** A quiet link over the button, such as Öva vidare at the end of a practice session (D-162). */
   link?: FooterLink;
@@ -86,6 +92,7 @@ export function BookFooter({
   white = false,
   oneLine = false,
   over,
+  working,
   quiet,
   link,
   onFeedback = false,
@@ -143,15 +150,25 @@ export function BookFooter({
         </Pressable>
       ) : gate === undefined ? (
         <View>
-          <Button
-            label={label}
-            variant={white ? 'white' : 'primary'}
-            oneLine={oneLine}
-            feel={feel}
-            onPress={onPress}
-            disabled={disabled}
-            testID={testID}
-          />
+          {working === undefined ? (
+            <Button
+              label={label}
+              variant={white ? 'white' : 'primary'}
+              oneLine={oneLine}
+              feel={feel}
+              onPress={onPress}
+              disabled={disabled}
+              testID={testID}
+            />
+          ) : (
+            <MainButton
+              label={label}
+              busyLabel={working.label}
+              busy={working.now}
+              onPress={onPress}
+              testID={testID}
+            />
+          )}
           {over}
         </View>
       ) : (
@@ -181,7 +198,7 @@ function QuietLink({ link }: { link: FooterLink }) {
   const fit = useFit();
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={link.out === true ? 'link' : 'button'}
       onPress={link.onPress}
       style={[
         styles.link,

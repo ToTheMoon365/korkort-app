@@ -3,7 +3,9 @@
 // day of each entitlement that holds, never how the access was given, so an
 // invitation, a purchase on the web and a purchase in a store give the same
 // access. The device keeps them, so that access holds without a connection.
-import type { DeviceEntitlement } from '@teoriproffs/local-store';
+import type { DeviceEntitlement, EndedAccess } from '@teoriproffs/local-store';
+
+import { dateOf } from '../dates';
 
 /**
  * The learner's access to the package that they study. Only an entitlement
@@ -56,6 +58,27 @@ export function lastDayOf(
     .map((entitlement) => entitlement.endsOn)
     .sort()
     .at(-1);
+}
+
+/**
+ * The last day of an access that no longer holds (SWR-APP-348), or undefined
+ * while it holds and for a learner who never had any. Access that was
+ * refunded, or that the business owner ended, went before its last day, so
+ * the day when the device heard of it counts.
+ */
+export function endedOn(
+  entitlements: readonly DeviceEntitlement[],
+  ended: readonly EndedAccess[],
+  packageId: string,
+  today: string,
+): string | undefined {
+  const lastDay = lastDayOf(entitlements, packageId);
+  // Without a connection, the entitlement stays on the device after its last day.
+  if (lastDay !== undefined) return lastDay < today ? lastDay : undefined;
+  const gone = ended.find((access) => access.package === packageId);
+  if (gone === undefined) return undefined;
+  const heard = dateOf(new Date(gone.goneAt));
+  return gone.endsOn < heard ? gone.endsOn : heard;
 }
 
 /** Whether the learner may study the whole package: its questions, exams and road signs. */

@@ -349,11 +349,11 @@
       "yours": "Du har Hela vägen",
       "opens": "Se vad som ingår i Hela vägen",
       "waits": "Köpet väntar på godkännande",
+      "ended": "Hela vägen tog slut {{date}}",
       "until": "Till och med {{date}}",
       "left_one": "{{count}} dag kvar, till och med {{date}}",
       "left_other": "{{count}} dagar kvar, till och med {{date}}",
-      "today": "Tar slut idag",
-      "ended": "Hela vägen tog slut {{date}}"
+      "today": "Tar slut idag"
     },
     "study": "Ditt plugg",
     "licence": "Körkort",
@@ -1422,6 +1422,58 @@
       "mistakes": "Dina fel",
       "saved": "Sparade frågor",
       "none": "Inga än"
+    }
+  },
+  "receipts": {
+    "title": "Köp och kvitton",
+    "waits": "Väntar på godkännande",
+    "refundedOn": "Återbetalt {{date}}",
+    "priceAndDay": "{{price}}, {{date}}",
+    "once": "Betalt en gång, inget förnyas",
+    "one": "Ditt köp",
+    "many": "Dina köp",
+    "receipt": "Kvitto",
+    "state": {
+      "paid": "Betalt",
+      "waiting": "Väntar",
+      "refunded": "Återbetalt",
+      "test": "Test"
+    },
+    "item": "Hela vägen, {{period}}",
+    "lasts": "Gäller till och med {{date}}",
+    "lasted": "Gällde till och med {{date}}",
+    "comes": "Kvittot kommer när köpet är godkänt",
+    "bought": "Köpt",
+    "ordered": "Beställt",
+    "at": "{{day}}, {{time}}",
+    "paidWith": "Betalsätt",
+    "web": "På webben",
+    "number": "Köpnummer",
+    "total": "Totalt",
+    "vat": "Varav moms {{percent}} %: {{price}}",
+    "noMoney": "Inga pengar drogs",
+    "earlier": "Tidigare köp",
+    "others": "Andra köp",
+    "keep": "Ladda ner kvitto",
+    "making": "Kvittot görs",
+    "failed": "Kvittot gick inte att göra. Försök igen.",
+    "inStore": "Se köpet i {{store}}",
+    "file": {
+      "name": "Kvitto Teoriproffs {{day}}",
+      "seller": "Säljare",
+      "buyer": "Köpare",
+      "item": "Hela vägen, bil, {{period}}",
+      "until": "Till och med {{date}}",
+      "vat": "Moms {{percent}} %",
+      "clock": "kl. {{time}}",
+      "paidWith": "Betalt med {{way}} den {{day}} kl. {{time}}.",
+      "paidOnWeb": "Betalt på webben den {{day}} kl. {{time}}.",
+      "refunded": "Återbetalt den {{day}}.",
+      "noMoney": "Ett testköp. Inga pengar drogs.",
+      "holds": "Det här gäller",
+      "renews": "Köpet betalas en gång och förnyas inte.",
+      "withdrawal": "Du ville börja direkt och vet att ångerrätten på 14 dagar då inte gäller.",
+      "guarantee": "Garantin ger {{days}} dagar gratis om du var provklar men inte klarade provet."
     }
   }
 }

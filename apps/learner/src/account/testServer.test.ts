@@ -5,13 +5,8 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import { clearStoredChoices } from '../test/device';
 
 import { requestCode, signInWithCode } from './client';
-import {
-  createTestServer,
-  accountsWithAccess,
-  testCodes,
-  testPurchaseRoute,
-  testServerUrl,
-} from './testServer';
+import { accountsWithAccess } from './testPurchases';
+import { createTestServer, testCodes, testPurchaseRoute, testServerUrl } from './testServer';
 
 /** A test server that answers at once, on a clock that the test moves. */
 function server(start = 0) {
@@ -156,6 +151,13 @@ describe('the purchases of the test server (SWR-APP-315)', () => {
         };
         return entitlements.find((entitlement) => entitlement.package === 'test')?.endsOn;
       },
+      /** Every purchase of the account, as the sync gives them. */
+      purchases: async () => {
+        const { purchases } = (await (await post('/api/sync', { events: [] })).json()) as {
+          purchases: unknown[];
+        };
+        return purchases;
+      },
     };
   }
 
@@ -213,6 +215,48 @@ describe('the purchases of the test server (SWR-APP-315)', () => {
     expect(await elin.lastDay()).toBeUndefined();
     expect(await account('elin@exempel.se', server(noon + 19_999)).lastDay()).toBeUndefined();
     expect(await account('elin@exempel.se', server(noon + 20_000)).lastDay()).toBe('2027-03-23');
+  });
+
+  it('gives every purchase with the sync, the latest first, as the API does', async () => {
+    const running = server(noon);
+    const elin = account('elin@exempel.se', running);
+    expect(await elin.purchases()).toEqual([]);
+    await elin.buy(1, 'paid');
+    running.later(60_000);
+    await elin.buy(3, 'waits');
+    const month = {
+      id: 'TEST 0001',
+      number: 'TEST 0001',
+      soldBy: 'Testservern',
+      packages: ['test'],
+      months: 1,
+      endsOn: '2027-01-23',
+      amount: 19_900,
+      vat: 3_980,
+      currency: 'SEK',
+      status: 'paid',
+      orderedAt: noon,
+      paidAt: noon,
+      test: true,
+    };
+    const waits = {
+      ...month,
+      id: 'TEST 0002',
+      number: 'TEST 0002',
+      months: 3,
+      endsOn: null,
+      amount: 34_900,
+      vat: 6_980,
+      status: 'waiting',
+      orderedAt: noon + 60_000,
+      paidAt: null,
+    };
+    expect(await elin.purchases()).toEqual([waits, month]);
+    running.later(20_000);
+    expect(await elin.purchases()).toEqual([
+      { ...waits, status: 'paid', endsOn: '2027-04-23', paidAt: noon + 80_000 },
+      month,
+    ]);
   });
 
   it('keeps what each account has bought apart, until the reset', async () => {

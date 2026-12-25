@@ -11,6 +11,7 @@ import * as Speech from 'expo-speech';
 import type { TestInstance } from 'test-renderer';
 
 import * as config from '../account/config';
+import { keepPurchase } from '../account/testPurchases';
 import * as testServer from '../account/testServer';
 import * as releases from '../content/releases';
 import { learnerAnswers } from '../newLearner/answers';
@@ -251,7 +252,7 @@ describe('TC-APP-262 the settings with what holds now (SWR-APP-316, SWR-APP-317)
   });
 });
 
-describe('the version of the learner in the settings (SWR-APP-348, SWR-APP-107)', () => {
+describe('TC-APP-284 the free version or Hela vägen in the first row (SWR-APP-348, SWR-APP-107)', () => {
   it.each([
     { left: 'three months', endsOn: '2027-03-20', says: 'Till och med 20 mars 2027' },
     { left: 'a week', endsOn: '2027-01-01', says: '7 dagar kvar, till och med 1 januari' },
@@ -266,12 +267,48 @@ describe('the version of the learner in the settings (SWR-APP-348, SWR-APP-107)'
     expect(rowSays('settings-whole-way')).toBe(`Du har Hela vägen, ${says}`);
   });
 
-  it('says that the learner has the free version, and leads to what Hela vägen opens', async () => {
-    signedInAs(elin);
+  it.each([
+    { who: 'an account that has bought nothing', email: elin },
+    { who: 'nobody', email: undefined },
+  ])('says that $who has the free version, and leads to what Hela vägen opens', async (learner) => {
+    if (learner.email !== undefined) signedInAs(learner.email);
     await start();
     expect(rowSays('settings-whole-way')).toBe(
       'Du har gratisversionen, Se vad som ingår i Hela vägen',
     );
+    await pressOn('settings-whole-way');
+    expect(screen).toHavePathname('/purchase');
+  });
+
+  it('says that a purchase waits, and that the learner has Hela vägen once it is approved', async () => {
+    signedInAs(elin);
+    const now = Date.now();
+    keepPurchase(elin, { packageId: 'test', months: 3, orderedAt: now, paidAt: now + 20_000 });
+    await start();
+    // The first sync takes a moment.
+    await wait(1500);
+    expect(rowSays('settings-whole-way')).toBe(
+      'Du har gratisversionen, Köpet väntar på godkännande',
+    );
+    await wait(25_000);
+    expect(rowSays('settings-whole-way')).toBe('Du har Hela vägen, Till och med 25 mars 2027');
+    expect(rowSays('settings-purchases')).toBe('Köp och kvitton, 349 kr, 25 december 2026');
+  });
+
+  it('says on which day the access ended, before a sync and after it', async () => {
+    signedInAs(elin);
+    grantAccess('test', '2026-12-20');
+    const reached = jest.spyOn(testServer, 'sharedTestServer').mockReturnValue({
+      url: testServer.testServerUrl,
+      fetch: () => Promise.reject(new TypeError('Network request failed')),
+    });
+    await start();
+    const ended = 'Du har gratisversionen, Hela vägen tog slut 20 december';
+    expect(rowSays('settings-whole-way')).toBe(ended);
+    reached.mockRestore();
+    await restart();
+    expect(unconfirmedEvents(openStore())).toEqual([]);
+    expect(rowSays('settings-whole-way')).toBe(ended);
     await pressOn('settings-whole-way');
     expect(screen).toHavePathname('/purchase');
   });

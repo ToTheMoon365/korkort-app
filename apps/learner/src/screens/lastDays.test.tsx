@@ -8,6 +8,7 @@ import { fireEvent, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
+import { localDay } from '../dates';
 import { learnerAnswers } from '../newLearner/answers';
 import {
   clearStoredChoices,
@@ -51,10 +52,17 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-/** What Elin has bought on the test server: access until the day. */
+/** What Elin has bought on the test server: a month until the day. */
 function bought(lastDay: string) {
-  const elin = { endsOn: { test: lastDay }, waiting: [] };
-  Storage.setItemSync('testServer.bought', JSON.stringify({ 'elin@test.se': elin }));
+  const paidAt = localDay(lastDay);
+  paidAt.setMonth(paidAt.getMonth() - 1);
+  const month = {
+    packageId: 'test',
+    months: 1,
+    orderedAt: paidAt.getTime(),
+    paidAt: paidAt.getTime(),
+  };
+  Storage.setItemSync('testServer.purchases', JSON.stringify({ 'elin@test.se': [month] }));
 }
 
 const popup = () => screen.queryByTestId('last-days');

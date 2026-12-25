@@ -41,6 +41,8 @@ export function useShop(): Shop | undefined {
       if (ends === 'cancelled' || token === undefined) return 'cancelled';
       const ended = await buyOnTestServer(fetch, apiUrl, token, purchase, ends);
       if (ended === 'paid') await syncNow();
+      // The settings and the receipts say at once that it waits (SWR-APP-327).
+      if (ended === 'waits') void syncNow();
       return ended;
     },
   };

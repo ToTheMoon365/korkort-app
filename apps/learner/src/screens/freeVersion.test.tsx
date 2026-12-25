@@ -9,7 +9,7 @@ import { lessonOf, recordAnswer, recordCheckAnswer } from '@teoriproffs/local-st
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
-import { accountsWithAccess } from '../account/testServer';
+import { accountsWithAccess } from '../account/testPurchases';
 import * as releases from '../content/releases';
 import { openStore } from '../store/StoreProvider';
 import {
