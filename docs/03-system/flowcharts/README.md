@@ -22,7 +22,7 @@ Each part of the app has a folder of its own, numbered in the order that a learn
 | [09 Coach](09-coach/README.md) | Who may ask the coach, the AI notice, the question, the API's checks and the model, every answer the coach may give, and why the coach is off today. The folder also has the [conversations](09-coach/conversations.drawio.svg) of AI-coachen, with their search and choices. | S17, S45 | Designed, apart from the AI notice; the pictures of S45 come with WP-153 (#330) |
 | [10 Locks, the free version and Hela vägen](10-access-and-purchase/README.md) | What a lock says, what the free version holds and when it is used up, and what the app says when the access is about to end. The offer, the purchase and the opened road, which end at "Köpet öppnar när Teoriproffs lanseras." until the launch. | C52, C53, C63, S28, S49 | Designed |
 | [11 Settings](11-settings/README.md) | The settings and what each one changes, the account with the change of the email address, the legal texts and the open-source notices. | S24 to S27 | Test version |
-| [12 After the real test](12-after-the-test/README.md) | How the official test went, the picture of the result, the 60 free days, and Din plan or the driving test after it. | S21 | A proposed flow for WP-081 (#211), not built yet |
+| [12 After the real test](12-after-the-test/README.md) | How the official test went, the picture of the result, the 60 free days, and Din plan or the driving test after it. | S21 | The flow is approved (D-205) and not built yet. WP-081 (#211) waits for a real result to look at |
 
 ## Not in the app yet
 
