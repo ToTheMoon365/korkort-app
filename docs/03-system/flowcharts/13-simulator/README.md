@@ -1,14 +1,14 @@
 # Simulator
 
-The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The flow is a proposal of WP-102 (#253) that waits for the PO, and none of it is built yet.
+The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The PO approved the flow on 2026-12-25 (D-209, WP-102 #253). None of it is built yet.
 
 | | |
 |---|---|
 | Screens | S34 Simulator, S36 A situation, S44 The end of a round |
-| Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 comes after the flow (D-142) |
+| Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 is being made (WP-102) |
 | A playable idea | Two situations with the right-hand rule, to feel what the flow means. It is not the design of S36. Open [index.html](../../../06-ux/mockups/src/simulator/index.html) in Chrome, on a computer or a phone |
 | Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
-| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161 |
+| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209 |
 | Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
 
 ## The learner's way
@@ -45,9 +45,9 @@ AI takes part in two places. Agents write the situations before a release, as th
 
 ## What it changes in what is approved
 
-The PO decides on each of these with the flow.
+The PO approved each of these with the flow (D-209).
 
-1. **The view.** D-144 and SYS-180 say that a situation is seen from above, and D-147 keeps a 3D view as an idea for later (WP-113, #264), because it is heavy on low-cost phones and seemed to teach no more. The proposal draws the scene in 3D from the start: from above and behind the learner's car, and from the driver's seat when the right order plays. One scene gives both views, Germany's official test shows its animated situations from the driver's seat, and hazard perception needs that view too. The drawing is tried on a real phone before anything else is built, and the flat view from above is the way back.
+1. **The view.** D-144 and SYS-180 say that a situation is seen from above, and D-147 keeps a 3D view as an idea for later (WP-113, #264), because it is heavy on low-cost phones and seemed to teach no more. The scene is drawn in 3D from the start: from above and behind the learner's car, and from the driver's seat when the right order plays. One scene gives both views, Germany's official test shows its animated situations from the driver's seat, and hazard perception needs that view too. The drawing is tried on a real phone before anything else is built, and the flat view from above is the way back.
 2. **The round.** A kind gives a round of five situations. A missed rule comes back in it as a variant, as a missed sign does in Vägmärken, so the learner has nothing to choose. After a situation that opened alone, the learner may take "En till med samma regel" (SYS-187).
 3. **The stopping distance.** The learner first answers "Hinner du stanna?" for the speed, the road, the light and the driver in the scene, so that there is a result to count (SYS-190). After that, all four can be changed and tried again (SYS-183).
 4. **Two at the same time.** When the rules let two road users drive at the same time, every order that the rules allow is right (SYS-181).

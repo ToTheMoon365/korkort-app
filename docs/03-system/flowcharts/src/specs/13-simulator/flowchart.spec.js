@@ -1,5 +1,5 @@
 // The traffic simulator: its page (S34), a situation in which the learner acts (S36) and the end of a round (S44).
-// A proposal in WP-102 (#253) for the three kinds of the pilot (D-144), before the design and the code (D-142).
+// The three kinds of the pilot (D-144), as the PO approved the flow in D-209 (WP-102, #253).
 const LX = 60, LW = 276; // where else a situation opens, and the notes
 const MX = 440, MW = 480, MC = MX + MW / 2; // the main way
 const RX = 1086, RW = 430, RC = RX + RW / 2; // what opens beside a situation, and the right order
@@ -7,7 +7,7 @@ window.SPEC = {
   id: 'simulator',
   name: 'Simulator',
   title: 'Simulatorn (S34, S36, S44)',
-  subtitle: 'A traffic situation in which the learner acts, sees what the choice leads to, and learns why. A proposal in WP-102 (#253) for the three kinds of the pilot, which waits for the PO. None of it is built yet, and the design of S36 comes after the flow (D-142).',
+  subtitle: 'A traffic situation in which the learner acts, sees what the choice leads to, and learns why. The PO approved the flow for the three kinds of the pilot on 2026-12-25 (D-209, WP-102 #253). None of it is built yet, and the design of S36 comes after the flow (D-142).',
   nodes: [
     { id: 'in', kind: 'connector', cx: MC, y: 0, w: 440, title: 'Home: the door Simulator', link: '../04-home/flowchart.drawio.svg' },
     { id: 's34', kind: 'screen', x: MX, below: 'in', gap: 60, w: MW, title: 'S34 Simulator: "Du väljer, bilarna kör"', items: ['Under the title: "En situation tar en minut. Sedan ser du vad som hände och varför."', 'A card on top with the situation of the day: a picture of it, its question and its rule. When it is played, the card names the rule to practise next', 'The three kinds, each with how many of its situations the learner has solved: Turordning, Beslut and Stoppsträcka', '"Mina resultat": the situations played, and how many were right at the first try', 'In the free version, one situation of each kind is open, and the others show a lock (C52)'], ux: 'approved', ids: 'SYS-181 to SYS-183, SYS-190, SYS-192, SYS-203, D-148' },

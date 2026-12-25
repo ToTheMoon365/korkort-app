@@ -1,5 +1,5 @@
 // How a traffic situation is written, checked, varied, released, judged and drawn, and where AI takes part.
-// A proposal in WP-102 (#253), before the design and the code (D-142).
+// The PO approved it with the flow in D-209 (WP-102, #253).
 const MX = 440, MW = 480, MC = MX + MW / 2; // the main way
 const RX = 1086, RW = 430; // the rules, a refusal and what the engine knows
 const LX = 60, LW = 276; // where AI takes part, and what it costs
@@ -7,7 +7,7 @@ window.SPEC = {
   id: 'simulator-engine',
   name: 'Simulator engine',
   title: 'The engine of the simulator',
-  subtitle: 'How a traffic situation is written, checked against the traffic rules, varied, brought to the phone, judged and drawn, and where AI takes part. A proposal in WP-102 (#253) that waits for the PO. None of it is built yet.',
+  subtitle: 'How a traffic situation is written, checked against the traffic rules, varied, brought to the phone, judged and drawn, and where AI takes part. The PO approved it on 2026-12-25 (D-209, WP-102 #253). None of it is built yet.',
   nodes: [
     { id: 'rule', kind: 'start', cx: MC, y: 0, w: 440, title: 'A rule that has to be seen, such as the right-hand rule' },
     { id: 'write', kind: 'step', x: MX, below: 'rule', gap: 60, w: MW, title: 'The situation is written as data, not as a film', items: ['The place with its roads, signs, signals and markings, the light and the weather', 'The road users: what they are, where they come from and where they go', 'The question, the moment it belongs to, and the provisions behind it', 'AI agents write it from the law, a second agent verifies it, and the PO approves samples, as for the questions (D-037)'] },
