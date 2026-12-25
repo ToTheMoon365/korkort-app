@@ -40,7 +40,11 @@ export function AccountCard({ email, onSignOut }: { email: string; onSignOut: ()
         art={<MailDrawing size={rowArt * fit} />}
         mark={
           email === before ? null : (
-            <CornerMark size={rowArt * fit} fill={meaningColours.good.mark}>
+            <CornerMark
+              size={rowArt * fit}
+              fill={meaningColours.good.mark}
+              testID="settings-email-changed"
+            >
               <Path
                 d="M7.6 12.4l3 3 5.8-6.2"
                 fill="none"

@@ -979,11 +979,9 @@
     "acceptGuardian": "If I am under 18, my guardian has also accepted them.",
     "acceptMissing": "Accept the terms to get a code.",
     "sendCode": "Send code",
-    "sending": "Sending code\u00a0…",
+    "sending": "Sending code …",
     "codeSent": "If the address has an invitation, we have sent a code to {{email}}.",
-    "code": "Code",
     "submit": "Sign in",
-    "otherEmail": "Use another address",
     "wrongCode": "The code is wrong or has expired. Try again or ask for a new code.",
     "tooManyAttempts": "Too many wrong attempts. Ask for a new code.",
     "tooManyCodes": "You have asked for too many codes. Wait a while and try again.",
@@ -1003,14 +1001,14 @@
     "newCodeIn": "New code in {{time}}"
   },
   "changeEmail": {
-    "title": "Change email address",
-    "intro": "Enter your new email address. We send a code to it, and the address changes only once you have entered the code.",
+    "title": "Change email",
+    "intro": "We send a code to your new address.\nNow you have {{email}}.",
     "newEmail": "New email address",
-    "codeSent": "If no one else uses the address, we have sent a code to {{email}}. The code is valid for 10 minutes.",
-    "submit": "Change address",
-    "done": "Your email address is now {{email}}. The old address gets an email about the change.",
     "same": "That is already your address.",
-    "signedOut": "Sign in to change the email address."
+    "codeSent": "If no one else uses the address, we have sent a code to {{email}}.",
+    "submit": "Change address",
+    "checking": "Changing address …",
+    "done": "Your address has changed."
   },
   "sync": {
     "endedTitle": "The whole way has ended",

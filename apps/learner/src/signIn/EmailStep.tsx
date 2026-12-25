@@ -38,6 +38,7 @@ import { TextLink } from '../design/TextLink';
 import { colours, minTouchSize, pageMargin, spacing } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
+import type { CodeJob } from './codeJob';
 import { MainButton } from './MainButton';
 import { RoundBack } from './RoundBack';
 import { mailPictureRatio, SentMail } from './SentMail';
@@ -57,6 +58,9 @@ import { WidestTitle } from './WidestTitle';
 
 /** Why no code was sent, which shows above the button: the server's answer, or no server in this build. */
 export type CodeRefusal = 'offline' | 'tooManyCodes' | 'unavailable';
+
+/** Why no code goes to the address, which shows at its field: it is no address, or it is the learner's own (SWR-APP-326). */
+export type WrongAddress = 'invalidEmail' | 'same';
 
 /** How far above the keyboard the button rides. */
 const ride = spacing.m - spacing.xs;
@@ -88,13 +92,18 @@ const ride = spacing.m - spacing.xs;
  * When the code has gone out, the step leaves for S03 in the same way: its
  * content moves out to the start edge and the row under the button fades
  * out in the first half, while S03 comes in over it.
+ *
+ * The change of the account's address (S25) is the same step in other words:
+ * it says which address the learner has now, and has nothing to accept.
  */
 export function EmailStep({
+  job,
+  current,
   email,
   onEmail,
   accepted,
   onAccept,
-  wrongEmail,
+  wrongAddress,
   missingAcceptance,
   refusal,
   busy,
@@ -105,11 +114,14 @@ export function EmailStep({
   fromLastPage = false,
   leave,
 }: {
+  job: CodeJob;
+  /** The address that the learner has now, which a change of address says. */
+  current: string | undefined;
   email: string;
   onEmail: (email: string) => void;
   accepted: boolean;
   onAccept: () => void;
-  wrongEmail: boolean;
+  wrongAddress: WrongAddress | undefined;
   missingAcceptance: boolean;
   refusal: CodeRefusal | undefined;
   busy: boolean;
@@ -144,6 +156,15 @@ export function EmailStep({
   const top = raisedWaveBottom(width, height) + belowWave * fit + drop;
   // From the end edge: the right in Swedish, the left in Arabic.
   const end = direction === 'rtl' ? -1 : 1;
+  const signsIn = job === 'signIn';
+  const words = signsIn
+    ? { title: t('signIn.title'), intro: t('signIn.intro'), field: t('signIn.email') }
+    : {
+        title: t('changeEmail.title'),
+        // An address reads from left to right in every language.
+        intro: t('changeEmail.intro', { email: `\u2066${current ?? ''}\u2069` }),
+        field: t('changeEmail.newEmail'),
+      };
 
   // Measured on the device: the height of the step, where the button stands
   // at rest and how high it is, where the content starts, where the field's
@@ -314,9 +335,9 @@ export function EmailStep({
               }}
               {...evenLines}
             >
-              {t('signIn.title')}
+              {words.title}
             </AppText>
-            <WidestTitle onWidth={setTitleWidth} />
+            <WidestTitle titles={[words.title, t('signIn.codeTitle')]} onWidth={setTitleWidth} />
             {mail.show ? (
               <Animated.View
                 style={[
@@ -336,17 +357,19 @@ export function EmailStep({
               </Animated.View>
             ) : null}
             <AppText style={[styles.intro, { marginTop: spacing.s * fit }]} {...evenLines}>
-              {t('signIn.intro')}
+              {words.intro}
             </AppText>
           </Animated.View>
           <View
             style={{ marginTop: groupGap }}
             onLayout={(event: LayoutChangeEvent) => {
-              fieldTop.set(event.nativeEvent.layout.y);
+              const { y, height: fieldHeight } = event.nativeEvent.layout;
+              fieldTop.set(y);
+              if (!signsIn) formEnd.set(y + fieldHeight);
             }}
           >
             <TextField
-              label={t('signIn.email')}
+              label={words.field}
               value={email}
               onChangeText={onEmail}
               placeholder={t('signIn.emailHint')}
@@ -357,38 +380,46 @@ export function EmailStep({
               keyboardType="email-address"
               textContentType="emailAddress"
               returnKeyType="done"
-              problem={wrongEmail ? t('signIn.invalidEmail') : undefined}
+              problem={
+                wrongAddress === undefined
+                  ? undefined
+                  : t(wrongAddress === 'same' ? 'changeEmail.same' : 'signIn.invalidEmail')
+              }
               testID="sign-in-email"
             />
           </View>
-          <View style={{ marginTop: groupGap }}>
-            <Checkbox
-              label={t('signIn.acceptTerms')}
-              detail={t('signIn.acceptGuardian')}
-              checked={accepted}
-              onPress={onAccept}
-              problem={missingAcceptance ? t('signIn.acceptMissing') : undefined}
-              testID="accept-terms"
-            />
-          </View>
-          <Animated.View
-            style={[styles.links, { marginTop: groupGap }, linksFade]}
-            onLayout={(event: LayoutChangeEvent) => {
-              const { y, height: linksHeight } = event.nativeEvent.layout;
-              formEnd.set(y + linksHeight);
-            }}
-          >
-            <TextLink
-              href={{ pathname: '/legal', params: { document: 'terms' } }}
-              label={t('legal.termsOfUse')}
-              testID="terms-of-use"
-            />
-            <TextLink
-              href={{ pathname: '/legal', params: { document: 'privacy' } }}
-              label={t('legal.privacyNotice')}
-              testID="privacy-notice"
-            />
-          </Animated.View>
+          {signsIn ? (
+            <>
+              <View style={{ marginTop: groupGap }}>
+                <Checkbox
+                  label={t('signIn.acceptTerms')}
+                  detail={t('signIn.acceptGuardian')}
+                  checked={accepted}
+                  onPress={onAccept}
+                  problem={missingAcceptance ? t('signIn.acceptMissing') : undefined}
+                  testID="accept-terms"
+                />
+              </View>
+              <Animated.View
+                style={[styles.links, { marginTop: groupGap }, linksFade]}
+                onLayout={(event: LayoutChangeEvent) => {
+                  const { y, height: linksHeight } = event.nativeEvent.layout;
+                  formEnd.set(y + linksHeight);
+                }}
+              >
+                <TextLink
+                  href={{ pathname: '/legal', params: { document: 'terms' } }}
+                  label={t('legal.termsOfUse')}
+                  testID="terms-of-use"
+                />
+                <TextLink
+                  href={{ pathname: '/legal', params: { document: 'privacy' } }}
+                  label={t('legal.privacyNotice')}
+                  testID="privacy-notice"
+                />
+              </Animated.View>
+            </>
+          ) : null}
         </Animated.View>
       </Animated.ScrollView>
       <Animated.View

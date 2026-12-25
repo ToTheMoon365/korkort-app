@@ -979,11 +979,9 @@
     "acceptGuardian": "Haddii aan ka yarahay 18 sano, waalidkay ama masuulkaygu sidoo kale wuu aqbalay.",
     "acceptMissing": "Aqbal shuruudaha si aad koodh u hesho.",
     "sendCode": "Dir koodhka",
-    "sending": "Koodhka waa la dirayaa\u00a0…",
+    "sending": "Koodhka waa la dirayaa …",
     "codeSent": "Haddii cinwaanku leeyahay casuumad, waxaan koodh u dirnay {{email}}.",
-    "code": "Koodh",
     "submit": "Gal",
-    "otherEmail": "Isticmaal cinwaan kale",
     "wrongCode": "Koodhku waa khalad ama wuu dhacay. Isku day mar kale ama codso koodh cusub.",
     "tooManyAttempts": "Isku dayo khaldan oo badan. Codso koodh cusub.",
     "tooManyCodes": "Waxaad codsatay koodhad badan. Sug in yar oo isku day mar kale.",
@@ -1003,14 +1001,14 @@
     "newCodeIn": "Koodh cusub {{time}} kadib"
   },
   "changeEmail": {
-    "title": "Beddel cinwaanka iimaylka",
-    "intro": "Qor cinwaanka iimaylkaaga cusub. Waxaan u diraynaa koodh, cinwaankuna wuxuu isbeddelayaa kaliya marka aad geliso koodhka.",
+    "title": "Beddel iimaylka",
+    "intro": "Waxaan koodh u diraynaa cinwaankaaga cusub.\nHadda waxaad leedahay {{email}}.",
     "newEmail": "Cinwaanka iimaylka cusub",
-    "codeSent": "Haddii qof kale uusan isticmaalin cinwaanka, waxaan koodh u dirnay {{email}}. Koodhku wuxuu shaqaynayaa 10 daqiiqo.",
-    "submit": "Beddel cinwaanka",
-    "done": "Cinwaanka iimaylkaagu hadda waa {{email}}. Cinwaanka hore wuxuu helayaa iimayl ku saabsan isbeddelka.",
     "same": "Taasi horeba waa cinwaankaaga.",
-    "signedOut": "Gal si aad u beddesho cinwaanka iimaylka."
+    "codeSent": "Haddii qof kale uusan isticmaalin cinwaanka, waxaan koodh u dirnay {{email}}.",
+    "submit": "Beddel cinwaanka",
+    "checking": "Cinwaanka waa la beddelayaa …",
+    "done": "Cinwaankaagii waa la beddelay."
   },
   "sync": {
     "endedTitle": "Jidka oo dhan wuu dhammaaday",

@@ -979,11 +979,9 @@
     "acceptGuardian": "Är jag under 18 år har min vårdnadshavare också godkänt dem.",
     "acceptMissing": "Godkänn villkoren för att få en kod.",
     "sendCode": "Skicka kod",
-    "sending": "Skickar kod\u00a0…",
+    "sending": "Skickar kod …",
     "codeSent": "Om adressen har en inbjudan har vi skickat en kod till {{email}}.",
-    "code": "Kod",
     "submit": "Logga in",
-    "otherEmail": "Använd en annan adress",
     "wrongCode": "Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod.",
     "tooManyAttempts": "För många fel försök. Be om en ny kod.",
     "tooManyCodes": "Du har bett om för många koder. Vänta en stund och försök igen.",
@@ -1003,14 +1001,14 @@
     "newCodeIn": "Ny kod om {{time}}"
   },
   "changeEmail": {
-    "title": "Byt e-postadress",
-    "intro": "Skriv din nya e-postadress. Vi skickar en kod dit, och adressen byts först när du har skrivit in koden.",
+    "title": "Byt e-post",
+    "intro": "Vi skickar en kod till din nya adress.\nNu har du {{email}}.",
     "newEmail": "Ny e-postadress",
-    "codeSent": "Om ingen annan använder adressen har vi skickat en kod till {{email}}. Koden gäller i 10 minuter.",
-    "submit": "Byt adress",
-    "done": "Din e-postadress är nu {{email}}. Den gamla adressen får ett mejl om ändringen.",
     "same": "Det är redan din adress.",
-    "signedOut": "Logga in för att byta e-postadress."
+    "codeSent": "Om ingen annan använder adressen har vi skickat en kod till {{email}}.",
+    "submit": "Byt adress",
+    "checking": "Byter adress …",
+    "done": "Din adress är bytt."
   },
   "sync": {
     "endedTitle": "Hela vägen har tagit slut",

@@ -22,11 +22,13 @@ export function CornerMark({
   fill,
   round = tileRadius,
   children,
+  testID,
 }: {
   size: number;
   fill: string;
   round?: number;
   children: ReactNode;
+  testID?: string;
 }) {
   const ring = markShare * size;
   const corner = round * size * (1 - Math.SQRT1_2);
@@ -42,6 +44,7 @@ export function CornerMark({
           start: corner - ring / 2,
         },
       ]}
+      testID={testID}
     >
       <Svg
         width={ring}
