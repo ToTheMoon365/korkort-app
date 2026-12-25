@@ -104,17 +104,17 @@ const wayChev = (size = 20) => icon('chevron-right', size, HV_INK, 2.2);
 // What opens: the parts as Home has them, each with its drawing, what it gives and its number in the release.
 const coachTile = size => `<div class="hvcoach" style="width:${size}px;height:${size}px">${coachFace(size, `hc${wayIds++}`)}</div>`;
 const OPENS = [
-  [s => bookIcon2(s, true, THEORY), 'Teorikunskap', 'Läs eller lyssna dig till teorin', '60', 'moment'],
+  [s => bookIcon2(s, true, THEORY), 'Teorikunskap', 'Läs eller lyssna på teorin', '60', 'moment'],
   [s => signsIcon2(s, true), 'Vägmärken', 'Vad varje skylt betyder', '324', 'skyltar'],
   [s => practiceIcon2(s, true), 'Övning', 'Förklaring till varje svar', '2&nbsp;140', 'frågor'],
   [s => examIcon2(s, true), 'Prov', 'Precis som det riktiga', '70', 'frågor'],
-  [coachTile, 'AI-coachen', 'Svarar när du undrar varför', '20', 'om dagen'],
+  [coachTile, 'AI-coachen', 'Svarar när du undrar', '20', 'om dagen'],
 ];
 const wayRow = (art, name, line, end = '') => `<div class="mrow2"><div class="mart">${art}</div><div class="txt"><div class="name">${name}</div><div class="line">${quiet(line)}</div></div>${end}</div>`;
 const wayRows = (title, rows, cls = '') => `<div class="hcard white prmore ${cls}">${title ? cardHead(title) : ''}${rows.join('<div class="hair2"></div>')}</div>`;
 const opensCard = (title = 'Det här öppnas', { first = false, mark = () => '' } = {}) => wayRows(title, OPENS.map(([art, name, line, figure, unit], i) => wayRow(art(44) + mark(i), name, line, `<div class="hvfig"><b>${figure}</b><span>${unit}</span></div>`)), `hvopens${first ? ' first' : ''}`);
 // Provklar: what the learner does each day, how close a pass is, and where the app says provklar, as in Framsteg.
-const planLine = ['Din plan', 'Säger vad du gör idag'], ringLine = ['Framsteg', 'Visar hur ofta du skulle klara provet'];
+const planLine = ['Din plan', 'Säger vad du gör idag'], ringLine = ['Framsteg', 'Visar din chans att klara provet'];
 const readyCard = wayRows('Du vet när du är redo', [wayRow(planIcon2(0.5, 44, true), ...planLine), wayRow(progressArt(44), ...ringLine)
   + `<div class="hvten">${Array.from({ length: 10 }, (_, i) => `<i${i < 9 ? ` style="background:${fillOf(FLAG.good)}"` : ''}></i>`).join('')}<s></s><span>Provklar</span></div>`], 'hvready');
 // The guarantee, with the learner's own card and its check, and the way to its terms.
@@ -142,13 +142,13 @@ const wayPage = ({ road = TALL, day = 0, title, sub, head = {}, body, foot = '',
 
 const ELIN_WHO = LEARNERS.elin, NOAH_WHO = LEARNERS.noah, AMINA_WHO = LEARNERS.amina;
 const PAY_ONCE = rowsOf('Alla frågor, hela prov och din egen plan.', 'Du betalar en gång och inget förnyas.');
-const chooseFoot = (i, opts) => footOf(`Välj ${PACKS[i].name} för ${PACKS[i].price}&nbsp;kr`, opts);
+const chooseFoot = (i, opts) => footOf(`Köp ${PACKS[i].name} för ${PACKS[i].price}&nbsp;kr`, opts);
 const offer = ({ who = ELIN_WHO, chosen = 1, fits = 1, says, until, kind, head, title = `${who.name}s väg till godkänt`, sub = PAY_ONCE, scroll, tap, foot, sheet, sure }) => wayPage({ title, sub, head, scroll, sheet,
   body: `${packCards(chosen, fits, tap)}${lasts(says, until, kind)}${opensCard()}${readyCard}${sureCard(who, { tap: sure })}${knowCard}${smallLinks}`, foot: foot ?? chooseFoot(chosen, { tap: tap === 'button' }) });
 const ELIN_OFFER = { says: 'Räcker till provet och 43 dagar till', until: '20 mars 2027', head: { date: theTest('5 februari') } };
-const SURE_STEPS = [['Appen säger provklar', 'Någon av de sista 7 dagarna före provet.'], ['Du laddar upp ditt resultat', 'En bild från Trafikverkets bokning räcker.'], ['Du får 60 dagar till', 'Direkt. Samma sak gäller vid nästa prov.']];
+const SURE_STEPS = [['Appen säger provklar', 'Inom 7 dagar före provet.'], ['Du laddar upp ditt resultat', 'En bild från Trafikverket räcker.'], ['Du får 60 dagar till', 'Direkt, och igen vid nästa prov.']];
 const sureSheet = sheetOf(`<h3>Så fungerar garantin</h3><div class="hcard white prchart hvsteps"><div class="esteps">${SURE_STEPS.map(howRow).join('')}</div></div>
-    <p class="pgnote">Garantin gäller alla tre paketen, tills du klarar provet.</p><div class="btn2">Stäng</div>`, 'hvsheet');
+    <p class="pgnote">Garantin gäller alla tre paketen.</p><div class="btn2">Stäng</div>`, 'hvsheet');
 
 // A page without a button of its own has its other way at the button's place.
 const quietFoot = label => `<div class="foot" style="top:${BUTTON_TOP}px"><div class="quiet" style="margin:0"><div class="centre">${label}</div></div></div>`;
@@ -198,7 +198,7 @@ const opening = k => { const day = smooth(clamp((k - 0.06) / 0.52)), c = lightAt
       <div class="part prpage" style="top:${TALL.body}px;opacity:${n(gone(0.02, 0.17))}">${packCards(1, 1)}${lasts(ELIN_OFFER.says, ELIN_OFFER.until)}</div>
       <div class="part prpage" style="top:${n(lerp(OPENS_TOP, TALL.body, rise))}px">${opensCard(`<span class="hvover">${both('Det här öppnas', YOURS_NOW)}</span>`, { first: true, mark: i => doneMark(EASE_OUT(clamp((k - 0.5 - i * 0.06) / 0.16))) })}</div></div>
     <div class="footfade low"></div><div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${wayTag(c)}</div><div class="gb"></div>
-    <div class="foot" style="top:${BUTTON_TOP}px"><div class="btn">${both('Välj 3 månader för 349&nbsp;kr', 'Fortsätt öva')}</div></div>${wayStatus(day)}</div>`; };
+    <div class="foot" style="top:${BUTTON_TOP}px"><div class="btn">${both('Köp 3 månader för 349&nbsp;kr', 'Fortsätt öva')}</div></div>${wayStatus(day)}</div>`; };
 const waiting = wayPage({ day: 0.28, title: 'Köpet är på väg', sub: rowsOf('En förälder behöver godkänna det.', 'Sedan öppnas allt av sig självt.'), head: { date: theTest('5 februari') },
   body: `<div class="hcard white prchart hvwait"><div class="hvwrow"><div><b>3 månader</b><span>349&nbsp;kr</span></div>${chip('gap', 'Väntar på godkännande')}</div></div>${opensCard()}`, foot: footOf('Fortsätt med det som är gratis') });
 const already = ({ scroll = 0 } = {}) => wayPage({ day: 1, scroll, title: ELIN_TITLE, sub: rowsOf('Allt är öppet till och med 20 mars 2027.', 'Det är 43 dagar efter ditt prov.'), head: WAY_ON,
@@ -208,7 +208,7 @@ const pilot = offer({ ...ELIN_OFFER, foot: `<div class="hvsoon quiet">Köpet öp
 // ---------------------------------------------------------------- the lock (C52) with the new name
 
 const wayLockSheet = ({ art, title, text, free, all, unit, look = PC, tap = false, button = 'Se Hela vägen', other = 'Inte nu' }) => sheetOf(`<div class="bart pgart">${art}</div><h3>${title}</h3><p>${text}</p>
-    <div class="pgheld"><div><small>Gratis</small><b>${free}</b> ${unit}</div><div style="background:${look.tint};color:${look.ink}"><small>Hela vägen</small><b>${all}</b> ${unit}</div></div>
+    ${free === undefined ? '' : `<div class="pgheld"><div><small>Gratis</small><b>${free}</b> ${unit}</div><div style="background:${look.tint};color:${look.ink}"><small>Hela vägen</small><b>${all}</b> ${unit}</div></div>`}
     <div class="btn2${tap ? ' tap" data-tx=".78' : ''}">${button}</div><div class="quiet2">${other}</div>`, 'hvlock');
 // Övning as the app has it in the free version, with the row of its lock, and a sheet over a page.
 const FREE_HERO = prHero({ label: 'Börja här', title: 'Gratisfrågorna', meter: progressBar(0), figure: '0 av 5', line: rowsOf('En fråga från varje område.', 'Du ser förklaringen efter varje svar.'), art: practiceIcon2(56, true) });
@@ -223,6 +223,17 @@ const LOCKS = {
   coach: { art: coachTile(56), title: 'Dagens frågor är slut', text: 'Du får nya imorgon, eller fler redan nu.', free: 3, all: 20, unit: 'om dagen', look: PC },
   score: { art: progressArt(56, true), title: 'Din troliga poäng', text: 'Den kräver fler svar än gratisfrågorna ger.', free: 15, all: '2 140', unit: 'frågor', look: PG },
 };
+
+// What only needs an account, what is free and used up, and the popup of the free version (C53).
+LOCKS.progressAccount = { art: progressArt(56, true), title: 'Framsteg kräver ett konto', text: 'Med ett gratis konto ser du hur det går.', button: 'Logga in' };
+LOCKS.coachAccount = { ...LOCKS.coach, art: locked56(coachTile(56), PC.ink), title: 'AI-coachen kräver ett konto', text: 'Med ett gratis konto kan du fråga direkt.', button: 'Logga in' };
+LOCKS.practiceUsedUp = { ...LOCKS.practice, art: practiceIcon2(56, true), title: 'Gratisfrågorna är slut', text: 'Med Hela vägen får du många fler.' };
+LOCKS.examUsedUp = { ...LOCKS.exam, art: examIcon2(56, true), title: 'Gratisprovet är gjort', text: 'Med Hela vägen får du nya frågor varje gång.', other: 'Gör om gratisprovet' };
+const freeSheet = account => sheetOf(`<h3>${account ? 'Du har gratisversionen' : 'Du provar Teoriproffs gratis'}</h3><p>Du får en provsmak av varje del:</p>
+    <div class="hcard white hvfree">${[[practiceIcon2(40, true), '5 övningsfrågor'], [examIcon2(40, true), 'Ett prov med 10 frågor'], [bookIcon2(40, true, THEORY), '3 moment i Teorikunskap'], [signsIcon2(40, true), '41 vägmärken'],
+      ...(account ? [[practiceIcon2(40, true), '3 frågor om dagen till AI-coachen', cornerMark(PC.ink, [7.9, 12, 16.1].map(x => `<circle cx="${x}" cy="12" r="1.65" fill="#fff"/>`).join(''), 40)]] : [])].map(([art, text, mark = '']) => `<div><div class="mart">${art}${mark}</div><span>${text}</span></div>`).join('')}</div>
+    <p class="hvmore">${account ? 'Med Hela vägen öppnas alla delar helt.' : 'Med ett konto får du framsteg och AI-coachen.'}</p>
+    <div class="btn2">Fortsätt</div><div class="quiet2">${account ? 'Se Hela vägen' : 'Logga in'}</div>`, 'hvlock');
 
 // ---------------------------------------------------------------- after the real test
 

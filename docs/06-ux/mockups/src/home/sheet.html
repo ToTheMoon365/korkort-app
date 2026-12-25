@@ -1095,7 +1095,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     [PROGRESS_VIEW.amina(), 'Amina', 'who is provklar',
       `From nine times of ten the head says Provklar and since when. Every area is over the pass mark, so the button offers a whole exam.`],
     [PROGRESS_VIEW.free(), 'Noah', 'in the free version',
-      `The head says what premium gives, with the lock on the ring, and a press on it opens the popup that explains the lock (C52). The areas show his free questions.`],
+      `The head says what Hela vägen gives, with the lock on the ring, and a press on it opens the popup that explains the lock (C52). The areas show his free questions.`],
   ];
   phones.forEach(([state, id, text, note], i) => { framed(state, X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
   // The states that no learner above has, as the cards alone.
@@ -1146,7 +1146,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   const row2 = [
     [PROGRESS_VIEW.lesson(), 'S40 The lesson', 'from a moment in S48', `A moment behind the mistakes opens its lesson in Teorikunskap. Back returns to Framsteg.`],
     [PROGRESS_VIEW.how(), 'Så räknar vi', 'from the link at the end of S16', `What counts, and why provklar comes at nine times of ten. The last lines say that it is an estimate and no promise.`],
-    [PROGRESS_VIEW.lock(), 'The lock', 'in the free version', `The popup that every lock has (C52), with one short row and both versions in numbers. Se premium opens the offer.`],
+    [PROGRESS_VIEW.lock(), 'The lock', 'in the free version', `The popup that every lock has (C52), with one short row and both versions in numbers. Se Hela vägen opens the offer.`],
     [PROGRESS_VIEW.account(), 'Without an account', 'from the head of Home', `The popup of today. Its tile gets the blue of the head in the place of green, and Logga in leads on to Framsteg.`],
     [PROGRESS_VIEW.aminatest(), 'S16 Framsteg', 'from the test day on', `The row asks how the real test went, as on Prov, and opens the report (S21). It also shows when no test day is set.`],
   ];
@@ -1310,11 +1310,18 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li>WP-163 (#344) checks provklar against real results. With the uploads it gets the right answers of each area.</li>
     </ul>`));
 } else if (VIEW === 'waylocks') {
-  const kinds = [['practice', 'Övning'], ['exam', 'Prov'], ['book', 'Teorikunskap'], ['signs', 'Vägmärken'], ['coach', 'The coach'], ['score', 'Framsteg']], H = 404;
-  SHEET_W = X(6) - GAP + M; SHEET_H = 210 + H + 60;
+  // Two rows of popups, each at the foot of its frame, as over a page.
+  const H = 404, H1 = 520, H2 = 574, ROW2 = 210 + H + 110;
+  SHEET_W = X(6) - GAP + M; SHEET_H = ROW2 + H2 + 60;
   title = 'Hela vägen: the words of the locks';
-  sub = `The popup of a lock (C52) with the new name, in each part of the app. The title names what the learner gets, and one short row says why. The numbers come from the package's release.`;
-  kinds.forEach(([kind, name], i) => { html.push(`<div class="frame" style="left:${X(i)}px;top:210px;width:${PW}px;height:${H}px"><div class="phone" style="height:${H}px">${wayLockSheet(LOCKS[kind]).replace('<div class="dim"></div>', '')}</div></div>`); cap(X(i), 210, name, ''); });
+  sub = `The popups of the app, with the words that the PO approved on 2026-12-24 (D-204). The title names what the learner gets, and one short row says why. The numbers come from the package's release.`;
+  const popup = (sheet, i, y, h, id, text) => { html.push(`<div class="frame" style="left:${X(i)}px;top:${y}px;width:${PW}px;height:${h}px"><div class="phone" style="height:${h}px">${sheet.replace('<div class="dim"></div>', '')}</div></div>`); cap(X(i), y, id, text); };
+  [['practice', 'Övning'], ['exam', 'Prov'], ['book', 'Teorikunskap'], ['signs', 'Vägmärken'], ['coach', 'The coach', 'after the last question of the day'], ['score', 'Framsteg']]
+    .forEach(([kind, name, when = ''], i) => popup(wayLockSheet(LOCKS[kind]), i, 210, H, name, when));
+  popup(freeSheet(false), 0, ROW2, H1, 'C53', 'the first time without an account');
+  popup(freeSheet(true), 1, ROW2, H2, 'C53', 'the first time with an account');
+  [['progressAccount', 'Framsteg', 'without an account', 316], ['coachAccount', 'The coach', 'without an account'], ['practiceUsedUp', 'Övning', 'after the last free question'], ['examUsedUp', 'Prov', 'the free exam once more']]
+    .forEach(([kind, name, when, h = H], i) => popup(wayLockSheet(LOCKS[kind]), i + 2, ROW2, h, name, when));
 } else if (VIEW === 'wayone') {
   // One phone, or several beside each other: ?view=wayone&kind=elin,month.
   const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');

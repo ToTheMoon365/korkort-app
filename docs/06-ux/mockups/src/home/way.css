@@ -121,3 +121,9 @@
 
 /* The finger in the motion of the purchase. */
 .hvtouch { position: absolute; width: 44px; height: 44px; border-radius: 22px; background: rgba(255, 255, 255, .55); box-shadow: 0 0 0 2px rgba(41, 88, 142, .75), 0 4px 12px rgba(15, 27, 44, .25); }
+/* The popup of the free version (C53): what it holds, a part in each row. */
+.hvfree .mart { position: relative; flex: none; width: 40px; height: 40px; }
+.hvfree .mart > svg { display: block; border-radius: 11px; }
+.hvfree { margin-top: 12px; padding: 4px 0; border-radius: 20px; }
+.hvfree > div { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 12px; font-size: 16px; }
+.bsheet .hvmore { margin-top: 14px; font-size: 15px; color: var(--muted); }
