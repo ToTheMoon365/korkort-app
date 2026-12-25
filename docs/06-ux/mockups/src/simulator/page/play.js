@@ -16,8 +16,12 @@ const $ = (s, e = document) => e.querySelector(s),
   Q = new URLSearchParams(location.search),
   FILM = Q.has('film'),
   app = $('#app'),
-  size = () => [app.clientWidth, app.clientHeight],
-  wait = (ms) => (FILM ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
+  size = () => [app.clientWidth, app.clientHeight];
+// A film draws one picture at a time and takes longer than it shows, so it counts time in pictures.
+const film = { now: 0, due: [] },
+  wait = (ms) =>
+    new Promise((r) => (FILM ? film.due.push({ at: film.now + ms, r }) : setTimeout(r, ms))),
+  breathe = () => new Promise((r) => setTimeout(r, FILM ? 0 : 20));
 const w = new World($('canvas'), {
     ratio: Number(Q.get('ratio')) || Math.min(devicePixelRatio, 2),
     shadow: Number(Q.get('shadow')) || 2048,
@@ -119,10 +123,10 @@ async function open(name) {
   sc = build(name, { weather: S.kind });
   cam.close = sc.close || 0;
   w.place(sc.plan);
-  await wait(20);
+  await breathe();
   await w.village();
   w.weather(S.kind, S.light);
-  await wait(20);
+  await breathe();
   A = new Actors(w, M, sc.run.T.users);
   C.place(sc.plan);
   const you = A.by.you;
@@ -165,7 +169,7 @@ function draw(dt) {
     me = you.o,
     at = me.userData.at;
   if (S.frozen) at.v = S.frozen.v;
-  cam.sheet += (S.high - cam.sheet) * (FILM ? Math.min(1, dt * 9) : Math.min(1, dt * 7));
+  cam.sheet += (S.high - cam.sheet) * Math.min(1, dt * 7);
   const inside = cam.step(dt, at, {
     glance: live
       ? live.glance || 0
@@ -405,7 +409,7 @@ function stopAsk() {
   S.mode = 'stopWait';
   tell({
     title: 'Hinner du stanna?',
-    text: `Du kör ${S.speed} km/h på ${SURFACE[S.kind]}. En boll rullar ut ${sc.gap} meter framför dig.`,
+    text: `Du kör ${S.speed} km/h på ${SURFACE[S.kind]}${S.speed > sc.limit ? `, fast skylten visar ${sc.limit}` : ''}. En boll rullar ut ${sc.gap} meter framför dig.`,
     buttons: [
       ['Nej', 'no', 1],
       ['Ja', 'yes'],
@@ -664,6 +668,23 @@ $('.rows').innerHTML = [
       `<button data-ask="${t}"><span>${t}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93402b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`,
   )
   .join('');
+/** Draws the next picture of a film, with everything that moves on the page dt seconds later. */
+async function frame(dt) {
+  film.now += dt * 1000;
+  const due = film.due.filter((q) => q.at <= film.now);
+  film.due = film.due.filter((q) => q.at > film.now);
+  due.forEach((q) => q.r());
+  do await breathe();
+  while (S.busy);
+  tick(dt);
+  for (const a of document.getAnimations()) {
+    a.pause();
+    const end = a.effect.getComputedTiming().endTime,
+      at = (a.currentTime ?? 0) + dt * 1000;
+    if (at < end) a.currentTime = at;
+    else a.finish();
+  }
+}
 let last = 0,
   count = 0,
   since = 0,
@@ -708,6 +729,7 @@ try {
     w,
     cam,
     tick,
+    frame,
     DO,
     ask,
     sheet,
