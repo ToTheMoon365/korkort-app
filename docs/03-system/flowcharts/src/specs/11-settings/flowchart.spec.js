@@ -29,7 +29,7 @@ window.SPEC = {
     ], ux: 'approved', ids: 'SWR-APP-049, SWR-APP-058, SWR-APP-067, SWR-APP-083, SWR-APP-107, SWR-APP-142, SWR-APP-145, SWR-APP-146, SWR-APP-157, SWR-APP-227' },
 
     { id: 'way', kind: 'connector', x: LX, alignTop: 's24', dy: 44, w: LW, title: '"Hela vägen" (S28): the last day and everything that is included, or the offer', link: '../10-access-and-purchase/purchase.drawio.svg' },
-    { id: 's51', kind: 'screen', x: LX, below: 'way', gap: 20, w: LW, title: 'S51 "Köp och kvitton"', text: ['The newest purchase as an open receipt, and earlier ones under it. "Ladda ner kvitto" makes a PDF, which the phone saves, sends or prints. "Se köpet i App Store" leads to the store\'s own receipt.'], ux: 'proposed' },
+    { id: 's51', kind: 'screen', x: LX, below: 'way', gap: 20, w: LW, title: 'S51 "Köp och kvitton"', text: ['The newest purchase as an open receipt, with the day and the time, and earlier ones under it. "Ladda ner kvitto" makes a PDF, which the phone saves, sends or prints. "Se köpet i App Store" leads to the store\'s own receipt.'], ux: 'proposed' },
     { id: 's26', kind: 'screen', x: LX, below: 's51', gap: 20, w: LW, title: 'S26 "Integritet" or "Användarvillkor"', text: ['"Version 1.2, gäller från 18 december 2026", and the text with its headings.'], ux: 'approved', ids: 'SWR-APP-083' },
     { id: 's27', kind: 'screen', x: LX, below: 's26', gap: 20, w: LW, title: 'S27 "Öppen källkod"', text: ['Each package and library with its version and licence. A tap opens the whole licence.'], ux: 'approved', ids: 'SWR-APP-142' },
     { id: 'tour', kind: 'connector', x: LX, below: 's27', gap: 20, w: LW, title: '"Se touren igen": the tour, and back here', link: '../01-welcome-tour/flowchart.drawio.svg' },

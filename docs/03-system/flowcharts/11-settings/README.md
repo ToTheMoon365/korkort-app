@@ -15,13 +15,13 @@ The PO asked on 2026-12-25 for the updates over the air, the sign-out, the versi
 
 [![The flowchart of the settings](flowchart.drawio.svg)](flowchart.drawio.svg)
 
-The PO asked later the same day for the payment and a receipt to download. "Köp och kvitton" (S51) is the proposal for it, and waits for the PO's approval with the design.
+The PO asked later the same day for the payment and a receipt to download, with the day and the time of the purchase. "Köp och kvitton" (S51) is the proposal for it, and waits for the PO's approval with the design.
 
 Today the page shows every choice of each setting in a long list. The first questions tell the learner twice that the answers can be changed in the settings, and the page cannot change them yet (SWR-APP-157).
 
 ## The settings of a tester
 
-The PO asked on the same day for settings of a tester beside those of a real learner, with haidar@test.se as the tester who tests the app from start to finish.
+The PO asked on the same day for settings of a tester beside those of a real learner, with haidar@test.se as the tester who tests the app from start to finish. Later that day the PO asked for a made-up purchase, so that its receipt can be seen, and for a hop between a free and a bought account. The card "Kontot" is the proposal for it, and waits for the PO's approval with the design.
 
 [![The flowchart of the tester's settings](tester.drawio.svg)](tester.drawio.svg)
 

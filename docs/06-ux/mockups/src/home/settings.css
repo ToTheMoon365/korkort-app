@@ -141,3 +141,12 @@
 .rca4 p { margin-top: 6px; }
 .rcatable + p { margin-top: 14px; }
 .rca4 h2 { margin-top: 20px; font-weight: 600; font-size: 13px; line-height: 18px; }
+
+/* The account of a tester: two halves for the free version and a bought account, and the three packages in the same shape. */
+.ttseg { display: flex; gap: 8px; padding: 0 14px 6px; }
+.ttseg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #ddd6ca; background: var(--surface); font-weight: 600; font-size: 16px; color: var(--text); }
+.ttseg span.on { border: 2px solid var(--accent); background: #e8f1fb; color: var(--accent); }
+.ttseg.packs { margin-top: 16px; padding: 0; }
+.ttseg.packs span { flex-direction: column; gap: 0; height: 60px; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ttseg.packs span b { font-weight: 600; font-size: 15px; color: var(--text); }
+.ttseg.packs span.on, .ttseg.packs span.on b { color: var(--accent); }

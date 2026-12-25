@@ -251,12 +251,12 @@ const codePage = (open = 0) => readScreen(`<div class="part sttext"><div class="
 // The newest purchase stands open as a paper receipt, so that one press on the row and one on the button give the file.
 // Earlier purchases stand under it, and a press on one changes the paper. The numbers are those of the order.
 const kr = (value, whole = false) => `${value.toLocaleString('sv-SE', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 })}&nbsp;kr`;
-const BOUGHT_ELIN = { months: '3 månader', price: 349, day: '20 december 2026', until: '20 mars 2027', by: 'App Store', id: '7F3A 21C9' };
-const BOUGHT_AMINA = { months: '1 månad', price: 199, day: '21 december 2026', until: '21 januari 2027', by: 'Google Play', id: '58D0 E4B7' };
+const BOUGHT_ELIN = { months: '3 månader', price: 349, day: '20 december 2026', time: '14:32', until: '20 mars 2027', by: 'App Store', id: '7F3A 21C9' };
+const BOUGHT_AMINA = { months: '1 månad', price: 199, day: '21 december 2026', time: '08:15', until: '21 januari 2027', by: 'Google Play', id: '58D0 E4B7' };
 const paid = chip('good', 'Betalt', true);
 const paper = (B, { mark = paid, lasts, note = '' } = {}) => `<div class="rcwrap"><div class="rcpaper"><div class="rchead">${appArt(40)}<div><b>Teoriproffs</b><span>Kvitto</span></div>${mark}</div>
     <div class="rcitem"><b>Hela vägen, ${B.months}</b><span>${lasts ?? `Gäller till och med ${B.until}`}</span></div>
-    <div class="rcrows">${[['Köpt', B.day], ['Betalsätt', B.by], ['Köpnummer', B.id]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>
+    <div class="rcrows">${[['Köpt', `${B.day}, ${B.time}`], ['Betalsätt', B.by], ['Köpnummer', B.id]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>
     <div class="rctotal">Totalt<b>${kr(B.price, true)}</b></div><div class="rcvat">${note || `Varav moms 25&nbsp;%: ${kr(B.price * 0.2)}`}</div></div></div>`;
 const receiptPage = (B, { title = 'Ditt köp', earlier = [], tap = false, sheet = '', store = `Se köpet i ${B.by}`, ...how } = {}) => readScreen(`<div class="part sttext"><div class="llabel">Betalt en gång, inget förnyas</div><div class="ltitle">${title}</div>${paper(B, how)}
     ${earlier.length ? setCard('Tidigare köp', earlier.map(E => setRow(receiptArt(), E.months, `${kr(E.price, true)}, ${E.day}`))) : ''}</div>`, `${footOf('Ladda ner kvitto', { tap, quiet: store })}${sheet}`);
@@ -266,9 +266,9 @@ const fileSheet = `<div class="dim"></div><div class="hvstore rcfile"><div class
 // The file itself: the receipt, and the confirmation of the agreement that the buyer has to get in a form that lasts
 // (lag 2005:59, 2 kap. 4 §).
 const receiptFile = B => `<div class="rca4"><div class="rcatop">${appArt(38)}<b>Teoriproffs</b><h1>Kvitto</h1></div>
-    <div class="rcacols"><div><small>Säljare</small>Företagets namn<br>Organisationsnummer<br>Adress och e-post</div><div><small>Köpare</small>${SET_ELIN.mail}</div><div><small>Köpnummer</small>${B.id}<br>${B.day}</div></div>
+    <div class="rcacols"><div><small>Säljare</small>Företagets namn<br>Organisationsnummer<br>Adress och e-post</div><div><small>Köpare</small>${SET_ELIN.mail}</div><div><small>Köpnummer</small>${B.id}<br>${B.day}<br>kl. ${B.time}</div></div>
     <div class="rcatable"><div class="on"><b>Hela vägen, bil, ${B.months}</b><b>${kr(B.price * 0.8)}</b></div><div><span>Till och med ${B.until}</span></div><div><span>Moms 25&nbsp;%</span><span>${kr(B.price * 0.2)}</span></div><div class="sum"><b>Totalt</b><b>${kr(B.price)}</b></div></div>
-    <p>Betalt med ${B.by} den ${B.day}.</p><h2>Det här gäller</h2><p>Köpet betalas en gång och förnyas inte.</p><p>Du ville börja direkt och vet att ångerrätten på 14 dagar då inte gäller.</p><p>Garantin ger 60 dagar gratis om du var provklar men inte klarade provet.</p></div>`;
+    <p>Betalt med ${B.by} den ${B.day} kl. ${B.time}.</p><h2>Det här gäller</h2><p>Köpet betalas en gång och förnyas inte.</p><p>Du ville börja direkt och vet att ångerrätten på 14 dagar då inte gäller.</p><p>Garantin ger 60 dagar gratis om du var provklar men inte klarade provet.</p></div>`;
 
 // ---------------------------------------------------------------- from Home to the settings
 
@@ -295,10 +295,11 @@ const TEST = { tint: '#fde8d6', ink: '#7d3a10', now: '#bd5212' };
 const MOMENTS_TEST = [['Första starten', 'Som på en ny telefon'], ['Dag 1', 'Ett konto, och inget är gjort än'], ['Två veckor in', 'Två prov gjorda, under gränsen'], ['Provklar', 'Fem dagar kvar till provet'],
   ['Provdagen', 'Uppvärmning, och sedan provet'], ['Dagen efter', 'Hur gick provet?']];
 const TESTER = { ...SET_ELIN, who: { name: 'Testare', photo: avatarOf('beard'), exam: 'Prov 5 februari' }, mail: 'haidar@test.se', tester: true };
-const TEST_ASIS = { moment: -1, access: ['Hela vägen, till 25 mars 2027'], day: ['25', 'Idag, 25 december'], update: ['Senaste versionen'], answers: ['0', 'Allt är skickat'] };
-const TEST_TWO = { moment: 2, access: ['Hela vägen, till 25 mars 2027'], day: ['25', 'Idag, 25 december'], update: ['Senaste versionen'], answers: ['214', 'Allt är skickat'] };
-const TEST_CHANGED = { ...TEST_TWO, access: ['Gratisversionen', true], day: ['5', '5 februari, inte idag', true], update: ['Ny version', true] };
-// What the tester chooses: a box with the content, the server as a cloud, and the payment as a card.
+const TEST_ASIS = { moment: -1, bought: true, left: ['Till och med 25 mars 2027'], day: ['25', 'Idag, 25 december'], update: ['Senaste versionen'], answers: ['0', 'Allt är skickat'] };
+const TEST_FREE = { ...TEST_ASIS, bought: false };
+const TEST_TWO = { moment: 2, bought: true, left: ['Till och med 25 mars 2027'], day: ['25', 'Idag, 25 december'], update: ['Senaste versionen'], answers: ['214', 'Allt är skickat'] };
+const TEST_CHANGED = { ...TEST_TWO, day: ['5', '5 februari, inte idag', true], update: ['Ny version', true] };
+// What the tester chooses: a box with the content, and the server as a cloud.
 const boxArt = (size = 44) => tile2(ST, (shadow, id) => `<defs>${down(id, 'a', '#78abe0', '#3f78b8')}${down(id, 'b', '#ffffff', '#e9f0f9')}</defs><ellipse cx="24" cy="41.4" rx="16.4" ry="2.2" fill="${shadow}"/>
     <path d="M8.6 17.4L24 24.4V41L10.4 34.6C9.3 34.1 8.6 33 8.6 31.8Z" fill="url(#${id}a)"/><path d="M39.4 17.4L24 24.4V41L37.6 34.6C38.7 34.1 39.4 33 39.4 31.8Z" fill="#2f659f"/><path d="M8.6 17.4L24 10.4L39.4 17.4L24 24.4Z" fill="#1b3a60"/>
     <path d="M13 17.2L22.6 5.6L36.2 13.4L26.6 22.6Z" fill="url(#${id}b)"/><path d="M18.4 15L23.4 9M21.6 17L28 10.4M25 18.8L31.6 12.6" stroke="#9cc3ec" stroke-width="1.5" stroke-linecap="round"/>
@@ -307,14 +308,15 @@ const cloudArt = (size = 44) => tile2(ST, (shadow, id) => `<defs>${down(id, 'a',
     <path d="M14.4 31.4C9.6 31.4 6 27.9 6 23.4C6 19.2 9.1 15.9 13.2 15.4C14.6 10.6 18.9 7.4 24.2 7.4C30.1 7.4 34.7 11.3 35.7 16.7C39.6 17.2 42.4 20.2 42.4 24C42.4 28.2 39.1 31.4 34.8 31.4Z" fill="#1e2a3b" opacity=".08" transform="translate(.6 1.5)"/>
     <path d="M14.4 31.4C9.6 31.4 6 27.9 6 23.4C6 19.2 9.1 15.9 13.2 15.4C14.6 10.6 18.9 7.4 24.2 7.4C30.1 7.4 34.7 11.3 35.7 16.7C39.6 17.2 42.4 20.2 42.4 24C42.4 28.2 39.1 31.4 34.8 31.4Z" fill="url(#${id}a)"/>
     <path d="M24 18.6V37M17.4 31L24 37.6L30.6 31" fill="none" stroke="url(#${id}b)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`, size, true);
-const payArt = (size = 44) => tile2(ST, (shadow, id) => `<defs>${down(id, 'a', '#6fa3da', '#2b5c93')}</defs><ellipse cx="24.4" cy="39.4" rx="16" ry="2.2" fill="${shadow}"/>
-    <g transform="rotate(-8 24 24)"><rect x="7.6" y="13" width="33.6" height="23.4" rx="4.4" fill="#1e2a3b" opacity=".1"/><rect x="7" y="11.8" width="33.6" height="23.4" rx="4.4" fill="url(#${id}a)"/><rect x="7" y="16.6" width="33.6" height="5" fill="#1b3a60"/>
-      <rect x="11" y="25.6" width="7.4" height="5.4" rx="1.6" fill="#f2d9a4"/><path d="M30.4 28.4H36.4" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/></g>`, size, true);
 const testLine = ([text, changed]) => changed ? `<b class="ttnew">${text}</b>` : quiet(text);
 const testerRow = (art, name, value, opts) => setRow(art, name, '', opts).replace(quiet(''), testLine(value));
 const testSteps = (now, tap = -1) => setCard('Hoppa till', [`<div class="esteps ttsteps">${MOMENTS_TEST.map(([name, line], i) => `<div class="estep${i === tap ? ' tap" data-tx=".66' : ''}"><i class="enum${i === now ? ' on' : ''}">${i + 1}</i><div class="ttwhat"><div class="name">${name}${i === now ? '<span class="ttnow">Nu</span>' : ''}</div><div class="line">${line}</div></div>${wayChev()}</div>`).join('')}</div>`]);
-const testChange = (T, tap) => setCard('Ändra en sak', [testerRow(wayArt(44, T.access[0] === 'Gratisversionen' ? 0 : 1), 'Åtkomst', T.access, { tap: tap === 'access' }), testerRow(dayArt(44, T.day[0]), 'Dag', T.day.slice(1), { tap: tap === 'day' }), testerRow(boxArt(), 'Innehåll', ['Testpaketet'], { tap: tap === 'content' })]);
-const testServer = (T, tap) => setCard('Servern svarar', [testerRow(cloudArt(), 'Uppdatering', T.update, { tap: tap === 'update' }), testerRow(payArt(), 'Köp', ['Väljs när du betalar'], { end: '' })]);
+// The account: one press goes between the free version and a bought account, and each keeps what it had. A purchase can
+// be made up here, so that its receipt can be seen without the whole way through the offer.
+const testAccount = (T, tap) => setCard('Kontot', [`<div class="ttseg">${[['Gratis', !T.bought], ['Köpt', T.bought]].map(([name, on], i) => `<span class="${on ? 'on' : ''}${tap === (i ? 'paid' : 'free') ? ' tap' : ''}">${on ? icon('check', 18, 'var(--accent)', 2.6) : ''}${name}</span>`).join('')}</div>${
+  testerRow(wayArt(44, T.bought ? 1 : 0), 'Tid kvar', T.bought ? T.left : ['Bara för ett köpt konto'], { tap: tap === 'left', end: T.bought ? wayChev() : '' }).replace('mrow2', T.bought ? 'mrow2' : 'mrow2 off')}`,
+  testerRow(receiptArt(), 'Simulera ett köp', ['Kvitto direkt, utan pengar'], { tap: tap === 'buy' })]);
+const testChange = (T, tap) => setCard('Ändra en sak', [testerRow(dayArt(44, T.day[0]), 'Dag', T.day.slice(1), { tap: tap === 'day' }), testerRow(boxArt(), 'Innehåll', ['Testpaketet'], { tap: tap === 'content' }), testerRow(cloudArt(), 'Uppdatering', T.update, { tap: tap === 'update' })]);
 const testAbout = (T, tap) => setCard('Om bygget', [`<div class="ttfacts">${[['Version', '1.0.0, utveckling'], ['Innehåll', 'Testpaketet, 24 december'], ['Svar på telefonen', T.answers[0]], ['Synk', T.answers[1]]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div>`],
   { foot: `<div class="stout${tap === 'copy' ? ' tap" data-tx=".3' : ''}">Kopiera</div>` });
 const testHead = (T, tap) => { const [cx, cy] = ARC_RING; return `<div class="pghead sthead tthead">${headField(ARC_HEAD, TEST_HEAD, 236)}<div class="stwords"><div class="ptitle">${T.moment < 0 ? 'Appen idag' : MOMENTS_TEST[T.moment][0]}</div>${headAsk('house', 'Se appen', tap === 'see')}</div>
@@ -323,20 +325,26 @@ const coneBig = coneArt(82).replace(/<rect[^>]*\/>/, '');
 const testPill = '<span class="tagpill ttpill">Test och utveckling</span>';
 const testSlim = `<div class="pgslim">${headField(`M0 0 H${PW} V84 C296 85 168 87.5 0 88 Z`, TEST_HEAD, 90)}<div class="collar slim"></div><div class="ttcone slim">${coneArt(34).replace(/<rect[^>]*\/>/, '')}</div></div>`;
 const testerPage = (T, { end = false, tap = '', step = -1, sheet = '' } = {}) => `<div class="phone"><div class="layer hvlayer">${end ? '' : testHead(T, tap)}
-      <div class="part prpage stpage"${end ? ' data-to="end" data-end="838"' : ''} style="top:${SET_BODY}px">${testSteps(T.moment, step)}${testChange(T, tap)}${testServer(T, tap)}${testAbout(T, tap)}<div class="hvsmall stlinks"><span${tap === 'reset' ? ' class="tap"' : ''}>Nollställ appen</span></div></div></div>
+      <div class="part prpage stpage"${end ? ' data-to="end" data-end="838"' : ''} style="top:${SET_BODY}px">${testAccount(T, tap)}${testSteps(T.moment, step)}${testChange(T, tap)}${testAbout(T, tap)}<div class="hvsmall stlinks"><span${tap === 'reset' ? ' class="tap"' : ''}>Nollställ appen</span></div></div></div>
     ${end ? testSlim : ''}<div class="footfade stfade"></div><div class="round">${icon('arrow-left', 24, 'var(--text)')}</div><div class="crumb">${testPill}</div><div class="gb"></div>${sheet}${statusBar}</div>`;
 // A moment asks first, and says what the app will hold, so that the tester knows what to look for.
 const jumpSheet = (i, facts) => sheetOf(`<div class="bart pgart">${coneArt(56)}</div><h3>Hoppa till ${MOMENTS_TEST[i][0]}?</h3><p>Ersätter det haidar@test.se har gjort här.</p>
     <div class="facts stfacts">${facts.map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}</div><div class="btn2">Hoppa</div><div class="quiet2">Avbryt</div>`, 'stsheet');
 // The numbers are those of the test package, with its 9 moments and 90 questions.
 const JUMP_TWO = [['Moment förstådda', '5 av 9'], ['Svar', '214, och 12 i Dina fel'], ['Hela prov', '2, bäst 49 av 65'], ['Trolig poäng', '46, gränsen är 52'], ['Riktiga provet', 'Om 42 dagar']];
-const accessSheet = () => choiceSheet('Åtkomst', 'Gäller bara haidar@test.se.', [['Hela vägen', 'Till och med 25 mars 2027'], ['7 dagar kvar', 'Till och med 1 januari 2027'], ['Har tagit slut', 'Tog slut 24 december 2026'], ['Gratisversionen', 'Som ett konto utan köp']].map(([name, line], i) => choiceOf(i === 0, name, line)));
+const leftSheetOf = () => choiceSheet('Tid kvar', 'Så länge gäller Hela vägen.', [['Hela tiden', 'Till och med 25 mars 2027'], ['7 dagar kvar', 'Till och med 1 januari 2027'], ['Har tagit slut', 'Tog slut 24 december 2026']].map(([name, line], i) => choiceOf(i === 0, name, line)));
+// A purchase on the test server: the package, and what the store answers. The answers that stop a purchase are still
+// chosen in the purchase itself (SWR-APP-315), because they leave no receipt.
+const fakeBuySheet = () => sheetOf(`<h3>Simulera ett köp</h3><p>Inga pengar dras.</p><div class="ttseg packs">${[['1 månad', '199 kr'], ['3 månader', '349 kr'], ['12 månader', '599 kr']].map(([name, price], i) => `<span${i === 1 ? ' class="on"' : ''}><b>${name}</b>${price}</span>`).join('')}</div>
+    <div class="choices">${[['Betalt', 'Kvittot kommer direkt'], ['Väntar på godkännande', 'Godkänns av sig självt efter 20 sekunder'], ['Återbetalt', 'Åtkomsten tar slut']].map(([name, line], i) => choiceOf(i === 0, name, line)).join('')}</div>
+    <div class="btn2 tap" data-tx=".78">Simulera köpet</div><div class="quiet2">Avbryt</div>`, 'stsheet');
+const BOUGHT_TEST = { months: '3 månader', price: 349, day: '25 december 2026', time: '14:32', until: '25 mars 2027', by: 'Testservern', id: 'TEST 0001' };
 const daySheet = () => choiceSheet('Dag', 'Dagen går bara framåt.', [['Idag', '25 december'], ['Imorgon', '26 december'], ['Om en vecka', '1 januari']].map(([name, line], i) => choiceOf(i === 0, name, line)).concat(choiceOf(false, 'En annan dag', 'Välj i kalendern').replace(/<i class="stcheck"><\/i>/, `<i class="stcheck">${wayChev()}</i>`)));
 const contentSheet = () => choiceSheet('Innehåll', 'Hela appen byter direkt.', [['Bil B', 'Utkasten till det riktiga innehållet'], ['Testpaketet', '90 frågor och 9 moment']].map(([name, line], i) => choiceOf(i === 1, name, line)));
 const updateSheet = () => choiceSheet('Uppdatering', 'Så svarar servern när appen letar.', ['Senaste versionen', 'Ny version', 'Ingen uppkoppling'].map((name, i) => choiceOf(i === 0, name)));
 const resetSheet = () => sheetOf(`<div class="bart pgart">${coneArt(56)}</div><h3>Nollställa appen?</h3><p>Allt på telefonen raderas, för alla konton.</p><div class="btn2">Nollställ</div><div class="quiet2">Avbryt</div>`, 'stsheet');
 // Home, as long as something is changed: a small tag beside the gear, which leads back to the page.
-const testHome = (tag, L = {}, { tap = false, today = { minutes: 7, goal: 30 }, foot = {} } = {}) => homeSays(screenNext({ ...SET_HOME, who: TESTER.who, share: 5 / 9, doors: { ...SET_HOME.doors, book: '5 förstådda, 1 att läsa igen' }, ...L }, today, foot)).replace('<div class="round gear">', `<div class="tttag${tap ? ' tap' : ''}">Test: ${tag}</div><div class="round gear">`);
+const testHome = (tag, L = {}, { tap = false, today = { minutes: 7, goal: 30 }, foot = {} } = {}) => (L.score ? html => html : homeSays)(screenNext({ ...SET_HOME, who: TESTER.who, share: 5 / 9, doors: { ...SET_HOME.doors, book: '5 förstådda, 1 att läsa igen' }, ...L }, today, foot)).replace('<div class="round gear">', `<div class="tttag${tap ? ' tap' : ''}">Test: ${tag}</div><div class="round gear">`);
 
 const SETTINGS_VIEW = {
   elin: () => settingsPage(SET_ELIN), elinend: () => settingsPage(SET_ELIN, { end: true }), busyend: () => settingsPage(SET_BUSY, { end: true }),
@@ -354,13 +362,15 @@ const SETTINGS_VIEW = {
   bought: () => settingsPage(SET_ELIN, { tap: 'bought' }), receipt: () => receiptPage(BOUGHT_ELIN, { tap: true }), file: () => receiptPage(BOUGHT_ELIN, { sheet: fileSheet }),
   several: () => receiptPage(BOUGHT_AMINA, { title: 'Dina köp', earlier: [{ months: '1 månad', price: 199, day: '20 november 2026' }] }),
   refunded: () => receiptPage(BOUGHT_ELIN, { mark: chip('quiet', 'Återbetalt', true), lasts: 'Gällde till och med 22 december 2026', note: 'Återbetalt 22 december 2026' }),
-  tested: () => receiptPage({ ...BOUGHT_ELIN, by: 'Testservern' }, { mark: '<span class="fchip lg rctest">Test</span>', note: 'Inga pengar drogs', store: '' }),
+  tested: () => receiptPage(BOUGHT_TEST, { mark: '<span class="fchip lg rctest">Test</span>', note: 'Inga pengar drogs', store: '' }),
   receiptfile: () => receiptFile(BOUGHT_ELIN), way: () => WAY_VIEW.already(), home: settingsHome, growing: () => settingsGrowing(0.55),
 };
 const TESTER_VIEW = {
+  account: () => testerPage(TEST_ASIS, { tap: 'free' }), free: () => testerPage(TEST_FREE, { tap: 'buy' }), buy: () => testerPage(TEST_FREE, { sheet: fakeBuySheet() }), left: () => testerPage(TEST_ASIS, { sheet: leftSheetOf() }), bought: () => SETTINGS_VIEW.tested(),
+  homefree: () => testHome('gratis', { ...GUEST, who: { ...TESTER.who, exam: '' }, share: 1 / 9, doors: { ...GUEST.doors } }, { today: { minutes: 3, goal: 15 } }),
   asis: () => testerPage(TEST_ASIS), page: () => testerPage(TEST_TWO), pageend: () => testerPage(TEST_TWO, { end: true }), changed: () => testerPage(TEST_CHANGED, { end: true }),
   row: () => settingsPage(TESTER, { end: true, tap: 'tester' }), tapstep: () => testerPage(TEST_ASIS, { step: 2 }), jump: () => testerPage(TEST_ASIS, { sheet: jumpSheet(2, JUMP_TWO) }),
-  access: () => testerPage(TEST_TWO, { end: true, sheet: accessSheet() }), day: () => testerPage(TEST_TWO, { end: true, sheet: daySheet() }), content: () => testerPage(TEST_TWO, { end: true, sheet: contentSheet() }),
+  day: () => testerPage(TEST_TWO, { end: true, sheet: daySheet() }), content: () => testerPage(TEST_TWO, { end: true, sheet: contentSheet() }),
   update: () => testerPage(TEST_TWO, { end: true, sheet: updateSheet() }), reset: () => testerPage(TEST_TWO, { end: true, sheet: resetSheet() }),
   home: () => testHome('dag 14', {}, { tap: true }), homeday: () => testHome('5 februari', { sub: 'Provet idag', next: AMINA_TESTDAY.next }, { today: { testDay: true }, foot: { bring: 'Ta med giltig legitimation till provet.' } }),
 };

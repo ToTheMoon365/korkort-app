@@ -1460,23 +1460,28 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>“Ångra köpet”.</b> The law asks for the button in the app while the right of withdrawal holds (2 kap. 10 a §). If a lawyer says that it holds here, this page is its place.</li>
     </ul>`));
 } else if (VIEW === 'tester') {
-  const SIDE = X(6), SIDE_W = 540, ROW2 = TOP + PH + 190;
-  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 140;
+  const SIDE = X(6), SIDE_W = 540, ROW = PH + 190;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = TOP + 3 * ROW - 40;
   title = 'Test och utveckling: the settings of a tester';
-  sub = `S50 for WP-166 (#349), a proposal in the flow that the PO approved on 2026-12-25 (D-206). Only haidar@test.se in a development build sees it. A released app does not contain it. The numbers are examples.`;
+  sub = `S50 for WP-166 (#349), in the flow that the PO approved on 2026-12-25 (D-206), with the made-up purchase and the hop between a free and a bought account that the PO asked for the same day. Only haidar@test.se in a development build sees it. A released app does not contain it. The numbers are examples.`;
   [[['row', '1', 'the last row of the settings', `No other account has the row.`],
-    ['tapstep', '2', 'S50', `Six moments, from the first start to the day after the test. The title says what holds now.`],
-    ['jump', '3', 'it asks first', `The sheet says what the app will hold, so that the tester knows what to look for.`],
-    ['page', '4', 'after the jump', `The moment has the mark Nu. Se appen leads to Home.`],
-    ['home', '5', 'Home', `The tag says that this is a test, and a press on it leads back.`],
-    ['reset', 'Nollställ appen', '', `As today, for every account on the phone.`]],
-  [['access', 'Åtkomst', '', `The four states of Hela vägen.`],
-    ['day', 'Dag', '', `The whole app follows the day.`],
+    ['account', '2', 'S50, a bought account', `Kontot stands first. One press on Gratis, and the whole app is that of a free learner.`],
+    ['homefree', '3', 'Home, in the free version', `The tag says that this is a test, and a press on it leads back.`],
+    ['free', '4', 'S50, a free account', `One press on Köpt brings back what was bought. Simulera ett köp makes a new purchase.`],
+    ['buy', '5', 'Simulera ett köp', `The package, and what the store answers. No money is charged.`],
+    ['bought', '6', 'the receipt (S51)', `It opens at once, and says Test. The account is now a bought one.`]],
+  [['tapstep', '7', 'Hoppa till', `Six moments, from the first start to the day after the test.`],
+    ['jump', '8', 'it asks first', `The sheet says what the app will hold, so that the tester knows what to look for.`],
+    ['page', '9', 'after the jump', `The title and the mark Nu say what holds now. Se appen leads to Home.`],
+    ['home', '10', 'Home, two weeks in', `The app as a learner meets it on that day.`],
+    ['homeday', 'Home', 'on the test day', `With the warm-up and what to bring.`],
+    ['left', 'Tid kvar', '', `How the last week looks, and what happens when the time has ended.`]],
+  [['day', 'Dag', '', `The whole app follows the day.`],
     ['content', 'Innehåll', '', `As today.`],
     ['update', 'Uppdatering', '', `What the version sheet gets for an answer.`],
-    ['changed', 'S50', 'with three things changed', `Orange says what is changed. Kopiera takes the facts of the build to a report.`],
-    ['homeday', 'Home', 'on the test day', `The app as a learner meets it on that day.`]],
-  ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(TESTER_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+    ['changed', 'S50', 'with two things changed', `Orange says what is changed. Kopiera takes the facts of the build to a report.`],
+    ['reset', 'Nollställ appen', '', `As today, for every account on the phone.`]],
+  ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = TOP + r * ROW; framed(TESTER_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
   html.push(side(SIDE, SIDE_W, `
     <h2>New proposals for the PO</h2>
     <ol start="9">
@@ -1485,10 +1490,15 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li><b>The question before a jump lists what the app will hold,</b> and works as a list to check against.</li>
     </ol>
     <div class="gap"></div>
+    <ol start="15">
+      <li><b>Gratis and Köpt keep their own.</b> A hop loses neither the answers nor the purchases. The first press on Köpt gives 3 månader, so there is always a receipt to look at.</li>
+      <li><b>Servern svarar has gone into the other cards,</b> because the made-up purchase takes the place of its row about purchases.</li>
+    </ol>
+    <div class="gap"></div>
     <h2>Good to know</h2>
     <ul>
+      <li>The whole way through a purchase is tested as a free learner: a lock, the offer, the box and the payment. There the tester still chooses how it ends (SWR-APP-315).</li>
       <li>Provdagen and Dagen efter show the pages after the real test only when WP-081 is built.</li>
-      <li>How a purchase ends is still chosen at the payment.</li>
     </ul>`));
 } else if (VIEW === 'settingsone') {
   // One phone, or several beside each other: ?view=settingsone&kind=elin,level, or a page of the tester: ?view=settingsone&kind=page.
