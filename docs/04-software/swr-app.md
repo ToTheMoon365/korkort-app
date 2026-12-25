@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.92
-date: 2026-12-24
+version: 1.93
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -2675,10 +2675,10 @@ type: functional
 status: implemented
 priority: must
 phase: pilot
-parents: SYS-157, SYS-165
+parents: SYS-157, SYS-073
 sources: ADR-001
 verification: test
-rationale: Email codes are the sign-in method of the pilot and of learners whose access a guardian bought (ADR-001, principle 5).
+rationale: Email codes are the sign-in method of every learner (D-203).
 ```
 
 ### SWR-APP-082 Terms before account creation
@@ -2804,13 +2804,13 @@ The app shall start eID sign-in in the platform's authentication session on the 
 id: SWR-APP-089
 title: eID sign-in
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-070, SYS-073
-sources: ADR-004
+sources: ADR-004, D-203
 verification: test
-rationale: The tokens from the eID broker stay on the server (ADR-004).
+rationale: The tokens from the eID broker stay on the server (ADR-004). Deprecated by D-203: no eID is needed, and every learner signs in with a code by email (SYS-073).
 ```
 
 ### SWR-APP-090 Signed-in devices
@@ -2840,7 +2840,7 @@ type: functional
 status: approved
 priority: must
 phase: launch
-parents: SYS-075, SYS-076, SYS-166
+parents: SYS-075, SYS-076
 verification: test
 rationale: A device signed out from elsewhere must stop showing the account, but no answer may be lost.
 ```
@@ -3715,7 +3715,7 @@ rationale: The engagement log needs the study time per day (SYS-098).
 
 ### SWR-APP-111 Guarantee claim
 
-The app shall let the learner claim the pass guarantee for a package by stating the date of a failed official test.
+The app shall let the learner claim the pass guarantee by uploading a picture of the result of an official test that they did not pass.
 
 ```req
 id: SWR-APP-111
@@ -3725,9 +3725,9 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-100
-sources: D-015
+sources: D-015, D-203
 verification: test
-rationale: The guarantee is part of the offer (D-015).
+rationale: The guarantee is part of the offer (D-015), and the picture proves the result (D-203).
 ```
 
 ## 14. Content updates
@@ -3948,7 +3948,7 @@ priority: must
 phase: launch
 parents: SYS-146
 verification: test
-rationale: The GDPR gives the right to rectification. Names and identity numbers are not stored (ADR-004).
+rationale: The GDPR gives the right to rectification. Names and identity numbers are not stored (SYS-140).
 ```
 
 ### SWR-APP-125 Delete account
@@ -5466,3 +5466,4 @@ rationale: Every press feels the same wherever the learner is, and a choice feel
 | 1.90 | 2026-12-24 | D-202: SWR-APP-297 leaves out the latest questions, so that two exam simulations in a row share none when the new ones have run out, and SWR-APP-023 lets a second question about a knowledge point come when the new ones are about too few. With the preview of car B, which has 304 questions about 151 knowledge points, two in a row had shared about 9 of 70 questions, and now share none. Both are in review until the PO has tested them on the phone (WP-162). |
 | 1.91 | 2026-12-24 | The PO approved Framsteg, the mix and the changed requirements in chat, and their test cases pass: SWR-APP-023, SWR-APP-025 to SWR-APP-028, SWR-APP-031 to SWR-APP-034, SWR-APP-166, SWR-APP-175, SWR-APP-182, SWR-APP-191, SWR-APP-213, SWR-APP-214, SWR-APP-218, SWR-APP-272 and SWR-APP-286 to SWR-APP-300 are verified (WP-073, WP-162). |
 | 1.92 | 2026-12-24 | Change request for Hela vägen (D-203, D-204, WP-080). SWR-APP-301 to SWR-APP-315 describe the offer with its three access periods, the one that fits the test date, what access opens, the guarantee, the way through the sign-in, a purchase that is not open, did not go through or waits, the opened road, the page of a learner with access and the purchase on the test server. SWR-APP-099, the pilot's way to the web checkout, is deprecated. SWR-APP-104 and SWR-APP-105 put what the learner buys and the consent on a sheet, SWR-APP-107 and SWR-APP-108 move to the pilot and say the last day in the settings and once in a popup, and SWR-APP-152, SWR-APP-262 and SWR-APP-263 lead a lock to the offer, which no longer shows the free version. They are in review until the PO has tested them on the phone. Hela vägen replaces premium in SWR-APP-033, SWR-APP-175, SWR-APP-231, SWR-APP-264 to SWR-APP-266, SWR-APP-269 and SWR-APP-293, whose meaning stays. |
+| 1.93 | 2026-12-25 | Change request for D-203: SWR-APP-089 is deprecated, because no eID is needed, and SWR-APP-111 claims the guarantee with a picture of the result. SWR-APP-081 refines SYS-073 in place of SYS-165, and SWR-APP-091 no longer refines SYS-166 (WP-080). |

@@ -1,7 +1,7 @@
 ---
 id: ADR-007
 title: Payment provider for the web checkout
-status: accepted; amended by D-127
+status: accepted; amended by D-127 and D-203
 date: 2026-12-07
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-016, D-018, D-038, D-039, D-043, ADR-001, ADR-003, ADR-004

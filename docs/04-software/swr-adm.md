@@ -4,8 +4,8 @@ title: Software Requirements - Admin (ADM)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.11
-date: 2026-12-20
+version: 1.12
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -170,7 +170,7 @@ phase: pilot
 parents: SYS-158
 sources: D-102
 verification: test
-rationale: Testers without BankID can lose access to their email (D-102).
+rationale: Testers can lose access to their email (D-102).
 ```
 
 ### SWR-ADM-026 End given access
@@ -329,7 +329,7 @@ rationale: The business owner handles refunds in one place. Only Apple refunds A
 
 ### SWR-ADM-018 Claim review
 
-The admin shall show each guarantee claim with the eligibility result, the result of each condition and a summary of the engagement log, and let the business owner approve or reject it.
+The admin shall show each guarantee claim with its picture, the eligibility result and the result of each condition, and let the business owner approve it or ask for a new picture.
 
 ```req
 id: SWR-ADM-018
@@ -339,9 +339,9 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-101
-sources: D-015
+sources: D-015, D-203
 verification: test
-rationale: The business owner decides each claim on the facts (D-015).
+rationale: The extra time has opened before a person looks at the picture (D-203), so the business owner checks the claim and does not decide when it opens.
 ```
 
 ## 6. School portal
@@ -535,3 +535,4 @@ rationale: A code that was lost or given to the wrong person can be stopped befo
 | 1.9 | 2026-12-13 | WP-035 adds `pnpm admin survey-create`, `surveys`, `survey`, `survey-close` and `stop-reasons`. SWR-ADM-013 to SWR-ADM-015 are implemented. `tools/admin/admin.test.ts` runs the procedure of TC-ADM-004 against the API in the test process; the system test case runs against the pilot's server (D-116), and TC-APP-091 with the app's survey screen. |
 | 1.10 | 2026-12-13 | WP-028 adds `pnpm admin prices` and `pnpm admin price`, which show and set the price of each package and of the country bundle for 3, 6 and 12 months. SWR-ADM-016 is verified, because TC-API-021 passes. |
 | 1.11 | 2026-12-20 | Change request for D-145: the pilot takes no payments, so SWR-ADM-016 moves from the pilot to the launch. It stays verified, and its command stays. The introduction counts every requirement. |
+| 1.12 | 2026-12-25 | Change request for D-203: SWR-ADM-018 shows the picture of the result with a claim, and lets the business owner approve it or ask for a new one (WP-080). |

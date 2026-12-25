@@ -3,8 +3,8 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.26
-date: 2026-12-24
+version: 1.27
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
@@ -177,7 +177,7 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | pg-boss | Adopt | Background jobs | Emails, webhooks and aggregations run as jobs in PostgreSQL, without a separate queue service. |
 | node-postgres (pg) | Adopt | PostgreSQL driver of the service | The driver that Drizzle uses on Node.js. Plain JavaScript, without the optional native binding. |
 | drizzle-kit | Adopt | Migrations of the API | Writes a SQL migration in `services/api/drizzle/` from each change to the schema. A development tool. Its esbuild runs without the install script, which only checks the binary. |
-| Better Auth | Trial | Sign-in | Email one-time codes in the pilot (SYS-157), and OpenID Connect to the eID broker at the launch (ADR-004). Version 1.7 with its email code and bearer token plugins. Codes are stored hashed, and sessions keep no IP address or user agent. Exit: it passes a security review against ASVS level 2 (SYS-151). |
+| Better Auth | Trial | Sign-in | Email one-time codes, in the pilot and from the launch (SYS-073, SYS-157). Version 1.7 with its email code and bearer token plugins. Codes are stored hashed, and sessions keep no IP address or user agent. Exit: it passes a security review against ASVS level 2 (SYS-151). |
 | pino | Adopt | Structured logs | Logs carry no identity numbers, payment data, sign-in codes or coach texts (SYS-153). |
 | Scaleway Serverless Containers | Adopt | API and web pages | Scales to zero in the pilot, within the free allowance. At least two instances from the launch. |
 | Scaleway Managed Database for PostgreSQL | Adopt | Database | From the pilot (D-104), with a standby node from the launch. |
@@ -185,8 +185,8 @@ Decided in ADR-003. All personal data is processed on Scaleway in the Paris regi
 | Scaleway Container Registry | Adopt | Private container images | – |
 | Scaleway Object Storage | Adopt | Signed content releases from the launch | – |
 | Scaleway Cockpit | Adopt | Backend logs and metrics | – |
-| Idura Verify | Adopt | eID broker from the launch: BankID, Freja eID and later the Nordic eIDs | OpenID Connect through Better Auth. The test environment is free, and the paid plan starts at the launch after the PO's approval (ADR-004). |
-| Signicat, Scrive eID Hub | Assess | Alternative eID brokers | They publish no prices for our eIDs (ADR-004). |
+| Idura Verify | Hold | eID broker for BankID, Freja eID and the Nordic eIDs | The account is enough to buy and use a package, so nothing needs an eID (D-203). ADR-004 keeps the comparison, in case an eID is needed again. |
+| Signicat, Scrive eID Hub | Hold | Alternative eID brokers | Nothing needs an eID (D-203). They publish no prices for our eIDs (ADR-004). |
 | Mollie | Adopt | Web checkout with Swish and cards (SYS-088) | Hosted checkout, test mode in the pilot (SYS-160) and no monthly fee (ADR-007). |
 | Stripe | Assess | Alternative payment provider | A US company whose privacy policy describes transfers outside the EEA (ADR-007). |
 | App Store Server API, Google Play Developer API | Adopt | Verification of in-app purchases from the launch | Our own verification without a third-party purchase service (ADR-009). |
@@ -365,3 +365,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.24 | 2026-12-22 | WP-149 adds expo-notifications 58.1.11 to the learner app for the notification of a coach answer that arrives in the background (SWR-APP-234). It is built into Expo Go, which keeps local notifications; 58.1.12, which Expo recommends, is newer than the minimum release age of the workspace. |
 | 1.25 | 2026-12-22 | D-182: the Google libraries that expo-notifications brings to the Android build ship under the Android SDK License, as exceptions for those libraries only. |
 | 1.26 | 2026-12-24 | D-198: the name in the logo is drawn from the PO's picture and no longer from Readex Pro. The launch screen keeps the time of D-132 (WP-158). |
+| 1.27 | 2026-12-25 | D-203: Idura Verify, Signicat and Scrive eID Hub move to Hold, because the account is enough and nothing needs an eID (WP-080). |

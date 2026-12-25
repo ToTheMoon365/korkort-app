@@ -3,8 +3,8 @@ id: SRS-001
 title: Software Requirements Specification
 type: specification
 status: approved
-version: 1.31
-date: 2026-12-24
+version: 1.32
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.20, ADR-001 to ADR-009, D-107, D-151 to D-156, D-165, D-166, D-203, D-204
@@ -96,8 +96,8 @@ ADR-001, section 5, allocates each system requirement to subsystems. Writing the
 | SYS-046 | APP, API | APP | Reminders are local notifications, so the API has no part in them (ADR-009). |
 | SYS-059 | APP, CMS | APP, CMS, API | In the pilot, the API serves the Somali audio when it is first played (ADR-006). |
 | SYS-063 | APP | APP, CMS | The content checks require a text alternative in every language. |
-| SYS-070 | API, APP | API, APP, WEB | The web checkout asks for eID sign-in before payment. |
-| SYS-071, SYS-072, SYS-079, SYS-082, SYS-163, SYS-167 | API, APP | API | The app's eID and email sign-in work the same for every case, so only the API's rules differ. |
+| SYS-073 | API, APP | API, APP, WEB | The web checkout asks for the same sign-in before payment. |
+| SYS-079, SYS-082 | API, APP | API | The app's sign-in works the same for every case, so only the API's rules differ. |
 | SYS-084 | API, WEB | API, WEB, ADM, APP | The business owner sets the prices in the admin, and the app shows the offer (D-204). |
 | SYS-085, SYS-087, SYS-093 | API, WEB | API | The API sets the access period and sends the receipt. The web pages only show the result. |
 | SYS-086 | API, WEB | APP | The app shows the end date and schedules a local notification (ADR-009). |
@@ -183,3 +183,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.29 | 2026-12-24 | WP-073, D-199, D-200: SWR-APP-286 to SWR-APP-295 describe Framsteg and a test area in its sheet, under SYS-025, SYS-028, SYS-214 and the new SYS-227. The document map and the summary count them. |
 | 1.30 | 2026-12-24 | WP-073, WP-162, D-201, D-202: SWR-APP-296 to SWR-APP-300 describe the mix of questions, the questions of an exam simulation, the order of the answer options, what waits in a step and a round, and the pages that show the study now, under the new SYS-228 and SYS-229. The document map and the summary count them. |
 | 1.31 | 2026-12-24 | WP-080, D-203, D-204: SWR-APP-301 to SWR-APP-315 describe the offer of Hela vägen, the purchase and the opened road, under SYS-052, SYS-084, SYS-086, SYS-087, SYS-089, SYS-090, SYS-091, SYS-159 and the new SYS-230 to SYS-232, and SWR-APP-099 is deprecated. Section 5 allocates the offer to the app. The document map and the summary count them. |
+| 1.32 | 2026-12-25 | Change request for D-203: SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050, SWR-API-051, SWR-WEB-010 and SWR-APP-089 are deprecated, because no eID is needed. The table of the allocation no longer has them (WP-080). |

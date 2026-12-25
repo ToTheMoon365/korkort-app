@@ -3,8 +3,8 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.12
-date: 2026-12-24
+version: 1.13
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, D-203, INC-001, INC-002, INC-004
@@ -50,12 +50,12 @@ A requirement with a later phase can still constrain the design from the start. 
 | Content editor | Prepares and publishes learning content. In the pilot, AI agents write and verify content and the PO approves it (D-037). | A traceable and verifiable content flow. |
 | Driving school and instructor | Future customers who buy licences and follow their learners (D-035). | Learners who pass, insight into each learner, little administration. |
 | Authorities | Trafikverket sets the test format. Transportstyrelsen sets the rules and syllabi. Their equivalents in the other Nordic countries. Not users. | Correct and current content. |
-| External services | App stores, payment providers, the eID broker and the AI provider. Not users. | Their terms and interfaces constrain the product. |
+| External services | App stores, payment providers and the AI provider. Not users. | Their terms and interfaces constrain the product. |
 | Regulators | The data protection authority (IMY) and the authorities supervising accessibility and consumer law. Not users. | GDPR, the Accessibility Act and consumer protection. |
 
 ## 3. Operational scenarios
 
-**S-1 Private learner preparing for the B test.** Sara, 17, verifies her identity with BankID, buys three months of car B and practises on the bus without a connection. After each answer she sees why her choice was right or wrong and which provision of the rules it comes from. The app gives her more questions from her weak areas. A week before the test, the readiness view shows that she is ready in every area except right of way, so she practises that. After the test she reports that she passed.
+**S-1 Private learner preparing for the B test.** Sara, 17, signs in with her email address, buys three months of car B and practises on the bus without a connection. After each answer she sees why her choice was right or wrong and which provision of the rules it comes from. The app gives her more questions from her weak areas. A week before the test, the readiness view shows that she is ready in every area except right of way, so she practises that. After the test she reports that she passed.
 
 **S-2 Learner who studies in a second language.** Abdi takes the official test in Swedish but understands traffic rules better in Somali. He reads each question in Swedish and switches a hard question to Somali without leaving it. He has explanations read aloud and asks the AI coach a follow-up question about one he does not understand.
 
@@ -586,20 +586,20 @@ rationale: Learners often study on buses, trains and in cars (D-023).
 
 ### 5.3 Accounts and purchases
 
-### STK-021 Verified identity for paid access
+### STK-021 Paid access with only an account
 
-Access to a paid package shall be tied to a person verified with BankID, another Swedish eID or the national eID of another Nordic country.
+Access to a paid package shall be tied to the learner's account alone, without BankID or another eID.
 
 ```req
 id: STK-021
-title: Verified identity for paid access
+title: Paid access with only an account
 type: constraint
 status: approved
 priority: must
 phase: launch
 parents: BG-002
-sources: D-019, D-043, D-102
-rationale: Access tied to a verified person cannot be handed over when the learner is done, which protects revenue (D-019). BankID comes at the public launch; pilot testers sign in by email and get access through their invitation (D-102). Adults without BankID can use another Swedish eID, and a guardian can buy for a learner under 18 without BankID, see STK-058 (D-043).
+sources: D-203
+rationale: Learners who are new in Sweden may not have BankID, so the PO decided that the account is enough to buy and use a package (D-203). The limit on signed-in devices makes an account harder to share instead (SYS-076). Until then, access was tied to a person verified with BankID (D-019).
 ```
 
 ### STK-022 One account on all devices
@@ -716,7 +716,7 @@ rationale: The stores require in-app purchase for consumer digital content (D-01
 
 ### STK-029 Pass guarantee
 
-A learner who meets the published study conditions and fails the official theory test shall be able to get a refund.
+A learner whom the app has called provklar in the last 7 days before an official theory test, and who does not pass that test, shall get 60 more days of access for free.
 
 ```req
 id: STK-029
@@ -726,13 +726,13 @@ status: approved
 priority: must
 phase: launch
 parents: BG-002, BG-003
-sources: D-015, OPP-10
-rationale: Pass guarantees are standard among the Nordic leaders and lower the risk of buying (D-015).
+sources: D-015, D-203, OPP-10
+rationale: Pass guarantees are standard among the Nordic leaders and lower the risk of buying (D-015). The PO chose more time in place of money back. It holds for every access period, and again at each new try until the learner passes (D-203).
 ```
 
 ### STK-030 Guarantee check
 
-The business owner shall be able to check a guarantee claim against the learner's logged study activity.
+The business owner shall be able to check the result of the official test that a learner has uploaded for the guarantee.
 
 ```req
 id: STK-030
@@ -742,8 +742,8 @@ status: approved
 priority: must
 phase: launch
 parents: BG-002
-sources: D-015
-rationale: Without logged engagement, learners who did not study could claim refunds (D-015).
+sources: D-015, D-203
+rationale: The extra time opens as soon as the result is uploaded, so a person looks at the picture afterwards (D-203).
 ```
 
 ### STK-031 Gift codes
@@ -779,7 +779,7 @@ rationale: The Distance Contracts Act (2005:59) gives consumers a 14-day right o
 
 ### STK-058 Purchase by a guardian
 
-A guardian with BankID shall be able to buy access for a learner aged 15 to 17 who has no BankID.
+A guardian shall be able to buy access to a package for a learner.
 
 ```req
 id: STK-058
@@ -789,8 +789,8 @@ status: approved
 priority: must
 phase: launch
 parents: BG-002
-sources: D-021, D-043
-rationale: BankID requires a Swedish personal identity number, and not every learner under 18 has BankID. Without this, those learners could not buy (Q-043).
+sources: D-021, D-203
+rationale: A parent often pays for a learner under 18. In the app, the family group of the store asks a parent to approve the purchase, and on the web a parent buys a gift code (D-203).
 ```
 
 ### STK-061 Access given by the business owner
@@ -1247,7 +1247,7 @@ priority: must
 phase: pilot
 parents: BG-001
 sources: D-038
-rationale: A closed pilot needs no company, store accounts or production BankID, and lets us fix errors before the public sees them (D-038).
+rationale: A closed pilot needs no company and no store accounts, and lets us fix errors before the public sees them (D-038).
 ```
 
 ### STK-051 Pilot installation without store accounts
@@ -1310,3 +1310,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.10 | 2026-12-20 | Change request for the plan (D-151 to D-155): STK-068 lets the learner find out which moments of the theory they have understood, and STK-069 lets them study every goal of the authority's course plan. STK-011, the theory lessons, and STK-012, the study plan, move from the launch to the pilot, because Din plan and the book are part of the pilot's Home (D-148, D-154). Scenario S-7 follows a learner through Din plan and the book. |
 | 1.11 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. The state of a learner who would pass the test is named provklar. No requirement changes its meaning (WP-159). |
 | 1.12 | 2026-12-24 | Change request for D-203: STK-026 sells a package for 1, 3 or 12 months in place of 3, 6 or 12, and a purchase of all packages waits until there is more than one. It is in review until the PO has accepted it (WP-080). |
+| 1.13 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. STK-021 ties paid access to the account alone, STK-029 gives 60 free days, STK-030 checks the uploaded result, and a guardian of STK-058 needs no BankID. The PO's merge approves them (WP-080). |

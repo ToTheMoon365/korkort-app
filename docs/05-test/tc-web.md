@@ -4,7 +4,7 @@ title: Test Cases - Web Pages (WEB)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.4
+version: 1.5
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -54,14 +54,14 @@ level: review
 status: approved
 ```
 
-### TC-WEB-004 eID, information and consent before payment
+### TC-WEB-004 Sign-in, information and consent before payment
 
-In production mode, open the checkout without signing in, sign in through the local OIDC test server, and try to continue without the consent. Expected: eID sign-in is required, the price with VAT, the access period, the guarantee conditions and the withdrawal information are shown, and payment cannot start without the consent.
+In production mode, open the checkout without signing in, sign in with the code sent by email, and try to continue without the consent. Expected: the sign-in is required, the price with VAT, the access period, the guarantee conditions and the withdrawal information are shown, and payment cannot start without the consent.
 
 ```test
 id: TC-WEB-004
-title: eID, information and consent before payment
-verifies: SWR-WEB-007, SYS-088, SYS-070, SWR-WEB-008, SYS-091, SWR-WEB-009, SYS-092
+title: Sign-in, information and consent before payment
+verifies: SWR-WEB-007, SYS-088, SYS-073, SWR-WEB-008, SYS-091, SWR-WEB-009, SYS-092
 level: system
 status: approved
 ```
@@ -139,3 +139,4 @@ status: approved
 | 1.2 | 2026-12-10 | Change request for D-114: TC-WEB-008 redeems a free access code. |
 | 1.3 | 2026-12-14 | Change request for D-127: TC-WEB-009 pays with Klarna and checks that only Klarna asks for the billing address. |
 | 1.4 | 2026-12-25 | WP-080, change request for D-203: TC-WEB-001 checks the access periods of 1, 3 and 12 months, and that a bundle needs two packages. |
+| 1.5 | 2026-12-25 | Change request for D-203: TC-WEB-004 signs the buyer in with a code by email (WP-080). |

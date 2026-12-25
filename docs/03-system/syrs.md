@@ -3,8 +3,8 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.20
-date: 2026-12-24
+version: 1.21
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: STRS-001 v1.12, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, ADR-004, ADR-007, ADR-009
@@ -26,7 +26,7 @@ The requirements are split by area. Each file has its own change log.
 |---|---|---|
 | [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
-| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Identity, sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee, learners without BankID | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-232 |
+| [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-232 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
 | [sys-05-insight-schools.md](sys-05-insight-schools.md) | Product metrics, driving schools | SYS-118 to SYS-128 |
 | [sys-06-quality-security.md](sys-06-quality-security.md) | Platforms, updates over the air, performance, capacity, availability, privacy, security, open-source notices | SYS-129 to SYS-154, SYS-169, SYS-171, SYS-172 |
@@ -46,7 +46,6 @@ flowchart LR
   O[Business owner] --> AD[Admin functions]
   SC[Driving school, later] --> AD
   AD --> BE
-  BE <--> EID[eID broker: BankID and Nordic eIDs]
   BE <--> PAY[Payment providers: Swish and card]
   APP <--> STORE[App Store and Google Play]
   BE <--> AI[AI model provider in the EU]
@@ -55,7 +54,6 @@ flowchart LR
 
 | External system | Used for | Phase |
 |---|---|---|
-| eID broker | Identity verification with BankID, later the Nordic eIDs (D-019) | From the public launch (D-102) |
 | Payment providers | Swish and card payments outside the stores (D-018) | From the launch. The pilot takes no payments (D-145). |
 | App Store and Google Play | Distribution and in-app purchase (D-018) | From the public launch |
 | AI model provider | The AI coach and content generation (D-014) | Pilot, within the cost cap (D-042) |
@@ -65,8 +63,8 @@ flowchart LR
 
 | Mode | Description |
 |---|---|
-| Pilot | Closed to invited testers. Car B for Sweden only. Runs only on Android; iPhone comes with the launch (D-110). Testers sign in with a one-time code sent by email, without BankID (D-102). No payments (D-145) and no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
-| Production | Public. Sign-in with BankID, real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
+| Pilot | Closed to invited testers. Car B for Sweden only. Runs only on Android; iPhone comes with the launch (D-110). Testers sign in with a one-time code sent by email (D-102). No payments (D-145) and no store distribution. See [sys-07-pilot.md](sys-07-pilot.md). |
+| Production | Public. The same sign-in as in the pilot (D-203), real payments and store distribution. Starts after the PO's launch decision, which requires a company (D-038). |
 
 Learners never have a password in either mode, so there is no "forgot password" flow. A learner with a new phone signs in again and gets everything back (SYS-074), and a lost phone can be signed out from another device (SYS-075).
 
@@ -139,3 +137,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.18 | 2026-12-24 | Change request for Framsteg (D-199, D-200): SYS-227 in sys-01, the likely score over time, and SYS-028 with the expected share of right answers. The table of files and the summary count it. |
 | 1.19 | 2026-12-24 | Change request for D-201 and D-202: SYS-228, new questions first, and SYS-229, pages that follow the study, in sys-01, where SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. The table of files and the summary count them. |
 | 1.20 | 2026-12-24 | Change request for Hela vägen (D-203, D-204): SYS-230 to SYS-232 in sys-03, and SYS-084 and SYS-086 move to the pilot. The table of files and the summary count them. |
+| 1.21 | 2026-12-25 | Change request for D-203: no eID broker among the external systems, and the launch keeps the sign-in by email. The changes are in sys-03, sys-06 and sys-07 (WP-080). |

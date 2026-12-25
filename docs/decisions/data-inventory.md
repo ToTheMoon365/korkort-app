@@ -3,7 +3,7 @@ id: DATA-INV
 title: Data Inventory
 type: register
 status: living document
-version: 0.36
+version: 0.37
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -37,7 +37,7 @@ Claude keeps the register current, and the PO approves each change by merging it
 - Invited people who have not yet created an account.
 - Learners who use the free tier without an account (D-134). Their study stays on their device until they sign in, and before that the app sends nothing to the API, so the system receives no personal data about them.
 - Staff: the business owner and anyone else with a staff account. In the pilot, this is only the PO.
-- From the launch, also buyers, guardians and supervisors (D-043).
+- From the launch, also buyers, guardians and supervisors (D-021, D-203).
 
 **Scope.** The register covers the following parts of the system and the services they use:
 
@@ -59,7 +59,7 @@ The register uses three of the legal bases in Article 6(1) of the GDPR. The pilo
 | Legitimate interest | 6(1)(f) | Uses that the service itself does not need, but that serve the testers and the product. They affect the person little because each one is pseudonymous, short-lived or voluntary. They cover the invitations, the limit on sign-in codes, error reports, surveys, pseudonymous product measures, crash reports, the staff access log and the logs. |
 | Legal obligation | 6(1)(c) | From the launch: purchase records. The Bookkeeping Act (bokföringslagen, 1999:1078, 7 kap. 2 §) requires them to be kept until the end of the seventh year after the calendar year in which the financial year ended. |
 
-From the launch, the system also processes identity numbers. Swedish law allows this without consent only when it is clearly justified by the purpose, the importance of a secure identification, or another considerable reason (lag (2018:218), 3 kap. 10 §). Binding paid access to a verified person (D-019) is such a reason, and the system stores only a keyed hash of the number (SYS-140).
+The system processes no identity numbers. Swedish law allows it without consent only when it is clearly justified by the purpose, the importance of a secure identification, or another considerable reason (lag (2018:218), 3 kap. 10 §), and no function needs one since the account is enough to buy and use a package (D-203, SYS-140). The picture of an official result shows the number, so the phone covers it before it sends the picture (WP-081).
 
 ## 4. Personal data in the pilot
 
@@ -149,13 +149,12 @@ Each item gets a full row in section 4 when its work package starts. Retention i
 
 | Data | Purpose | Legal basis | Requirements |
 |---|---|---|---|
-| The identity number as a keyed hash, and the person's ID at the eID broker | One account per person, and paid access bound to a verified person (D-019). | Contract. For the identity number, also lag (2018:218), 3 kap. 10 §. | SWR-API-017, SWR-API-019, SWR-API-020 |
-| The date of birth from the eID | The minimum age of 15, and the choice of eID by age. | Contract | SYS-079, SWR-API-018 |
+| The acceptance of the terms of use, which set the minimum age of 15 | The minimum age (D-021). | Contract | SYS-079, SWR-API-022 |
 | The device list: the device name, the platform and the last use | Let the learner see their devices and sign them out. | Contract | SWR-API-025, SWR-APP-090 |
-| A guardian or supervisor: the email address, the invitation, the link to the learner, and sign-in by eID or email code | The guardian view. | Contract | SWR-API-030, SWR-API-031, SWR-API-032, SWR-APP-093, SWR-APP-094 |
-| A guardian purchase: the learner's email address and date of birth, as the guardian states them | Buy access for a learner aged 15 to 17 (D-043). | Contract | SWR-API-050, SWR-API-051, SWR-WEB-010 |
+| A guardian or supervisor: the email address, the invitation, the link to the learner, and sign-in by email code | The guardian view. | Contract | SWR-API-030, SWR-API-031, SWR-API-032, SWR-APP-093, SWR-APP-094 |
+| A gift code: the account that bought it, the package, the access period and the account that redeemed it | A parent or a relative buys for a learner (D-203). | Contract | SWR-API-052, SWR-WEB-011 |
 | Purchase records beyond the pilot's orders (PD-025): the consent to immediate access, the guarantee conditions, the receipt and the store purchase IDs | Deliver the purchase, the receipt and any refund. | Contract. Legal obligation for the records that the Bookkeeping Act requires, which are kept for its period. | SWR-API-043 to SWR-API-048, SWR-API-056, SWR-APP-102, SWR-APP-105 |
-| The engagement log, and guarantee claims with their decisions | The pass guarantee (D-015). | Contract | SWR-API-055, SWR-API-057, SWR-API-059, SWR-ADM-018 |
+| The engagement log, and guarantee claims with their decisions and the picture of the official result, which is deleted once a person has looked at it | The pass guarantee (D-015, D-203). | Contract | SWR-API-055, SWR-API-057, SWR-API-059, SWR-ADM-018, SWR-APP-111 |
 | Study session events, and answers marked as guesses | The study time per day for the engagement log, and marking guesses. | Contract | SWR-APP-029, SWR-APP-110 |
 | The reason given when deleting the account | Learn why learners leave. | Legitimate interest. Answering is voluntary. | SWR-APP-122 |
 | The data export file | The right of access (SYS-145). | Legal obligation (GDPR, Article 15) | SWR-API-084 |
@@ -177,7 +176,7 @@ These services decide themselves how they use the data they receive. They sign n
 
 | ID | Service | Personal data it receives | Agreement | Processing locations | Transfer basis | Status |
 |---|---|---|---|---|---|---|
-| SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | From the launch. |
+| SVC-004 | Idura Verify, with BankID and Freja eID (ADR-004) | The person's eID sign-in: identity number, name and date of birth. | None. Idura is the controller of the authentication data. | Microsoft Azure in Ireland and the Netherlands, and AWS in Germany. | None needed. Idura is an EU company and hosts in the EU. | Not used. The account is enough to buy and use a package, so the launch has no eID broker (D-203). |
 | SVC-005 | Mollie, a hosted checkout with Swish and cards (ADR-007) | None from the system in the pilot. The buyer enters their payment details at Mollie. From the launch, the billing data of a payment by Klarna (section 5). | None. Mollie is the controller of the payment data. | The EU. Mollie's privacy statement allows third parties outside the EEA. | Mollie's own: standard contractual clauses for its third parties. | Test mode in the pilot, where only the team makes test payments. Live from the launch. |
 | SVC-006 | Apple App Store and Google Play (ADR-009) | The account's random purchase ID with each purchase. | None. The stores are the controllers of the purchases. | Their own, worldwide. | Their own, as controllers. Checked again before the launch. | From the launch. |
 | SVC-007 | Klarna, through Mollie (D-127) | The billing data of a payment by Klarna (section 5), and what Klarna itself asks the buyer for. | None. Klarna is the controller of its credit check and of the payment. | Checked before the launch. | Checked before the launch. | From the launch. The privacy notice names it before then. |
@@ -244,3 +243,4 @@ None yet.
 | 0.34 | 2026-12-23 | WP-074 and WP-075 (D-189, D-196): PD-033 is the answers about road signs, which stay on the device. A round of road signs counts as study time (PD-029), as SWR-APP-173 says. The privacy notice 1.11 says what the answers are used for. |
 | 0.35 | 2026-12-24 | WP-158 (D-198): the app is named Teoriproffs, also in the description that Mollie receives. The privacy notice 1.12 and the terms of use 1.1 say the new name. No data changes. |
 | 0.36 | 2026-12-25 | WP-080 (D-203): an order is for 1, 3 or 12 months, and the description that Mollie receives says so (PD-025). |
+| 0.37 | 2026-12-25 | WP-080 (D-203): the system processes no identity numbers and no date of birth from an eID, and Idura (SVC-004) is not used. The data of the launch has the gift code in place of a purchase by a guardian, and the picture of the official result. |

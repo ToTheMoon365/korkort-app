@@ -4,7 +4,7 @@ title: Software Requirements - Backend (API)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.23
+version: 1.24
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -168,7 +168,7 @@ type: functional
 status: approved
 priority: must
 phase: pilot
-parents: SYS-157, SYS-078, SYS-165
+parents: SYS-157, SYS-078, SYS-073
 sources: ADR-001
 verification: test
 rationale: Short-lived codes for one use are safe without passwords (ADR-001, principle 5).
@@ -297,13 +297,13 @@ The API shall verify identities through Idura Verify with OpenID Connect and the
 id: SWR-API-017
 title: eID verification
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-070
-sources: ADR-004
+sources: ADR-004, D-203
 verification: test
-rationale: Idura gives BankID and the other eIDs through one standard interface (ADR-004).
+rationale: Idura gives BankID and the other eIDs through one standard interface (ADR-004). Deprecated by D-203: the launch has no eID broker.
 ```
 
 ### SWR-API-018 eID by age
@@ -314,13 +314,13 @@ The API shall accept BankID for every learner and Freja eID only for a person ag
 id: SWR-API-018
 title: eID by age
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-163, SYS-070
-sources: ADR-004, D-043
+sources: ADR-004, D-043, D-203
 verification: test
-rationale: Freja eID is accepted for adults only (D-043).
+rationale: Freja eID is accepted for adults only (D-043). Deprecated by D-203: no eID is needed.
 ```
 
 ### SWR-API-019 Purchases need a verified identity
@@ -331,30 +331,30 @@ The API shall grant an entitlement from a purchase only to an account verified w
 id: SWR-API-019
 title: Purchases need a verified identity
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-070, SYS-164
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: Paid access follows a verified identity (SYS-070, SYS-164).
+rationale: Paid access follows a verified identity (SYS-070, SYS-164). Deprecated by D-203: an entitlement from a purchase goes to the account that bought it (STK-021).
 ```
 
-### SWR-API-020 Identity number as keyed hash
+### SWR-API-020 No identity numbers
 
-The API shall store the identity number only as an HMAC-SHA-256 hash with a key that is kept in the secret store, separate from the database.
+The API shall have no field for a personal identity number, in its database or in its requests.
 
 ```req
 id: SWR-API-020
-title: Identity number as keyed hash
+title: No identity numbers
 type: constraint
 status: approved
 priority: must
-phase: launch
-parents: SYS-140, SYS-072
-sources: ADR-004
-verification: test
-rationale: A leaked database then reveals no identity numbers (SYS-140).
+phase: pilot
+parents: SYS-140
+sources: D-203
+verification: inspection
+rationale: A number that nothing asks for cannot leak. Before D-203, the API was to store it as a keyed hash.
 ```
 
 ### SWR-API-021 One account per person
@@ -365,17 +365,18 @@ When an eID verification gives the identity hash of an existing account, the API
 id: SWR-API-021
 title: One account per person
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-072
+sources: D-203
 verification: test
-rationale: Each person has one account (SYS-072).
+rationale: Each person has one account (SYS-072). Deprecated by D-203: nothing verifies the person any more.
 ```
 
 ### SWR-API-022 Minimum age
 
-The API shall refuse to create an account when the date of birth from the eID gives an age below 15 on the day of sign-in.
+The API shall create a learner account only when the request says that the person has accepted the terms of use, which set the minimum age of 15 years.
 
 ```req
 id: SWR-API-022
@@ -385,9 +386,9 @@ status: approved
 priority: must
 phase: launch
 parents: SYS-079
-sources: D-021
+sources: D-021, D-203
 verification: test
-rationale: Learners must be at least 15 (D-021).
+rationale: Learners must be at least 15 (D-021). The learner confirms it with the terms, because no eID gives the date of birth (D-203). The app asks for the terms before the code (SWR-APP-082).
 ```
 
 ### SWR-API-023 Learner sign-in with eID
@@ -398,12 +399,13 @@ In production mode, the API shall sign in to an eID-verified learner account onl
 id: SWR-API-023
 title: Learner sign-in with eID
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-073
+sources: D-203
 verification: test
-rationale: Learners have no passwords, and the eID protects the account (SYS-073).
+rationale: Learners have no passwords, and the eID protects the account (SYS-073). Deprecated by D-203: every learner signs in with a code by email (SYS-073).
 ```
 
 ### SWR-API-024 No passwords
@@ -440,7 +442,7 @@ rationale: The learner controls where the account is signed in.
 
 ### SWR-API-026 Device limit
 
-When a fourth device signs in to an eID-verified account, the API shall end the session of the least recently used device.
+When a fourth device signs in to a learner account, the API shall end the session of the least recently used device.
 
 ```req
 id: SWR-API-026
@@ -450,7 +452,7 @@ status: approved
 priority: should
 phase: launch
 parents: SYS-076
-sources: D-020
+sources: D-020, D-203
 verification: test
 rationale: Three devices cover a phone, a tablet and a spare, and the limit stops account sharing.
 ```
@@ -463,13 +465,13 @@ When a device signs in to an account whose access a guardian bought, the API sha
 id: SWR-API-027
 title: One device for guardian-bought access
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-166
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: Without the learner's own eID, one device at a time stops sharing (D-043).
+rationale: Without the learner's own eID, one device at a time stops sharing (D-043). Deprecated by D-203: the same limit of 3 devices holds for every account (SWR-API-026).
 ```
 
 ### SWR-API-028 Moving to the learner's own eID
@@ -480,13 +482,13 @@ When a learner whose access a guardian bought verifies with their own eID, the A
 id: SWR-API-028
 title: Moving to the learner's own eID
 type: functional
-status: approved
+status: deprecated
 priority: should
 phase: launch
 parents: SYS-167
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: The learner keeps everything when they get their own eID.
+rationale: The learner keeps everything when they get their own eID. Deprecated by D-203: no eID is needed.
 ```
 
 ### SWR-API-029 Nordic eIDs
@@ -497,13 +499,13 @@ The API shall accept the national eIDs that Idura offers for Norway, Denmark and
 id: SWR-API-029
 title: Nordic eIDs
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: later
 parents: SYS-071
-sources: D-006, D-019
+sources: D-006, D-019, D-203
 verification: test
-rationale: Learners in each country use their own eID (D-006).
+rationale: Learners in each country use their own eID (D-006). Deprecated by D-203: no eID is needed.
 ```
 
 ### SWR-API-107 New account in the answer to a code
@@ -561,7 +563,7 @@ rationale: The link reaches only the intended person.
 
 ### SWR-API-031 Guardian sign-in
 
-The API shall let a guardian or supervisor sign in with BankID or with a one-time code sent to the email address that received the invitation.
+The API shall let a guardian or supervisor sign in with a one-time code sent to the email address that received the invitation.
 
 ```req
 id: SWR-API-031
@@ -571,8 +573,9 @@ status: approved
 priority: should
 phase: launch
 parents: SYS-082
+sources: D-203
 verification: test
-rationale: Supervisors may not have BankID.
+rationale: There is no password and no eID (D-203).
 ```
 
 ### SWR-API-032 Guardian view data
@@ -888,13 +891,13 @@ After a paid guardian purchase, the API shall link the entitlement to the learne
 id: SWR-API-050
 title: Guardian purchase
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-164
-sources: D-043
+sources: D-043, D-203
 verification: test
-rationale: A guardian can buy for a learner without BankID (D-043).
+rationale: A guardian can buy for a learner without BankID (D-043). Deprecated by D-203: a guardian buys a gift code (SWR-API-052).
 ```
 
 ### SWR-API-051 Learner age in a guardian purchase
@@ -905,13 +908,13 @@ The API shall accept a guardian purchase only when the learner's date of birth s
 id: SWR-API-051
 title: Learner age in a guardian purchase
 type: functional
-status: approved
+status: deprecated
 priority: must
 phase: launch
 parents: SYS-164, SYS-079
-sources: D-021, D-043
+sources: D-021, D-043, D-203
 verification: test
-rationale: The guardian route is for minors from 15 (D-021, D-043).
+rationale: The guardian route is for minors from 15 (D-021, D-043). Deprecated by D-203: a gift code is redeemed by an account, whose owner has confirmed the age (SWR-API-022).
 ```
 
 ### SWR-API-052 Gift codes
@@ -923,12 +926,12 @@ id: SWR-API-052
 title: Gift codes
 type: functional
 status: approved
-priority: could
-phase: later
+priority: should
+phase: launch
 parents: SYS-097
-sources: D-020
+sources: D-020, D-203
 verification: test
-rationale: Gifts are a sales channel (D-020).
+rationale: A parent buys the code and gives it to the learner (D-203). Gifts are a sales channel too (D-020).
 ```
 
 ### SWR-API-102 Free access codes
@@ -1888,3 +1891,4 @@ rationale: Learners must be able to sign in, buy and sync when they need to.
 | 1.21 | 2026-12-20 | Change request for the plan (D-152, D-155): SWR-API-109 takes the answers of the checks of the moments into the sync, so that the states of the moments follow the learner to every device. |
 | 1.22 | 2026-12-21 | SWR-API-106, SWR-API-107 and SWR-API-108 are verified: WP-095 keeps a new learner's answers with the account in the sync, and the answer to a right code says whether it created the account and gives the chosen name. |
 | 1.23 | 2026-12-25 | WP-080, change request for D-203: the price table of SWR-API-033 holds the access periods of 1, 3 and 12 months in place of 3, 6 and 12, and a bundle only for a country with more than one package. It stays verified, because TC-API-021 passes with the new periods. |
+| 1.24 | 2026-12-25 | Change request for D-203: no eID is needed, so SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050 and SWR-API-051 are deprecated. SWR-API-020 has no field for an identity number, SWR-API-022 takes the minimum age from the accepted terms, SWR-API-026 limits the devices of every account, SWR-API-031 signs a guardian in by email, and the gift codes of SWR-API-052 move to the launch. SWR-API-009 refines SYS-073 in place of SYS-165 (WP-080). |

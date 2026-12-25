@@ -4,8 +4,8 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.90
-date: 2026-12-24
+version: 1.91
+date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1345,7 +1345,7 @@ Enter the email address of an invited tester, then the code from the test mailbo
 ```test
 id: TC-APP-063
 title: Email sign-in
-verifies: SWR-APP-081, SYS-157, SYS-165, SWR-API-009
+verifies: SWR-APP-081, SYS-157, SYS-073, SWR-API-009
 level: system
 status: approved
 ```
@@ -1484,7 +1484,7 @@ status: approved
 
 ### TC-APP-069 eID sign-in
 
-Sign in with eID against the local OIDC test server. Expected: the app opens the platform's authentication session, returns signed in, and stores only the API's session, with no eID broker token on the device.
+Not run: SWR-APP-089 is deprecated, because no eID is needed (D-203). The test case stays for traceability. Sign in with eID against the local OIDC test server. Expected: the app opens the platform's authentication session, returns signed in, and stores only the API's session, with no eID broker token on the device.
 
 ```test
 id: TC-APP-069
@@ -1501,7 +1501,7 @@ Sign in on two devices and sign out the second from the first while the second h
 ```test
 id: TC-APP-070
 title: Signed-in devices
-verifies: SWR-APP-090, SYS-075, SWR-APP-091, SYS-076, SYS-166, SWR-API-025
+verifies: SWR-APP-090, SYS-075, SWR-APP-091, SYS-076, SWR-API-025
 level: system
 status: approved
 ```
@@ -3287,3 +3287,4 @@ status: passed
 | 1.88 | 2026-12-24 | WP-162, D-202: TC-APP-247 also takes exam simulations from a test area with few knowledge points, and expects no question from the exam before. The preview of car B, which has 304 questions about 151 knowledge points, had shown that two in a row shared about 9 of 70 questions. TC-APP-024 and TC-APP-146 pass again after the change. In TC-APP-146, 92.5 % of the learners who had just begun, 96.8 % of those who had studied some and 97.5 % of those whose test was soon are provklar on the test day, of 1,000 at each level and with the test 21 days or more ahead. Its automated test runs 100 learners at each level, which vary by chance between 87 and 97 %, so it lets a sample be two standard errors under the target, and the analysis of 1,000 keeps the target of 90 %. In place of what 1.87 says about 300 questions that have run out: the mean estimate is 3 to 4 percentage points too low there, and up to 16 for the learners with the lowest estimates. |
 | 1.89 | 2026-12-24 | TC-APP-020 to TC-APP-022, TC-APP-024 to TC-APP-027, TC-APP-174 and TC-APP-237 to TC-APP-250 passed: their automated tests pass locally and in the pipeline, and the PO approved Framsteg and the mix in chat (WP-073, WP-162). |
 | 1.90 | 2026-12-24 | WP-080, D-203, D-204: TC-APP-251 to TC-APP-261 test the offer, the way through the sign-in, what the learner buys, a purchase that stops or waits, the opened road, more time, the test server's purchase and the last seven days (SWR-APP-301 to SWR-APP-315, SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108). TC-APP-073, TC-APP-220 and TC-APP-223 follow the changed SWR-APP-152, SWR-APP-262 and SWR-APP-263. TC-APP-115 is not run, because SWR-APP-099 is deprecated, and TC-APP-076 tests the web checkout without the app. Hela vägen replaces premium in the others. |
+| 1.91 | 2026-12-25 | Change request for D-203: TC-APP-069 is not run, because SWR-APP-089 is deprecated (WP-080). |

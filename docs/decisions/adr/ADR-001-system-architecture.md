@@ -1,7 +1,7 @@
 ---
 id: ADR-001
 title: System architecture and subsystems
-status: accepted
+status: accepted; amended by D-203
 date: 2026-12-05
 deciders: Claude (senior systems engineer); approved by the PO's merge (D-101)
 sources: D-004, D-022, D-026, D-027, D-028, D-035, D-039, D-042, D-102, D-103

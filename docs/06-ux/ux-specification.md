@@ -909,10 +909,9 @@ The launch adds these screens and functions. The pilot design does not need them
 
 | Function | What it needs | Requirements |
 |---|---|---|
-| Sign-in with BankID | A sign-in choice and the platform's authentication view | SWR-APP-089 |
-| In-app purchase | Information on the access period, the pass guarantee and the right of withdrawal, and consent to immediate access | SWR-APP-101 to SWR-APP-105 |
-| End of access | The end date in the settings, and a notice on the home screen 7 days before | SWR-APP-107, SWR-APP-108, SWR-APP-109 |
-| Pass guarantee | A claim with the date of a failed test | SWR-APP-111 |
+| In-app purchase | The store's own payment box and its prices, in place of the test purchase of S28 | SWR-APP-101 to SWR-APP-103 |
+| End of access | A notification 7 days before the last day, besides C63 and the row in the settings | SWR-APP-109 |
+| Pass guarantee | The picture of the official result, and the 60 free days (WP-081) | SWR-APP-111 |
 | Guardians | Invite and remove a guardian, and a view with progress only | SWR-APP-092, SWR-APP-093, SWR-APP-094 |
 | Devices | A list of signed-in devices that the learner can sign out | SWR-APP-090, SWR-APP-091 |
 | Two languages at once | The question in a second language below the first | SWR-APP-063 |
@@ -1124,4 +1123,4 @@ Practical notes:
 | 0.62 | 2026-12-24 | WP-073 (#203), D-199 and D-200, which the PO approved in chat: S16 becomes Framsteg, where the learner stands, how it has gone and what raises the score, and S48 (new) is a test area in its sheet. The page grows out of the head of Home and goes back into it (C57). The chance to pass stands on ten parts and in words (C58) in place of a percentage (C21), and a curve shows the likely score over time (C59). A test area has the one share that Övning shows, with its change (C20). |
 | 0.63 | 2026-12-24 | WP-073 (#203) and WP-162, D-201 and D-202, which the PO asked for in chat after a test on the phone: every page shows the study as it is now (section 5.9, new), and before the first picture Framsteg (S16) counts answers in each test area. The answer options stand in a new order each time (S07, S12, S15). The end of a session (S44) says a share that did not change once, and the end of a round of road signs (S19) says that the missed ones come back the next time. |
 | 0.64 | 2026-12-24 | WP-080 (#210), D-203 and D-204, which the PO approved in chat: S28 becomes Hela vägen, the offer, with the learner's own road (C60), three access periods (C61), what opens (C62), the guarantee and the sheet of what the learner buys, and S49 (new) is the opened road after the purchase. Hela vägen replaces premium on every page. The popup of a lock (C52) names what the learner gets and leads to the offer with or without an account, and a popup says once when seven days are left (C63). Flow 6 goes from a lock to the opened road, and the app no longer opens the web checkout (W01). |
-| 0.65 | 2026-12-25 | WP-080 (#210) builds S28 and S49 in the app. The button of the offer says "Köp 3 månader för 349 kr", as the PO asked for the word on 2026-12-25, while a lock still says "Se Hela vägen". Seven lines are shorter than on the pictures of D-204, so that each stands on one row at 360 dp. S28 also describes more time and a purchase that waits, S24 the row of Hela vägen, S31 the button that leads on, and C63 the last day. |
+| 0.65 | 2026-12-25 | WP-080 (#210) builds S28 and S49 in the app. The button of the offer says "Köp 3 månader för 349 kr", as the PO asked for the word on 2026-12-25, while a lock still says "Se Hela vägen". Seven lines are shorter than on the pictures of D-204, so that each stands on one row at 360 dp. S28 also describes more time and a purchase that waits, S24 the row of Hela vägen, S31 the button that leads on, and C63 the last day. Section 9 has what the launch still adds, without BankID (D-203). |

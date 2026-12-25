@@ -58,7 +58,7 @@ What the app and the system do not have yet, as of 2026-12-25. Each line names t
 | The whole system | The pilot exit report and its measures. | SWR-ADM-012, SWR-API-071, WP-035 |
 | The whole system | The security baseline: the EU hosting and the encryption checked, the data inventory, and two-factor authentication and an access log for the staff. | SWR-API-080 to SWR-API-082, SWR-API-086 to SWR-API-090, WP-036 |
 | The whole system | The free plans of the pilot's services, and the pilot's APK. | SWR-API-092, SWR-APP-135, WP-012 |
-| The whole system | For the launch, after the pilot: BankID and other eIDs, in-app purchases and notifications, a web tool for the content, and Klarna in the checkout. | ADR-004, ADR-008, ADR-009, D-127, WP-050 |
+| The whole system | For the launch, after the pilot: in-app purchases and notifications, a web tool for the content, and Klarna in the checkout. | ADR-008, ADR-009, D-127, WP-050 |
 
 SWR-APP-154 to SWR-APP-156 (S31 and its greeting), SWR-API-009 (the email codes) and SWR-API-107 (D-140) are in the app and the charts show them, but their status still says approved, and so do their test cases TC-APP-121, TC-APP-122 and TC-API-063. A `req/` pull request with the PO's approval moves them on.
 
