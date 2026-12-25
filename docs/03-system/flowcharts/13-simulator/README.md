@@ -1,0 +1,67 @@
+# Simulator
+
+The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The flow is a proposal of WP-102 (#253) that waits for the PO, and none of it is built yet.
+
+| | |
+|---|---|
+| Screens | S34 Simulator, S36 A situation, S44 The end of a round |
+| Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 comes after the flow (D-142) |
+| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
+| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161 |
+| Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
+
+## The learner's way
+
+[![The flowchart of the simulator](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+## The engine
+
+How a situation is written, checked, brought to the phone, judged and drawn, and where AI takes part.
+
+[![The engine of the simulator](engine.drawio.svg)](engine.drawio.svg)
+
+## What it is for
+
+- **To know a rule in traffic, and not only on paper.** A question asks for the wording of a rule. A situation asks the learner to find out which rule applies, and the variant asks it again in a new picture.
+- **To see what a mistake leads to.** The choice plays out and stops just before two road users touch, so the learner sees why the rule is there without seeing a crash.
+- **To look where a driver looks.** The driver's seat shows where the danger comes from, which a picture from above cannot.
+- **To be ready for the test that comes.** The EU's driving licence directive names hazard perception among the subjects of the theory test, and the member states apply it from November 2029 (D-144). The same scenes and the same engine carry it (WP-108, #259).
+
+## Does it need AI?
+
+Not when a learner plays. The rules of who yields to whom are the same every time, so a rule engine in code gives the right answer at once, offline and at no cost, and tests can check it. A language model can be wrong about who drives first, costs something each time and needs a connection.
+
+AI takes part in two places. Agents write the situations before a release, as they write the questions, and the rule engine has the last word. And the learner may ask the coach about a situation, within the daily limit and the monthly cap.
+
+## What it costs
+
+| | |
+|---|---|
+| Each situation that a learner plays | 0 kr |
+| Licences and services | None. The drawing uses `expo-gl`, which is open source under the MIT licence and built into Expo Go |
+| Writing the situations | The same way of working as for the questions, in WP-106 (#257) |
+| Building it | WP-102 to WP-107 and WP-127 on the board, and it delays the rest of the pilot (RISK-012) |
+
+## What it changes in what is approved
+
+The PO decides on each of these with the flow.
+
+1. **The view.** D-144 and SYS-180 say that a situation is seen from above, and D-147 keeps a 3D view as an idea for later (WP-113, #264), because it is heavy on low-cost phones and seemed to teach no more. The proposal draws the scene in 3D from the start: from above and behind the learner's car, and from the driver's seat when the right order plays. One scene gives both views, Germany's official test shows its animated situations from the driver's seat, and hazard perception needs that view too. The drawing is tried on a real phone before anything else is built, and the flat view from above is the way back.
+2. **The round.** A kind gives a round of five situations. A missed rule comes back in it as a variant, as a missed sign does in Vägmärken, so the learner has nothing to choose. After a situation that opened alone, the learner may take "En till med samma regel" (SYS-187).
+3. **The stopping distance.** The learner first answers "Hinner du stanna?" for the speed, the road, the light and the driver in the scene, so that there is a result to count (SYS-190). After that, all four can be changed and tried again (SYS-183).
+4. **Two at the same time.** When the rules let two road users drive at the same time, every order that the rules allow is right (SYS-181).
+
+## What it rests on
+
+- 40.6 % of the theory tests for B were passed in 2025 ([market analysis](../../../00-inception/market-analysis.md), section 2).
+- A meta-analysis of 57 papers found that training in hazard perception makes drivers clearly better at it, and that active training does so most consistently. How long it lasts and what it does to the number of accidents is less certain ([Prabhakharan and others, 2024](https://irep.ntu.ac.uk/id/eprint/51376)). The papers are about hazards and not about who yields to whom.
+- Germany's official theory test has had animated situations of about 20 seconds since 1 April 2014. They show the view through the windscreen, with the dashboard and the mirrors ([Auto Bild](https://www.autobild.de/artikel/fuehrerscheinpruefung-5047101.html), read on 2026-12-25).
+- A Polish app lets the player drive through junctions and tap who goes first, in 100 junctions built by hand ([Crossroads: Driving Test](https://apps.apple.com/us/app/id1541762555), read on 2026-12-25). We found no Swedish theory app that does it. What is new here is the law behind every answer, variants that the rule engine checks, the driver's seat, and that the app chooses the situation from what the learner has missed.
+- The right-hand rule of the first situation is in 3 kap. 18 § trafikförordningen (1998:1276), which the package holds in `content/se-b/provisions`.
+
+## Where it leads
+
+- [04 Home](../04-home/README.md), whose door names the situation of the day, and Teorikunskap with the lesson of a rule.
+- [05 Practice](../05-practice/README.md), where a situation comes among the questions and from an explanation.
+- [09 Coach](../09-coach/README.md), which can show a situation with its answer and be asked about one.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), for the situations that are locked.

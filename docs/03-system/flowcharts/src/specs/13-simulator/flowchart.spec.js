@@ -1,0 +1,65 @@
+// The traffic simulator: its page (S34), a situation in which the learner acts (S36) and the end of a round (S44).
+// A proposal in WP-102 (#253) for the three kinds of the pilot (D-144), before the design and the code (D-142).
+const LX = 60, LW = 276; // where else a situation opens, and the notes
+const MX = 440, MW = 480, MC = MX + MW / 2; // the main way
+const RX = 1086, RW = 430, RC = RX + RW / 2; // what opens beside a situation, and the right order
+window.SPEC = {
+  id: 'simulator',
+  name: 'Simulator',
+  title: 'Simulatorn (S34, S36, S44)',
+  subtitle: 'A traffic situation in which the learner acts, sees what the choice leads to, and learns why. A proposal in WP-102 (#253) for the three kinds of the pilot, which waits for the PO. None of it is built yet, and the design of S36 comes after the flow (D-142).',
+  nodes: [
+    { id: 'in', kind: 'connector', cx: MC, y: 0, w: 440, title: 'Home: the door Simulator', link: '../04-home/flowchart.drawio.svg' },
+    { id: 's34', kind: 'screen', x: MX, below: 'in', gap: 60, w: MW, title: 'S34 Simulator: "Du väljer, bilarna kör"', items: ['Under the title: "En situation tar en minut. Sedan ser du vad som hände och varför."', 'A card on top with the situation of the day: a picture of it, its question and its rule. When it is played, the card names the rule to practise next', 'The three kinds, each with how many of its situations the learner has solved: Turordning, Beslut and Stoppsträcka', '"Mina resultat": the situations played, and how many were right at the first try', 'In the free version, one situation of each kind is open, and the others show a lock (C52)'], ux: 'approved', ids: 'SYS-181 to SYS-183, SYS-190, SYS-192, SYS-203, D-148' },
+    { id: 'pick', kind: 'step', x: MX, below: 's34', gap: 86, w: MW, title: 'The app chooses the situations', text: ['"Börja" plays the situation of the day, alone. A kind gives a round of five.', 'First the rules that the learner has missed, then the weakest moment, and then new ones. The same situation never comes twice in a round.'] },
+
+    { id: 'live', kind: 'screen', x: MX, below: 'pick', gap: 64, w: MW, title: 'S36 The place comes alive: "1 av 5"', items: ['A small Swedish place in 3D, seen from above and behind the learner\'s own car, which says "Du". The road users drive up, and stop', 'The question rises from the foot, with one line on what to look at, such as "Inga skyltar, och alla ska rakt fram."', 'Whoever turns shows it with the indicators, as on the road'], ux: 'proposed', ids: 'SYS-180' },
+    { id: 'act', kind: 'screen', x: MX, below: 'live', gap: 56, w: MW, title: 'S36 The learner acts', items: ['Turordning, "Vem kör först?": a tap gives each road user its number, and a tap on a number takes it back. "Kör" opens when everyone has one. When two may drive at the same time, both orders are right', 'Beslut, "Vad gör du?": the scene stops where a driver has to decide, and the learner chooses one of two or three actions, such as "Kör", "Vänta" and "Stanna"', 'Stoppsträcka, "Hinner du stanna?": the learner answers for the speed, the road, the light and the driver in the scene. After the answer, all four can be changed and tried again, and only the first answer counts'], ux: 'proposed', ids: 'SYS-181 to SYS-183' },
+    { id: 'store', kind: 'step', x: MX, below: 'act', gap: 64, w: MW, text: ['The answer is stored on the phone before anything plays. The first answer to a situation counts in the mastery of its moment, and Din plan and Framsteg follow.'] },
+    { id: 'play', kind: 'screen', x: MX, below: 'store', gap: 56, w: MW, title: 'S36 The choice plays', items: ['Everyone drives as the learner chose. A right choice takes everyone through', 'A wrong one slows down and stops just before two road users touch, with a ring round the place. The app never shows a crash', 'A choice that is too careful shows its price too: the ones behind have to brake'], ux: 'proposed', ids: 'SYS-184, SYS-185' },
+    { id: 'dRight', kind: 'decision', cx: MC, below: 'play', gap: 64, w: 300, h: 124, html: 'A right<br>choice?' },
+    { id: 'good', kind: 'screen', x: MX, below: 'dRight', gap: 72, w: MW, title: 'S36 "Rätt", or "Rätt ordning"', text: ['The order with one reason for each road user, such as "Du hade taxin från höger", and the provision.', 'After a situation that opened alone, "En till med samma regel" stands here too.'], ux: 'proposed', ids: 'SYS-186, SYS-187' },
+    { id: 'dLeft', kind: 'decision', cx: MC, below: 'good', gap: 64, w: 300, h: 124, html: 'One left<br>in the round?' },
+    { id: 'sum', kind: 'screen', x: MX, below: 'dLeft', gap: 64, w: MW, title: 'S44 "Omgången är klar"', text: ['"4 av 5 rätt på första försöket", the rules of the round with their new states, the missed ones first, and Din plan with today\'s minutes. A tap on a rule opens its lesson.', 'The close button shows it too. A round without answers, and the situation of the day, go back without it.'], ux: 'proposed', ids: 'SYS-190' },
+    { id: 'end', kind: 'start', cx: MC, below: 'sum', gap: 64, w: 420, title: 'Back to where the situation opened' },
+
+    { id: 'toLock', kind: 'connector', x: RX, alignTop: 's34', dy: 14, w: RW, title: 'Locks and Hela vägen: the popup of the lock (C52)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'none', kind: 'state', x: RX, below: 'toLock', gap: 34, w: RW, title: 'The package has no situations yet', text: ['The door opens "Under utveckling" (S42), as today.'] },
+    { id: 'nVariant', kind: 'note', x: RX, alignTop: 'pick', dy: 0, w: RW, title: 'A missed rule comes back', text: ['As a variant, after two other situations of the round: mirrored, with other road users, or in other light or weather. The learner has to know the rule, because the picture is new.'] },
+    { id: 'toTools', kind: 'connector', x: RX, alignMid: 'act', w: RW, title: 'Practice: Lyssna, the second language, and the report of an error (S20)', link: '../05-practice/flowchart.drawio.svg' },
+    { id: 'why', kind: 'screen', x: RX, alignMid: 'dRight', w: RW, title: 'S36 "Inte riktigt"', items: ['One sentence from the rule that was broken: "Taxin kommer från höger. Då väntar du."', 'The rule in the scene: the way of the one who drives first in blue, "Från höger", and a line where the other one waits', 'The provision, which opens its wording (S10), and the coach, who knows the situation (S17)'], ux: 'proposed', ids: 'SYS-186' },
+    { id: 'seat', kind: 'screen', x: RX, below: 'why', gap: 72, w: RW, title: 'S36 From the driver\'s seat', items: ['The camera moves into the learner\'s own car and looks where the driver should look: "Titta åt höger"', 'The one with the right of way drives past. Then the car drives, the camera rises, and the others follow in their order'], ux: 'proposed', ids: 'SYS-184' },
+
+    { id: 'nDoor', kind: 'note', x: LX, alignTop: 's34', dy: 8, w: LW - 20, text: ['The door on Home names the situation of the day until it is played: "Dagens situation: Vem kör först?" (SYS-192).'] },
+    { id: 'from', kind: 'connector', x: LX, alignMid: 'live', w: LW, title: 'Practice: a situation among the questions of its moment (S07), or "Se det i simulatorn" in an explanation (S08)', link: '../05-practice/flowchart.drawio.svg' },
+    { id: 'fromCoach', kind: 'connector', x: LX, below: 'from', gap: 30, w: LW, title: 'Coach: "Visa i simulatorn" with an answer (S17)', link: '../09-coach/flowchart.drawio.svg' },
+    { id: 'nReader', kind: 'note', x: LX, below: 'fromCoach', gap: 60, w: LW - 20, title: 'Without the picture', text: ['A screen reader reads the situation as text, and the learner sets the order in a list (SYS-193).', 'With reduced motion, the situation is still pictures: the question, the choice, the reason and the right order (SYS-194).'] },
+    { id: 'nSlow', kind: 'note', x: LX, below: 'nReader', gap: 26, w: LW - 20, title: 'A slower phone', text: ['The app measures how smoothly the scene moves. A slow phone gets it without shadows, and if that is not enough, as the still pictures.'] },
+    { id: 'nOffline', kind: 'note', x: LX, below: 'nSlow', gap: 26, w: LW - 20, title: 'Without a connection', text: ['Everything works, except the coach.'] },
+    { id: 'nExam', kind: 'note', x: LX, below: 'nOffline', gap: 26, w: LW - 20, title: 'Never in Prov', text: ['The exam follows the authority\'s test, which has no situations (SYS-012).'] },
+    { id: 'nCalm', kind: 'note', x: LX, below: 'nExam', gap: 26, w: LW - 20, title: 'No points and no clock', text: ['Nobody has to hurry, and there are no levels to climb (D-147).'] },
+  ],
+  edges: [
+    { from: 'in', fs: 'b', to: 's34', ts: 't' },
+    { from: 's34', fs: 'r', to: 'toLock', ts: 'l', straight: true, label: { text: 'A lock' } },
+    { from: 's34', fs: 'r', to: 'none', ts: 'l', straight: true, style: 'problem' },
+    { from: 's34', fs: 'b', to: 'pick', ts: 't', label: { text: 'Börja, or a kind', kind: 'button' } },
+    { from: 'pick', fs: 'b', to: 'live', ts: 't' },
+    { from: 'from', fs: 'r', to: 'live', ts: 'l', level: true },
+    { from: 'fromCoach', fs: 'r', to: 'live', ts: 'l', ta: 0.9, straight: true },
+    { from: 'live', fs: 'b', to: 'act', ts: 't' },
+    { from: 'act', fs: 'r', to: 'toTools', ts: 'l', level: true, style: 'twoWay' },
+    { from: 'act', fs: 'b', to: 'store', ts: 't', label: { text: 'Kör', kind: 'button' } },
+    { from: 'store', fs: 'b', to: 'play', ts: 't' },
+    { from: 'play', fs: 'b', to: 'dRight', ts: 't' },
+    { from: 'dRight', fs: 'r', to: 'why', ts: 'l', level: true, label: { text: 'No' } },
+    { from: 'dRight', fs: 'b', to: 'good', ts: 't', label: { text: 'Yes' } },
+    { from: 'why', fs: 'b', to: 'seat', ts: 't', label: { text: 'Se rätt ordning', kind: 'button' } },
+    { from: 'seat', fs: 'l', to: 'good', ts: 'r', level: true },
+    { from: 'good', fs: 'b', to: 'dLeft', ts: 't', label: { text: 'Nästa situation', kind: 'button' } },
+    { from: 'dLeft', fs: 'l', to: 'live', ts: 'l', ta: 0.72, via: [{ x: MX - 34 }], label: { text: 'Yes', seg: 1, t: 0.5 } },
+    { from: 'dLeft', fs: 'b', to: 'sum', ts: 't', label: { text: 'No' } },
+    { from: 'sum', fs: 'l', to: 'pick', ts: 'l', ta: 0.7, via: [{ x: MX - 60 }], label: { text: 'Fem till', kind: 'link', seg: 1, t: 0.1 } },
+    { from: 'sum', fs: 'b', to: 'end', ts: 't', label: { text: 'Klar', kind: 'button' } },
+  ],
+};
