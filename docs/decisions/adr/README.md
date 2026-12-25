@@ -22,6 +22,7 @@ Library and tool choices within the ADRs are listed in the [tools landscape](../
 | [ADR-010](ADR-010-updates-from-the-eu.md) | Over-the-air updates and the pilot APK from the EU | accepted; the PO decided section 3 with D-110 |
 | [ADR-011](ADR-011-images-in-the-pilot.md) | Images in the pilot app | accepted |
 | [ADR-012](ADR-012-design-tokens-and-typeface.md) | Design tokens and typeface of the learner app | accepted |
+| [ADR-013](ADR-013-scene-engine-of-the-simulator.md) | Scene engine of the simulator | proposed, until it has been measured on a phone |
 
 A decision that changes the architecture gets a new ADR (process handbook, section 12).
 
