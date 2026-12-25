@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.66
+version: 0.67
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -612,7 +612,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Reached from:** the gear in the head of Home (S01).
 - **Shows:** every row has a drawing of its own on neutral linen, its name and what holds now (C64):
   - the head of Home, which stands still as the page opens: the blue, the arc and the learner's card in its ring, with the name and "Ändra namn och bild". Without an account, "Spara det du gör" and "Logga in" stand at the same places (SWR-APP-318);
-  - a card with "Hela vägen": "Till och med 20 mars 2027", "7 dagar kvar, till och med 1 januari", "Tog slut 20 mars 2027", or in the free version "Öppnar alla frågor och hela prov" (SWR-APP-107). It opens S28. Under it "Köp och kvitton" for a learner who has bought something: "349 kr, 20 december 2026", "Väntar på godkännande" or "Återbetalt 22 december 2026" (SWR-APP-327). It opens S51;
+  - a card whose first row says what the learner has (D-208, SWR-APP-348): "Du har Hela vägen" with "Till och med 20 mars 2027" or "7 dagar kvar, till och med 1 januari" (SWR-APP-107), or "Du har gratisversionen" with "Se vad som ingår i Hela vägen", "Köpet väntar på godkännande" or "Hela vägen tog slut 20 mars 2027". It opens S28, and it stands there without an account too. Under it "Köp och kvitton" for a learner who has bought something: "349 kr, 20 december 2026", "Väntar på godkännande" or "Återbetalt 22 december 2026" (SWR-APP-327). It opens S51;
   - "Ditt plugg": Körkort, Nivå and Provdag, "5 februari, om 42 dagar", "Idag, 5 februari", "Var 5 februari" or "Inget prov bokat än", with the day on the drawing of a calendar;
   - "Språk och ljud": Appens språk, Andra språk, Uppläsning, and Vibrationer, whose row is itself a switch (C65);
   - "Konto": the email address and Logga ut, with "Allt är sparat" or "12 svar väntar" beside the title (SWR-APP-324);
@@ -631,7 +631,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - "Vill du logga ut?": "Allt du har gjort finns kvar på ditt konto.", and how many answers are sent at the next sign-in (SWR-APP-323). The settings stay open after it.
 - **Motion:** from Home, the words of its head and the gear go out while the name and the way back come where they were, the two white cards of Home become the first two of the page, and the sheet at the foot goes down (C57). As the page scrolls, the head shrinks to a slim bar with the learner's card in it.
 - **Later, each in its place:** the reminders in Ditt plugg (WP-139, SWR-APP-051), light or dark in Appen (WP-052, SWR-APP-074), and with the launch the signed-in devices, the learner's data to download and "Radera kontot" in Konto (SWR-APP-090, SWR-APP-123, SWR-APP-125).
-- **Requirements:** SWR-APP-049, SWR-APP-058, SWR-APP-067, SWR-APP-083, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-316 to SWR-APP-327.
+- **Requirements:** SWR-APP-049, SWR-APP-058, SWR-APP-067, SWR-APP-083, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-316 to SWR-APP-327, SWR-APP-348.
 
 ### S25 Change the email address
 
@@ -671,10 +671,10 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Shows:** the shape of the settings in their linen, with a road cone in the place of the learner's card. The title is "Appen idag", or the moment that holds, with "Se appen", which leads to Home:
   - "Kontot": Gratis or Köpt with one press, "Tid kvar" with Hela tiden, 7 dagar kvar and Har tagit slut, and "Simulera ett köp" with the package and how it ends, Betalt, Väntar på godkännande or Återbetalt. The receipt (S51) opens at once;
   - "Hoppa till": Första starten, Dag 1, Två veckor in, Provklar, Provdagen and Dagen efter, on a line, with "Nu" at the one that holds. Each asks first and lists what the app will hold;
-  - "Ändra en sak": Dag, Innehåll and Uppdatering. What is not as in the real app stands in orange;
+  - "Ändra en sak": Dag, Innehåll, Uppdatering, and "Utan uppkoppling", whose row is a switch (C65) and puts the app as in flight mode (D-208, SWR-APP-349). What is not as in the real app stands in orange;
   - "Om bygget": the version, the content with its day, the answers on the phone and whether they are sent, with Kopiera;
   - at the foot, "Nollställ appen", which asks first.
-- **Requirements:** SWR-APP-334 to SWR-APP-347.
+- **Requirements:** SWR-APP-334 to SWR-APP-347, SWR-APP-349.
 
 ### S28 Hela vägen
 
@@ -1166,3 +1166,4 @@ Practical notes:
 | 0.64 | 2026-12-24 | WP-080 (#210), D-203 and D-204, which the PO approved in chat: S28 becomes Hela vägen, the offer, with the learner's own road (C60), three access periods (C61), what opens (C62), the guarantee and the sheet of what the learner buys, and S49 (new) is the opened road after the purchase. Hela vägen replaces premium on every page. The popup of a lock (C52) names what the learner gets and leads to the offer with or without an account, and a popup says once when seven days are left (C63). Flow 6 goes from a lock to the opened road, and the app no longer opens the web checkout (W01). |
 | 0.65 | 2026-12-25 | WP-080 (#210) builds S28 and S49 in the app. The button of the offer says "Köp 3 månader för 349 kr", as the PO asked for the word on 2026-12-25, while a lock still says "Se Hela vägen". Seven lines are shorter than on the pictures of D-204, so that each stands on one row at 360 dp. S28 also describes more time and a purchase that waits, S24 the row of Hela vägen, S31 the button that leads on, and C63 the last day. Section 9 has what the launch still adds, without BankID (D-203). |
 | 0.66 | 2026-12-25 | WP-076 to WP-079 (#206 to #209), WP-166 (#349) and WP-167 (#350), D-206 and D-207, which the PO approved in chat: S24 is the page of the settings with what holds now in every row, its choices in sheets, the version with its updates and the question before a sign-out. S25 has the two steps of the sign-in, and S26 and S27 the type of a lesson under the slim bar of the settings. S51 (new) has the purchases and their receipts with a file to keep, and S50 (new) the settings of a tester. C64 to C67 are new. |
+| 0.67 | 2026-12-25 | D-208, which the PO asked for in chat while the settings are built: the first row of S24 says whether the learner has the free version or Hela vägen, and S50 has a switch that puts the app without a connection (WP-076, WP-166). |

@@ -4,7 +4,7 @@ title: Test Cases - Learner App (APP)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.93
+version: 1.94
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1906,7 +1906,7 @@ status: passed
 
 ### TC-APP-259 Page of a learner with access, and more time
 
-With access that ends 43 days after the test, 16 days before it and without a test date, open the settings and the page of the offer, and add 3 months. Expected: the settings and the page say the last day, and the page how many days that is after or before the test. The page lists what is open and shows no access periods. After the choice to add time they show, counted from the last day of the access, and the purchase moves the last day to the one that the offer said.
+With access that ends 43 days after the test, 16 days before it and without a test date, open the settings and the page of the offer, and add 3 months. Expected: the settings say "Du har Hela vägen", the settings and the page say the last day, and the page how many days that is after or before the test. The page lists what is open and shows no access periods. After the choice to add time they show, counted from the last day of the access, and the purchase moves the last day to the one that the offer said.
 
 ```test
 id: TC-APP-259
@@ -3338,6 +3338,18 @@ level: component
 status: approved
 ```
 
+### TC-APP-284 Free version or Hela vägen
+
+Open the settings without an account, with an account in the free version, with access that ends in 90 days and in 6, while a purchase waits for approval, and after the access has ended. Press the first row in each. Expected: the row says "Du har gratisversionen" without access and "Du har Hela vägen" with it. Under it stands what Hela vägen has, the last day with the days left in the last week, that the purchase waits, or the day when the access ended. The row leads to the page of Hela vägen.
+
+```test
+id: TC-APP-284
+title: Free version or Hela vägen
+verifies: SWR-APP-348, SWR-APP-107
+level: component
+status: approved
+```
+
 ## 23. Settings of a tester
 
 ### TC-APP-274 Who has the settings of a tester
@@ -3460,6 +3472,18 @@ level: component
 status: approved
 ```
 
+### TC-APP-285 App without a connection
+
+As the tester, turn the connection off. Answer questions, open the settings, the version, the purchase and the sign-out, start the app again, and turn the connection on. Expected: the answers count on the phone at once, and the settings and the question before the sign-out say how many wait. The version and the purchase say that there is no connection. The app is still without one after the restart, and Home's tag says so. When the connection is back, the answers are sent without a press and the settings say that everything is saved.
+
+```test
+id: TC-APP-285
+title: App without a connection
+verifies: SWR-APP-349, SWR-APP-324, SWR-APP-346
+level: component
+status: approved
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -3558,3 +3582,4 @@ status: approved
 | 1.91 | 2026-12-25 | Change request for D-203: TC-APP-069 is not run, because SWR-APP-089 is deprecated (WP-080). |
 | 1.92 | 2026-12-25 | TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 are passed (WP-080). |
 | 1.93 | 2026-12-25 | Change request for the settings (D-206, D-207): section 22 with TC-APP-262 to TC-APP-269 tests the settings of a learner, TC-APP-270 to TC-APP-273 the purchases and their receipts, and section 23 with TC-APP-274 to TC-APP-283 the settings of a tester (SWR-APP-316 to SWR-APP-347). |
+| 1.94 | 2026-12-25 | Change request for D-208: TC-APP-284 tests what the first row of the settings says, and TC-APP-285 the app of a tester without a connection. TC-APP-259 has the new name of the row (SWR-APP-348, SWR-APP-349). |

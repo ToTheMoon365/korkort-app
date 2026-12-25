@@ -4,7 +4,7 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.95
+version: 1.96
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 347 software requirements, of which SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 342 in force, 301 are for the pilot, 37 for the launch and 4 for later.
+This file has 349 software requirements, of which SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 344 in force, 303 are for the pilot, 37 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -5677,6 +5677,23 @@ verification: test
 rationale: The API would send no code to an address that is taken, and the learner would wait for it.
 ```
 
+### SWR-APP-348 Free version or Hela vägen
+
+The first row of the settings shall say whether the learner has the free version or access to the package, also without an account.
+
+```req
+id: SWR-APP-348
+title: Free version or Hela vägen
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-234, SYS-086
+sources: D-207, D-208
+verification: test
+rationale: The learner sees at once what the account has, and the row leads to what Hela vägen has.
+```
+
 ## 23. Settings of a tester
 
 ### SWR-APP-334 Who has the settings of a tester
@@ -5917,6 +5934,23 @@ verification: test
 rationale: The PO follows the data from the first start again (2026-12-22).
 ```
 
+### SWR-APP-349 App without a connection
+
+The settings of a tester shall let the tester put the app without a connection, so that nothing reaches a server until the tester gives it back.
+
+```req
+id: SWR-APP-349
+title: App without a connection
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: SYS-235
+sources: D-208
+verification: test
+rationale: Answers that wait, a sign-out while they wait, the offer and the version look different without a network, and flight mode would also cut a development build from its computer.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -6017,3 +6051,4 @@ rationale: The PO follows the data from the first start again (2026-12-22).
 | 1.93 | 2026-12-25 | Change request for D-203: SWR-APP-089 is deprecated, because no eID is needed, and SWR-APP-111 claims the guarantee with a picture of the result. SWR-APP-081 refines SYS-073 in place of SYS-165, and SWR-APP-091 no longer refines SYS-166 (WP-080). |
 | 1.94 | 2026-12-25 | SWR-APP-104, SWR-APP-105, SWR-APP-107, SWR-APP-108, SWR-APP-152, SWR-APP-262, SWR-APP-263 and SWR-APP-301 to SWR-APP-315 are verified, because the automated tests of TC-APP-073, TC-APP-220, TC-APP-223 and TC-APP-251 to TC-APP-261 pass (WP-080). The purchase in the stores themselves is tested at the launch (TC-APP-079). |
 | 1.95 | 2026-12-25 | Change request for the settings (D-206, D-207, WP-076 to WP-079, WP-166, WP-167). Section 22 is new: SWR-APP-316 to SWR-APP-326 describe the settings with what holds now, a change that holds at once, the settings without an account, a whole exam for the level "test soon", the tour again, the version with its answers and its update, the question before a sign-out, what the account has, a speed that is heard and the own address. SWR-APP-327 to SWR-APP-333 describe the purchases and their receipts, also as a file and without a connection. Section 23 is new: SWR-APP-334 to SWR-APP-347 describe the settings of a tester, which no release has. SWR-APP-169 has the whole exam of the level before the other steps, after the warm-up of the test day, and SWR-APP-269 lets a tester change the access of their own account. The PO approved the flow and the design in chat, and the merge baselines them. |
+| 1.96 | 2026-12-25 | Change request for D-208: SWR-APP-348 says in the first row of the settings whether the learner has the free version or access, and SWR-APP-349 lets a tester put the app without a connection (WP-076, WP-166). |
