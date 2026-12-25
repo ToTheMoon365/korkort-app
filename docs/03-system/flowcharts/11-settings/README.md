@@ -4,9 +4,9 @@ The settings of a learner, with the account, Hela vägen, the updates and the te
 
 | | |
 |---|---|
-| Screens | S24 Settings, S25 Change the email address, S26 Privacy notice and terms, S27 Open-source notices, S50 Settings of a tester |
-| Design | Test version: a plain version for testing the functions, until its design is made in WP-076 to WP-079 (#206 to #209) and WP-166 (#349) |
-| Requirements | SWR-APP-049, SWR-APP-058, SWR-APP-060, SWR-APP-062, SWR-APP-067, SWR-APP-082, SWR-APP-083, SWR-APP-088, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-268, SWR-APP-269, SWR-APP-315, SWR-API-068 |
+| Screens | S24 Settings, S25 Change the email address, S26 Privacy notice and terms, S27 Open-source notices, S50 Settings of a tester, S51 Purchases and receipts |
+| Design | Drawn for WP-076 to WP-079 (#206 to #209) and WP-166 (#349), and waits for the PO's approval: [the images](../../../06-ux/mockups/11-settings/README.md). Until it is built, the app has a plain version for testing the functions. S51 is WP-167 |
+| Requirements | SWR-APP-049, SWR-APP-058, SWR-APP-060, SWR-APP-062, SWR-APP-067, SWR-APP-082, SWR-APP-083, SWR-APP-088, SWR-APP-107, SWR-APP-142, SWR-APP-145 to SWR-APP-149, SWR-APP-157, SWR-APP-227, SWR-APP-268, SWR-APP-269, SWR-APP-315, SWR-API-068. SYS-093 has the receipt of a purchase outside the app stores, and S51 needs requirements of its own |
 | Decisions | D-117, D-125, D-137, D-140, D-191, D-192, D-203, D-205, D-206 |
 
 ## The settings of a learner
@@ -14,6 +14,8 @@ The settings of a learner, with the account, Hela vägen, the updates and the te
 The PO asked on 2026-12-25 for the updates over the air, the sign-out, the version of the app and Hela vägen with everything that is included as a page of its own, in a clear structure.
 
 [![The flowchart of the settings](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+The PO asked later the same day for the payment and a receipt to download. "Köp och kvitton" (S51) is the proposal for it, and waits for the PO's approval with the design.
 
 Today the page shows every choice of each setting in a long list. The first questions tell the learner twice that the answers can be changed in the settings, and the page cannot change them yet (SWR-APP-157).
 
@@ -30,6 +32,10 @@ Today every account in a development build sees the choice of the content packag
 - Apple advises few settings with good defaults, and asks apps to let people change something where they use it ([Apple, Settings](https://developer.apple.com/design/human-interface-guidelines/settings), read on 2026-12-25).
 - Google advises an overview in groups with the most used first, and pages of their own for what is large ([Android, Settings](https://developer.android.com/design/ui/mobile/guides/patterns/settings), read on 2026-12-25).
 - Both stores ask that an account that is created in an app can be deleted from it ([Apple](https://developer.apple.com/support/offering-account-deletion-in-your-app/), [Google](https://support.google.com/googleplay/android-developer/answer/13327111)). The row comes with the launch (SWR-APP-125), and until then the PO handles such requests (STK-053).
+- A row with a drawing of its own is found faster than a row of words, and a page with drawings on only some rows makes people miss the others ([Baymard](https://baymard.com/research-articles/use-icons-in-the-account-dashboard), read on 2026-12-25).
+- What holds now stands under the name of the setting, and a page has at most 10 to 15 rows ([Android, Settings guidelines](https://source.android.com/docs/core/settings/settings-guidelines), read on 2026-12-25).
+- The stores have receipts of their own: a buyer finds them at [Apple](https://support.apple.com/en-euro/118212), and [Google](https://support.google.com/googlepay/answer/7644144) lets a buyer in the EEA download one with the VAT. From 1 March 2027 Google Play shows the developer in place of Google as the one who offers an app in the EEA ([Google](https://support.google.com/googleplay/android-developer/answer/17594752)). Read on 2026-12-25.
+- The buyer has to get a confirmation of the agreement in a form that can be kept, which also says that the right of withdrawal is waived, and a way to withdraw in the app while the right holds ([lag 2005:59](https://lagen.nu/2005:59), 2 kap. 4 and 10 a §§, read on 2026-12-25).
 - Expo Go loads no updates over the air. The app's own build does, and a development build lets the tester choose what the update server answers.
 
 ## Where it leads

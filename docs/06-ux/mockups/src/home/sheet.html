@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="signs.css">
 <link rel="stylesheet" href="progress.css">
 <link rel="stylesheet" href="way.css">
+<link rel="stylesheet" href="settings.css">
 <style>
 .sheet { position: relative; }
 .title { position: absolute; left: 56px; top: 44px; font-weight: 600; font-size: 40px; line-height: 48px; }
@@ -51,6 +52,7 @@
 <script src="signs.js"></script>
 <script src="progress.js"></script>
 <script src="way.js"></script>
+<script src="settings.js"></script>
 <div class="sheet" id="sheet"></div>
 <script>
 // The sheets: ?view=learners, Home for three new learners; ?view=parts, the pages of the parts, for Elin;
@@ -66,7 +68,9 @@
 // ?view=bookcard, Teorikunskap's card on top in the shape of Övning's (D-183); ?view=exam, S33 Prov (WP-126),
 // and ?view=examflow, an exam from Home's door to its review, with ?view=examone&kind=elin,review for one or
 // more phones at a time; ?view=examleft, an exam that the learner left (D-188); ?view=boost, what Prov gives
-// the pages already built (D-185).
+// the pages already built (D-185); and ?view=settings, S24 the settings (WP-076 to WP-079), with
+// ?view=settingschoices, ?view=settingsaccount, ?view=settingsreceipt, S51, and ?view=tester, S50 (WP-166), and ?view=settingsone&kind=elin
+// for one or more phones at a time.
 const VIEW = new URLSearchParams(location.search).get('view') || 'learners';
 const M = 56, GAP = 96, TOP = 300;
 const q = text => `“${text}”`;
@@ -1337,6 +1341,161 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   if (play) { html.push(`<div id="play" style="position:absolute;left:0;top:0">${wayAt(0)}</div>`);
     const began = performance.now(), draw = now => { document.getElementById('play').innerHTML = wayAt((now - began) % WAY_TIMES.end); requestAnimationFrame(draw); }; requestAnimationFrame(draw);
   } else for (let i = from; i < to; i++) html.push(`<div style="position:absolute;left:${(i - from) % 8 * PW}px;top:${Math.floor((i - from) / 8) * PH}px;width:${PW}px;height:${PH}px;overflow:hidden">${wayAt(i * 1000 / 30)}</div>`);
+} else if (VIEW === 'settings') {
+  const SIDE = X(7), SIDE_W = 540, ROW2 = TOP + PH + 170;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + 410;
+  title = 'Inställningar: the page';
+  sub = `S24 for WP-076 to WP-079 (#206 to #209), a proposal in the flow that the PO approved on 2026-12-25 (D-206). Every row says what holds now, so that most visits end without a press. A choice opens in a sheet over the page, and something to read opens as a page. The learners are made up.`;
+  [['home', '1', 'Home', `Elin presses the gear.`],
+    ['growing', '2', 'halfway', `The blue, the ring and the card stand still. Home's white cards become the first cards of the page, and Home's sheet goes down.`],
+    ['elin', '3', 'Elin', `Her card first, then Hela vägen with what she has paid, and what she answered in the first questions.`],
+    ['elinend', '4', 'Elin, at the end', `The head is Home's slim bar. The account, the app and the three texts come last.`],
+    ['way', '5', 'Hela vägen (S28)', `The page behind the first row, as the app has it: the last day, and everything that is included.`],
+    ['noah', 'Noah', 'in the free version', `The barrier is closed, and the row says what Hela vägen opens. He has bought nothing, so there is no row for it.`],
+    ['nobody', 'Nobody', 'without an account', `The head says what an account is for. What needs an account is not there.`],
+  ].forEach(([kind, id, text, note], i) => { framed(SETTINGS_VIEW[kind](), X(i), TOP); cap(X(i), TOP, id, text); about(X(i), TOP + PH + 20, PW, note); });
+  // The head alone, with a name that has no room at its full size.
+  html.push(`<div class="frame" style="left:${X(6)}px;top:${ROW2 + 28}px;width:${PW}px;height:236px;border-radius:20px">${SETTINGS_VIEW.long()}</div>`);
+  html.push(`<div class="pgstate" style="left:${X(6)}px;top:${ROW2}px"><div class="cap2"><b>The head</b> with a long name</div></div>`);
+  SET_STATES.forEach((states, c) => html.push(`<div class="pgstate ststates" style="left:${X(c * 2)}px;top:${ROW2}px">${states.map(([id, text, card]) => `<div>${setState(id, text, card)}</div>`).join('')}</div>`));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol>
+      <li><b>Home's head stands still.</b> The learner sees at once whose settings these are, and nothing jumps.</li>
+      <li><b>Every row has a drawing of its own</b> on soft linen, because the settings belong to no part and take no part's colour.</li>
+      <li><b>“Allt är sparat” stands on Konto.</b> When answers wait for a connection, it says how many.</li>
+      <li><b>The three texts are small links at the foot,</b> as on Hela vägen. Few learners look for them.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Rows that come later</h2>
+    <ul>
+      <li>Påminnelser in Ditt plugg (WP-139).</li>
+      <li>Utseende, light or dark, in Appen (WP-052).</li>
+      <li>Dina enheter, Hämta dina uppgifter and Radera kontot in Konto, for the launch.</li>
+    </ul>`));
+} else if (VIEW === 'settingschoices') {
+  const SIDE = X(4), SIDE_W = 540, ROW2 = TOP + PH + 170;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 120;
+  title = 'Inställningar: the choices';
+  sub = `Each choice opens in a sheet over the page, holds at once, and closes with Klar or a swipe down (D-206).`;
+  [[['card', 'Ditt kort', '', `The name and the nine pictures of the first questions. The card changes with every letter and press.`],
+    ['cardname', 'Ditt kort', 'while she writes', `The field stands above the keyboard, and nothing has moved.`],
+    ['licence', 'Körkort', '', `The cards of the first questions.`],
+    ['level', 'Nivå', '', `Each level says what it changes in the plan.`]],
+  [['day', 'Provdag', '', `The calendar of Prov and Din plan.`],
+    ['app', 'Appens språk', '', `Each language in its own words, so that everyone finds theirs.`],
+    ['other', 'Andra språk', '', `The line says what the choice does.`],
+    ['speed', 'Uppläsning', '', `Each speed reads the sentence aloud when it is pressed.`]],
+  ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(SETTINGS_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="5">
+      <li><b>The level says what it changes,</b> and the plan follows at once. “Jag gör provet snart” makes the next step a whole exam, which needs a small new rule in the plan.</li>
+      <li><b>The speed is heard, not only read.</b> The same sentence every time makes the four easy to compare.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As in the other parts</h2>
+    <ul>
+      <li>The choices look and work as in the first questions.</li>
+      <li>One short row under each title, and Klar at the same place on every sheet.</li>
+    </ul>`));
+} else if (VIEW === 'settingsaccount') {
+  const SIDE = X(7), SIDE_W = 540, ROW2 = TOP + PH + 190;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 140;
+  title = 'Inställningar: the version, the account and the texts';
+  sub = `The updates over the air, the sign-out, the new address (S25), and the texts to read (S26, S27), in the flow that the PO approved on 2026-12-25 (D-206).`;
+  [[['asking', 'Version', 'while it looks', `The app looks for a new version when the sheet opens.`],
+    ['latest', 'Version', 'the newest', `Leta igen is there for a learner who wants to be sure.`],
+    ['newer', 'Version', 'a newer one', `One press loads it and starts the app again.`],
+    ['offline', 'Version', 'without a connection', `The same places, with the way to try again.`],
+    ['busyend', 'The page', 'with a newer version', `The row has a mark and says so, and the account says that 12 answers wait.`],
+    ['out', 'Logga ut', '', `It asks once, and says what stays.`],
+    ['outwaiting', 'Logga ut', 'when answers wait', `The answers stay on the phone and are sent after the next sign-in here.`]],
+  [['typed', 'S25', 'the new address', `The page of the sign-in, so she knows the way.`],
+    ['same', 'S25', 'the same address', `The red row of the sign-in, and nothing moves.`],
+    ['code', 'S25', 'the code', `The address changes only when the code is right.`],
+    ['right', 'S25', 'the right code', `Green for a moment, and then the settings.`],
+    ['changed', 'S24', 'with the new address', `She lands where she started, with a check on the envelope.`],
+    ['text', 'S26', 'Användarvillkor', `The type of a lesson, and Integritet looks the same. The name is left out in this picture.`],
+    ['source', 'S27', 'Öppen källkod', `A press opens the licence under its row.`]],
+  ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(SETTINGS_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="7">
+      <li><b>The version sheet keeps its places in every answer.</b> Only the row, the button and the quiet way change their words.</li>
+      <li><b>The change of address ends in the settings,</b> with a check on the row, and not on a page of its own.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>As decided before</h2>
+    <ul>
+      <li>The app updates by itself only when the learner has turned it on (D-125).</li>
+      <li>The study stays on the phone after a sign-out (SWR-APP-268).</li>
+      <li>The page of the code never tells whether someone else has the address.</li>
+    </ul>`));
+} else if (VIEW === 'settingsreceipt') {
+  const SIDE = X(7), SIDE_W = 540, ROW2 = TOP + PH + 170;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + 200;
+  title = 'Inställningar: the purchases and their receipts';
+  sub = `S51, which the PO asked for in chat on 2026-12-25: what the learner has paid, and a receipt to download. The app makes the file from the order, so it also works without a connection. The numbers are examples.`;
+  [['bought', '1', 'the row (S24)', `Right under Hela vägen, with the price and the day of the newest purchase.`],
+    ['receipt', '2', 'Ditt köp (S51)', `The receipt stands open. One press takes it out of the app.`],
+    ['file', '3', 'the phone\'s own sheet', `She saves it, sends it or prints it. Apple or Google draws the sheet, and it is only sketched here.`],
+    ['receiptfile', '4', 'the file', `The receipt, and what she agreed to. The seller's lines are filled in before the launch.`, 556],
+    ['several', 'Amina', 'with two purchases', `The newest stands open. A press on an earlier one shows its receipt in the same place.`],
+    ['refunded', 'Elin', 'after a refund', `The receipt stays, and says when the money came back and when the access ended.`],
+    ['tested', 'A tester', 'after a test purchase', `haidar@test.se can try it all before the launch. The receipt and its file say Test.`],
+  ].forEach(([kind, id, text, note, h = PH], i) => { html.push(`<div class="frame" style="left:${X(i)}px;top:${TOP}px;width:${PW}px;height:${h}px${h === PH ? '' : ';border-radius:4px'}">${SETTINGS_VIEW[kind]()}</div>`); cap(X(i), TOP, id, text); about(X(i), TOP + h + 20, PW, note); });
+  [['after a purchase', '349 kr, 20 december 2026'], ['when a parent has to approve', 'Väntar på godkännande'], ['after a refund', 'Återbetalt 22 december 2026']].forEach(([text, line], i) => html.push(`<div class="pgstate ststates" style="left:${X(i)}px;top:${ROW2}px"><div>${setState('Köp och kvitton', text, boughtIs(line))}</div></div>`));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="12">
+      <li><b>What is paid stands under what it opens.</b> A learner who has bought nothing has no such row.</li>
+      <li><b>The receipt stands open,</b> so it takes two presses to have it as a file.</li>
+      <li><b>The file is also the confirmation</b> of what the learner agreed to, which the law asks for in a form that can be kept (lag 2005:59, 2 kap. 4 §).</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>To check before the launch</h2>
+    <ul>
+      <li><b>Who the seller is.</b> Apple and Google have receipts of their own, and “Se köpet i App Store” leads there. From 1 March 2027 Google Play shows the developer in place of Google as the one who offers the app in the EEA. The seller's lines and the VAT of the file follow what an accountant says.</li>
+      <li><b>“Ångra köpet”.</b> The law asks for the button in the app while the right of withdrawal holds (2 kap. 10 a §). If a lawyer says that it holds here, this page is its place.</li>
+    </ul>`));
+} else if (VIEW === 'tester') {
+  const SIDE = X(6), SIDE_W = 540, ROW2 = TOP + PH + 190;
+  SHEET_W = SIDE + SIDE_W + M; SHEET_H = ROW2 + PH + 140;
+  title = 'Test och utveckling: the settings of a tester';
+  sub = `S50 for WP-166 (#349), a proposal in the flow that the PO approved on 2026-12-25 (D-206). Only haidar@test.se in a development build sees it. A released app does not contain it. The numbers are examples.`;
+  [[['row', '1', 'the last row of the settings', `No other account has the row.`],
+    ['tapstep', '2', 'S50', `Six moments, from the first start to the day after the test. The title says what holds now.`],
+    ['jump', '3', 'it asks first', `The sheet says what the app will hold, so that the tester knows what to look for.`],
+    ['page', '4', 'after the jump', `The moment has the mark Nu. Se appen leads to Home.`],
+    ['home', '5', 'Home', `The tag says that this is a test, and a press on it leads back.`],
+    ['reset', 'Nollställ appen', '', `As today, for every account on the phone.`]],
+  [['access', 'Åtkomst', '', `The four states of Hela vägen.`],
+    ['day', 'Dag', '', `The whole app follows the day.`],
+    ['content', 'Innehåll', '', `As today.`],
+    ['update', 'Uppdatering', '', `What the version sheet gets for an answer.`],
+    ['changed', 'S50', 'with three things changed', `Orange says what is changed. Kopiera takes the facts of the build to a report.`],
+    ['homeday', 'Home', 'on the test day', `The app as a learner meets it on that day.`]],
+  ].forEach((row, r) => row.forEach(([kind, id, text, note], i) => { const y = r ? ROW2 : TOP; framed(TESTER_VIEW[kind](), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note); }));
+  html.push(side(SIDE, SIDE_W, `
+    <h2>New proposals for the PO</h2>
+    <ol start="9">
+      <li><b>A look of its own:</b> linen and a road cone in the place of the learner's card, so that nobody takes it for a learner's page.</li>
+      <li><b>Orange says what is changed,</b> on the page and in the tag on Home.</li>
+      <li><b>The question before a jump lists what the app will hold,</b> and works as a list to check against.</li>
+    </ol>
+    <div class="gap"></div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Provdagen and Dagen efter show the pages after the real test only when WP-081 is built.</li>
+      <li>How a purchase ends is still chosen at the payment.</li>
+    </ul>`));
+} else if (VIEW === 'settingsone') {
+  // One phone, or several beside each other: ?view=settingsone&kind=elin,level, or a page of the tester: ?view=settingsone&kind=page.
+  const kinds = (new URLSearchParams(location.search).get('kind') || 'elin').split(',');
+  SHEET_W = X(kinds.length) - GAP + M; SHEET_H = TOP + PH + 60;
+  title = 'Inställningar'; sub = '';
+  kinds.forEach((kind, i) => { framed((SETTINGS_VIEW[kind] ?? TESTER_VIEW[kind])(), X(i), TOP); cap(X(i), TOP, kind, ''); });
 } else if (VIEW === 'colours') {
   SHEET_W = M + BOOK_COLOURS.length * 393 + M; SHEET_H = TOP + 540;
   title = 'Boken: the six colours that the PO compared';
