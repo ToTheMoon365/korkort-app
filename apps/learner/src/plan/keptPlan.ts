@@ -61,6 +61,11 @@ export function keepPlan(plan: KeptPlan): void {
   if (learnerStorage.getItemSync(key) !== text) learnerStorage.setItemSync(key, text);
 }
 
+/** Moves the plan to another address (src/account/moveLearner.ts). */
+export function movePlan(from: string, to: string): void {
+  keepPlan({ ...readKeptPlan(from), account: to });
+}
+
 /** Keeps that the learner of `account` has seen the first result, so that Home shows it only once. */
 export function keepFirstResultSeen(account: string): void {
   keepPlan({ ...readKeptPlan(account), firstResult: true });

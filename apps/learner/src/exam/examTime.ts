@@ -32,3 +32,8 @@ export function readExamTime(account: string, count: number): number {
 export function writeExamTime(account: string, place: number): void {
   learnerStorage.setItemSync(key, JSON.stringify({ account, place }));
 }
+
+/** Moves the choice to another address (src/account/moveLearner.ts). */
+export function moveExamTime(from: string, to: string): void {
+  writeExamTime(to, readExamTime(from, Number.MAX_SAFE_INTEGER));
+}

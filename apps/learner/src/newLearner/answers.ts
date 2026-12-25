@@ -128,6 +128,17 @@ export const learnerAnswers = {
     learnerStorage.removeItemSync(changedAtKey);
     learnerStorage.removeItemSync(examAskedAtKey);
   },
+  /**
+   * Moves the answers to another address (src/account/moveLearner.ts). Those
+   * that a learner gave without an account lose their time, so that the
+   * answers that the account has already win with the next sync.
+   */
+  move: (from: string, to: string): void => {
+    const answers = learnerAnswers.get();
+    if (answers.account !== from) return;
+    if (from === '') learnerStorage.removeItemSync(changedAtKey);
+    keep({ ...answers, account: to });
+  },
   /** When the answers last changed, or null when the account on the phone has given none. */
   changedAt: (): number | null => {
     const stored = learnerStorage.getItemSync(changedAtKey);

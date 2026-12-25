@@ -4,6 +4,7 @@ import { useReducedMotion, useSharedValue, type SharedValue } from 'react-native
 
 import { useAccount } from '../account/AccountProvider';
 import { requestCode, signInWithCode } from '../account/client';
+import { moveLearner } from '../account/moveLearner';
 import { toPage } from '../design/pageMotion';
 import { learnerAnswers } from '../newLearner/answers';
 import { introduction } from '../newLearner/introduction';
@@ -144,7 +145,7 @@ export function SignIn({
                   setLearnerShown(true);
                 }, 0),
               );
-            }
+            } else if (known.account === '') moveLearner('', address);
             return {
               goOn: () => {
                 // S31 starts before the session is kept, so that the home screen waits for it.

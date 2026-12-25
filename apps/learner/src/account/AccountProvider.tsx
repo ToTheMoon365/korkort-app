@@ -6,6 +6,7 @@ import { followAddress } from '../store/stores';
 import { signOutAtApi, type Fetch } from './client';
 import { apiUrl } from './config';
 import { developmentServer } from './developmentServer';
+import { moveLearner } from './moveLearner';
 import { clearSession, readSession, writeSession, type StoredSession } from './session';
 
 export type AccountState =
@@ -71,9 +72,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   async function changeEmail(email: string) {
     if (state.status !== 'signed in') return;
-    // The store stays with the account, whose address it names.
+    // The study and the answers stay with the account, whose address they name.
     await followAddress(state.email, email);
     await writeSession({ token: state.token, email });
+    moveLearner(state.email, email);
     setState({ status: 'signed in', token: state.token, email });
   }
 
