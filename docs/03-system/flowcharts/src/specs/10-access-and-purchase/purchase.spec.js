@@ -1,13 +1,13 @@
-// Hela vägen: from a lock to the opened road, and on to the real test. The PO approved the flow for WP-080 on
-// 2026-12-24 (D-203) and its design later the same day (D-204), before the code (D-142).
+// Hela vägen: from a lock to the opened road. The PO approved the flow for WP-080 on 2026-12-24 (D-203) and its design
+// later the same day (D-204), before the code (D-142). What happens after the real test is in 12-after-the-test.
 const LX = 60, LW = 380; // the other ways and the notes
 const MX = 580, MW = 480; // the main way
 const RX = 1180, RW = 400; // the states and the web
 window.SPEC = {
   id: 'purchase',
-  name: 'Hela vägen: the offer, the purchase and the guarantee',
-  title: 'Hela vägen: the offer, the purchase and the guarantee',
-  subtitle: 'The flow and the design that the PO approved in chat on 2026-12-24 (D-203, D-204). The app has the way to the opened road since WP-080, and WP-081 builds the way after the official test. The purchase opens at the launch (D-145).',
+  name: 'Hela vägen: the offer and the purchase',
+  title: 'Hela vägen: the offer and the purchase',
+  subtitle: 'The flow and the design that the PO approved in chat on 2026-12-24 (D-203, D-204), from a lock to the opened road, as WP-080 built them. The purchase opens at the launch (D-145).',
   nodes: [
     { id: 'lock', kind: 'screen', x: MX, y: 0, w: MW, title: 'C52 The popup of a lock', text: ['What Hela vägen gives in this part, in one short row, beside what the free version has.'], ux: 'designed', ids: 'D-193, D-204, SWR-APP-262' },
     { id: 'other', kind: 'connector', x: RX, alignTop: 'lock', w: RW, title: 'Settings, or the popup of the free version or of the last seven days', link: '../11-settings/flowchart.drawio.svg' },
@@ -33,18 +33,7 @@ window.SPEC = {
     { id: 'verify', kind: 'step', x: MX, below: ['pay', 'stop', 'wait'], gap: 72, w: MW, text: ['The API checks the payment with the store, or with Mollie, and opens the package for the account on all its devices (SYS-090).'] },
     { id: 'open', kind: 'screen', x: MX, below: 'verify', gap: 60, w: MW, title: 'S49 "Vägen är öppen, Elin"', items: ['The barrier opens, it turns day and the car drives on', 'The list of the offer becomes "Det här är ditt nu", with a check on each part and the last day', 'The button goes on with what the learner was about to do when the lock came'], ux: 'designed', ids: 'D-204, SWR-APP-312' },
     { id: 'study', kind: 'ok', x: MX, below: 'open', gap: 60, w: MW, title: 'The learner studies with everything open', text: ['Seven days before the last day, the app says so once (C63). Nothing renews (SYS-086, SWR-APP-108).'] },
-
-    { id: 'dPass', kind: 'decision', cx: MX + MW / 2, below: 'study', gap: 76, w: 300, h: 124, html: 'How did the<br>real test go?' },
-    { id: 'passed', kind: 'ok', x: RX, alignMid: 'dPass', w: RW, title: 'Passed', text: ['"Grattis, Elin!" The learner has gone the whole way, and is asked how it was.'] },
-    { id: 'upload', kind: 'screen', x: MX, below: ['dPass', 'passed'], gap: 80, w: MW, title: '"Ladda upp ditt resultat"', items: ['Why: it proves the result, and shows which areas to practise', 'A screenshot from Trafikverket\'s booking service, or a photo', 'The phone covers the personal identity number before anything is sent'], ux: 'approved', ids: 'SYS-051, SYS-100, WP-081' },
-    { id: 'byHand', kind: 'step', x: LX, alignTop: 'upload', dy: 12, w: LW, title: 'Without a picture', text: ['The learner fills in the right answers of each area by hand. It helps the plan, but the guarantee needs the picture.'] },
-    { id: 'nReal', kind: 'note', x: RX, alignTop: 'upload', dy: 12, w: RW, title: 'What the result says', text: ['Trafikverket shows how many answers were right in each of the five areas, but not which questions were wrong.'] },
-    { id: 'read', kind: 'screen', x: MX, below: ['upload', 'byHand', 'nReal'], gap: 66, w: MW, title: '"Stämmer det här?"', items: ['The phone reads the day, the points and the right answers in each area from the picture', 'The learner checks them, and corrects what is wrong'], ux: 'approved', ids: 'WP-081' },
-    { id: 'dReady', kind: 'decision', cx: MX + MW / 2, below: 'read', gap: 76, w: 320, h: 130, html: 'Did the app say provklar<br>in the last 7 days?' },
-    { id: 'nSure', kind: 'note', x: LX, alignMid: 'dReady', w: LW, title: 'Provklar has to hold', text: ['WP-163 checks and corrects it with the real results before the guarantee is sold.'] },
-    { id: 'free', kind: 'ok', x: LX, below: 'dReady', gap: 84, w: 480, title: 'The guarantee: 60 more days, free', text: ['It opens at once. It holds again at the next try, until the learner passes.', 'A person looks at the picture afterwards, and then it is deleted. A picture that shows no result is asked for again, within 7 days.'] },
-    { id: 'left', kind: 'step', x: 1060, alignTop: 'free', w: 520, title: 'The time that is left', text: ['The learner keeps the access that is left, and hears kindly why the guarantee does not hold: the app had not said provklar yet.'] },
-    { id: 'plan', kind: 'screen', x: MX, below: ['free', 'left'], gap: 84, w: MW, title: 'S32 Din plan, from the real result', items: ['The areas that went worst on the real test come first', 'The next test day, once the learner has booked it'], ux: 'approved', ids: 'WP-081' },
+    { id: 'after', kind: 'connector', cx: MX + MW / 2, below: 'study', gap: 60, w: 400, title: 'After the real test, with the guarantee', link: '../12-after-the-test/flowchart.drawio.svg' },
   ],
   edges: [
     { from: 'lock', fs: 'b', to: 'pick', ts: 't', label: { text: 'Se Hela vägen', kind: 'button' } },
@@ -65,16 +54,6 @@ window.SPEC = {
     { from: 'wait', fs: 'b', to: 'verify', ts: 'r' },
     { from: 'verify', fs: 'b', to: 'open', ts: 't' },
     { from: 'open', fs: 'b', to: 'study', ts: 't', label: { text: 'Fortsätt', kind: 'button' } },
-    { from: 'study', fs: 'b', to: 'dPass', ts: 't' },
-    { from: 'dPass', fs: 'r', to: 'passed', ts: 'l', label: { text: 'Passed' } },
-    { from: 'dPass', fs: 'b', to: 'upload', ts: 't', label: { text: 'Not this time' } },
-    { from: 'upload', fs: 'l', to: 'byHand', ts: 'r', straight: true, label: { text: 'Fyll i själv', kind: 'link' } },
-    { from: 'upload', fs: 'b', to: 'read', ts: 't', label: { text: 'Välj bild', kind: 'button' } },
-    { from: 'byHand', fs: 'b', to: 'read', ts: 'l' },
-    { from: 'read', fs: 'b', to: 'dReady', ts: 't', label: { text: 'Ja, det stämmer', kind: 'button' } },
-    { from: 'dReady', fs: 'b', to: 'free', ts: 't', via: [{ y: (N) => N.free.y - 42 }], label: { text: 'Yes', seg: 1 } },
-    { from: 'dReady', fs: 'r', to: 'left', ts: 't', label: { text: 'No', seg: 0 } },
-    { from: 'free', fs: 'b', to: 'plan', ts: 'l' },
-    { from: 'left', fs: 'b', to: 'plan', ts: 'r' },
+    { from: 'study', fs: 'b', to: 'after', ts: 't' },
   ],
 };
