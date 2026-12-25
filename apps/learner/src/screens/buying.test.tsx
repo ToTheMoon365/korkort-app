@@ -78,7 +78,7 @@ async function openOffer(test = '2027-02-05') {
 describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-APP-105)', () => {
   it('says the period, its last day, that it never renews, the guarantee and the price', async () => {
     await openOffer();
-    await press(/^Välj 3 månader för 349/);
+    await press(/^Köp 3 månader för 349/);
 
     expect(screen.getByRole('header', { name: 'Det här köper du' })).toBeOnTheScreen();
     for (const fact of [
@@ -102,7 +102,7 @@ describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-AP
   it('starts no purchase without the consent, and sends it with the purchase', async () => {
     await openOffer();
     await choose(/^12 månader/);
-    await press(/^Välj 12 månader för 599/);
+    await press(/^Köp 12 månader för 599/);
     expect(box()).not.toBeChecked();
 
     await press(/^Betala 599/);
@@ -121,13 +121,13 @@ describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-AP
   it('goes back to the same choice with Inte nu, and asks for the consent again', async () => {
     await openOffer();
     await choose(/^12 månader/);
-    await press(/^Välj 12 månader/);
+    await press(/^Köp 12 månader/);
     await fireEvent.press(box());
     await press('Inte nu');
     expect(screen.queryByTestId('buy-sheet')).toBeNull();
     expect(periods()['12 månader, 599 kr']).toBe(true);
 
-    await press(/^Välj 12 månader/);
+    await press(/^Köp 12 månader/);
     expect(box()).not.toBeChecked();
     expect(bought).toEqual([]);
   });
@@ -145,7 +145,7 @@ describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-AP
   it('leads a learner without an account to the sign-in, and back to the same choice, where nothing is bought by itself', async () => {
     await start('/purchase');
     await choose(/^12 månader/);
-    await press(/^Välj 12 månader/);
+    await press(/^Köp 12 månader/);
     expect(screen).toHavePathname('/sign-in');
     await signInWithCode();
 
@@ -162,7 +162,7 @@ describe('TC-APP-256 what the learner buys, and the consent (SWR-APP-104, SWR-AP
     expect(periods()['12 månader, 599 kr']).toBe(true);
     expect(screen.queryByTestId('buy-sheet')).toBeNull();
     expect(bought).toEqual([]);
-    await press(/^Välj 12 månader/);
+    await press(/^Köp 12 månader/);
     expect(screen.getByLabelText('Hela vägen, 12 månader')).toBeOnTheScreen();
   });
 });

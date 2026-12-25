@@ -328,7 +328,7 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await renderRouter(appDirectory, { initialUrl: '/purchase' });
     await wait(2000);
     await checkShown();
-    await press(/^Välj 3 månader/);
+    await press(/^Köp 3 månader/);
     await checkShown();
     await press(/^Betala /);
     expect(screen.getByText('Kryssa i rutan för att gå vidare.')).toBeOnTheScreen();

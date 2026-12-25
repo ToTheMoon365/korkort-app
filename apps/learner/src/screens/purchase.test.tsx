@@ -327,7 +327,7 @@ describe('TC-APP-255 a purchase that is not open yet (SWR-APP-309)', () => {
 
       await choose(/^12 månader/);
       expect(screen.getByText('Köpet öppnar när Teoriproffs lanseras.')).toBeOnTheScreen();
-      expect(screen.queryByRole('button', { name: /^Välj 12 månader|^Betala/ })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^Köp 12 månader|^Betala/ })).toBeNull();
       await press('Fortsätt med det som är gratis');
       expect(screen).toHavePathname('/exam');
       expect(opened).toEqual([]);

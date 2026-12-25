@@ -73,7 +73,7 @@ export function box() {
 
 /** Goes from the offer to how the test purchase ends. */
 export async function pays() {
-  await press(/^(Välj|Lägg till) \d+ månad/);
+  await press(/^(Köp|Lägg till) \d+ månad/);
   await fireEvent.press(box());
   await press(/^Betala /);
   expect(screen.getByText('Inga pengar dras. Välj hur köpet slutar.')).toBeOnTheScreen();
