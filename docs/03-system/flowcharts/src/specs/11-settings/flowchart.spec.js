@@ -1,58 +1,83 @@
-// Settings: SettingsScreen.tsx, AccountSection.tsx, AboutSection.tsx, ChangeEmailScreen.tsx,
-// LegalScreen.tsx and OpenSourceScreen.tsx; UX S24 to S27.
-const LX = 60, LW = 380; // the notes and the side ways
-const MX = 500, MW = 560, MC = MX + MW / 2; // the main way
-const RX = 1120, RW = 440, RC = RX + RW / 2; // beside it
+// Settings: S24 and what each row opens. A proposal for WP-076 to WP-079 (#206 to #209) on 2026-12-25, before the design and
+// the code (D-142). Today's app has a plain page for testing the functions: SettingsScreen.tsx, account/ and legal/.
+const LX = 60, LW = 400; // without an account, and the pages
+const MX = 540, MW = 560, MC = MX + MW / 2; // the page and the updates
+const RX = 1180, RW = 400; // the sheets and the sign-out
+const THIRD = 176; // the three answers about a newer version, side by side
 window.SPEC = {
   id: 'settings',
   name: 'Settings',
   title: 'Settings (S24 to S27)',
-  subtitle: 'The settings, the account with the change of the email address, the legal texts and the open-source notices. Drawn from the learner app as it is today (SettingsScreen.tsx, account/, legal/, ChangeEmailScreen.tsx and OpenSourceScreen.tsx), with the screen IDs of the UX specification. The screens are still plain versions for testing the functions.',
+  subtitle: 'A proposal for the PO, not built (WP-076 to WP-079). Every row says what holds now. A choice opens in a sheet and holds at once, and something to read opens as a page of its own. The settings of a tester have a chart of their own.',
   nodes: [
-    { id: 'in', kind: 'connector', cx: MC, y: 0, w: 360, title: 'Home: "Inställningar"', link: '../04-home/flowchart.drawio.svg' },
-    { id: 's24', kind: 'screen', x: MX, below: 'in', gap: 56, w: MW, title: 'S24 "Inställningar"', items: ['"Språk": Swedish, English, Arabic or Somali. Every text and the direction change at once, without a restart (SWR-APP-058, SWR-APP-060)', '"Andra språk", or "Inget": a question switches to it with one tap (SWR-APP-145, SWR-APP-062)', '"Uppläsningshastighet": 0,75×, 1×, 1,25× or 1,5× (SWR-APP-067)', '"Uppdateringar": "Fråga mig före varje uppdatering", the default, or "Uppdatera automatiskt". The next start follows it (SWR-APP-146, D-125)', '"Konto": the email address, "Hela vägen" with its last day (SWR-APP-107), "Byt e-postadress" and "Logga ut", or "Logga in"', '"Om appen": "Integritetsmeddelande", "Användarvillkor" and "Öppen källkod"'], ux: 'plain' },
+    { id: 'in', kind: 'connector', cx: MC, y: 0, w: 360, title: 'Home: the gear "Inställningar"', link: '../04-home/hub.drawio.svg' },
+    { id: 'dWho', kind: 'decision', cx: MC, below: 'in', gap: 56, w: 280, h: 120, html: 'Who is<br>signed in?' },
 
-    { id: 'dev', kind: 'state', x: RX, alignTop: 's24', dy: 0, w: RW, title: 'Only in the development build', items: ['"Paket": the content package', '"Välkomsttouren": "Visa touren igen"', 'Without the API\'s address, a test server, in which three accounts have Hela vägen and a purchase costs nothing (SWR-APP-269, SWR-APP-315)', '"Nollställ appen": as on a new phone'] },
-    { id: 'toTour', kind: 'connector', cx: RC, below: 'dev', gap: 56, w: 300, title: 'Welcome tour', link: '../01-welcome-tour/flowchart.drawio.svg' },
+    { id: 'guest', kind: 'step', x: LX, alignMid: 'dWho', w: LW, title: 'Nobody', text: ['"Logga in" stands where the card stands, with what an account gives. "Ditt plugg" and "Konto" come with the account, and the rest is the same.'] },
+    { id: 'toSignIn', kind: 'connector', x: LX, below: 'guest', gap: 48, w: LW, title: 'Sign-in, and back to the settings', link: '../02-sign-in/flowchart.drawio.svg' },
+    { id: 'tester', kind: 'step', x: RX, alignMid: 'dWho', w: RW, title: 'A tester: haidar@test.se', text: ['The same page as a learner, with one more row at the end. No other account sees a word about tests.'] },
+    { id: 'toTester', kind: 'connector', x: RX, below: 'tester', gap: 48, w: RW, title: '"Test och utveckling" (S50)', link: 'tester.drawio.svg' },
 
-    { id: 'dServer', kind: 'decision', cx: MC, below: 's24', gap: 72, w: 300, h: 120, html: 'Has the build<br>a server?' },
-    { id: 'unavailable', kind: 'state', x: RX, alignMid: 'dServer', w: RW, title: '"Inloggningen öppnar när pilotens server är i drift."', text: ['A learner build without the API\'s address.'] },
-    { id: 'dSigned', kind: 'decision', cx: MC, below: 'dServer', gap: 64, w: 300, h: 120, html: 'Is anyone<br>signed in?' },
-    { id: 'toSignIn', kind: 'connector', cx: RC, alignMid: 'dSigned', w: 340, title: 'Sign-in, from "Logga in"', link: '../02-sign-in/flowchart.drawio.svg' },
-    { id: 'account', kind: 'state', x: MX, below: 'dSigned', gap: 72, w: MW, title: '"Konto": "Inloggad som anna@exempel.se"', items: ['"Hela vägen" and "Till och med 20 mars 2027", "Väntar på godkännande" or "Alla frågor och hela prov"', '"Byt e-postadress"', '"Logga ut"'] },
-    { id: 'toPurchase', kind: 'connector', x: RX + 120, alignMid: 'account', w: RW - 120, title: 'Hela vägen (S28)', link: '../10-access-and-purchase/flowchart.drawio.svg' },
-    { id: 'signedOut', kind: 'state', x: LX, below: 'account', gap: 70, minY: (N) => N.account.y + N.account.h + 70, w: LW, title: 'Signed out', text: ['The session leaves the phone and the API. The study stays on the phone with its account and goes on showing, until another account signs in and gets its own (SWR-APP-268). "Konto" shows "Logga in".'] },
+    { id: 's24', kind: 'screen', x: MX, below: ['dWho', 'toSignIn', 'toTester'], gap: 64, w: MW, title: 'S24 "Inställningar"', items: [
+      'The head: the learner\'s own card with the name and the picture. A tap opens "Ditt kort"',
+      '"Hela vägen": "Till och med 20 mars 2027", or in the free version what it opens',
+      '"Ditt plugg": "Körkort", "Nivå" and "Provdag"',
+      '"Språk och ljud": "Appens språk", "Andra språk", "Uppläsning" and "Vibrationer", which is a switch in its row',
+      '"Konto": "E-postadress" and, apart from the rest, "Logga ut"',
+      '"Appen": "Version 1.0.0" with "Senaste versionen" or "Ny version finns", "Se touren igen", "Integritet", "Användarvillkor" and "Öppen källkod"',
+    ], ux: 'proposed', ids: 'SWR-APP-049, SWR-APP-058, SWR-APP-067, SWR-APP-083, SWR-APP-107, SWR-APP-142, SWR-APP-145, SWR-APP-146, SWR-APP-157, SWR-APP-227' },
 
-    { id: 's25', kind: 'screen', x: MX, below: 'account', gap: 72, w: MW, title: 'S25 "Byt e-postadress"', items: ['"Skriv din nya e-postadress. Vi skickar en kod dit, och adressen byts först när du har skrivit in koden."', '"Ny e-postadress" and "Skicka kod"', 'Without a session: "Logga in för att byta e-postadress."'], ux: 'plain', ids: 'SWR-APP-088' },
-    { id: 'p1', kind: 'state', x: RX, alignMid: 's25', w: RW, title: 'Under the field', items: ['"Skriv en giltig e-postadress."', '"Det är redan din adress."', '"Du har bett om för många koder. Vänta en stund och försök igen."', '"Det gick inte att nå servern. Kontrollera anslutningen och försök igen."'] },
-    { id: 'code', kind: 'state', x: MX, below: 's25', gap: 72, minY: (N) => N.p1.y + N.p1.h + 40, w: MW, title: 'S25, the code', items: ['"Om ingen annan använder adressen har vi skickat en kod till ny@exempel.se. Koden gäller i 10 minuter."', '"Kod" and "Byt adress"'] },
-    { id: 'p2', kind: 'state', x: RX, alignMid: 'code', w: RW, title: 'Under the field', items: ['"Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod."', '"För många fel försök. Be om en ny kod."', '"Det gick inte att nå servern. Kontrollera anslutningen och försök igen."'] },
-    { id: 'done', kind: 'ok', x: MX, below: 'code', gap: 72, minY: (N) => N.p2.y + N.p2.h + 40, w: MW, title: '"Din e-postadress är nu ny@exempel.se. Den gamla adressen får ett mejl om ändringen."', text: ['The phone keeps the session and the answers under the new address (SWR-APP-088).'] },
+    { id: 'way', kind: 'connector', x: LX, alignTop: 's24', dy: 44, w: LW, title: '"Hela vägen" (S28): the last day and everything that is included, or the offer', link: '../10-access-and-purchase/purchase.drawio.svg' },
+    { id: 's26', kind: 'screen', x: LX, below: 'way', gap: 20, w: LW, title: 'S26 "Integritet" or "Användarvillkor"', text: ['"Version 1.2, gäller från 18 december 2026", and the text with its headings.'], ux: 'proposed', ids: 'SWR-APP-083' },
+    { id: 's27', kind: 'screen', x: LX, below: 's26', gap: 20, w: LW, title: 'S27 "Öppen källkod"', text: ['Each package and library with its version and licence. A tap opens the whole licence.'], ux: 'proposed', ids: 'SWR-APP-142' },
+    { id: 'tour', kind: 'connector', x: LX, below: 's27', gap: 20, w: LW, title: '"Se touren igen": the tour, and back here', link: '../01-welcome-tour/flowchart.drawio.svg' },
 
-    { id: 's26', kind: 'screen', x: LX, alignTop: 's24', dy: 44, w: LW, title: 'S26 "Integritetsmeddelande" or "Användarvillkor"', items: ['"Version 1.2, gäller från 2026-12-18"', 'In another interface language: "Under piloten finns den här texten bara på svenska."', 'The text, with headings'], ux: 'plain', ids: 'SWR-APP-082, SWR-APP-083' },
-    { id: 's27', kind: 'screen', x: LX, below: 's26', gap: 24, w: LW, title: 'S27 "Öppen källkod"', items: ['Each package: "Version 19.3.0 · Licens: MIT", and the whole licence text, in its original language', '"Bibliotek i Android-appen": each native library with its Maven name, version and licence'], ux: 'plain', ids: 'SWR-APP-142' },
+    { id: 'card', kind: 'screen', x: RX, alignTop: 's24', dy: 44, w: RW, title: '"Ditt kort"', text: ['"Förnamn eller smeknamn" and the nine pictures of the first questions (S31). The card over them changes with each choice.'], ux: 'proposed', ids: 'SWR-APP-157' },
+    { id: 'plug', kind: 'screen', x: RX, below: 'card', gap: 20, w: RW, title: '"Körkort", "Nivå" or "Provdag"', items: ['The licences of S31: the car now, and the others when they come', 'The three levels, each with what it changes in Din plan: "Varje moment börjar med texten."', 'The calendar of Din plan (C32)'], ux: 'proposed', ids: 'SWR-APP-049, SWR-APP-157' },
+    { id: 'lang', kind: 'screen', x: RX, below: 'plug', gap: 20, w: RW, title: '"Appens språk" or "Andra språk"', text: ['Each language by its own name. Every text changes at once. "Andra språk" can be "Inget".'], ux: 'proposed', ids: 'SWR-APP-058, SWR-APP-145' },
+    { id: 'voice', kind: 'screen', x: RX, below: 'lang', gap: 20, w: RW, title: '"Uppläsning"', text: ['Four speeds. Each one reads a short sentence as it is chosen, so that the learner hears the difference.'], ux: 'proposed', ids: 'SWR-APP-067' },
 
-    { id: 'nSync', kind: 'note', x: LX, alignTop: 's25', dy: 0, minY: (N) => N.signedOut.y + N.signedOut.h + 40, w: LW, text: ['The language, the second language and the read-aloud speed follow the account to the learner\'s other phones with the sync (SWR-API-068). The update mode stays on the phone.'] },
+    { id: 's25', kind: 'screen', x: LX, below: ['s24', 'tour', 'voice'], gap: 130, w: LW, title: 'S25 "Ny e-postadress"', text: ['A page in the shape of the sign-in (S02): the address, "Skicka kod", and what is wrong under the field.'], ux: 'proposed', ids: 'SWR-APP-088' },
+    { id: 'code', kind: 'screen', x: LX, below: 's25', gap: 64, w: LW, title: 'S25, the code', text: ['As at the sign-in (S03). The address changes only when the code is right.'], ux: 'proposed', ids: 'SWR-APP-088' },
+    { id: 'done', kind: 'ok', x: LX, below: 'code', gap: 56, w: LW, title: 'Back in the settings, with the new address', text: ['The old address gets an email about the change.'] },
+
+    { id: 'ver', kind: 'screen', x: MX, alignTop: 's25', w: MW, title: '"Version 1.0.0", a sheet', items: ['"Uppdaterad 24 december 2026"', 'The app asks for a newer version as the sheet opens', '"Uppdatera automatiskt": a switch, off until the learner turns it on (D-125)'], ux: 'proposed', ids: 'SWR-APP-146 to SWR-APP-149' },
+    { id: 'dNew', kind: 'decision', cx: MC, below: 'ver', gap: 56, w: 230, h: 116, html: 'Is there a<br>newer version?' },
+    { id: 'latest', kind: 'ok', x: MX, below: 'dNew', gap: 64, w: THIRD, title: '"Du har den senaste versionen."' },
+    { id: 'offered', kind: 'screen', x: MC - THIRD / 2, alignTop: 'latest', w: THIRD, title: '"Det finns en ny version."', text: ['"Appen startar om, och allt du har gjort finns kvar."'] },
+    { id: 'noNet', kind: 'state', x: MX + MW - THIRD, alignTop: 'latest', w: THIRD, title: '"Ingen uppkoppling."', text: ['The app keeps its version, and "Försök igen" asks again.'] },
+    { id: 'again', kind: 'start', cx: MC, below: 'offered', gap: 64, w: 300, title: 'The app starts again, updated' },
+
+    { id: 'out', kind: 'screen', x: RX, alignTop: 's25', w: RW, title: '"Vill du logga ut?", a sheet', text: ['"Allt du har gjort finns kvar på ditt konto." Answers that have not been sent say so: "12 svar skickas när du loggar in här igen."', '"Avbryt" stands quiet under the button.'], ux: 'proposed', ids: 'SWR-APP-268' },
+    { id: 'gone', kind: 'ok', x: RX, below: 'out', gap: 64, w: RW, title: 'Signed out', text: ['The settings stay open, and "Konto" shows "Logga in". The study goes on showing on the phone, as today, until another account signs in.'] },
+
+    { id: 'nFollows', kind: 'note', x: LX, below: ['done', 'again', 'gone'], gap: 72, w: LW - 20, title: 'What follows the learner', text: ['The card, "Ditt plugg", the languages and the speed follow the account to other phones. "Vibrationer" and the updates belong to the phone. Every change holds at once, also without a network.'] },
+    { id: 'nLater', kind: 'note', x: MX, alignTop: 'nFollows', w: MW - 20, title: 'Rows that come later, each in its place', text: ['"Påminnelser" in "Ditt plugg" (WP-139) and "Utseende", light or dark, in "Appen" (WP-052). With the launch, "Konto" gets the signed-in devices, the learner\'s data to download and "Radera kontot", which Apple and Google ask for (SWR-APP-090, SWR-APP-123, SWR-APP-125).'] },
+    { id: 'nResult', kind: 'note', x: RX, alignTop: 'nFollows', w: RW - 20, title: 'What has its place elsewhere', text: ['How the official test went is told in Prov and Framsteg (D-205), and never here.'] },
   ],
   groups: [
-    { id: 'gAbout', label: '"Om appen"', x: LX - 20, x2: LX + LW + 20, top: (N) => N.s26.y - 44, bottom: (N) => N.s27.y + N.s27.h + 20 },
+    { id: 'gPages', label: 'Something to read: a page of its own', x: LX - 20, x2: LX + LW + 20, top: (N) => N.way.y - 44, bottom: (N) => N.tour.y + N.tour.h + 20 },
+    { id: 'gSheets', label: 'A choice: a sheet over the page', x: RX - 20, x2: RX + RW + 20, top: (N) => N.card.y - 44, bottom: (N) => N.voice.y + N.voice.h + 20 },
   ],
   edges: [
-    { from: 'in', fs: 'b', to: 's24', ts: 't' },
-    { from: 's24', fs: 'r', to: 'dev', ts: 'l', straight: true },
-    { from: 'dev', fs: 'b', to: 'toTour', ts: 't', label: { text: 'Visa touren igen', kind: 'button' } },
-    { from: 's24', fs: 'l', to: 'gAbout', ts: 'r', ta: 0.3, straight: true },
-    { from: 's24', fs: 'b', to: 'dServer', ts: 't' },
-    { from: 'dServer', fs: 'r', to: 'unavailable', ts: 'l', label: { text: 'No' } },
-    { from: 'dServer', fs: 'b', to: 'dSigned', ts: 't', label: { text: 'Yes' } },
-    { from: 'dSigned', fs: 'r', to: 'toSignIn', ts: 'l', label: { text: 'No' } },
-    { from: 'dSigned', fs: 'b', to: 'account', ts: 't', label: { text: 'Yes' } },
-    { from: 'account', fs: 'r', to: 'toPurchase', ts: 'l', straight: true, label: { text: 'Hela vägen', kind: 'button' } },
-    { from: 'account', fs: 'l', fa: 0.8, to: 'signedOut', ts: 't', label: { text: 'Logga ut', kind: 'button' } },
-    { from: 'account', fs: 'b', to: 's25', ts: 't', label: { text: 'Byt e-postadress', kind: 'button' } },
-    { from: 's25', fs: 'r', to: 'p1', ts: 'l', style: 'problem', straight: true },
+    { from: 'in', fs: 'b', to: 'dWho', ts: 't' },
+    { from: 'dWho', fs: 'l', to: 'guest', ts: 'r', label: { text: 'Nobody' } },
+    { from: 'guest', fs: 'b', to: 'toSignIn', ts: 't', label: { text: 'Logga in', kind: 'button' } },
+    { from: 'dWho', fs: 'r', to: 'tester', ts: 'l', label: { text: 'A tester' } },
+    { from: 'tester', fs: 'b', to: 'toTester', ts: 't' },
+    { from: 'dWho', fs: 'b', to: 's24', ts: 't', label: { text: 'A learner' } },
+    { from: 's24', fs: 'l', to: 'gPages', ts: 'r', ta: 0.32, style: 'twoWay', straight: true },
+    { from: 's24', fs: 'r', to: 'gSheets', ts: 'l', ta: 0.22, style: 'twoWay', straight: true },
+    { from: 's24', fs: 'b', fa: 0.12, to: 's25', ts: 't', via: [{ y: (N) => N.s25.y - 56 }], label: { text: 'E-postadress', kind: 'link', seg: 0, t: 0.5 } },
+    { from: 's24', fs: 'b', to: 'ver', ts: 't', label: { text: 'Version 1.0.0', kind: 'link' } },
+    { from: 's24', fs: 'b', fa: 0.88, to: 'out', ts: 't', via: [{ y: (N) => N.s25.y - 56 }], label: { text: 'Logga ut', kind: 'link', seg: 0, t: 0.5 } },
     { from: 's25', fs: 'b', to: 'code', ts: 't', label: { text: 'Skicka kod', kind: 'button' } },
-    { from: 'code', fs: 'r', to: 'p2', ts: 'l', style: 'problem', straight: true },
-    { from: 'code', fs: 'b', to: 'done', ts: 't', label: { text: 'Byt adress', kind: 'button' } },
+    { from: 'code', fs: 'b', to: 'done', ts: 't' },
+    { from: 'ver', fs: 'b', to: 'dNew', ts: 't' },
+    { from: 'dNew', fs: 'l', to: 'latest', ts: 't', label: { text: 'No', seg: 1, t: 0.4 } },
+    { from: 'dNew', fs: 'b', to: 'offered', ts: 't', label: { text: 'Yes' } },
+    { from: 'dNew', fs: 'r', to: 'noNet', ts: 't', style: 'problem', label: { text: 'No answer', seg: 1, t: 0.4 } },
+    { from: 'offered', fs: 'b', to: 'again', ts: 't', label: { text: 'Uppdatera nu', kind: 'button' } },
+    { from: 'out', fs: 'b', to: 'gone', ts: 't', label: { text: 'Logga ut', kind: 'button' } },
   ],
 };
