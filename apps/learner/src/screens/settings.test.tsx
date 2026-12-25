@@ -23,7 +23,8 @@ import {
   secureItems,
   setDeviceLanguage,
 } from '../test/device';
-import { rowSays } from '../test/settings';
+import { takeExam } from '../test/exams';
+import { choose, leaveSettings, openSettings, rowSays } from '../test/settings';
 
 const appDirectory = './app';
 
@@ -273,6 +274,81 @@ describe('the version of the learner in the settings (SWR-APP-348, SWR-APP-107)'
     );
     await pressOn('settings-whole-way');
     expect(screen).toHavePathname('/purchase');
+  });
+});
+
+describe('TC-APP-264 the level "test soon" (SWR-APP-319)', () => {
+  /** Elin with Hela vägen, or in the free version, who took an exam yesterday and has not gone through its mistakes. */
+  async function asElin({ free = false }: { free?: boolean } = {}) {
+    signedInAs(elin);
+    offline();
+    if (!free) grantAccess('test', '2027-03-20');
+    await start('/');
+    await act(() => {
+      takeExam({ right: 4, at: Date.now() - 24 * 60 * 60 * 1000, free });
+      learnerAnswers.set({ level: 'some', test: '2027-02-05' });
+    });
+    await restart('/');
+    await wait(1000);
+  }
+  const next = () => screen.getByTestId('next-step-title');
+  const why = () => screen.getByTestId('next-step-why');
+
+  /** Changes the level in the settings, on the way from Home and back. */
+  async function changeLevel(level: 'begun' | 'some' | 'soon') {
+    await openSettings();
+    await choose('settings-level', `level-${level}`);
+    await leaveSettings();
+  }
+
+  it('makes a whole exam the next step until the learner has submitted one', async () => {
+    await asElin();
+    expect(next()).toHaveTextContent('Felen från provet igår');
+
+    await changeLevel('soon');
+    expect(next()).toHaveTextContent('Ett helt prov');
+    expect(why()).toHaveTextContent('Provet är snart. Se var du står.');
+
+    // It stays through a restart, and another level takes it back.
+    await restart('/');
+    await wait(1000);
+    expect(next()).toHaveTextContent('Ett helt prov');
+    await changeLevel('some');
+    expect(next()).toHaveTextContent('Felen från provet igår');
+    await changeLevel('soon');
+    expect(next()).toHaveTextContent('Ett helt prov');
+
+    await act(() => {
+      takeExam({ right: 5, at: Date.now() });
+    });
+    await restart('/');
+    await wait(1000);
+    expect(next()).toHaveTextContent('Felen från provet idag');
+    expect(why()).toHaveTextContent(/från dagens prov\.$/u);
+  }, 20_000);
+
+  it('keeps the warm-up on the test day', async () => {
+    await asElin();
+    await act(() => {
+      learnerAnswers.set({ test: '2026-12-25' });
+    });
+    await changeLevel('soon');
+    expect(next()).toHaveTextContent('Uppvärmning');
+  });
+
+  it('gives no second exam in the free version, and says so where the level is chosen', async () => {
+    await asElin({ free: true });
+    const before = String(next().props.children);
+    await openSettings();
+    await pressOn('settings-level');
+    expect(screen.getByTestId('level-soon')).toHaveProp(
+      'accessibilityLabel',
+      expect.stringContaining('Varje moment börjar med frågor.'),
+    );
+    await pressOn('level-soon');
+    await close('Klar', 'level-sheet');
+    await leaveSettings();
+    expect(next()).toHaveTextContent(before);
   });
 });
 

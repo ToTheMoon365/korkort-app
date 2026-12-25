@@ -534,6 +534,11 @@ export interface StepRequest extends MomentOfNowRequest {
   testDay: number | undefined;
   /** Whether the learner has taken the first step that the level gives (SWR-APP-158). */
   firstStepTaken: boolean;
+  /**
+   * Whether the level asks for a whole exam: the learner has changed it to
+   * "test soon", and submitted no exam simulation since (SWR-APP-319).
+   */
+  examAsked?: boolean;
   examInProgress: boolean;
   /** The latest day with study, today included. */
   lastStudyDay: number | undefined;
@@ -552,16 +557,18 @@ export interface StepRequest extends MomentOfNowRequest {
  * The next step (SWR-APP-158, SWR-APP-169), from the learner's data. Before
  * the first step, the step that the level gives. Then the first of these:
  *
- * 1. the warm-up on the test day or after 14 days without study;
- * 2. the follow-up of the latest exam simulation, wherever the learner took
+ * 1. the warm-up on the test day;
+ * 2. the exam simulation that the level asks for (SWR-APP-319);
+ * 3. the warm-up after 14 days without study;
+ * 4. the follow-up of the latest exam simulation, wherever the learner took
  *    it: the practice of its wrong answers, and then the checks of their
  *    moments that are not understood and not checked since, as one step;
- * 3. when provklar, 10 questions, those due for repetition first;
- * 4. as the first step of the day, the weakest spot: the first moment in the
+ * 5. when provklar, 10 questions, those due for repetition first;
+ * 6. as the first step of the day, the weakest spot: the first moment in the
  *    plan whose check before today showed that it is not understood, with its
  *    lesson, and else 10 of the questions answered wrongly or weakly;
- * 5. in the exam training, an exam simulation;
- * 6. the moment of now.
+ * 7. in the exam training, an exam simulation;
+ * 8. the moment of now.
  *
  * None while an exam simulation is in progress.
  */
@@ -578,10 +585,11 @@ export function nextStep(request: StepRequest): PlanStep | undefined {
     if (level === 'soon') return { kind: 'exam' };
     return moment();
   }
+  const warmUp: PlanStep = { kind: 'warm-up', questions: planRules.warmUpQuestions };
+  if (request.testDay === today) return warmUp;
+  if (request.examAsked === true) return { kind: 'exam' };
   const away = request.lastStudyDay === undefined ? 0 : today - request.lastStudyDay;
-  if (request.testDay === today || away >= planRules.breakDays) {
-    return { kind: 'warm-up', questions: planRules.warmUpQuestions };
-  }
+  if (away >= planRules.breakDays) return warmUp;
   if (exam !== undefined && exam.unpractised.length > 0) {
     return { kind: 'mistakes', questions: exam.unpractised };
   }
@@ -637,8 +645,9 @@ export interface SessionPlan {
  * Today's session (SWR-APP-187): at most 4 steps, each the step that
  * `nextStep` proposes once the steps before it are done and their checks and
  * questions have gone well. The first step of a day comes whatever its
- * minutes; a further step only while the day's minutes are below the goal and
- * it takes them at most 5 minutes over. On the test day, the warm-up alone.
+ * minutes, and so does the exam simulation that the level asks for; a further
+ * step only while the day's minutes are below the goal and it takes them at
+ * most 5 minutes over. On the test day, the warm-up alone.
  * An exam simulation ends the planning, since its mistakes are not known
  * before it. Today's session is done when it is empty.
  */
@@ -660,7 +669,7 @@ export function sessionPlan(request: SessionRequest): SessionPlan {
     const step = nextStep(state);
     if (step === undefined) return { steps, following: undefined };
     const length = stepMinutes(step, times);
-    const first = steps.length === 0 && studiedToday === 0;
+    const first = steps.length === 0 && (studiedToday === 0 || request.examAsked === true);
     const fits = minutes < goal && minutes + length <= goal + planRules.sessionOverGoal;
     if (steps.length === planRules.sessionSteps || (!first && !fits)) {
       return { steps, following: step };
@@ -892,6 +901,8 @@ export interface PlanRequest {
   /** The activities of at least the last 14 days, with their minutes. */
   activities: readonly DoneActivity[];
   firstStepTaken: boolean;
+  /** Whether the level asks for a whole exam (SWR-APP-319). */
+  examAsked?: boolean;
   examInProgress: boolean;
   /** The order kept from earlier today, if any. */
   keptOrder: DayOrder | undefined;
@@ -1008,6 +1019,7 @@ export function planOfTheDay(request: PlanRequest): Plan {
     todayStart: request.todayStart,
     testDay,
     firstStepTaken: request.firstStepTaken,
+    examAsked: request.examAsked,
     examInProgress: request.examInProgress,
     lastStudyDay,
     provklar,

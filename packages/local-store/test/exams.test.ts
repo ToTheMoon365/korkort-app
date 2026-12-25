@@ -22,6 +22,7 @@ import {
   storedExam,
   studiedActivities,
   submitExam,
+  lastSubmission,
   submittedExamIds,
   submittedExams,
   type Database,
@@ -322,13 +323,18 @@ describe('submission (SWR-APP-017)', () => {
   it('lists the submitted exams of the package as the sessions of exam simulations (SWR-APP-031)', () => {
     const db = newStore();
     const first = begin(db);
+    expect(lastSubmission(db, 'test')).toBeUndefined();
     submitExam(db, first.id, { now: start + minute, randomBytes });
     const second = begin(db, assembled(db, 2));
     expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id]));
+    // The exam in progress is not handed in yet.
+    expect(lastSubmission(db, 'test')).toBe(start + minute);
 
     submitExam(db, second.id, { now: start + 2 * minute, randomBytes });
     expect(submittedExamIds(db, 'test')).toEqual(new Set([first.id, second.id]));
     expect(submittedExamIds(db, 'other')).toEqual(new Set());
+    expect(lastSubmission(db, 'test')).toBe(start + 2 * minute);
+    expect(lastSubmission(db, 'other')).toBeUndefined();
   });
 
   it('counts a question that a new release removed during the exam as unanswered', () => {

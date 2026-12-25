@@ -168,7 +168,7 @@ export function usePlanNext(
       case 'exam':
         if (reason.ongoing) return t('home.next.examOngoing');
         if (facts.free !== undefined) return t('home.next.freeExam');
-        return t(started ? 'home.next.examTraining' : 'home.next.exam');
+        return t(started && !reason.asked ? 'home.next.examTraining' : 'home.next.exam');
       case 'questions':
         return t('home.next.practiceLevel');
       case 'warm-up':

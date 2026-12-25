@@ -60,6 +60,8 @@ export const nameMaxLength = 40;
 const key = 'learnerAnswers';
 /** When the learner last changed an answer, on this phone or another, in milliseconds since 1970. */
 const changedAtKey = 'learnerAnswersChangedAt';
+/** When the learner last changed the level to "test soon", in milliseconds since 1970 (SWR-APP-319). */
+const examAskedAtKey = 'learnerExamAskedAt';
 const listeners = new Set<() => void>();
 let cached: LearnerAnswers | undefined;
 
@@ -103,12 +105,28 @@ export const learnerAnswers = {
     noteChange();
   },
   /**
+   * Changes the level in the settings. "Test soon" asks for a whole exam from
+   * now on (SWR-APP-319), while the first answer in S31 only says where
+   * practice starts (SWR-APP-158).
+   */
+  changeLevel: (level: Level): void => {
+    if (level === learnerAnswers.get().level) return;
+    if (level === 'soon') learnerStorage.setItemSync(examAskedAtKey, String(Date.now()));
+    learnerAnswers.set({ level });
+  },
+  /** When the learner changed the level to "test soon", or undefined while they have another level or never changed it. */
+  examAskedAt: (): number | undefined => {
+    const stored = learnerStorage.getItemSync(examAskedAtKey);
+    return stored === null || learnerAnswers.get().level !== 'soon' ? undefined : Number(stored);
+  },
+  /**
    * Starts the answers of a new account, which has given none yet. They
    * replace the answers of any account that signed in on the phone before.
    */
   begin: (account: string): void => {
     keep({ ...noAnswers, account });
     learnerStorage.removeItemSync(changedAtKey);
+    learnerStorage.removeItemSync(examAskedAtKey);
   },
   /** When the answers last changed, or null when the account on the phone has given none. */
   changedAt: (): number | null => {
@@ -117,9 +135,16 @@ export const learnerAnswers = {
   },
   /**
    * Takes the answers of the account from another phone, with the time of
-   * their change, in place of those on this phone.
+   * their change, in place of those on this phone. A level that has become
+   * "test soon" there asks for a whole exam here too (SWR-APP-319), but not on
+   * a phone that had no answers, which cannot tell when the level was chosen.
    */
   adopt: (answers: LearnerAnswers, changedAt: number): void => {
+    const { account, level } = learnerAnswers.get();
+    const known = learnerAnswers.changedAt() !== null && account === answers.account;
+    if (known && level !== 'soon' && answers.level === 'soon') {
+      learnerStorage.setItemSync(examAskedAtKey, String(changedAt));
+    }
     keep(answers);
     learnerStorage.setItemSync(changedAtKey, String(changedAt));
   },

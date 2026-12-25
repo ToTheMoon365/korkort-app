@@ -44,6 +44,7 @@ export {
   startExam,
   storedExam,
   submitExam,
+  lastSubmission,
   submittedExamIds,
   submittedExams,
   type AreaOutcome,

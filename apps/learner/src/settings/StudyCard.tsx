@@ -112,7 +112,7 @@ export function StudyCard({
         }))}
         chosen={level}
         onChoose={(chosen) => {
-          learnerAnswers.set({ level: chosen });
+          learnerAnswers.changeLevel(chosen);
         }}
         testID="level-sheet"
       />

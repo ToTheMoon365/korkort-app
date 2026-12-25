@@ -306,6 +306,28 @@ describe('the next step (SWR-APP-169, SWR-APP-171, SWR-APP-180)', () => {
     expect(isProvklar(readinessData(request(enough)).needed, 0.89)).toBe(false);
   });
 
+  it('TC-APP-264 proposes the exam that the level asks for before everything but the warm-up of the test day (SWR-APP-319)', () => {
+    const asked = { ...base, level: 'soon' as const, examAsked: true };
+    expect(nextStep(asked)).toEqual({ kind: 'exam' });
+    expect(nextStep({ ...asked, testDay: undefined })).toEqual({ kind: 'exam' });
+    // Also with the mistakes of an earlier exam left, when provklar, with weak spots and after a long break.
+    const unpractised = latestExam(questions, six, exam, new Set(['exam-1']), new Map());
+    expect(nextStep({ ...asked, latestExam: unpractised })).toEqual({ kind: 'exam' });
+    expect(nextStep({ ...asked, provklar: true })).toEqual({ kind: 'exam' });
+    expect(nextStep({ ...asked, firstOfDay: true, weak: Array(10).fill('q') })).toEqual({
+      kind: 'exam',
+    });
+    expect(nextStep({ ...asked, lastStudyDay: today - 15 })).toEqual({ kind: 'exam' });
+
+    expect(nextStep({ ...asked, testDay: today })).toEqual({ kind: 'warm-up', questions: 10 });
+    expect(nextStep({ ...asked, examInProgress: true })).toBeUndefined();
+    // Once an exam is submitted, the plan goes on by its order.
+    expect(nextStep({ ...asked, examAsked: false, latestExam: unpractised })).toEqual({
+      kind: 'mistakes',
+      questions: wrong,
+    });
+  });
+
   it('TC-APP-133 gives the first step that the level gives before it is taken', () => {
     const first = { ...base, firstStepTaken: false };
     expect(nextStep({ ...first, level: 'begun' })).toEqual({
@@ -663,6 +685,15 @@ describe("today's session (SWR-APP-187, SWR-APP-188)", () => {
     const examDay = session({ ...elin, studiedToday: 0, testDay: today + 14 });
     expect(examDay).toEqual([{ kind: 'exam' }]);
     expect(minutes(examDay)).toBe(50);
+  });
+
+  it('TC-APP-264 plans the exam that the level asks for whatever its minutes (SWR-APP-319)', () => {
+    const asked = { level: 'soon' as const, examAsked: true, goal: 15 };
+    expect(session({ ...asked, studiedToday: 0 })).toEqual([{ kind: 'exam' }]);
+    expect(session({ ...asked, studiedToday: 5 })).toEqual([{ kind: 'exam' }]);
+    expect(session({ ...asked, studiedToday: 40 })).toEqual([{ kind: 'exam' }]);
+    // An exam that the plan itself comes to waits for the next day.
+    expect(session({ level: 'soon', goal: 15, studiedToday: 5, testDay: today + 14 })).toEqual([]);
   });
 
   it('TC-APP-148 plans Noah from what the app keeps', () => {
