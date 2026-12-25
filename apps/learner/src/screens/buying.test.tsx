@@ -269,13 +269,19 @@ describe('TC-APP-257 a purchase that stops or waits (SWR-APP-310, SWR-APP-311)',
     await endsWith('En förälder ska godkänna');
     // Nobody approves it.
     clearBought();
-    await wait(23 * 60 * 60 * 1000);
+    await sleepsFor(23);
     expect(screen.getByTestId('wait-card')).toBeOnTheScreen();
-    await wait(2 * 60 * 60 * 1000);
+    await sleepsFor(2);
     expect(screen.queryByTestId('wait-card')).toBeNull();
     expect(Object.keys(periods())).toHaveLength(3);
   });
 });
+
+/** Lets the phone sleep for some hours with the page in view: the clock goes on, and the timers only when it wakes up. */
+async function sleepsFor(hours: number) {
+  jest.setSystemTime(Date.now() + hours * 60 * 60 * 1000);
+  await wait(10_000);
+}
 
 /** Forgets on the test server what the accounts have bought. */
 function clearBought() {
