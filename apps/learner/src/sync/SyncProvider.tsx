@@ -25,7 +25,7 @@ import { useWindowTurn } from '../design/windowTurn';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { useStore } from '../store/StoreProvider';
 
-import { onBehindPages, onChange } from './changes';
+import { noteSynced, onBehindPages, onChange } from './changes';
 import { localProfile, takeProfile } from './profile';
 import { localSettings, takeSettings } from './settings';
 
@@ -168,6 +168,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         },
       };
       const outcome = await syncWithApi(store, connection, settings, Date.now, profile);
+      noteSynced();
       if (flags.stopped) return false;
       const synced = deviceEntitlements(store);
       setEntitlements((current) => (keyOf(current) === keyOf(synced) ? current : synced));

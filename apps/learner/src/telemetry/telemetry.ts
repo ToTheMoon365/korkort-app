@@ -8,11 +8,11 @@ import {
   type Database,
   type DeviceInfo,
 } from '@teoriproffs/local-store';
-import Constants from 'expo-constants';
 import { getRandomBytes } from 'expo-crypto';
 import { Platform } from 'react-native';
 
 import { noteChange } from '../sync/changes';
+import { appVersion } from '../updates/version';
 
 /** After this long in the background, the return to the foreground starts a new app session. */
 export const sessionGapMs = 30 * 60_000;
@@ -24,7 +24,7 @@ const idBytes = 10;
 function deviceInfo(): DeviceInfo {
   const system: unknown = Platform.Version;
   return {
-    appVersion: Constants.expoConfig?.version ?? 'unknown',
+    appVersion,
     platform: Platform.OS === 'ios' ? 'ios' : 'android',
     osVersion:
       typeof system === 'number' || typeof system === 'string' ? String(system) : 'unknown',

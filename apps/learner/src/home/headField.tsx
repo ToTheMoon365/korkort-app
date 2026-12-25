@@ -1,5 +1,6 @@
-// The blue field that the head of Home (C36) and the head of Framsteg (C57)
-// share, as heads.js and progress.js in docs/06-ux/mockups/src/home draw it:
+// The blue field that the head of Home (C36) and the heads of the pages that
+// grow out of it (C57) share, as heads.js, progress.js and settings.js in
+// docs/06-ux/mockups/src/home draw it:
 // the blue of the brand's wave with one arc that rises to the end side, its
 // contour lines, the slim bar that it flattens into as the page scrolls, and
 // the ring of the learner's card on the arc's edge.
@@ -26,6 +27,12 @@ export const headColours = {
   track: '#d6e4f4',
 } as const;
 
+/** The colours of a head's field and of the contour lines in it. */
+export interface FieldColours {
+  field: string;
+  line: string;
+}
+
 /** The green of the ring's arc, and of the pass mark once the likely score has passed it. */
 export const ringGreen = meaningColours.good.mark;
 
@@ -46,6 +53,9 @@ export const headMeasures = {
   barCollar: 40,
   ring: 92,
 } as const;
+
+/** The least height of Home's head under the status bar, which places the ring, in dp at a fit of 1. */
+export const leastHeadHeight = 214;
 
 /**
  * How much nearer the ring a sentence in the place of the score may go than
@@ -190,11 +200,13 @@ export function HeadField({
   width,
   height,
   mirrored,
+  colour = headColours.field,
   fieldProps,
 }: {
   width: number;
   height: number;
   mirrored: boolean;
+  colour?: string;
   fieldProps: Partial<{ d: string }>;
 }) {
   return (
@@ -206,7 +218,7 @@ export function HeadField({
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
     >
-      <AnimatedPath animatedProps={fieldProps} fill={headColours.field} />
+      <AnimatedPath animatedProps={fieldProps} fill={colour} />
     </Svg>
   );
 }
@@ -222,6 +234,7 @@ export function HeadLines({
   top,
   fit,
   mirrored,
+  colours: { field: ground, line } = headColours,
   field,
   bandProps,
 }: {
@@ -230,6 +243,7 @@ export function HeadLines({
   top: number;
   fit: number;
   mirrored: boolean;
+  colours?: FieldColours;
   /** The field at rest, which the lines stay inside. */
   field: string;
   /** The band that the field has left as it shrinks, in the page's colour. */
@@ -251,12 +265,12 @@ export function HeadLines({
           <Path d={field} />
         </ClipPath>
         <LinearGradient id="headLinesCalm" x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0.34" stopColor={headColours.field} stopOpacity={1} />
-          <Stop offset="0.66" stopColor={headColours.field} stopOpacity={0} />
+          <Stop offset="0.34" stopColor={ground} stopOpacity={1} />
+          <Stop offset="0.66" stopColor={ground} stopOpacity={0} />
         </LinearGradient>
       </Defs>
       <G clipPath="url(#headLinesField)">
-        <Path d={lines} fill="none" stroke={headColours.line} strokeWidth={1.3} />
+        <Path d={lines} fill="none" stroke={line} strokeWidth={1.3} />
         <Rect width={width} height={height} fill="url(#headLinesCalm)" />
       </G>
       <AnimatedPath animatedProps={bandProps} fill={colours.background} />

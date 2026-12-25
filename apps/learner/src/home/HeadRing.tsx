@@ -1,40 +1,29 @@
-// The learner's card in its ring on the blue head of Home (C36) and of Framsteg
-// (C57): the green arc is the likely score, and the dot on the track is the
-// pass mark.
+// The learner's card in its ring on the blue head of Home (C36), of Framsteg
+// and of the settings (C57): the green arc is the likely score, and the dot on
+// the track is the pass mark.
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 
-import { dayAndMonth } from '../dates';
 import { useFit } from '../design/fit';
 import { colours } from '../design/tokens';
-import { useLanguage } from '../i18n/LanguageProvider';
-import { initialOf } from '../newLearner/answers';
-import type { AvatarId } from '../newLearner/avatars';
 import { CardRing, cardInRing } from '../newLearner/CardRing';
 import { LearnerCard } from '../newLearner/LearnerCard';
+import { useLearnerOnCard, type OnCard } from '../newLearner/learnerOnCard';
 
 import { headColours, headMeasures, ringGreen } from './headField';
 import type { Standing } from './home';
 
-/** What the card shows of the learner. */
-export interface HeadLearner {
-  name: string;
-  picture: AvatarId | '';
-  /** The day of the test, such as 2027-03-14, or an empty string. */
-  test: string;
-}
-
-interface HeadRingProps extends HeadLearner {
+interface HeadRingProps extends OnCard {
+  /** Whether nobody is signed in, whose card has nothing on it. */
+  nobody?: boolean;
   standing: Standing;
   /** How far the ring has filled, from 0 to 1. */
   ring: number;
 }
 
-export function HeadRing({ name, picture, test, standing, ring }: HeadRingProps) {
-  const { t } = useTranslation();
-  const { language } = useLanguage();
+export function HeadRing({ name, picture, test, nobody = false, standing, ring }: HeadRingProps) {
+  const card = useLearnerOnCard({ name, picture, test });
   const size = headMeasures.ring * useFit();
   const filled = useSharedValue(ring);
   useEffect(() => {
@@ -57,14 +46,7 @@ export function HeadRing({ name, picture, test, standing, ring }: HeadRingProps)
         mark={mark}
       />
       <View style={[styles.card, { left: place.x, top: place.y }]}>
-        <LearnerCard
-          width={place.width}
-          name={name}
-          letter={initialOf(name)}
-          picture={picture}
-          licence={{ mark: 'B', name: t('welcome.packages.car'), vehicle: 'car' }}
-          test={test === '' ? '' : t('newLearner.testOnCard', { day: dayAndMonth(test, language) })}
-        />
+        <LearnerCard width={place.width} {...(nobody ? {} : card)} />
       </View>
     </View>
   );

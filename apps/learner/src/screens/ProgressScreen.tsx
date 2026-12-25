@@ -21,6 +21,8 @@ import { MessageScreen } from '../design/MessageScreen';
 import { Pressable } from '../design/Pressable';
 import { PressGround } from '../design/PressGround';
 import { colours, minTouchSize, pageMargin, partSizes, radius, spacing } from '../design/tokens';
+import { CardGround, GrowingCard, usePageCards } from '../home/GrowingCard';
+import { cardsIn, letsThrough, useGrowth, type GrowingPage } from '../home/growth';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { learnerAnswers } from '../newLearner/answers';
 import { StartFooter } from '../practice/StartFooter';
@@ -30,8 +32,6 @@ import { AreasCard } from '../progress/AreasCard';
 import { AreaSheet, type ShownArea } from '../progress/AreaSheet';
 import { DevelopmentCard } from '../progress/DevelopmentCard';
 import { GrowCard } from '../progress/GrowCard';
-import { CardGround, GrowingCard, usePageCards } from '../progress/GrowingCard';
-import { cardsIn, letsThrough, useGrowth, type GrowingPage } from '../progress/growth';
 import { HowSheet } from '../progress/HowSheet';
 import { readAreaMistakes, readProgress, type ProgressArea } from '../progress/progressFacts';
 import { headRoom, headWords, ProgressHead } from '../progress/ProgressHead';
@@ -70,7 +70,7 @@ function ProgressOfPackage() {
   const revision = useSyncRevision();
   // The page grows out of Home once, and not again as a sync shows new answers.
   const { from } = useLocalSearchParams<{ from?: string }>();
-  const growth = useGrowth(from === 'home');
+  const growth = useGrowth('progress', from === 'home');
   if (release === undefined) return <MessageScreen message={t('start.noContent')} />;
   return (
     <Fit>

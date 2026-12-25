@@ -46,10 +46,13 @@ const sizes = {
 export function LicenceChoices({
   width,
   onChoose,
+  top = spacing.l,
 }: {
   /** The width of the page, which takes two cards to a row. */
   width: number;
   onChoose: (licence: Licence) => void;
+  /** How far the cards stand under what is over them, in dp at a fit of 1. */
+  top?: number;
 }) {
   const fit = useFit();
   const gap = sizes.gap * fit;
@@ -58,7 +61,7 @@ export function LicenceChoices({
   return (
     <View
       accessibilityRole="radiogroup"
-      style={[styles.grid, { rowGap: gap, marginTop: spacing.l * fit }]}
+      style={[styles.grid, { rowGap: gap, marginTop: top * fit }]}
       testID="licence-choices"
     >
       {vehicles.map((vehicle) => (

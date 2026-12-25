@@ -13,6 +13,7 @@ import sv from '../i18n/texts/sv.json';
 import native from '../legal/native-libraries.json';
 import notices from '../legal/open-source.json';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
+import { openSettings } from '../test/settings';
 
 import { OpenSourceScreen } from './OpenSourceScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -77,10 +78,9 @@ beforeEach(() => {
 describe('open-source notices (SWR-APP-142)', () => {
   it('opens from the settings and lists every package with its version and licence', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByTestId('settings'));
+    await openSettings();
 
-    expect(screen.getByRole('header', { name: 'Om appen' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('link', { name: 'Öppen källkod' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Öppen källkod' }));
 
     expect(screen.getByRole('header', { name: 'Öppen källkod' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Bibliotek i Android-appen' })).toBeOnTheScreen();
@@ -177,13 +177,8 @@ describe('open-source notices in Arabic (SWR-APP-060, SWR-APP-061)', () => {
   it('lays the screen out from right to left and writes the licence texts from left to right', async () => {
     setDeviceLanguage('ar', 'rtl');
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(screen.getByTestId('settings'));
-
-    expect(screen.getByTestId('open-source-chevron', { includeHiddenElements: true })).toHaveStyle({
-      transform: [{ scaleX: -1 }],
-    });
-
-    await fireEvent.press(screen.getByRole('link', { name: 'البرمجيات مفتوحة المصدر' }));
+    await openSettings();
+    await fireEvent.press(screen.getByRole('button', { name: 'البرمجيات مفتوحة المصدر' }));
     await fireEvent.press(screen.getByRole('button', { name: rowName('react', 'ar') }));
 
     expect(screen.getByTestId('screen')).toHaveStyle({ direction: 'rtl' });

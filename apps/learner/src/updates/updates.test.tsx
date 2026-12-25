@@ -4,15 +4,16 @@
 // the app. The system test cases run the same on the pilot's APK.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { render } from '@testing-library/react-native';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import { Text } from 'react-native';
 
 import RootLayout from '../../app/_layout';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { clearStoredChoices, setDeviceLanguage } from '../test/device';
+import { openSettings, rowSays } from '../test/settings';
 
-import { readUpdateMode } from './mode';
+import { readUpdateMode, writeUpdateMode } from './mode';
 import { UpdatesProvider, useUpdates } from './UpdatesProvider';
 
 /** The update server and what the app asked of it. */
@@ -29,6 +30,7 @@ const mockServer = {
 jest.mock('expo-updates', () => ({
   // A build with the API's https address, as the pilot's APK.
   isEnabled: true,
+  createdAt: new Date('2026-12-24T09:00:00Z'),
   checkForUpdateAsync: () => {
     mockServer.checks += 1;
     return mockServer.offline
@@ -63,6 +65,9 @@ async function press(name: string | RegExp) {
 
 const available = 'Det finns en ny version av appen.';
 
+/** The switch in the sheet of the version, for updates without a question. */
+const automatically = () => screen.getByRole('switch', { name: 'Uppdatera automatiskt' });
+
 beforeEach(() => {
   clearStoredChoices();
   setDeviceLanguage('sv');
@@ -83,14 +88,16 @@ afterEach(() => {
 describe('the choice of updates (SWR-APP-146)', () => {
   it('TC-APP-112 asks before each update until the learner chooses automatic updates', async () => {
     await start('/settings');
-    expect(screen.getByRole('radio', { name: 'Fråga mig före varje uppdatering' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Uppdatera automatiskt' })).not.toBeChecked();
+    await fireEvent.press(screen.getByTestId('settings-version'));
+    expect(automatically()).not.toBeChecked();
 
-    await fireEvent.press(screen.getByRole('radio', { name: 'Uppdatera automatiskt' }));
+    await fireEvent.press(automatically());
+    expect(automatically()).toBeChecked();
     expect(readUpdateMode()).toBe('automatic');
 
     await start('/settings');
-    expect(screen.getByRole('radio', { name: 'Uppdatera automatiskt' })).toBeChecked();
+    await fireEvent.press(screen.getByTestId('settings-version'));
+    expect(automatically()).toBeChecked();
   });
 });
 
@@ -157,9 +164,7 @@ describe('a new version without automatic updates (SWR-APP-147, SWR-APP-148)', (
 describe('automatic updates (SWR-APP-149)', () => {
   it('TC-APP-114 downloads a new version without asking, and runs it from the next start', async () => {
     mockServer.offers = 'update';
-    await start('/settings');
-    await fireEvent.press(screen.getByRole('radio', { name: 'Uppdatera automatiskt' }));
-
+    writeUpdateMode('automatic');
     await start();
     await act(async () => {
       await Promise.resolve();
@@ -167,6 +172,106 @@ describe('automatic updates (SWR-APP-149)', () => {
     expect(mockServer.downloads).toBe(1);
     expect(mockServer.restarts).toBe(0);
     expect(screen.queryByText(available)).toBeNull();
+  });
+});
+
+describe('TC-APP-266 the version in the settings (SWR-APP-321, SWR-APP-322)', () => {
+  /** Opens the settings and the sheet of the version. */
+  async function openVersion() {
+    await start('/settings');
+    await fireEvent.press(screen.getByTestId('settings-version'));
+  }
+  /** Says later to the offer on Home, and opens the settings from there. */
+  async function laterOnHome() {
+    await start();
+    await screen.findByText(available);
+    await press('Inte nu');
+    await openSettings();
+  }
+  /** The sheet as it stands: what it says, its button and its other way. */
+  function sheet() {
+    return {
+      says: saysNow(),
+      button: textOf('version-action'),
+      other: screen.queryByTestId('version-other') === null ? undefined : textOf('version-other'),
+    };
+  }
+  const states = ['asking', 'latest', 'newer', 'getting', 'offline'];
+  const saysNow = () =>
+    states.filter((state) => screen.queryByTestId(`version-${state}`) !== null).join();
+  const textOf = (testID: string) => {
+    const element = screen.getByTestId(testID);
+    return within(element).getByText(/./).props.children as string;
+  };
+  /** Lets the app look for as long as it at least does. */
+  const looked = () =>
+    waitFor(() => {
+      expect(saysNow()).not.toBe('asking');
+    });
+
+  it('looks each time, and says that the app has the latest version', async () => {
+    await openVersion();
+    expect(sheet()).toEqual({ says: 'asking', button: 'Klar', other: undefined });
+    expect(screen.getByText('Uppdaterad 24 december 2026.')).toBeOnTheScreen();
+    await looked();
+    expect(sheet()).toEqual({ says: 'latest', button: 'Klar', other: 'Leta igen' });
+    expect(rowSays('settings-version')).toMatch(/^Version .+, Senaste versionen$/);
+
+    mockServer.offline = true;
+    await fireEvent.press(screen.getByTestId('version-other'));
+    expect(saysNow()).toBe('asking');
+    await looked();
+    expect(sheet()).toEqual({ says: 'offline', button: 'Försök igen', other: 'Stäng' });
+
+    mockServer.offline = false;
+    await fireEvent.press(screen.getByTestId('version-action'));
+    await looked();
+    expect(saysNow()).toBe('latest');
+    await fireEvent.press(screen.getByTestId('version-action'));
+    await waitFor(() => {
+      expect(screen.queryByTestId('version-sheet')).toBeNull();
+    });
+  });
+
+  it.each(['ask', 'automatic'] as const)(
+    'gets another version from the sheet with the choice "%s"',
+    async (mode) => {
+      writeUpdateMode(mode);
+      mockServer.offers = 'update';
+      if (mode === 'ask') await laterOnHome();
+      else await start('/settings');
+      // The row says so, also after the learner has said later to the offer.
+      await waitFor(() => {
+        expect(rowSays('settings-version')).toMatch(/, Ny version finns$/);
+      });
+      await fireEvent.press(screen.getByTestId('settings-version'));
+      await looked();
+      expect(sheet()).toEqual({ says: 'newer', button: 'Uppdatera nu', other: 'Inte nu' });
+      expect(screen.getByText('Appen startar om, och allt finns kvar.')).toBeOnTheScreen();
+
+      const before = mockServer.downloads;
+      await fireEvent.press(screen.getByTestId('version-action'));
+      await waitFor(() => {
+        expect(mockServer.restarts).toBe(1);
+      });
+      expect(mockServer.downloads).toBe(before + 1);
+    },
+  );
+
+  it('says that there is no connection when the other version cannot be downloaded, and tries again', async () => {
+    mockServer.offers = 'update';
+    mockServer.downloadFails = true;
+    await laterOnHome();
+    await fireEvent.press(screen.getByTestId('settings-version'));
+    await looked();
+    await fireEvent.press(screen.getByTestId('version-action'));
+    await waitFor(() => {
+      expect(saysNow()).toBe('offline');
+    });
+    expect(mockServer.restarts).toBe(0);
+    await fireEvent.press(screen.getByTestId('version-action'));
+    await looked();
+    expect(saysNow()).toBe('newer');
   });
 });
 
@@ -180,6 +285,7 @@ describe('a build without updates', () => {
       <UpdatesProvider
         updater={{
           enabled: false,
+          updatedAt: undefined,
           check,
           download: () => Promise.resolve(),
           restart: () => Promise.resolve(),

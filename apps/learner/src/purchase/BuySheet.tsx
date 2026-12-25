@@ -6,7 +6,6 @@
 // test server the learner chooses how the purchase ends, on a page beside
 // the facts, where a store shows its own sheet (SWR-APP-315).
 import type { AccessPeriod } from '@teoriproffs/core';
-import type { LucideIcon } from 'lucide-react-native';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Info from 'lucide-react-native/icons/info';
 import WifiOff from 'lucide-react-native/icons/wifi-off';
@@ -22,11 +21,11 @@ import { Fact, FactGround, Facts, factStyles } from '../design/Facts';
 import { useFit } from '../design/fit';
 import { Icon } from '../design/Icon';
 import { Pressable } from '../design/Pressable';
+import { SheetNote } from '../design/SheetNote';
 import { colours } from '../design/tokens';
 import { TurnSheet, type SheetPage } from '../design/TurnSheet';
 import { Unfold } from '../design/Unfold';
 import { Hairline, RowGround, WhiteCard } from '../design/WhiteCard';
-import { headColours } from '../home/headField';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { MainButton } from '../signIn/MainButton';
 
@@ -150,9 +149,10 @@ export function BuySheet({
           <>
             <Unfold open={told}>
               {stopped === undefined ? null : (
-                <StoppedRow
+                <SheetNote
                   text={t(`purchase.buy.${stopped}`)}
                   icon={stopped === 'offline' ? WifiOff : Info}
+                  testID="buy-stopped"
                 />
               )}
             </Unfold>
@@ -201,31 +201,6 @@ export function BuySheet({
       beside={beside === undefined ? undefined : besides[beside]}
       testID="buy-sheet"
     />
-  );
-}
-
-/** Why the purchase stopped, over the facts. */
-function StoppedRow({ text, icon }: { text: string; icon: LucideIcon }) {
-  const fit = useFit();
-  return (
-    <View
-      style={[
-        styles.stopped,
-        {
-          marginTop: 12 * fit,
-          gap: 10 * fit,
-          borderRadius: 14 * fit,
-          paddingHorizontal: 14 * fit,
-          paddingVertical: 11 * fit,
-        },
-      ]}
-      testID="buy-stopped"
-    >
-      <Icon icon={icon} size={18} colour={headColours.ink} strokeWidth={2.2} />
-      <AppText accessibilityLiveRegion="polite" style={styles.stoppedText}>
-        {text}
-      </AppText>
-    </View>
   );
 }
 
@@ -318,18 +293,6 @@ function TrialEnds({ onEnd }: { onEnd: (outcome: Outcome) => void }) {
 }
 
 const styles = StyleSheet.create({
-  stopped: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#dfeaf7',
-  },
-  stoppedText: {
-    flex: 1,
-    color: headColours.ink,
-    fontSize: 15,
-    lineHeight: 22,
-    fontWeight: '600',
-  },
   opens: {
     flexDirection: 'row',
     alignItems: 'center',

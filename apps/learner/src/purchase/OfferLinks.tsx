@@ -5,9 +5,8 @@ import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
-import { Pressable } from '../design/Pressable';
-import { PressGround } from '../design/PressGround';
-import { colours, minTouchSize } from '../design/tokens';
+import { SmallLink } from '../design/SmallLink';
+import { colours } from '../design/tokens';
 import { useSyncNow } from '../sync/SyncProvider';
 
 /**
@@ -73,33 +72,6 @@ export function OfferLinks({ onSignIn }: { onSignIn: (() => void) | undefined })
   );
 }
 
-function SmallLink({
-  label,
-  onPress,
-  testID,
-}: {
-  label: string;
-  onPress: () => void;
-  testID: string;
-}) {
-  const fit = useFit();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={[styles.link, { minHeight: minTouchSize * fit, minWidth: minTouchSize * fit }]}
-      testID={testID}
-    >
-      {({ pressed }) => (
-        <>
-          <PressGround pressed={pressed} start={-12} end={-12} top={4} bottom={4} />
-          <AppText style={styles.label}>{label}</AppText>
-        </>
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   links: {
     alignItems: 'center',
@@ -108,17 +80,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-  },
-  link: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  label: {
-    color: colours.accent,
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: '600',
-    textAlign: 'center',
   },
   found: {
     color: colours.mutedText,

@@ -2,6 +2,7 @@
 // TC-APP-117 checks the same on a phone, with the look of the drawings.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
+import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import {
   AccessibilityInfo,
@@ -23,6 +24,7 @@ import { pageMargin } from '../design/tokens';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { SignInScreen } from '../screens/SignInScreen';
+import { TourScreen } from '../screens/TourScreen';
 import { expectAccessible } from '../test/accessibility';
 import {
   clearStoredChoices,
@@ -31,6 +33,7 @@ import {
   setDevelopmentBuild,
   setDeviceLanguage,
 } from '../test/device';
+import { openSettings } from '../test/settings';
 import { shownTexts, textsOf } from '../test/texts';
 
 import { tourStore } from './tourStore';
@@ -45,6 +48,7 @@ const routes = {
   index: HomeScreen,
   'sign-in': SignInScreen,
   settings: SettingsScreen,
+  tour: TourScreen,
 };
 
 async function startApp() {
@@ -248,30 +252,46 @@ describe('TC-APP-117 the welcome tour (SWR-APP-151)', () => {
     expect(screen.getByText('Inget prov bokat än')).toBeOnTheScreen();
   });
 
-  it('shows the tour again from the settings of a development build', async () => {
-    tourStore.markSeen();
-    await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-    expect(screen.getByRole('header', { name: 'Välkomsttouren' })).toBeOnTheScreen();
+  it.each(['development', 'production'])(
+    'TC-APP-265 shows the tour again from the settings of a %s build, and every way out leads back',
+    async (build) => {
+      setDevelopmentBuild(build === 'development');
+      tourStore.markSeen();
+      await startApp();
+      await openSettings();
+      const openTour = async () => {
+        await fireEvent.press(screen.getByRole('button', { name: /^Se touren igen, / }));
+        expect(screen).toHavePathname('/tour');
+        expect(
+          screen.getByRole('header', { name: 'Förstå trafiken. Klara provet.' }),
+        ).toBeOnTheScreen();
+        expect(pageLabel()).toBe('Sida 1 av 4');
+      };
+      const isBack = () => {
+        expect(screen).toHavePathname('/settings');
+        expect(screen.getByTestId('settings-page')).toHaveProp('pointerEvents', 'auto');
+      };
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Visa touren igen' }));
-    expect(tourStore.seen()).toBe(false);
-    expect(screen).toHavePathname('/');
-    expect(
-      screen.getByRole('header', { name: 'Förstå trafiken. Klara provet.' }),
-    ).toBeOnTheScreen();
-    expect(pageLabel()).toBe('Sida 1 av 4');
-  });
+      await openTour();
+      await fireEvent.press(screen.getByRole('button', { name: 'Hoppa över' }));
+      isBack();
 
-  it('offers no way back to the tour in a production build', async () => {
-    setDevelopmentBuild(false);
-    tourStore.markSeen();
-    await startApp();
-    await fireEvent.press(screen.getByTestId('settings'));
-    expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
-    expect(screen.queryByRole('header', { name: 'Välkomsttouren' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Visa touren igen' })).toBeNull();
-  });
+      // The last page says that the learner is done, and not that they begin.
+      await openTour();
+      await swipeTo(3);
+      expect(screen.queryByRole('button', { name: 'Kom igång' })).toBeNull();
+      await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+      isBack();
+
+      await openTour();
+      await act(() => {
+        router.back();
+      });
+      isBack();
+      // The first start stays behind the learner.
+      expect(tourStore.seen()).toBe(true);
+    },
+  );
 
   it('shows the home screen to a learner who is signed in', async () => {
     secureItems().set('session.token', 'session-token');

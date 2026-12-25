@@ -10,6 +10,7 @@ import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import * as testServer from '../account/testServer';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
+import { openSettings, rowSays } from '../test/settings';
 
 import { SettingsScreen } from './SettingsScreen';
 import { SignInScreen } from './SignInScreen';
@@ -64,10 +65,10 @@ async function press(name: string | RegExp) {
   await fireEvent.press(screen.getByRole('button', { name }));
 }
 
-/** Opens the sign-in from the settings and accepts the terms of use, as before a code (TC-APP-064). */
-async function openSignIn() {
-  await renderRouter(routes, { initialUrl: '/settings' });
-  await press('Logga in');
+/** Opens the sign-in, from the settings unless the test says otherwise, and accepts the terms of use, as before a code (TC-APP-064). */
+async function openSignIn(from: '/settings' | '/sign-in' = '/settings') {
+  await renderRouter(routes, { initialUrl: from });
+  if (from === '/settings') await press('Logga in');
   await fireEvent.press(screen.getByRole('checkbox', { name: /^Jag godkänner användarvillkoren/ }));
 }
 
@@ -86,7 +87,7 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     answer('/api/auth/email-otp/send-verification-otp', 200, { success: true });
     answer('/api/auth/sign-in/email-otp', 200, { token: 'session-token', user: {} });
     const keyValueWrites = jest.spyOn(Storage, 'setItemSync');
-    await openSignIn();
+    await openSignIn('/sign-in');
 
     await askForCode();
     expect(calls[0]).toEqual({
@@ -116,9 +117,11 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     // The token goes to no other store on the device (SWR-APP-084).
     expect(keyValueWrites.mock.calls.flat().join(' ')).not.toContain('session-token');
 
-    await fireEvent.press(screen.getByTestId('settings'));
-    expect(await screen.findByText('Inloggad som tester@example.org')).toBeOnTheScreen();
-    await press('Logga ut');
+    await openSettings();
+    expect(rowSays('settings-email')).toBe('E-postadress, tester@example.org');
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    await fireEvent.press(screen.getByTestId('sign-out-confirm'));
+    expect(await screen.findByRole('button', { name: 'Logga in' })).toBeOnTheScreen();
     expect(calls.at(-1)).toEqual({
       url: '/api/auth/sign-out',
       body: {},
@@ -126,7 +129,6 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     });
     expect(secureItems().has('session.token')).toBe(false);
     expect(secureItems().has('session.email')).toBe(false);
-    expect(await screen.findByRole('button', { name: 'Logga in' })).toBeOnTheScreen();
   });
 
   it('TC-APP-063 refuses a code that was already used, and says why', async () => {
@@ -180,17 +182,18 @@ describe('sign-in with an email code (SWR-APP-081, SWR-APP-084)', () => {
     secureItems().set('session.email', 'tester@example.org');
     await renderRouter(routes, { initialUrl: '/settings' });
 
-    expect(await screen.findByText('Inloggad som tester@example.org')).toBeOnTheScreen();
+    expect(await screen.findByText('tester@example.org')).toBeOnTheScreen();
   });
 
   it('says that sign-in opens later while the pilot has no server (D-116)', async () => {
     jest.spyOn(config, 'apiUrl').mockReturnValue(undefined);
     jest.spyOn(testServer, 'inDevelopment').mockReturnValue(false);
-    await renderRouter(routes, { initialUrl: '/settings' });
+    await openSignIn();
+    await askForCode();
 
     expect(
       screen.getByText('Inloggningen öppnar när pilotens server är i drift.'),
     ).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Logga in' })).not.toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: 'Kolla din e-post' })).toBeNull();
   });
 });

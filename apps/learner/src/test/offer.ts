@@ -21,7 +21,7 @@ export async function wait(ms: number) {
 }
 
 /** What a screen reader hears, with plain spaces where a price or a date never breaks. */
-export function plain(label: unknown): string {
+function plain(label: unknown): string {
   return String(label).replaceAll('\u00a0', ' ');
 }
 

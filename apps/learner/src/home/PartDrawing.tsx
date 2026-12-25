@@ -38,7 +38,7 @@ const lighter = (hex: string, at: number) => mixColours(hex, '#ffffff', at);
 const darker = (hex: string, at: number) => mixColours(hex, '#000000', at);
 
 /** An ID for the gradients of one drawing, which SVG references accept. */
-function useDrawingId(): string {
+export function useDrawingId(): string {
   return `d${useId().replace(/[^a-zA-Z0-9]/gu, '')}`;
 }
 

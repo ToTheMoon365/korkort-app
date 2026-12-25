@@ -1,418 +1,316 @@
-import { useRouter } from 'expo-router';
-import Check from 'lucide-react-native/icons/check';
-import { useState, type ReactNode } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type ReactNode,
+} from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, {
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText } from '../design/AppText';
-import { BackButton } from '../design/BackButton';
-import { Button } from '../design/Button';
-import { ContentText } from '../design/ContentText';
-import { choiceHaptic, readHaptics, writeHaptics } from '../design/haptics';
-import { Icon } from '../design/Icon';
-import { Pressable, type Feel } from '../design/Pressable';
-import { PressGround } from '../design/PressGround';
-import { Screen } from '../design/Screen';
-import { Sheet } from '../design/Sheet';
-import { developmentPackageNames } from '../content/releases';
-import { colours, minTouchSize, spacing } from '../design/tokens';
+import { useOffer } from '../access/useAccess';
+import { useAccount } from '../account/AccountProvider';
+import { BookBar, PartTag } from '../book/BookBar';
+import { Fit, useFit } from '../design/fit';
+import { FootFade } from '../design/FootFade';
+import { Pressable } from '../design/Pressable';
+import { sheetLeaving } from '../design/Sheet';
+import { SmallLink } from '../design/SmallLink';
+import { colours, pageMargin } from '../design/tokens';
+import { cardGap } from '../design/WhiteCard';
+import { CardGround, GrowingCard, usePageCards } from '../home/GrowingCard';
+import { cardsIn, headIn, letsThrough, useGrowth, type GrowingPage } from '../home/growth';
+import { leastHeadHeight } from '../home/headField';
+import { HomeFoot } from '../home/HomeFoot';
+import { useStanding } from '../home/useStanding';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { languages, ownNames, type Language } from '../i18n/languages';
-import { AccountSection } from '../account/AccountSection';
-import { AboutSection } from '../legal/AboutSection';
-import { useStudyPackages } from '../practice/StudyPackageProvider';
-import { readAloudSpeeds, readSpeed, speedNames, writeSpeed } from '../readAloud/speed';
-import { markSettingsChanged } from '../sync/settings';
-import { readUpdateMode, writeUpdateMode, type UpdateMode } from '../updates/mode';
-import { tourStore } from '../welcome/tourStore';
-
-/** The update modes in the order the settings show them, the default first (D-125). */
-const updateModes: readonly UpdateMode[] = ['ask', 'automatic'];
+import { learnerAnswers } from '../newLearner/answers';
+import { useStudyPackage } from '../practice/useStudyPackage';
+import { AccountCard } from '../settings/AccountCard';
+import { AppCard } from '../settings/AppCard';
+import { CardSheet } from '../settings/CardSheet';
+import { SettingsHead, useSettingsTitle } from '../settings/SettingsHead';
+import { settingsColours } from '../settings/settingsLook';
+import { SignOutSheet } from '../settings/SignOutSheet';
+import { SoundCard } from '../settings/SoundCard';
+import { StudyCard } from '../settings/StudyCard';
+import { WayCard } from '../settings/WayCard';
 
 /**
- * Deletes all that the learner has done on this device and starts the app
- * again (the PO, 2026-12-22). Only the development build shows the button.
- * Metro drops a require in a __DEV__ branch from a production build, so the
- * reset never reaches its bundles, which `pnpm check:licences` checks.
+ * The row that leads to the page of a tester (S50, SWR-APP-334), which only a
+ * development build has: Metro drops a require in a __DEV__ branch from a
+ * production build.
  */
-function resetDevice(): void {
-  if (__DEV__) {
-    /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the reset into every build */
-    const { resetDevice: reset } =
-      require('../dev/resetDevice') as typeof import('../dev/resetDevice');
-    /* eslint-enable @typescript-eslint/no-require-imports */
-    void reset();
-  }
+let TesterRow: ComponentType | undefined;
+if (__DEV__) {
+  /* eslint-disable @typescript-eslint/no-require-imports -- an import would put the row into every build */
+  const { TesterRow: Row } = require('../tester/TesterRow') as typeof import('../tester/TesterRow');
+  TesterRow = Row;
+  /* eslint-enable @typescript-eslint/no-require-imports */
 }
 
+/**
+ * S24 Inställningar (D-206, D-207): every setting in a row of its own with what
+ * holds now (SWR-APP-316). On top stands the head of Home with the learner's
+ * name and the way to their card. Under it come Hela vägen, Ditt plugg, Språk
+ * och ljud, Konto and Appen, and at the end the privacy notice, the terms and
+ * the open source. A choice opens in a sheet and holds at once (SWR-APP-317).
+ * Without an account the head offers the sign-in, and what belongs to an
+ * account is not there (SWR-APP-318).
+ *
+ * Opened from the gear of Home, the page grows out of Home, and goes back into
+ * it with Back (C57).
+ */
 export function SettingsScreen() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const { language, setLanguage, secondary, setSecondary } = useLanguage();
-  const { packages, packageId, choose } = useStudyPackages();
-  const [speed, setSpeed] = useState(readSpeed);
-  const [haptics, setHaptics] = useState(readHaptics);
-  const [updateMode, setUpdateMode] = useState(readUpdateMode);
-  const [resetting, setResetting] = useState(false);
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const growth = useGrowth('settings', from === 'home');
+  return (
+    <Fit>
+      <Settings growth={growth} />
+    </Fit>
+  );
+}
 
-  function packageName(id: string): string {
-    const name = developmentPackageNames()[id];
-    return name === undefined ? id : t(name);
+function Settings({ growth }: { growth: GrowingPage }) {
+  const { t } = useTranslation();
+  const { direction } = useLanguage();
+  const router = useRouter();
+  const { state, signOut } = useAccount();
+  const release = useStudyPackage();
+  const standing = useStanding(release);
+  const offer = useOffer();
+  const fit = useFit();
+  const insets = useSafeAreaInsets();
+  const learner = useSyncExternalStore(learnerAnswers.subscribe, learnerAnswers.get);
+  const nobody = state.status === 'signed out';
+  const title = useSettingsTitle(learner, nobody);
+
+  const scroll = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scroll.set(event.contentOffset.y);
+  });
+  // The first card stands where Home's first card does, right under the head.
+  const room = Math.round(insets.top + leastHeadHeight * fit) - cardGap * fit;
+  const [pressed, setPressed] = useState(false);
+  const [open, setOpen] = useState<'card' | 'signOut'>();
+  const close = () => {
+    setOpen(undefined);
+  };
+
+  // The page goes back into Home, which first reads its figures again when something has changed them.
+  const { width } = useWindowDimensions();
+  const [opened] = useState({ learner, offer });
+  function goBack() {
+    const changed = opened.learner !== learner || opened.offer !== offer;
+    const shrinks = growth.leave({ width, changed }, () => {
+      router.back();
+    });
+    if (shrinks) return;
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
   }
+  // The phone's Back does the same, by the function of the latest render.
+  const phoneBack = useRef(goBack);
+  useEffect(() => {
+    phoneBack.current = goBack;
+  });
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        phoneBack.current();
+        return true;
+      });
+      return () => {
+        subscription.remove();
+      };
+    }, []),
+  );
+
+  const growing = { growth, cards: usePageCards(room, scroll) };
+  const barStyle = useAnimatedStyle(() => ({ opacity: headIn(growth) }));
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: cardsIn(growth) }));
+  const pageStyle = useAnimatedStyle(() => ({ opacity: letsThrough(growth) ? 0 : 1 }));
+
+  const cards: { id: string; card: ReactNode }[] = [
+    ...(release === undefined ? [] : [{ id: 'way', card: <WayCard release={release} /> }]),
+    ...(nobody ? [] : [{ id: 'study', card: <StudyCard learner={learner} release={release} /> }]),
+    { id: 'sound', card: <SoundCard /> },
+    ...(state.status === 'signed in'
+      ? [
+          {
+            id: 'account',
+            card: (
+              <AccountCard
+                email={state.email}
+                onSignOut={() => {
+                  setOpen('signOut');
+                }}
+              />
+            ),
+          },
+        ]
+      : []),
+    { id: 'app', card: <AppCard /> },
+    ...(TesterRow === undefined ? [] : [{ id: 'tester', card: <TesterRow /> }]),
+    {
+      id: 'links',
+      card: (
+        <View
+          style={[
+            styles.links,
+            {
+              marginTop: 12 * fit,
+              columnGap: 24 * fit,
+              paddingBottom: Math.max(44 * fit, insets.bottom + 20 * fit),
+            },
+          ]}
+        >
+          <SmallLink
+            label={t('purchase.privacy')}
+            onPress={() => {
+              router.push('/legal');
+            }}
+            testID="settings-privacy-notice"
+          />
+          <SmallLink
+            label={t('legal.termsOfUse')}
+            onPress={() => {
+              router.push('/legal?document=terms');
+            }}
+            testID="settings-terms-of-use"
+          />
+          <SmallLink
+            label={t('settings.openSource')}
+            onPress={() => {
+              router.push('/open-source');
+            }}
+            testID="open-source"
+          />
+        </View>
+      ),
+    },
+  ];
+  const heading = { top: insets.top + 62 * fit, height: 36 * fit };
 
   return (
-    <Screen>
-      <BackButton label={t('common.back')} />
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <AppText variant="title" accessibilityRole="header" style={styles.title}>
-          {t('settings.title')}
-        </AppText>
-        <AppText accessibilityRole="header" style={styles.sectionTitle}>
-          {t('settings.language')}
-        </AppText>
-        <AppText variant="muted">{t('settings.languageHint')}</AppText>
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={t('settings.language')}
-          style={styles.options}
-          testID="interface-languages"
-        >
-          {languages.map((option) => (
-            <LanguageOption
-              key={option}
-              language={option}
-              selected={option === language}
-              onSelect={() => {
-                setLanguage(option);
-              }}
-            />
+    <Animated.View
+      // On its way the page takes the touches itself, and none goes to what is on it or under it.
+      pointerEvents={growth.settled ? 'auto' : 'box-only'}
+      style={[styles.screen, { direction }, pageStyle]}
+      testID="settings-page"
+    >
+      <CardGround index={0} {...growing} />
+      <CardGround index={1} {...growing} />
+      <CardGround index={2} {...growing} />
+      <Animated.ScrollView
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        scrollIndicatorInsets={{ top: room }}
+        showsVerticalScrollIndicator={growth.settled}
+        testID="settings-scroll"
+      >
+        {/* The head lies over the page and takes no touch, so the page scrolls from there too. This is what it says. */}
+        <View style={{ height: room }}>
+          <View
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={t('settings.title')}
+            style={[styles.heading, heading]}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              nobody ? t('account.signIn') : `${title}, ${t('settings.head.change')}`
+            }
+            onPressIn={() => {
+              setPressed(true);
+            }}
+            onPressOut={() => {
+              setPressed(false);
+            }}
+            onPress={() => {
+              if (nobody) router.push({ pathname: '/sign-in', params: { from: 'settings' } });
+              else setOpen('card');
+            }}
+            style={[styles.heading, { top: heading.top + 1, height: room - heading.top - 1 }]}
+            testID={nobody ? 'settings-sign-in' : 'settings-card'}
+          />
+        </View>
+        <View style={{ paddingHorizontal: pageMargin * fit }}>
+          {cards.map(({ id, card }, index) => (
+            <GrowingCard key={id} index={index} grounds={3} {...growing}>
+              {card}
+            </GrowingCard>
           ))}
         </View>
-        <View style={styles.section}>
-          <AppText accessibilityRole="header" style={styles.sectionTitle}>
-            {t('settings.secondaryLanguage')}
-          </AppText>
-          <AppText variant="muted">{t('settings.secondaryLanguageHint')}</AppText>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t('settings.secondaryLanguage')}
-            style={styles.options}
-            testID="secondary-languages"
-          >
-            <OptionRow
-              checked={secondary === undefined}
-              onPress={() => {
-                setSecondary(undefined);
-              }}
-              testID="secondary-none"
-            >
-              <AppText style={styles.optionNames}>{t('settings.noSecondaryLanguage')}</AppText>
-            </OptionRow>
-            {languages
-              .filter((option) => option !== language)
-              .map((option) => (
-                <LanguageOption
-                  key={option}
-                  language={option}
-                  selected={option === secondary}
-                  onSelect={() => {
-                    setSecondary(option);
-                  }}
-                  testID={`secondary-${option}`}
-                />
-              ))}
-          </View>
-        </View>
-        <View style={styles.section}>
-          <AppText accessibilityRole="header" style={styles.sectionTitle}>
-            {t('settings.readAloudSpeed')}
-          </AppText>
-          <AppText variant="muted">{t('settings.readAloudSpeedHint')}</AppText>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t('settings.readAloudSpeed')}
-            style={styles.options}
-          >
-            {readAloudSpeeds.map((option) => (
-              <OptionRow
-                key={option}
-                checked={option === speed}
-                onPress={() => {
-                  writeSpeed(option);
-                  setSpeed(option);
-                  markSettingsChanged();
-                }}
-                testID={`speed-${String(option)}`}
-              >
-                <AppText style={styles.optionNames}>{t(speedNames[option])}</AppText>
-              </OptionRow>
-            ))}
-          </View>
-        </View>
-        <View style={styles.section}>
-          <AppText accessibilityRole="header" style={styles.sectionTitle}>
-            {t('settings.haptics')}
-          </AppText>
-          <AppText variant="muted">{t('settings.hapticsHint')}</AppText>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t('settings.haptics')}
-            style={styles.options}
-          >
-            {([true, false] as const).map((option) => (
-              <OptionRow
-                key={String(option)}
-                checked={option === haptics}
-                // The click follows the choice: it comes as the haptics go on, and not as they go off.
-                feel="none"
-                onPress={() => {
-                  writeHaptics(option);
-                  setHaptics(option);
-                  choiceHaptic();
-                }}
-                testID={option ? 'haptics-on' : 'haptics-off'}
-              >
-                <AppText style={styles.optionNames}>
-                  {option ? t('settings.hapticsOn') : t('settings.hapticsOff')}
-                </AppText>
-              </OptionRow>
-            ))}
-          </View>
-        </View>
-        <View style={styles.section}>
-          <AppText accessibilityRole="header" style={styles.sectionTitle}>
-            {t('updates.title')}
-          </AppText>
-          <AppText variant="muted">{t('updates.hint')}</AppText>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t('updates.title')}
-            style={styles.options}
-          >
-            {updateModes.map((option) => (
-              <OptionRow
-                key={option}
-                checked={option === updateMode}
-                onPress={() => {
-                  writeUpdateMode(option);
-                  setUpdateMode(option);
-                }}
-                testID={`updates-${option}`}
-              >
-                <AppText style={styles.optionNames}>{t(`updates.${option}`)}</AppText>
-              </OptionRow>
-            ))}
-          </View>
-        </View>
-        {/* Only the development build carries more than one package (StudyPackageProvider). */}
-        {__DEV__ && packages.length > 1 && (
-          <View style={styles.section}>
-            <AppText accessibilityRole="header" style={styles.sectionTitle}>
-              {t('settings.package')}
-            </AppText>
-            <AppText variant="muted">{t('settings.packageHint')}</AppText>
-            <View
-              accessibilityRole="radiogroup"
-              accessibilityLabel={t('settings.package')}
-              style={styles.options}
-            >
-              {packages.map((option) => (
-                <OptionRow
-                  key={option}
-                  checked={option === packageId}
-                  onPress={() => {
-                    choose(option);
-                  }}
-                  checkID={`selected-${option}`}
-                >
-                  <AppText style={styles.optionNames}>{packageName(option)}</AppText>
-                </OptionRow>
-              ))}
-            </View>
-          </View>
-        )}
-        {/* A tester sees the first start again without reinstalling the app (SWR-APP-151). */}
-        {__DEV__ && (
-          <View style={styles.section}>
-            <AppText accessibilityRole="header" style={styles.sectionTitle}>
-              {t('settings.tour')}
-            </AppText>
-            <AppText variant="muted">{t('settings.tourHint')}</AppText>
-            <View style={styles.options}>
-              <Button
-                label={t('settings.showTour')}
-                variant="secondary"
-                onPress={() => {
-                  tourStore.reset();
-                  router.dismissTo('/');
-                }}
-                testID="show-tour"
-              />
-            </View>
-          </View>
-        )}
-        {/* A tester follows the data from the first start again, on the same device (the PO, 2026-12-22). */}
-        {__DEV__ && (
-          <View style={styles.section}>
-            <AppText accessibilityRole="header" style={styles.sectionTitle}>
-              {t('settings.reset')}
-            </AppText>
-            <AppText variant="muted">{t('settings.resetHint')}</AppText>
-            <View style={styles.options}>
-              <Button
-                label={t('settings.resetApp')}
-                variant="secondary"
-                onPress={() => {
-                  setResetting(true);
-                }}
-                testID="reset-app"
-              />
-            </View>
-            <Sheet
-              open={resetting}
-              onClose={() => {
-                setResetting(false);
-              }}
-              title={t('settings.resetTitle')}
-              action={{
-                label: t('settings.resetConfirm'),
-                onPress: resetDevice,
-                testID: 'confirm-reset',
-              }}
-              quiet={{
-                label: t('practice.cancel'),
-                onPress: () => {
-                  setResetting(false);
-                },
-                testID: 'cancel-reset',
-              }}
-              testID="reset-sheet"
-            >
-              <AppText style={styles.sheetText}>{t('settings.resetText')}</AppText>
-            </Sheet>
-          </View>
-        )}
-        <AccountSection />
-        <View style={styles.section}>
-          <AboutSection />
-        </View>
-      </ScrollView>
-    </Screen>
-  );
-}
-
-interface LanguageOptionProps {
-  language: Language;
-  selected: boolean;
-  onSelect: () => void;
-  testID?: string;
-}
-
-/**
- * One language to choose. Its name is written in the language itself, so that
- * a learner finds their language whatever the interface shows, and also in
- * the interface language when that differs.
- */
-function LanguageOption({ language, selected, onSelect, testID }: LanguageOptionProps) {
-  const { t } = useTranslation();
-  const ownName = ownNames[language];
-  const name = t(`languageNames.${language}`);
-  return (
-    <OptionRow
-      checked={selected}
-      onPress={onSelect}
-      testID={testID}
-      checkID={`selected-${language}`}
-    >
-      <View style={styles.optionNames}>
-        <ContentText language={language} style={styles.name}>
-          {ownName}
-        </ContentText>
-        {name !== ownName && (
-          <AppText variant="muted" style={styles.name}>
-            {name}
-          </AppText>
-        )}
-      </View>
-    </OptionRow>
-  );
-}
-
-interface OptionRowProps {
-  checked: boolean;
-  onPress: () => void;
-  /** The haptic of the press, unless it is that of a choice. */
-  feel?: Feel;
-  testID?: string;
-  /** The test ID of the check mark. */
-  checkID?: string;
-  /** The name of the option. */
-  children: ReactNode;
-}
-
-/** One option of a choice: its name, a check mark when it is chosen, and the ground of a press behind them. */
-function OptionRow({ checked, onPress, feel, testID, checkID, children }: OptionRowProps) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ checked }}
-      feel={feel}
-      onPress={onPress}
-      style={styles.option}
-      testID={testID}
-    >
-      {({ pressed }) => (
-        <>
-          <PressGround pressed={pressed} start={-10} end={-10} top={2} bottom={2} />
-          {children}
-          {checked && <Icon icon={Check} colour={colours.accent} testID={checkID} />}
-        </>
-      )}
-    </Pressable>
+      </Animated.ScrollView>
+      <SettingsHead
+        learner={learner}
+        nobody={nobody}
+        standing={standing}
+        words={title}
+        pressed={pressed}
+        scroll={scroll}
+        growth={growth}
+      />
+      <Animated.View style={[styles.bar, barStyle]} pointerEvents="box-none">
+        <BookBar kind="back" scrolled={false} clear onPress={goBack}>
+          <PartTag
+            label={t('settings.title')}
+            pill={settingsColours.pill}
+            ink={settingsColours.ink}
+          />
+        </BookBar>
+      </Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, fadeStyle]} pointerEvents="none">
+        <FootFade />
+      </Animated.View>
+      <HomeFoot growth={growth} />
+      {nobody ? null : <CardSheet open={open === 'card'} onClose={close} learner={learner} />}
+      <SignOutSheet
+        open={open === 'signOut'}
+        onClose={close}
+        learner={learner}
+        onSignOut={() => {
+          close();
+          // The question goes out with the learner's card on it, and then the account does.
+          setTimeout(() => {
+            void signOut();
+          }, sheetLeaving);
+        }}
+      />
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  sheetText: {
-    marginTop: spacing.xs,
-  },
-  // The page scrolls from edge to edge of the screen, so that the ground of a press is never cut off.
-  scroll: {
-    marginHorizontal: -spacing.m,
-  },
-  content: {
-    paddingHorizontal: spacing.m,
-    paddingBottom: spacing.l,
-  },
-  title: {
-    marginTop: spacing.m,
-    marginBottom: spacing.l,
-  },
-  section: {
-    marginTop: spacing.xl,
-  },
-  sectionTitle: {
-    fontWeight: '600',
-    marginBottom: spacing.xs,
-  },
-  options: {
-    marginTop: spacing.m,
-  },
-  option: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.m,
-    minHeight: minTouchSize,
-    paddingVertical: spacing.s,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colours.divider,
-  },
-  optionNames: {
+  screen: {
     flex: 1,
+    backgroundColor: colours.background,
   },
-  // Each name starts at the start edge of the interface, also when the name
-  // itself reads in the other direction.
-  name: {
-    alignSelf: 'flex-start',
+  heading: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
+  },
+  bar: {
+    position: 'absolute',
+    top: 0,
+    start: 0,
+    end: 0,
+  },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
   },
 });

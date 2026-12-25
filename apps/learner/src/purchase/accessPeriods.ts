@@ -11,6 +11,9 @@ import { daysBetween } from '../dates';
  */
 export const prices: Readonly<Record<AccessPeriod, number>> = { 1: 199, 3: 349, 12: 599 };
 
+/** The days before the last one in which the app says how many are left (SWR-APP-107, SWR-APP-108). */
+export const lastDays = 7;
+
 /** How far an access lasts against the learner's test day (SWR-APP-304). */
 export type Reach =
   /** Until the test day, and so many days after it. */

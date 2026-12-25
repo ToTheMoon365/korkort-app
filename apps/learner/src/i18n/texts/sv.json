@@ -326,10 +326,6 @@
       "progress": "Fortsätt till Framsteg",
       "home": "Fortsätt"
     },
-    "row": {
-      "opens": "Alla frågor och hela prov",
-      "until": "Till och med {{date}}"
-    },
     "lastDays": {
       "left_one": "{{count}} dag kvar av Hela vägen",
       "left_other": "{{count}} dagar kvar av Hela vägen",
@@ -344,39 +340,96 @@
   },
   "settings": {
     "title": "Inställningar",
-    "language": "Språk",
-    "languageHint": "Appens texter visas på det språk du väljer.",
+    "done": "Klar",
+    "head": {
+      "change": "Ändra namn och bild",
+      "noAccount": "Spara det du gör"
+    },
+    "way": {
+      "yours": "Du har Hela vägen",
+      "opens": "Se vad som ingår i Hela vägen",
+      "waits": "Köpet väntar på godkännande",
+      "until": "Till och med {{date}}",
+      "left_one": "{{count}} dag kvar, till och med {{date}}",
+      "left_other": "{{count}} dagar kvar, till och med {{date}}",
+      "today": "Tar slut idag",
+      "ended": "Hela vägen tog slut {{date}}"
+    },
+    "study": "Ditt plugg",
+    "licence": "Körkort",
+    "licenceB": "Bil, körkort B",
+    "licenceLater": "Fler körkort kommer efter hand.",
+    "level": "Nivå",
+    "levelHint": "Din plan ändras direkt.",
+    "levelDoes": {
+      "begun": "Varje moment börjar med texten.",
+      "some": "Varje moment börjar med frågor.",
+      "soon": "Nästa steg blir ett helt prov."
+    },
+    "test": {
+      "in_one": "{{day}}, om {{count}} dag",
+      "in_other": "{{day}}, om {{count}} dagar",
+      "today": "Idag, {{day}}",
+      "passed": "Var {{day}}",
+      "none": "Inget prov bokat än"
+    },
+    "sound": "Språk och ljud",
+    "language": "Appens språk",
+    "languageHint": "Appens texter byts direkt.",
     "secondaryLanguage": "Andra språk",
-    "secondaryLanguageHint": "Du kan byta en fråga till det här språket med ett tryck. Med Inget visas frågorna bara på ditt språk.",
+    "secondaryLanguageHint": "Byt språk på en fråga med ett tryck.",
     "noSecondaryLanguage": "Inget",
-    "readAloudSpeed": "Uppläsningshastighet",
-    "readAloudSpeedHint": "Gäller all uppläsning i appen.",
-    "haptics": "Vibrationer",
-    "hapticsHint": "Telefonen vibrerar lätt när du svarar på en fråga och när du sparar en.",
-    "hapticsOn": "På",
-    "hapticsOff": "Av",
+    "readAloud": "Uppläsning",
+    "readAloudHint": "Tryck på en fart så hör du den.",
+    "readAloudSentence": "Håll alltid ett säkert avstånd.",
+    "speed": {
+      "slow": "Långsam",
+      "normal": "Normal",
+      "fast": "Snabb",
+      "fastest": "Snabbast"
+    },
+    "speedLine": {
+      "slow": "Långsam fart",
+      "normal": "Normal fart",
+      "fast": "Snabb fart",
+      "fastest": "Snabbaste farten"
+    },
     "speed075": "0,75×",
     "speed100": "1×",
     "speed125": "1,25×",
     "speed150": "1,5×",
-    "package": "Paket",
-    "packageHint": "Välj vilket paket appen använder. Valet finns bara i utvecklingsversionen.",
-    "tour": "Välkomsttouren",
-    "tourHint": "Visar touren igen, som när appen startar första gången och ingen är inloggad. Knappen finns bara i utvecklingsversionen.",
-    "showTour": "Visa touren igen",
-    "reset": "Börja om från noll",
-    "resetHint": "Raderar allt du har gjort i appen på den här enheten: svar, prov, sparade frågor, studietid och dina val. Appen startar sedan som första gången. Knappen finns bara i utvecklingsversionen.",
-    "resetApp": "Nollställ appen",
-    "resetTitle": "Nollställa appen?",
-    "resetText": "Allt du har gjort i appen på den här enheten raderas, och det går inte att ångra.",
-    "resetConfirm": "Nollställ",
-    "about": "Om appen",
-    "openSource": "Öppen källkod"
+    "haptics": "Vibrationer",
+    "hapticsHint": "När du svarar och sparar",
+    "saved": "Allt är sparat",
+    "waiting_one": "{{count}} svar väntar",
+    "waiting_other": "{{count}} svar väntar",
+    "signOut": {
+      "title": "Vill du logga ut?",
+      "text": "Allt du har gjort finns kvar på ditt konto.",
+      "waiting_one": "{{count}} svar skickas när du loggar in här.",
+      "waiting_other": "{{count}} svar skickas när du loggar in här."
+    },
+    "app": "Appen",
+    "tour": "Se touren igen",
+    "tourHint": "Vad du kan göra i appen",
+    "openSource": "Öppen källkod",
+    "card": "Ditt kort",
+    "cardHint": "Bara du ser det."
   },
   "updates": {
-    "title": "Uppdateringar",
-    "hint": "Nya versioner av appen rättar fel och lägger till frågor. Appen ändras bara när du har sagt ja.",
-    "ask": "Fråga mig före varje uppdatering",
+    "version": "Version {{version}}",
+    "latest": "Senaste versionen",
+    "newer": "Ny version finns",
+    "updated": "Uppdaterad {{date}}.",
+    "restarts": "Appen startar om, och allt finns kvar.",
+    "asking": "Letar efter en ny version",
+    "isLatest": "Du har den senaste versionen",
+    "isNewer": "Det finns en ny version",
+    "getting": "Hämtar den nya versionen",
+    "offline": "Ingen uppkoppling",
+    "again": "Leta igen",
+    "retry": "Försök igen",
+    "close": "Stäng",
     "automatic": "Uppdatera automatiskt",
     "available": "Det finns en ny version av appen.",
     "updateNow": "Uppdatera nu",
@@ -426,7 +479,6 @@
     "next": "Nästa fråga",
     "save": "Spara frågan",
     "correct": "Rätt!",
-    "incorrect": "Fel",
     "correctOption": "Rätt svar",
     "yourAnswer": "Ditt svar",
     "legalBasis": "Lagstöd",
@@ -892,7 +944,6 @@
     "sent": "Tack! Rapporten skickas när appen är ansluten."
   },
   "resultReport": {
-    "open": "Rapportera provresultat",
     "title": "Rapportera ditt provresultat",
     "intro": "Berätta hur det gick på kunskapsprovet hos Trafikverket.",
     "date": "Datum för provet (ÅÅÅÅ-MM-DD)",
@@ -915,8 +966,6 @@
   "account": {
     "title": "Konto",
     "signIn": "Logga in",
-    "signedInAs": "Inloggad som {{email}}",
-    "changeEmail": "Byt e-postadress",
     "signOut": "Logga ut",
     "unavailable": "Inloggningen öppnar när pilotens server är i drift."
   },

@@ -15,10 +15,10 @@ import { Icon } from '../design/Icon';
 import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, meaningColours } from '../design/tokens';
 import { Hairline, RowGround, WhiteCard, whiteTrack } from '../design/WhiteCard';
+import { CornerMark } from '../home/Marked';
 import { partColours } from '../home/parts';
 import { textIn } from '../i18n/contentText';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { CornerMark } from '../practice/PracticeDrawings';
 
 import type { SignGroup } from './signFacts';
 import { SignTile } from './SignPicture';

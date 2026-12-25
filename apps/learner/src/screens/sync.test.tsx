@@ -264,7 +264,9 @@ describe('the sync of a signed-in device (WP-026)', () => {
     await renderRouter(routes, { initialUrl: '/settings' });
     await wait(0);
 
+    await fireEvent.press(screen.getByTestId('settings-speed'));
     await fireEvent.press(screen.getByTestId('speed-1.25'));
+    await fireEvent.press(screen.getByTestId('speed-sheet-done'));
     await wait(2_000);
     expect(api.requests.at(-1)?.settings).toEqual({
       values: { interfaceLanguage: 'sv', secondaryLanguage: null, readAloudSpeed: 1.25 },

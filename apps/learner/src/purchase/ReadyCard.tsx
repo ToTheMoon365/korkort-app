@@ -6,9 +6,9 @@ import { useFit } from '../design/fit';
 import { colours } from '../design/tokens';
 import { Hairline, WhiteCard } from '../design/WhiteCard';
 import { ringGreen } from '../home/headField';
+import { Marked } from '../home/Marked';
 import { PartDrawing } from '../home/PartDrawing';
 import { ProgressDrawing } from '../home/ProgressDrawing';
-import { Marked } from '../practice/PracticeDrawings';
 
 import { wayArt, WayRow } from './WayRow';
 

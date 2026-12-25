@@ -24,7 +24,7 @@ interface Account {
   fetch: Fetch;
   /** Keeps the session of a sign-in in secure storage (SWR-APP-084). */
   keep: (session: StoredSession) => Promise<void>;
-  /** Ends the session at the API and forgets it on the device. */
+  /** Forgets the session on the device at once, and ends it at the API. */
   signOut: () => Promise<void>;
   /** Keeps the account's new address after a change at the API (SWR-APP-088). */
   changeEmail: (email: string) => Promise<void>;
@@ -78,11 +78,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }
 
   async function signOut() {
-    if (state.status === 'signed in' && url !== undefined) {
-      await signOutAtApi(send, url, state.token);
-    }
+    // The learner never waits for the server, which may be slow or out of reach.
+    const ended =
+      state.status === 'signed in' && url !== undefined
+        ? signOutAtApi(send, url, state.token)
+        : undefined;
     await clearSession();
     setState({ status: 'signed out' });
+    await ended;
   }
 
   return (

@@ -13,8 +13,9 @@
 // 2026-12-22, D-171). The arc's low end keeps the same room over Din plan's
 // card until the head is a bar, and the doors then pass under the bar.
 //
-// Framsteg grows out of the head and goes back into it (C57, D-200): the
-// words go out, but not the likely score, which stands in both.
+// Framsteg and the settings grow out of the head and go back into it (C57,
+// D-200, D-207): its words go out, but to Framsteg not the likely score, which
+// stands in both, and to the settings not the lines of the blue.
 import type { TFunction } from 'i18next';
 import Settings from 'lucide-react-native/icons/settings';
 import { useEffect, useImperativeHandle, useState, type Ref } from 'react';
@@ -35,6 +36,7 @@ import { Icon } from '../design/Icon';
 import { Pressable } from '../design/Pressable';
 import { colours, fontSizes, minTouchSize, partSizes } from '../design/tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
+import type { OnCard } from '../newLearner/learnerOnCard';
 
 import {
   arcAt,
@@ -50,21 +52,19 @@ import {
   HeadLines,
   headMeasures,
   heightsAt,
+  leastHeadHeight,
   sentenceRoom,
   shrunk,
 } from './headField';
-import { HeadRing, type HeadLearner } from './HeadRing';
+import { HeadRing } from './HeadRing';
 import type { Standing, TestDay } from './home';
-import { homeGone, wordsGone, type HeadFrame } from './homeFrame';
+import { homeGone, homeOpens, wordsGone, type HeadFrame } from './homeFrame';
 
-/** The words' top, the head's least height and the room under the words, under the status bar, in dp at a fit of 1. */
-const wordMeasures = { top: 8, least: 214, under: 72 } as const;
+/** The words' top under the status bar, and the room under the words, in dp at a fit of 1. */
+const wordMeasures = { top: 8, under: 72 } as const;
 
 /** How large the greeting is in the bar, a fifth smaller than at rest. */
 const helloInBar = 0.78;
-
-/** The head's least height under the status bar, in dp at a fit of 1. */
-export const leastHeadHeight = wordMeasures.least;
 
 /** A line of the words, as laid out at rest within them. */
 interface Line {
@@ -127,12 +127,12 @@ function lineShown(at: number, room: WordsRoom, index: number): number {
   return Math.min(1, Math.max(0, (limitOf(line, at) - bottom) / room.fade));
 }
 
-/** Says how the head stands on the screen now, for Framsteg (C57). */
+/** Says how the head stands on the screen now, for a page that grows out of it (C57). */
 export interface HomeHeadOnScreen {
   frame: () => HeadFrame;
 }
 
-interface HomeHeadProps extends HeadLearner {
+interface HomeHeadProps extends OnCard {
   ref?: Ref<HomeHeadOnScreen>;
   testDay: TestDay;
   standing: Standing;
@@ -188,7 +188,7 @@ export function HomeHead({
   const helloHeight = lines.hello.height === 0 ? 36 * fit : lines.hello.height;
   const headHeight = Math.round(
     Math.max(
-      top + wordMeasures.least * fit,
+      top + leastHeadHeight * fit,
       top + (wordMeasures.top + wordMeasures.under) * fit + wordsHeight,
     ),
   );
@@ -240,7 +240,7 @@ export function HomeHead({
   const contourStyle = useAnimatedStyle(() => ({
     opacity:
       interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP) *
-      (1 - wordsGone(homeGone.get())),
+      (homeOpens.get() === 'settings' ? 1 : 1 - wordsGone(homeGone.get())),
   }));
   const bandProps = useAnimatedProps(() => ({
     d: bandFrom(heightsAt(shrunk(scroll.get(), collapse), rest, bar), rest),
@@ -270,7 +270,9 @@ export function HomeHead({
     opacity: lineShown(shrunk(scroll.get(), collapse), room, 1) * (1 - wordsGone(homeGone.get())),
   }));
   const scoreStyle = useAnimatedStyle(() => ({
-    opacity: lineShown(shrunk(scroll.get(), collapse), room, 2),
+    opacity:
+      lineShown(shrunk(scroll.get(), collapse), room, 2) *
+      (homeOpens.get() === 'settings' ? 1 - wordsGone(homeGone.get()) : 1),
   }));
   const lastStyle = useAnimatedStyle(() => ({
     opacity: lineShown(shrunk(scroll.get(), collapse), room, 3) * (1 - wordsGone(homeGone.get())),
@@ -305,6 +307,7 @@ export function HomeHead({
                 scale,
                 shown: lineShown(at, room, 2),
               },
+        lines: interpolate(scroll.get(), [0, 16 * fit], [1, 0], Extrapolation.CLAMP),
       };
     },
   }));

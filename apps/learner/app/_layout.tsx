@@ -73,6 +73,9 @@ const styles = StyleSheet.create({
   },
 });
 
+/** The pages that grow out of the head of Home (C57). */
+const growing: ReadonlySet<string> = new Set(['progress', 'settings']);
+
 /** Whether a page was opened from the head of Home, which says so in its address. */
 function isFromHome(params: object | undefined): boolean {
   return params !== undefined && 'from' in params && params.from === 'home';
@@ -83,9 +86,10 @@ function isFromHome(params: object | undefined): boolean {
  * screen slides in from the end edge, which is the left edge in Arabic
  * (SWR-APP-060, motion rule 10 in the tools landscape). The search of the
  * road signs fades in, because its field takes the place of the magnifier in
- * the bar of the page below (S18). Framsteg opened from the head of Home
- * makes its own way in, because it grows out of that head (C57), and on
- * Android it lets Home through, so that Home stays drawn under it.
+ * the bar of the page below (S18). Framsteg and the settings opened from the
+ * head of Home make their own way in, because they grow out of that head
+ * (C57), and on Android they let Home through, so that Home stays drawn under
+ * them.
  */
 function Navigator() {
   const { direction } = useLanguage();
@@ -94,7 +98,7 @@ function Navigator() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={({ route }) => {
-          const grows = route.name === 'progress' && isFromHome(route.params);
+          const grows = growing.has(route.name) && isFromHome(route.params);
           return {
             headerShown: false,
             presentation: grows && homeStaysUnder ? 'transparentModal' : 'card',

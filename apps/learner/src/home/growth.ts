@@ -1,11 +1,12 @@
-// The motion between the head of Home and Framsteg (C57, D-200). The page
-// begins as Home without its own words and drawings (homeFrame.ts), and grows
-// out of it: the blue goes down, and the two white cards of Home go with its
-// edge and become the first two of the page, while the ring and the button
-// stand still. The likely score makes room for the title first, the words of
-// the head come in behind the edge as it gives each line room, and then the
-// cards get their words, so that nothing overlaps and no frame is empty. On
-// the way back the words go out first.
+// The motion between the head of Home and a page that grows out of it (C57):
+// Framsteg (D-200) and the settings (D-207). The page begins as Home without
+// its own words and drawings (homeFrame.ts), and grows out of it: the two white
+// cards of Home become the first two of the page, while the ring stands still.
+// In Framsteg the blue goes down and takes the cards with its edge, and the
+// likely score makes room for the title first. The words of the head come in
+// behind the edge as it gives each line room, and then the cards get their
+// words, so that nothing overlaps and no frame is empty. On the way back the
+// words go out first.
 //
 // Everything follows one value, the shape, so that all of it keeps step.
 import { useFocusEffect } from 'expo-router';
@@ -19,7 +20,7 @@ import {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { between } from '../home/headField';
+import { between } from './headField';
 import {
   enterHome,
   giveWay,
@@ -29,8 +30,9 @@ import {
   refreshHome,
   standReady,
   type CardFrame,
+  type GrownPage,
   type HomeFrame,
-} from '../home/homeFrame';
+} from './homeFrame';
 
 /** The shape starts from rest, since the learner looks at it, and settles slowly. */
 const shapeIn = { duration: 480, easing: Easing.bezier(0.3, 0, 0.1, 1) } as const;
@@ -44,7 +46,7 @@ const back = { words: 110, wait: 50, home: 50 + 270 } as const;
  */
 const steps = { score: [0, 0.45], head: [0.3, 0.75], cards: [0.87, 0.98] } as const;
 
-/** How far Framsteg has grown out of Home. */
+/** How far a page has grown out of Home. */
 export interface Growth {
   /** How Home stands under the page, or undefined for a page that came in another way. */
   home: SharedValue<HomeFrame | undefined>;
@@ -130,7 +132,7 @@ export interface GrowingPage extends Growth {
  * The motion of a page that the learner opened from the head of Home, or a
  * page at rest when Home does not stand under it.
  */
-export function useGrowth(fromHome: boolean): GrowingPage {
+export function useGrowth(page: GrownPage, fromHome: boolean): GrowingPage {
   const [start] = useState(() => (fromHome ? homeFrame() : undefined));
   const home = useSharedValue(start);
   const shape = useSharedValue(start === undefined ? 1 : 0);
@@ -156,12 +158,12 @@ export function useGrowth(fromHome: boolean): GrowingPage {
         const now = homeFrame();
         if (now !== undefined) home.set(now);
         own.set(1);
-        growFrom(shape, () => {
+        growFrom(page, shape, () => {
           phase.current = 'still';
           setSettled(true);
         });
       });
-    }, [home, own, shape]),
+    }, [home, own, page, shape]),
   );
 
   function leave({ width, changed }: { width: number; changed: boolean }, done: () => void) {
@@ -171,7 +173,7 @@ export function useGrowth(fromHome: boolean): GrowingPage {
     phase.current = 'leaving';
     setSettled(false);
     const shrink = () => {
-      hideHome();
+      hideHome(page);
       home.set(homeFrame() ?? start);
       own.set(withTiming(0, { duration: back.words }));
       shrinkInto(shape, done);
@@ -188,7 +190,7 @@ export function useGrowth(fromHome: boolean): GrowingPage {
 }
 
 /** Lets the page grow, as soon as Home has given way under it, or at once where the page has taken its place. */
-function growFrom(shape: SharedValue<number>, done: () => void) {
+function growFrom(page: GrownPage, shape: SharedValue<number>, done: () => void) {
   const grown = (finished?: boolean) => {
     'worklet';
     if (finished === true) scheduleOnRN(done);
@@ -197,7 +199,7 @@ function growFrom(shape: SharedValue<number>, done: () => void) {
     'worklet';
     shape.set(withTiming(1, shapeIn, grown));
   };
-  if (homeStaysUnder) giveWay(grow);
+  if (homeStaysUnder) giveWay(page, grow);
   else grow();
 }
 

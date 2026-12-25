@@ -11,6 +11,7 @@ import RootLayout from '../../app/_layout';
 import * as releases from '../content/releases';
 import { languageStore } from '../i18n/languageStore';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
+import { choose, rowSays } from '../test/settings';
 
 import { PracticeScreen } from './PracticeScreen';
 import { PracticeSessionScreen } from './PracticeSessionScreen';
@@ -97,10 +98,12 @@ describe('read-aloud (SWR-APP-064, SWR-APP-065, SWR-APP-067)', () => {
 
   it('reads at the speed that the learner chose in the settings', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
-    await fireEvent.press(screen.getByTestId('speed-1.25'));
+    await choose('settings-speed', 'speed-1.25');
+    expect(rowSays('settings-speed')).toBe('Uppläsning, Snabb fart');
     await press('Tillbaka');
     await press(/^Övning, /);
     await press('Testområde 2, 30 frågor');
+    speak.mockClear();
     await press('Läs upp');
 
     await waitFor(() => {

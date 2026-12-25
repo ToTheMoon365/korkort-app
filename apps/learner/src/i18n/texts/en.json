@@ -326,10 +326,6 @@
       "progress": "Continue to Progress",
       "home": "Continue"
     },
-    "row": {
-      "opens": "All questions and whole exams",
-      "until": "Up to and including {{date}}"
-    },
     "lastDays": {
       "left_one": "{{count}} day left of The whole way",
       "left_other": "{{count}} days left of The whole way",
@@ -344,39 +340,96 @@
   },
   "settings": {
     "title": "Settings",
-    "language": "Language",
-    "languageHint": "The app shows its texts in the language you choose.",
+    "done": "Done",
+    "head": {
+      "change": "Change name and picture",
+      "noAccount": "Save what you do"
+    },
+    "way": {
+      "yours": "You have The whole way",
+      "opens": "See what The whole way includes",
+      "waits": "The purchase waits for approval",
+      "until": "Up to and including {{date}}",
+      "left_one": "{{count}} day left, to {{date}}",
+      "left_other": "{{count}} days left, to {{date}}",
+      "today": "Ends today",
+      "ended": "The whole way ended {{date}}"
+    },
+    "study": "Your studies",
+    "licence": "Licence",
+    "licenceB": "Car, licence B",
+    "licenceLater": "More licences are on their way.",
+    "level": "Level",
+    "levelHint": "Your plan changes right away.",
+    "levelDoes": {
+      "begun": "Every moment starts with the text.",
+      "some": "Every moment starts with questions.",
+      "soon": "The next step is a whole exam."
+    },
+    "test": {
+      "in_one": "{{day}}, in {{count}} day",
+      "in_other": "{{day}}, in {{count}} days",
+      "today": "Today, {{day}}",
+      "passed": "Was {{day}}",
+      "none": "No test booked yet"
+    },
+    "sound": "Language and sound",
+    "language": "App language",
+    "languageHint": "The app's texts change right away.",
     "secondaryLanguage": "Second language",
-    "secondaryLanguageHint": "You can switch a question to this language with one tap. With None, the questions show only in your language.",
+    "secondaryLanguageHint": "Switch a question to it with one tap.",
     "noSecondaryLanguage": "None",
-    "readAloudSpeed": "Read-aloud speed",
-    "readAloudSpeedHint": "Applies to all reading aloud in the app.",
-    "haptics": "Vibration",
-    "hapticsHint": "The phone vibrates lightly when you answer a question and when you save one.",
-    "hapticsOn": "On",
-    "hapticsOff": "Off",
+    "readAloud": "Reading aloud",
+    "readAloudHint": "Tap a speed to hear it.",
+    "readAloudSentence": "Always keep a safe distance.",
+    "speed": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast",
+      "fastest": "Fastest"
+    },
+    "speedLine": {
+      "slow": "Slow speed",
+      "normal": "Normal speed",
+      "fast": "Fast speed",
+      "fastest": "Fastest speed"
+    },
     "speed075": "0.75×",
     "speed100": "1×",
     "speed125": "1.25×",
     "speed150": "1.5×",
-    "package": "Package",
-    "packageHint": "Choose the package that the app uses. Only the development build offers this choice.",
-    "tour": "Welcome tour",
-    "tourHint": "Shows the tour again, as when the app starts for the first time with nobody signed in. Only the development build offers this button.",
-    "showTour": "Show the tour again",
-    "reset": "Start again from zero",
-    "resetHint": "Deletes all you have done in the app on this device: answers, exams, saved questions, study time and your choices. The app then starts as the first time. The button is only in the development version.",
-    "resetApp": "Reset the app",
-    "resetTitle": "Reset the app?",
-    "resetText": "All you have done in the app on this device is deleted, and it cannot be undone.",
-    "resetConfirm": "Reset",
-    "about": "About the app",
-    "openSource": "Open-source software"
+    "haptics": "Vibration",
+    "hapticsHint": "When you answer and save",
+    "saved": "Everything is saved",
+    "waiting_one": "{{count}} answer waiting",
+    "waiting_other": "{{count}} answers waiting",
+    "signOut": {
+      "title": "Do you want to sign out?",
+      "text": "All you have done stays with your account.",
+      "waiting_one": "{{count}} answer is sent when you sign in here.",
+      "waiting_other": "{{count}} answers are sent when you sign in here."
+    },
+    "app": "The app",
+    "tour": "See the tour again",
+    "tourHint": "What you can do in the app",
+    "openSource": "Open-source software",
+    "card": "Your card",
+    "cardHint": "Only you see it."
   },
   "updates": {
-    "title": "Updates",
-    "hint": "New versions of the app fix errors and add questions. The app changes only when you have said yes.",
-    "ask": "Ask me before each update",
+    "version": "Version {{version}}",
+    "latest": "The latest version",
+    "newer": "A new version is available",
+    "updated": "Updated {{date}}.",
+    "restarts": "The app restarts, and everything stays.",
+    "asking": "Looking for a new version",
+    "isLatest": "You have the latest version",
+    "isNewer": "There is a new version",
+    "getting": "Getting the new version",
+    "offline": "No connection",
+    "again": "Look again",
+    "retry": "Try again",
+    "close": "Close",
     "automatic": "Update automatically",
     "available": "A new version of the app is available.",
     "updateNow": "Update now",
@@ -426,7 +479,6 @@
     "next": "Next question",
     "save": "Save the question",
     "correct": "Correct!",
-    "incorrect": "Incorrect",
     "correctOption": "Correct answer",
     "yourAnswer": "Your answer",
     "legalBasis": "Legal basis",
@@ -892,7 +944,6 @@
     "sent": "Thank you! The report is sent when the app is online."
   },
   "resultReport": {
-    "open": "Report a test result",
     "title": "Report your test result",
     "intro": "Tell us how the theory test at Trafikverket went.",
     "date": "Date of the test (YYYY-MM-DD)",
@@ -915,8 +966,6 @@
   "account": {
     "title": "Account",
     "signIn": "Sign in",
-    "signedInAs": "Signed in as {{email}}",
-    "changeEmail": "Change email address",
     "signOut": "Sign out",
     "unavailable": "Sign-in opens when the pilot's server is running."
   },

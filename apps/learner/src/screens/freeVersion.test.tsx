@@ -446,7 +446,9 @@ describe('TC-APP-226 the accounts of the test server (D-191)', () => {
     await press('Fortsätt');
     await wait(500);
     await fireEvent.press(screen.getByTestId('settings'));
-    await press('Logga ut');
+    await wait(2000);
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    await fireEvent.press(screen.getByTestId('sign-out-confirm'));
     await wait(1000);
     await press('Logga in');
 

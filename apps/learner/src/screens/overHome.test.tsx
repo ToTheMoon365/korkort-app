@@ -1,7 +1,7 @@
-// The way between the head of Home and Framsteg, which grows out of it and
-// goes back into it (C57, D-200), through the app's real layout and router: on
-// an iPhone, where the page takes the place of Home, and on Android, where Home
-// stays drawn under it.
+// The way between the head of Home and the pages that grow out of it and go
+// back into it (C57), Framsteg (D-200) and the settings (D-207), through the
+// app's real layout and router: on an iPhone, where the page takes the place of
+// Home, and on Android, where Home stays drawn under it.
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { recordAnswer } from '@teoriproffs/local-store';
@@ -18,6 +18,7 @@ import { openStore } from '../store/StoreProvider';
 import { clearStoredChoices, deleteStore, setDeviceLanguage } from '../test/device';
 
 import { ProgressScreen } from './ProgressScreen';
+import { SettingsScreen } from './SettingsScreen';
 import { StartScreen } from './StartScreen';
 
 // A copy of the module, in which a test says which phone it runs on. Jest runs the app as on an iPhone.
@@ -30,8 +31,15 @@ const routes = {
   _layout: RootLayout,
   index: StartScreen,
   progress: ProgressScreen,
+  settings: SettingsScreen,
   other: () => null,
 };
+
+/** The pages: what on Home opens each, its address, and the test ID of the page. */
+const pages = [
+  { name: 'Framsteg', opener: 'standing-open', address: '/progress', page: 'progress' },
+  { name: 'the settings', opener: 'settings', address: '/settings', page: 'settings-page' },
+] as const;
 
 const testReleases = releases
   .bundledReleases()
@@ -64,23 +72,19 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function pressHead() {
-  await fireEvent.press(screen.getByTestId('standing-open'));
-}
-
-/** Waits until Framsteg stands still as itself, and takes touches. */
-async function grown() {
+/** Waits until the page stands still as itself, and takes touches. */
+async function grown(page: string) {
   await waitFor(() => {
-    expect(screen.getByTestId('progress')).toHaveProp('pointerEvents', 'auto');
+    expect(screen.getByTestId(page)).toHaveProp('pointerEvents', 'auto');
   });
 }
 
 /** Waits until Home stands there again, with all that it had. */
-async function home() {
+async function home(page: string) {
   await waitFor(() => {
     expect(screen).toHavePathname('/');
   });
-  expect(screen.queryByTestId('progress')).toBeNull();
+  expect(screen.queryByTestId(page)).toBeNull();
   expect(homeFrame.homeGone.get()).toBe(0);
 }
 
@@ -90,10 +94,20 @@ function presentationOf(element: TestInstance | null): unknown {
   return element.props.stackPresentation ?? presentationOf(element.parent);
 }
 
-describe.each([
-  { phone: 'an iPhone', os: 'ios', presentation: 'push' },
-  { phone: 'Android', os: 'android', presentation: 'transparentModal' },
-] as const)('TC-APP-239 the way between Home and Framsteg on $phone (D-200)', (on) => {
+/** Each page on each phone. */
+const everyWay = pages.flatMap((page) =>
+  (
+    [
+      { phone: 'an iPhone', os: 'ios', presentation: 'push' },
+      { phone: 'Android', os: 'android', presentation: 'transparentModal' },
+    ] as const
+  ).map((phone) => ({ ...page, ...phone })),
+);
+
+describe.each(everyWay)('TC-APP-239 the way between Home and $name on $phone (C57)', (on) => {
+  const { opener, address, page } = on;
+  const open = () => fireEvent.press(screen.getByTestId(opener));
+
   beforeEach(() => {
     jest.replaceProperty(Platform, 'OS', on.os);
     jest.replaceProperty(homeFrame, 'homeStaysUnder', on.os === 'android');
@@ -101,29 +115,29 @@ describe.each([
 
   it('grows out of the head of Home and goes back into it, time after time', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await pressHead();
-    await grown();
-    expect(screen).toHavePathname('/progress');
+    await open();
+    await grown(page);
+    expect(screen).toHavePathname(address);
     expect(screen).toHaveSearchParams({ from: 'home' });
     // Only an ordinary page has the swipe back of an iPhone, and only a page that lets Home through keeps it drawn on Android.
-    expect(presentationOf(screen.getByTestId('progress'))).toBe(on.presentation);
+    expect(presentationOf(screen.getByTestId(page))).toBe(on.presentation);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
-    await home();
+    await home(page);
 
-    await pressHead();
-    await grown();
+    await open();
+    await grown(page);
     await act(() => {
       backs.at(-1)?.();
     });
-    await home();
+    await home(page);
   });
 
   it('goes back into Home with the figures that have changed since', async () => {
     await renderRouter(routes, { initialUrl: '/' });
     const before = String(screen.getByTestId('standing-open').props.accessibilityLabel);
-    await pressHead();
-    await grown();
+    await open();
+    await grown(page);
 
     await act(() => {
       router.push('/other');
@@ -136,52 +150,55 @@ describe.each([
     await act(() => {
       router.back();
     });
-    expect(screen).toHavePathname('/progress');
+    expect(screen).toHavePathname(address);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
-    await home();
+    await home(page);
     expect(screen.getByTestId('standing-open').props.accessibilityLabel).not.toBe(before);
   });
 
   it('closes at once with the phone’s Back before it has grown', async () => {
     await renderRouter(routes, { initialUrl: '/' });
     await act(() => {
-      router.push({ pathname: '/progress', params: { from: 'home' } });
+      router.push({ pathname: address, params: { from: 'home' } });
     });
-    expect(screen.getByTestId('progress')).toHaveProp('pointerEvents', 'box-only');
+    expect(screen.getByTestId(page)).toHaveProp('pointerEvents', 'box-only');
     await act(() => {
       backs.at(-1)?.();
     });
-    await home();
+    await home(page);
   });
 });
 
-describe('TC-APP-239 the way between Home and Framsteg (D-200)', () => {
+describe.each(pages)('TC-APP-239 the way between Home and $name (C57)', (way) => {
+  const { opener, address, page } = way;
+  const open = () => fireEvent.press(screen.getByTestId(opener));
+
   it('stands as itself again when another page opened over it on its way back', async () => {
     await renderRouter(routes, { initialUrl: '/' });
-    await pressHead();
-    await grown();
+    await open();
+    await grown(page);
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     await act(() => {
       router.push('/other');
     });
     // The page closes the other one as it arrives, and is still there itself.
     await waitFor(() => {
-      expect(screen).toHavePathname('/progress');
+      expect(screen).toHavePathname(address);
     });
-    await grown();
+    await grown(page);
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
-    await home();
+    await home(page);
   });
 
   it('opens as any other page when the phone asks for reduced motion', async () => {
     jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
     await renderRouter(routes, { initialUrl: '/' });
-    await pressHead();
-    expect(screen).toHavePathname('/progress');
+    await open();
+    expect(screen).toHavePathname(address);
     expect(screen).toHaveSearchParams({});
-    expect(screen.getByTestId('progress')).toHaveProp('pointerEvents', 'auto');
+    expect(screen.getByTestId(page)).toHaveProp('pointerEvents', 'auto');
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
-    await home();
+    await home(page);
   });
 });

@@ -118,16 +118,20 @@ describe('haptics', () => {
 
   it('TC-APP-184 turns the haptics off in Inställningar and keeps the choice', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
-    expect(screen.getByTestId('haptics-on')).toBeChecked();
+    expect(screen.getByRole('switch', { name: /^Vibrationer, / })).toBeChecked();
 
-    expect(await feelOf('haptics-off')).toEqual([]);
+    expect(await feelOf('settings-haptics')).toEqual([]);
 
-    expect(screen.getByTestId('haptics-off')).toBeChecked();
+    expect(screen.getByTestId('settings-haptics')).not.toBeChecked();
     expect(Storage.getItemSync('haptics')).toBe('off');
+    expect(await feelOf('settings-speed')).toEqual([]);
     expect(await feelOf('speed-0.75')).toEqual([]);
+    expect(await feelOf('speed-sheet-done')).toEqual([]);
 
-    // The first haptic comes with the choice that turns them on.
-    expect(await feelOf('haptics-on')).toEqual(['rigid']);
+    // The first haptic comes with the press that turns them on.
+    expect(await feelOf('settings-haptics')).toEqual(['rigid']);
+    expect(screen.getByTestId('settings-haptics')).toBeChecked();
+    expect(await feelOf('settings-speed')).toEqual(['soft']);
     expect(await feelOf('speed-1')).toEqual(['rigid']);
   });
 
@@ -305,7 +309,12 @@ describe('haptics', () => {
       page: '/signs/practice',
       controls: ['question-language-en', 'read-aloud', 'close-button'],
     },
-    { page: '/settings', controls: ['reset-app', 'cancel-reset', 'back-button'] },
+    {
+      page: '/settings',
+      controls: ['settings-language', 'language-sheet-done', 'settings-version', 'version-action'],
+    },
+    { page: '/settings', controls: ['settings-tour'] },
+    { page: '/settings', controls: ['back-button'] },
   ])(
     'TC-APP-217 gives the buttons, rows and tools of every part the same thud: $page $controls',
     async ({ page, controls }) => {
@@ -329,10 +338,17 @@ describe('haptics', () => {
 
   it('TC-APP-217 gives the choices of every part the same click', async () => {
     await renderRouter(routes, { initialUrl: '/settings' });
-    for (const choice of ['secondary-en', 'secondary-none', 'speed-0.75']) {
-      expect([choice, await feelOf(choice)]).toEqual([choice, ['rigid']]);
-      // Chosen already, it changes nothing.
-      expect([choice, await feelOf(choice)]).toEqual([choice, []]);
+    for (const [row, choices] of [
+      ['settings-secondary', ['secondary-en', 'secondary-none']],
+      ['settings-speed', ['speed-0.75']],
+    ] as const) {
+      await feelOf(row);
+      for (const choice of choices) {
+        expect([choice, await feelOf(choice)]).toEqual([choice, ['rigid']]);
+        // Chosen already, it changes nothing.
+        expect([choice, await feelOf(choice)]).toEqual([choice, []]);
+      }
+      await feelOf(`${row.replace('settings-', '')}-sheet-done`);
     }
   });
 });

@@ -10,6 +10,7 @@ import RootLayout from '../../app/_layout';
 import * as config from '../account/config';
 import { storeOf } from '../store/stores';
 import { clearStoredChoices, secureItems, setDeviceLanguage } from '../test/device';
+import { rowSays } from '../test/settings';
 
 import { ChangeEmailScreen } from './ChangeEmailScreen';
 import { SettingsScreen } from './SettingsScreen';
@@ -74,7 +75,7 @@ async function press(name: string | RegExp) {
 
 async function openChange() {
   await renderRouter(routes, { initialUrl: '/settings' });
-  await press('Byt e-postadress');
+  await fireEvent.press(screen.getByTestId('settings-email'));
 }
 
 async function askForCode(email: string) {
@@ -135,7 +136,7 @@ describe('change of email address (SWR-APP-088)', () => {
     ]);
 
     await press('Tillbaka');
-    expect(screen.getByText('Inloggad som new@example.org')).toBeOnTheScreen();
+    expect(rowSays('settings-email')).toBe('E-postadress, new@example.org');
   });
 
   it('refuses a malformed address and the current one without asking the API', async () => {

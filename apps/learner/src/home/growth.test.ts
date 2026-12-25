@@ -2,9 +2,8 @@
 import { describe, expect, it } from '@jest/globals';
 import { makeMutable } from 'react-native-reanimated';
 
-import type { HomeFrame } from '../home/homeFrame';
-
 import { cardOnTheWay, cardsIn, headIn, letsThrough, roomFor, scoreMoved } from './growth';
+import type { HomeFrame } from './homeFrame';
 
 /** The page at a shape from 0, as Home, to 1, as itself, with its own words or without them. */
 function at(shape: number, own = 1) {

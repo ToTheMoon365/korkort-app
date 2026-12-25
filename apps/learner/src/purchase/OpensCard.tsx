@@ -10,9 +10,9 @@ import { AppText } from '../design/AppText';
 import { useFit } from '../design/fit';
 import { colours, meaningColours } from '../design/tokens';
 import { Hairline, WhiteCard } from '../design/WhiteCard';
+import { CornerMark, Marked } from '../home/Marked';
 import { PartDrawing } from '../home/PartDrawing';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { CornerMark, Marked } from '../practice/PracticeDrawings';
 import { coachAvatar } from '../welcome/art';
 
 import { openingSteps, settle, stepOf, type Followed } from './wayMotion';

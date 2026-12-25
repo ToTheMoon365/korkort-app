@@ -274,11 +274,14 @@ function measured(lengths: readonly (number | undefined)[]): lengths is readonly
  */
 export function WelcomeTour({
   onStart,
+  done,
   handOver,
   away = false,
 }: {
   /** Leads to the sign-in, from the last page with Get started or from another with Skip. */
   onStart: (fromLastPage: boolean) => void;
+  /** The label of the last page's button, when the tour leads somewhere else than to the sign-in. */
+  done?: string;
   /** How far the sign-in has come in over the tour, from 0 to 1. */
   handOver?: SharedValue<number>;
   /** Whether the sign-in stands over the tour, or is on its way in or out. */
@@ -622,7 +625,7 @@ export function WelcomeTour({
             }}
           >
             <Button
-              label={t('welcome.start')}
+              label={done ?? t('welcome.start')}
               onPress={() => {
                 onStart(true);
               }}

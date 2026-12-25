@@ -8,7 +8,14 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { parseRelease } from '@teoriproffs/content-schema';
 import { fetch as streamingFetch } from 'expo/fetch';
-import { act, fireEvent, getMockContext, renderRouter, screen } from 'expo-router/testing-library';
+import {
+  act,
+  fireEvent,
+  getMockContext,
+  renderRouter,
+  screen,
+  waitFor,
+} from 'expo-router/testing-library';
 
 import * as config from '../account/config';
 import * as releases from '../content/releases';
@@ -280,13 +287,15 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
     await screen.findByText('Du är inloggad.');
     await checkShown();
-    await screen.findByTestId('settings', {}, { timeout: 3000 });
+    await screen.findByTestId('settings-card', {}, { timeout: 3000 });
+    await checkShown();
+    await screen.unmount();
 
     secureItems().set('session.token', 'token');
     secureItems().set('session.email', 'tester@example.org');
     await renderRouter(appDirectory, { initialUrl: '/settings' });
     await checkShown();
-    await press('Byt e-postadress');
+    await press('E-postadress, tester@example.org');
     await checkShown();
     await fireEvent.changeText(screen.getByLabelText('Ny e-postadress'), 'new@example.org');
     await press('Skicka kod');
@@ -295,6 +304,43 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await press('Byt adress');
     await screen.findByText(/Din e-postadress är nu new@example.org/);
     await checkShown();
+  });
+
+  it('the settings: every sheet, and the page of a tester with its own', async () => {
+    secureItems().set('session.token', 'test-session:haidar@test.se');
+    secureItems().set('session.email', 'haidar@test.se');
+    await renderRouter(appDirectory, { initialUrl: '/settings' });
+    await screen.findByTestId('settings-card');
+    for (const [opener, sheet, button] of [
+      ['settings-card', 'card-sheet', 'card-sheet-done'],
+      ['settings-licence', 'licence-sheet', 'licence-sheet-done'],
+      ['settings-level', 'level-sheet', 'level-sheet-done'],
+      ['settings-test-day', 'test-day-sheet', 'test-day-done'],
+      ['settings-language', 'language-sheet', 'language-sheet-done'],
+      ['settings-secondary', 'secondary-sheet', 'secondary-sheet-done'],
+      ['settings-speed', 'speed-sheet', 'speed-sheet-done'],
+      ['settings-sign-out', 'sign-out-sheet', 'sign-out-cancel'],
+      ['settings-version', 'version-sheet', 'version-action'],
+    ] as const) {
+      await fireEvent.press(screen.getByTestId(opener));
+      expect(screen.getByTestId(sheet)).toBeOnTheScreen();
+      await checkShown();
+      await fireEvent.press(screen.getByTestId(button));
+      await waitFor(() => {
+        expect(screen.queryByTestId(sheet)).toBeNull();
+      });
+    }
+
+    await fireEvent.press(screen.getByTestId('settings-tester-row'));
+    await checkShown();
+    for (const [opener, button] of [
+      ['tester-content', 'content-sheet-done'],
+      ['reset-app', 'cancel-reset'],
+    ] as const) {
+      await fireEvent.press(screen.getByTestId(opener));
+      await checkShown();
+      await fireEvent.press(screen.getByTestId(button));
+    }
   });
 
   it('Hela vägen: the offer with a period that is too short, the guarantee, and the page of a learner with access', async () => {
