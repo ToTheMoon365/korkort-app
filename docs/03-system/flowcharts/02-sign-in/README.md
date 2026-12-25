@@ -1,6 +1,6 @@
 # Sign-in
 
-The sign-in with an email code: S02 with the terms of S04, and S03, in the two places where the sign-in opens. Over the welcome tour it leads to S31 or Home, and as a screen of its own it opens from the popup of a lock or of the free version, the settings, the coach or Premium.
+The sign-in with an email code: S02 with the terms of S04, and S03, in the two places where the sign-in opens. Over the welcome tour it leads to S31 or Home, and as a screen of its own it opens from the popup of a lock or of the free version, the settings, the coach or Hela vägen.
 
 | | |
 |---|---|
@@ -27,6 +27,6 @@ The screens as the app shows them, in the order that the learner meets them, wit
 
 - [03 Getting to know a new learner](../03-new-learner/README.md), after the right code of a new account.
 - [04 Home](../04-home/README.md), signed in, and after "Prova gratis utan konto".
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), after a lock, when the account has no premium.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), back to the offer that the sign-in opened from, when the account has no access.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).

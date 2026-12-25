@@ -29,7 +29,7 @@ window.SPEC = {
     { id: 'nBack', kind: 'note', x: RX, below: 'nKnown', gap: 26, w: RW, title: 'Signs that come back', text: ['A missed sign comes back in the same round after three others, until the learner has it right, and stays in "Att öva igen" until a later round.', 'A sign that the learner knows comes back after 1, 3, 8, 20 and 50 days (SWR-APP-271).'] },
     { id: 'nPhone', kind: 'note', x: RX, below: 'nBack', gap: 26, w: RW, text: ['In the pilot, the answers about signs stay on the phone, as the answers of the checks do.'] },
 
-    { id: 'toLock', kind: 'connector', x: LX, alignTop: 's18', dy: 14, w: LW, title: 'The popup of the lock (C52), with the ways to sign in and to premium', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'toLock', kind: 'connector', x: LX, alignTop: 's18', dy: 14, w: LW, title: 'The popup of the lock (C52), with the way to Hela vägen', link: '../10-access-and-purchase/flowchart.drawio.svg' },
     { id: 'toConversations', kind: 'connector', x: LX, below: 'toLock', gap: 34, w: LW, title: 'Coach: AI-coachen (S45), about road signs', link: '../09-coach/conversations.drawio.svg' },
     { id: 'none', kind: 'state', x: LX, below: 'toConversations', gap: 34, w: LW, title: '"Paketet har inga vägmärken ännu."', text: ['The card says it, and there is no button.'] },
     { id: 'fromCheck', kind: 'connector', x: LX, alignMid: 'pick', w: LW, title: 'Teorikunskap and Din plan: "Öva skyltarna" after the check of a moment about signs (S41)', link: '../04-home/book.drawio.svg' },

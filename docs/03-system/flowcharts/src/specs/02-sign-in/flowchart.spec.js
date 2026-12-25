@@ -28,7 +28,7 @@ window.SPEC = {
     { id: 'lResend', kind: 'step', x: LX, below: 'lExpired', gap: 20, w: LW, text: ['"Skicka ny kod", 60 seconds after the last code, or at once after a wrong or blocked one: a new code goes out, and the timer starts again. Too many codes and no connection show as on S02.'] },
 
     { id: 'dCode', kind: 'decision', cx: MC, below: 's03', gap: 72, w: 230, html: 'The code' },
-    { id: 'nTest', kind: 'note', x: LX, alignMid: 'dCode', w: LW, text: ['A development build without the API\'s address has a test server, which sends no email. There, the code is 123456 for every address, and three accounts have premium (SWR-APP-269).'] },
+    { id: 'nTest', kind: 'note', x: LX, alignMid: 'dCode', w: LW, text: ['A development build without the API\'s address has a test server, which sends no email. There, the code is 123456 for every address, and three accounts have Hela vägen (SWR-APP-269).'] },
     { id: 'rMissing', kind: 'state', x: RX, w: RW, y: (N) => N.s03.y + N.s03.h + 34, text: ['"Skriv alla sex siffror i koden."'] },
     { id: 'rWrong', kind: 'state', x: RX, below: 'rMissing', gap: 16, w: RW, text: ['"Koden stämmer inte eller har gått ut. Försök igen eller be om en ny kod." The cells shake and turn red, and a new code may go out at once.'] },
     { id: 'rBlocked', kind: 'state', x: RX, below: 'rWrong', gap: 16, w: RW, text: ['"För många fel försök. Be om en ny kod." The button becomes "Skicka ny kod" (SWR-API-010).'] },
@@ -41,8 +41,8 @@ window.SPEC = {
     { id: 'dWhere', kind: 'decision', cx: MC, below: 'restore', gap: 64, w: 270, h: 124, html: 'Where did the<br>sign-in open?' },
     { id: 'homeTour', kind: 'connector', x: LX, alignMid: 'dWhere', w: LW, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
     { id: 'homeOther', kind: 'connector', x: RX, alignMid: 'dWhere', w: 320, title: 'Home (S01), signed in', link: '../04-home/flowchart.drawio.svg' },
-    { id: 'sync', kind: 'step', x: MX, below: 'dWhere', gap: 64, w: MW, text: ['Waits until the first sync has brought the account\'s access, and then opens the locked function in place of the sign-in (SWR-APP-152). Without access, the page of the lock opens again, with the popup that says what premium holds (SWR-APP-262).'] },
-    { id: 'access', kind: 'connector', cx: MC, below: 'sync', gap: 56, w: 320, title: 'Locks, the free version and premium', link: '../10-access-and-purchase/flowchart.drawio.svg' },
+    { id: 'sync', kind: 'step', x: MX, below: 'dWhere', gap: 64, w: MW, text: ['Waits until the first sync has brought the account\'s access, and then opens what the lock had stopped in place of the sign-in (SWR-APP-152). From the offer, an account without access comes back to it, with the same access period chosen (SWR-APP-308).'] },
+    { id: 'access', kind: 'connector', cx: MC, below: 'sync', gap: 56, w: 320, title: 'Locks, the free version and Hela vägen', link: '../10-access-and-purchase/flowchart.drawio.svg' },
   ],
   groups: [
     { id: 'gS02', label: 'S02 stays, with what the learner wrote, and shows', x: RX - 20, x2: RX + RW + 20, top: (N) => N.rInput.y - 44, bottom: (N) => N.rOffline.y + N.rOffline.h + 20 },
@@ -78,8 +78,8 @@ window.SPEC = {
     { from: 'restore', fs: 'b', to: 'dWhere', ts: 't' },
     { from: 's31', fs: 'b', to: 'dWhere', ts: 't', ta: 0.5, via: [{ y: (N) => N.restore.y + N.restore.h + 30 }], label: { text: 'When S31 ends', seg: 0, t: 0.5 } },
     { from: 'dWhere', fs: 'l', to: 'homeTour', ts: 'r', label: { text: 'Over the tour' } },
-    { from: 'dWhere', fs: 'r', to: 'homeOther', ts: 'l', label: { text: 'Settings, coach, S28, C53' } },
-    { from: 'dWhere', fs: 'b', to: 'sync', ts: 't', label: { text: 'A lock' } },
+    { from: 'dWhere', fs: 'r', to: 'homeOther', ts: 'l', label: { text: 'Settings, coach, C53' } },
+    { from: 'dWhere', fs: 'b', to: 'sync', ts: 't', label: { text: 'A lock, or the offer (S28)' } },
     { from: 'sync', fs: 'b', to: 'access', ts: 't', label: { text: 'No access' } },
   ],
 };

@@ -19,6 +19,6 @@ From the head of Home to what raises the score: where the learner stands, how it
 - [04 Home](../04-home/README.md), back to Home or Din plan, and to the lesson of a moment (S40) in Teorikunskap from the sheet of a test area.
 - [05 Practice](../05-practice/README.md), for the weakest test area, for another area from its sheet, and for mixed questions before the first picture.
 - [06 Exam](../06-exam/README.md), for the start of an exam (S11) once every test area is at or over the pass mark.
-- [10 Locks, the free version and premium](../10-access-and-purchase/README.md), from the lock on the likely score in the free version.
+- [10 Locks, the free version and Hela vägen](../10-access-and-purchase/README.md), from the lock on the likely score in the free version.
 
 What the part does not have yet is in the list [Not in the app yet](../README.md#not-in-the-app-yet).
