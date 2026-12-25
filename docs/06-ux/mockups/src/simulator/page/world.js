@@ -15,6 +15,7 @@ import {
   railing,
   school,
 } from './town.js';
+import { block, shelter, wall, within } from './city.js';
 import { signPost } from './signs.js';
 import { LIGHT, environment, skyDome } from './sky.js';
 
@@ -169,6 +170,7 @@ export class World {
         x = Math.cos(a) * q,
         y = Math.sin(a) * q;
       if (plan.road(clamp(x, -59, 59), clamp(y, -59, 59)) < 7) continue;
+      if (plan.map?.buildings.some((b) => within(b.shape, x, y, 6))) continue;
       const k = r();
       far.push({
         kind: k < 0.5 ? 'spruce' : k < 0.78 ? 'birch' : 'broad',
@@ -470,49 +472,8 @@ export class World {
       );
     } else {
       const R = plan.outer,
-        q = R + 13,
-        r = random(4),
-        H = [
-          ['#8c2b20', '#3b3735'],
-          ['#e9e4d6', '#43403f'],
-          ['#d9a441', '#8a3f2c'],
-          ['#5b7684', '#3b3735'],
-        ];
-      [45, 135, 225, 315].forEach((d, i) => {
-        const a = (d * Math.PI) / 180,
-          x = Math.cos(a) * q * 1.12,
-          y = Math.sin(a) * q * 1.12;
-        put(house({ colour: H[i][0], roof: H[i][1], seed: i + 1 }), x, y, y > 0 ? 0 : Math.PI);
-      });
-      const T = [],
-        clear = (x, y, m) => plan.road(x, y) > m;
-      for (let k = 0; k < 420 && T.length < 34; k++) {
-        const a = r() * 6.283,
-          d = R + 8.5 + r() * 26,
-          x = Math.cos(a) * d,
-          y = Math.sin(a) * d;
-        if (
-          !clear(x, y, 5.6) ||
-          [45, 135, 225, 315].some(
-            (w) =>
-              Math.hypot(
-                x - Math.cos((w * Math.PI) / 180) * q * 1.12,
-                y - Math.sin((w * Math.PI) / 180) * q * 1.12,
-              ) < 7.6,
-          ) ||
-          T.some((t) => Math.hypot(t[2] - x, t[3] - y) < 4.4)
-        )
-          continue;
-        const e = r();
-        T.push([
-          e < 0.3 ? 'birch' : e < 0.62 ? 'broad' : e < 0.84 ? 'spruce' : 'bush',
-          1 + Math.floor(r() * 2),
-          x,
-          y,
-          0.85 + r() * 0.3,
-        ]);
-      }
-      const I = plan.island;
+        I = plan.island,
+        T = plan.map ? await this.town(put, lamps) : this.suburb(put);
       for (const [kind, seed, a, d, k] of [
         ['birch', 1, 1.1, 0.24, 0.72],
         ['birch', 2, 3.4, 0.3, 0.62],
@@ -537,12 +498,11 @@ export class World {
         ),
       );
       for (const arm of plan.arms) {
-        const P = (d, v) => [arm.u[0] * d + arm.t[0] * v, arm.u[1] * d + arm.t[1] * v],
-          face = arm.a + Math.PI,
+        const P = (d, v) => arm.P(d, v),
           w = plan.hw(arm, R + 1);
-        const post = async (list, d, v, turn = face, o) => {
+        const post = async (list, d, v, back = 0) => {
           const [x, y] = P(d, v);
-          put(await signPost(list, o), x, y, turn);
+          put(await signPost(list), x, y, arm.angleAt(d) + Math.PI + back);
         };
         await Promise.all([
           post(
@@ -553,13 +513,8 @@ export class World {
             R + 1.6,
             plan.hw(arm, R + 2) + 1.25,
           ),
-          post([['b3-1', 0.6]], plan.zebraAt[1] + 0.35, plan.hw(arm, R + 9) + 0.75),
-          post(
-            [['b3-1', 0.6]],
-            plan.zebraAt[0] - 0.35,
-            -plan.hw(arm, R + 5) - 0.85,
-            face + Math.PI,
-          ),
+          post([['b3-1', 0.6]], arm.zebraAt[1] + 0.35, plan.hw(arm, R + 9) + 0.75),
+          post([['b3-1', 0.6]], arm.zebraAt[0] - 0.35, -plan.hw(arm, R + 5) - 0.85, Math.PI),
           ...(plan.lanes > 1
             ? [
                 post(
@@ -578,12 +533,117 @@ export class World {
           y = Math.sin(a) * (I - 0.35);
         put(await signPost([['x1', 1.5, true]], { low: 0.55 }), x, y, a + Math.PI - 0.25);
         lamps([
-          [...P(R + 11.5, w + 4.9), arm.a - Math.PI / 2 + (arm.t[0] * 0 || 0)],
+          [...P(R + 11.5, w + 4.9), arm.a - Math.PI / 2],
           [...P(R + 24, -plan.hw(arm, R + 24) - 1.0), arm.a + Math.PI / 2],
           [...P(R + 38, plan.hw(arm, R + 38) + 1.0), arm.a - Math.PI / 2],
         ]);
       }
     }
+  }
+  /** Houses and gardens round a roundabout that is on no map. Gives the trees. */
+  suburb(put) {
+    const { plan } = this,
+      R = plan.outer,
+      q = R + 13,
+      r = random(4),
+      H = [
+        ['#8c2b20', '#3b3735'],
+        ['#e9e4d6', '#43403f'],
+        ['#d9a441', '#8a3f2c'],
+        ['#5b7684', '#3b3735'],
+      ];
+    [45, 135, 225, 315].forEach((d, i) => {
+      const a = (d * Math.PI) / 180,
+        x = Math.cos(a) * q * 1.12,
+        y = Math.sin(a) * q * 1.12;
+      put(house({ colour: H[i][0], roof: H[i][1], seed: i + 1 }), x, y, y > 0 ? 0 : Math.PI);
+    });
+    const T = [],
+      clear = (x, y, m) => plan.road(x, y) > m;
+    for (let k = 0; k < 420 && T.length < 34; k++) {
+      const a = r() * 6.283,
+        d = R + 8.5 + r() * 26,
+        x = Math.cos(a) * d,
+        y = Math.sin(a) * d;
+      if (
+        !clear(x, y, 5.6) ||
+        [45, 135, 225, 315].some(
+          (w) =>
+            Math.hypot(
+              x - Math.cos((w * Math.PI) / 180) * q * 1.12,
+              y - Math.sin((w * Math.PI) / 180) * q * 1.12,
+            ) < 7.6,
+        ) ||
+        T.some((t) => Math.hypot(t[2] - x, t[3] - y) < 4.4)
+      )
+        continue;
+      const e = r();
+      T.push([
+        e < 0.3 ? 'birch' : e < 0.62 ? 'broad' : e < 0.84 ? 'spruce' : 'bush',
+        1 + Math.floor(r() * 2),
+        x,
+        y,
+        0.85 + r() * 0.3,
+      ]);
+    }
+    return T;
+  }
+  /** What the map has round a roundabout: houses, bus stops, walls and lamps. Gives the trees. */
+  async town(put, lamps) {
+    const { here: g, plan } = this,
+      { map } = plan,
+      r = random(9),
+      slope = (x, y) => {
+        const e = 0.3,
+          dx = plan.road(x + e, y) - plan.road(x - e, y),
+          dy = plan.road(x, y + e) - plan.road(x, y - e),
+          L = Math.hypot(dx, dy) || 1;
+        return [dx / L, dy / L];
+      },
+      // The map gives a road its middle and not always its width, so what would stand on it moves out.
+      beside = ([x, y], room) => {
+        for (let k = 0; k < 60 && plan.road(x, y) < room; k++) {
+          const [dx, dy] = slope(x, y);
+          x += dx * 0.15;
+          y += dy * 0.15;
+        }
+        return [x, y];
+      };
+    map.buildings.forEach((b, i) => g.add(block(b, i)));
+    map.shelters.forEach((s) => g.add(shelter(s, plan.road)));
+    map.walls.forEach((line) => g.add(wall(line)));
+    map.fences.forEach((line) => g.add(railing(line, 1.05)));
+    lamps(
+      map.lamps.map((p) => {
+        const [x, y] = beside(p, 0.7),
+          [dx, dy] = slope(x, y);
+        return [x, y, Math.atan2(-dy, -dx)];
+      }),
+    );
+    // The sign of a bus stop stands where the front of the bus stops.
+    for (const line of map.platforms) {
+      const m = [0, 1].map((k) => (line[0][k] + line.at(-1)[k]) / 2),
+        arm = plan.arms.reduce((p, q) =>
+          Math.abs(q.local(...m)[1]) < Math.abs(p.local(...m)[1]) ? q : p,
+        ),
+        out = arm.local(...m)[1] < 0,
+        [front] = [line[0], line.at(-1)].sort(
+          (p, q) => (arm.local(...q)[0] - arm.local(...p)[0]) * (out ? 1 : -1),
+        ),
+        [x, y] = beside(front, 0.6);
+      put(
+        await signPost([['e22-1', 0.6]], { low: 2.3 }),
+        x,
+        y,
+        arm.angleAt(arm.local(x, y)[0]) + (out ? Math.PI * 2 : Math.PI),
+      );
+    }
+    return map.trees.map((p) => [
+      r() < 0.7 ? 'broad' : 'birch',
+      1 + Math.floor(r() * 2),
+      ...beside(p, 1.2),
+      0.85 + r() * 0.35,
+    ]);
   }
   look(eye, at, fov) {
     this.cam.position.set(...eye);

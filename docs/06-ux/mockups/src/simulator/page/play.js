@@ -473,10 +473,13 @@ const start = () => {
   show('.top', true);
   show('.views', true);
   show('.pedal', false);
+  show('.spot', Boolean(sc.spot));
+  $('.spot b').textContent = sc.spot || '';
   ({ explain, order, stop: () => stopScene() })[sc.kind]();
 };
 const match = (q) => {
   const s = q.toLowerCase();
+  if (/danska|göteborg/.test(s)) return 'danska';
   if (/dubb|två körf|byt|vilket körf/.test(s)) return 'dubbel';
   if (/skol|barn|stann|broms|hinner|boll/.test(s)) return 'skola';
   if (/rond|cirk/.test(s)) return 'rondell';
@@ -531,6 +534,7 @@ function home() {
   lay(null);
   show('.top', false);
   show('.views', false);
+  show('.spot', false);
   show('.pedal', false);
   cam.to('above');
   sheet('start');
@@ -662,10 +666,11 @@ $('.rows').innerHTML = [
   ['Vilket körfält i en dubbel rondell?'],
   ['Vem kör först i en korsning?'],
   ['Hinner jag stanna vid en skola?'],
+  ['Danska vägen i Göteborg', 'Riktig plats'],
 ]
   .map(
-    ([t]) =>
-      `<button data-ask="${t}"><span>${t}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93402b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`,
+    ([t, tag]) =>
+      `<button data-ask="${t}"><span>${t}</span>${tag ? `<em>${tag}</em>` : ''}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93402b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`,
   )
   .join('');
 /** Draws the next picture of a film, with everything that moves on the page dt seconds later. */

@@ -1,5 +1,6 @@
 // The scenes as descriptions. From a description the place, the road users, their ways and the steps are worked out.
-import { Way, crossing, roundabout, street } from './places.js';
+import { DANSKA_VAGEN } from './danska-vagen.js';
+import { Way, crossing, mapped, roundabout, street } from './places.js';
 import { Traffic, cornersOf, inRoundabout, meeting, poseOf, touch } from './traffic.js';
 const DT = 1 / 60;
 /** Runs a scene from its start to its end, and writes down where everyone is 30 times a second. */
@@ -239,6 +240,39 @@ export const SCENES = {
     event: 2.4,
     users: () => [],
   },
+};
+/** Cars that stand in some of the parking spaces that the map has. */
+const parkedIn = (plan, some) =>
+  some.map(([space, look], i) => {
+    const p = plan.map.parking[space],
+      side = (k) => [p[k], p[(k + 1) % 4]],
+      long = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]),
+      half = ([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+      [a, b] = (long(side(0)) > long(side(1)) ? [1, 3] : [0, 2]).map((k) => half(side(k))),
+      out = (k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k],
+      way = new Way([out(-3), out(4)]),
+      s = way.length / 2;
+    return { id: `p${i}`, kind: 'car', parked: true, look, way, s, v: 0, drive: () => s };
+  });
+/** The same lesson in a real place: only the place is another, and everything else is worked out again. */
+SCENES.danska = {
+  ...SCENES.rondell,
+  place: () => mapped(DANSKA_VAGEN),
+  users: (plan) => [
+    ...SCENES.rondell.users(plan),
+    ...parkedIn(plan, [
+      [27, 'red'],
+      [29, 'silver'],
+      [32, 'green'],
+    ]),
+  ],
+  spot: 'Danska vägen, Göteborg',
+  limit: 50,
+  made: [
+    'Gator, hus och träd ur kartan',
+    'Buss, taxi, gående och ett barn',
+    'Väjningen är kontrollerad',
+  ],
 };
 // ---------------------------------------------------------------- who drives first
 /** Plays an order: each one starts when those before it have left its way. */

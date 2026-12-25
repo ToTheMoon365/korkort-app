@@ -36,7 +36,7 @@ cp "$simplifier/LICENSE.md" "$OUT/vendor/LICENSE-meshoptimizer"
 cp "$here/index.html" "$OUT/"
 cp "$here"/page/*.js "$OUT/page/"
 cp "$root"/docs/03-system/flowcharts/src/fonts/ReadexPro-{400Regular,600SemiBold}.woff "$OUT/fonts/"
-for sign in a15-1 b1-1 b3-1 c31-3 d3-1 x1; do
+for sign in a15-1 b1-1 b3-1 c31-3 d3-1 e22-1 x1; do
   cp "$root/content/se-b/media/sign-$sign.svg" "$OUT/signs/"
 done
 

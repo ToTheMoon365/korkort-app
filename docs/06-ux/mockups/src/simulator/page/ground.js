@@ -74,8 +74,8 @@ export function groundMap(plan) {
         y = q0(j),
         e = plan.road(x, y);
       E[j * m + i] = e;
-      T[j * m + i] = plan.track(x, y);
-      W[j * m + i] = clamp(plan.walk(x, y, e), 0, 1);
+      if (e < 1) T[j * m + i] = plan.track(x, y);
+      if (e > -1) W[j * m + i] = clamp(plan.walk(x, y, e), 0, 1);
     }
   const soft = (F, i, j) => {
     const u = (i + 0.5) / c + 0.5,

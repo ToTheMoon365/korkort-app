@@ -8,6 +8,46 @@ const near = (u, c, w) => Math.exp(-(((u - c) / w) ** 2)),
   smax = (a, b, k) => -smin(-a, -b, k),
   RAD = Math.PI / 180;
 export const SIDE = { S: -90, E: 0, N: 90, W: 180 };
+/** How far a point is from the line between two others. */
+const beside = ([ax, ay], [bx, by], x, y) => {
+  const ux = bx - ax,
+    uy = by - ay,
+    t = clamp(((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1), 0, 1);
+  return Math.hypot(x - ax - ux * t, y - ay - uy * t);
+};
+
+/** The ground that a line with a width covers, one shape for each stretch of it. */
+const strips = ({ line, width }) =>
+  line.slice(1).map((q, i) => {
+    const p = line[i],
+      half = width / 2;
+    return {
+      box: [
+        Math.min(p[0], q[0]) - half,
+        Math.min(p[1], q[1]) - half,
+        Math.max(p[0], q[0]) + half,
+        Math.max(p[1], q[1]) + half,
+      ],
+      d: (x, y) => beside(p, q, x, y) - half,
+    };
+  });
+/** How far it is to the nearest of many shapes, and `room` when none is that near. The shapes lie in squares, so that only a few are measured. */
+const nearest = (shapes, room, size = 8) => {
+  const squares = new Map(),
+    of = (v) => Math.floor(v / size);
+  for (const s of shapes)
+    for (let i = of(s.box[0] - room); i <= of(s.box[2] + room); i++)
+      for (let j = of(s.box[1] - room); j <= of(s.box[3] + room); j++) {
+        const key = i * 1000 + j;
+        if (!squares.has(key)) squares.set(key, []);
+        squares.get(key).push(s);
+      }
+  return (x, y) => {
+    let d = room;
+    for (const s of squares.get(of(x) * 1000 + of(y)) || []) d = Math.min(d, s.d(x, y));
+    return d;
+  };
+};
 
 // ---------------------------------------------------------------- the way of someone who drives, cycles or walks
 /** A curve from a point with its direction to another. */
@@ -105,20 +145,60 @@ export class Way {
     return { s: k * this.step, d: Math.sqrt(best) };
   }
 }
-const zebra = (paint, u, t, d0, d1, v0, v1) => {
+/**
+ * One of the roads that meet in a roundabout, from the middle and outwards: straight at an angle, or
+ * along a line of points from map data. A point on it is d metres out and v metres to the left of
+ * that way, which is the side of those who drive in.
+ */
+class Arm {
+  constructor({ name, angle = SIDE[name], line, ...rest }) {
+    Object.assign(this, rest, { name });
+    this.a = line ? Math.atan2(line[0][1], line[0][0]) : angle * RAD;
+    this.u = [Math.cos(this.a), Math.sin(this.a)];
+    this.t = [-this.u[1], this.u[0]];
+    this.way = line && new Way([[0, 0], ...line], 1.5);
+  }
+  P(d, v) {
+    if (!this.way) return [this.u[0] * d + this.t[0] * v, this.u[1] * d + this.t[1] * v];
+    const q = this.way.at(d);
+    return [q.x - Math.sin(q.a) * v, q.y + Math.cos(q.a) * v];
+  }
+  /** Which way the road goes there, outwards. */
+  angleAt(d) {
+    return this.way ? this.way.at(d).a : this.a;
+  }
+  /** How far out a point is, and how far to the side. */
+  local(x, y) {
+    if (!this.way) return [x * this.u[0] + y * this.u[1], x * this.t[0] + y * this.t[1]];
+    const { p, a, step } = this.way,
+      n = p.length;
+    let best = 1e9,
+      k = 0;
+    const look = (from, to, by) => {
+      for (let i = from; i < to; i += by) {
+        const d = (p[i][0] - x) ** 2 + (p[i][1] - y) ** 2;
+        if (d < best) {
+          best = d;
+          k = i;
+        }
+      }
+    };
+    // The nearest of every eighth point, and then of those round it.
+    look(0, n, 8);
+    look(Math.max(0, k - 7), Math.min(n, k + 8), 1);
+    const c = Math.cos(a[k]),
+      s = Math.sin(a[k]),
+      X = x - p[k][0],
+      Y = y - p[k][1];
+    return [k * step + X * c + Y * s, Y * c - X * s];
+  }
+}
+const zebra = (paint, arm, d0, d1, v0, v1) => {
   const n = Math.round((v1 - v0) / 1.0),
     w = (v1 - v0) / n;
   for (let i = 0; i < n; i++) {
     const v = v0 + (i + 0.5) * w;
-    paint.push(
-      bar(
-        u[0] * d0 + t[0] * v,
-        u[1] * d0 + t[1] * v,
-        u[0] * d1 + t[0] * v,
-        u[1] * d1 + t[1] * v,
-        0.5,
-      ),
-    );
+    paint.push(bar(...arm.P(d0, v), ...arm.P(d1, v), 0.5));
   }
 };
 const teeth = (paint, at, v0, v1) => {
@@ -131,8 +211,8 @@ const teeth = (paint, at, v0, v1) => {
     paint.push(wedge([a, b, m]));
   }
 };
-const arrow = (paint, u, t, d, v, kinds) => {
-  const P = (a, b) => [u[0] * (d - a) + t[0] * (v + b), u[1] * (d - a) + t[1] * (v + b)],
+const arrow = (paint, arm, d, v, kinds) => {
+  const P = (a, b) => arm.P(d - a, v + b),
     line = (a, b, c, e, w) => paint.push(bar(...P(a, b), ...P(c, e), w));
   line(0, 0, 2.4, 0, 0.15);
   if (kinds.includes('straight')) {
@@ -242,7 +322,12 @@ export function street({ half = 3.3, lane = 1.65, bay = 2.15, from = -17, to = 1
   };
 }
 
-/** A roundabout with one or two lanes, and with a crossing for people who walk at each arm. */
+/**
+ * A roundabout with one or two lanes, and with a crossing for people who walk at each arm. An arm is
+ * a side of the world, or an object with its line, lanes, island and crossing from map data. `paths`
+ * are walks and cycle tracks from the map, and take the place of the walk that follows the road.
+ * `yards` are ways of asphalt beside the roads, and `parking` the spaces for parked cars.
+ */
 export function roundabout({
   lanes = 1,
   island = lanes > 1 ? 9.2 : 7,
@@ -252,66 +337,82 @@ export function roundabout({
   split = 2.4,
   lane = 3.4,
   wide = {},
+  paths = null,
+  yards = [],
+  parking = [],
+  mid = [0, -3.4],
+  ...rest
 } = {}) {
   const inner = island + apron,
     outer = inner + width * lanes,
-    tail = 15,
-    zebraAt = [outer + 5.2, outer + 8.2],
     paint = [],
-    A = arms.map((name) => {
-      const a = SIDE[name] * RAD,
-        n = wide[name] ?? lanes;
-      return { name, a, u: [Math.cos(a), Math.sin(a)], t: [-Math.sin(a), Math.cos(a)], n };
+    A = arms.map((q) => {
+      const o = typeof q === 'string' ? { name: q } : q,
+        arm = new Arm({ split, lane, tail: 15, n: wide[o.name] ?? lanes, ...o });
+      arm.zebraAt = o.zebra
+        ? [Math.max(o.zebra - 1.5, outer + 2.4), Math.max(o.zebra + 1.5, outer + 5.4)]
+        : [outer + 5.2, outer + 8.2];
+      return arm;
     });
-  const gapAt = (d) => (split / 2) * ss(outer + tail + 13, outer + tail - 1, d),
-    hw = (arm, d) => gapAt(d) + arm.n * lane + 0.15;
-  const splitter = (d, v) => {
+  /** Half the island between the two ways of an arm, where it is still that wide. */
+  const gapAt = (arm, d) => (arm.split / 2) * ss(outer + arm.tail + 13, outer + arm.tail - 1, d),
+    hw = (arm, d) => gapAt(arm, d) + arm.n * arm.lane + 0.15;
+  const splitter = (arm, d, v) => {
+    if (!arm.split) return 9;
     const e = outer + 0.9,
-      half = mix(split / 2 - 0.1, 0.42, clamp((d - e) / (tail - 1), 0, 1)),
-      body = smax(smax(Math.abs(v) - half, e - d, 0.8), d - outer - tail, 0.7);
-    return smax(body, -Math.max(zebraAt[0] - 0.1 - d, d - zebraAt[1] - 0.1), 0.25);
+      half = mix(arm.split / 2 - 0.1, 0.42, clamp((d - e) / (arm.tail - 1), 0, 1)),
+      body = smax(smax(Math.abs(v) - half, e - d, 0.8), d - outer - arm.tail, 0.7);
+    return smax(body, -Math.max(arm.zebraAt[0] - 0.1 - d, d - arm.zebraAt[1] - 0.1), 0.25);
   };
+  /** How far it is to the asphalt beside the roads. */
+  const yard = nearest([...yards.flatMap(strips), ...parking.map(wedge)], 7);
+  for (const space of parking)
+    space.forEach((p, i) => {
+      const q = space[(i + 1) % space.length];
+      if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 3.6) paint.push(bar(...p, ...q, 0.1));
+    });
   const road = (x, y) => {
     const r = Math.hypot(x, y);
     let d = r - outer,
       isl = 9;
     for (const arm of A) {
-      const s = x * arm.u[0] + y * arm.u[1],
-        v = x * arm.t[0] + y * arm.t[1];
+      const [s, v] = arm.local(x, y);
       if (s > -2) {
         d = smin(d, Math.max(Math.abs(v) - hw(arm, s), 2 - s), 7.5);
-        if (s > outer - 1 && s < outer + tail + 2) isl = Math.min(isl, splitter(s, v));
+        if (s > outer - 1 && s < outer + arm.tail + 2) isl = Math.min(isl, splitter(arm, s, v));
       }
     }
+    if (yards.length || parking.length) d = smin(d, yard(x, y), 2);
     return Math.max(d, inner - r, -isl);
   };
   for (const arm of A) {
-    const { u, t, n } = arm,
-      at = (v, out = 0) => {
-        const q = Math.sqrt(Math.max((outer + 0.35) ** 2 - v * v, 1)) + out + 0.18;
-        return [u[0] * q + t[0] * v, u[1] * q + t[1] * v];
-      };
-    teeth(paint, at, split / 2 + 0.15, split / 2 + n * lane - 0.05);
-    zebra(paint, u, t, zebraAt[0], zebraAt[1], split / 2 + 0.1, split / 2 + n * lane + 0.05);
-    zebra(paint, u, t, zebraAt[0], zebraAt[1], -split / 2 - n * lane - 0.05, -split / 2 - 0.1);
-    const P = (d, v) => [u[0] * d + t[0] * v, u[1] * d + t[1] * v];
-    for (let d = outer + tail + 0.6; d < 58; d += 4) {
-      const g = gapAt(d);
+    const { n } = arm,
+      side = arm.split / 2,
+      at = (v, out = 0) =>
+        arm.P(Math.sqrt(Math.max((outer + 0.35) ** 2 - v * v, 1)) + out + 0.18, v),
+      P = (d, v) => arm.P(d, v),
+      gap = (d) => gapAt(arm, d);
+    teeth(paint, at, side + 0.15, side + n * arm.lane - 0.05);
+    zebra(paint, arm, ...arm.zebraAt, side + 0.1, side + n * arm.lane + 0.05);
+    zebra(paint, arm, ...arm.zebraAt, -side - n * arm.lane - 0.05, -side - 0.1);
+    const lines = arm.split ? outer + arm.tail + 0.6 : arm.zebraAt[1] + 1;
+    for (let d = lines; d < 58; d += 4) {
+      const g = gap(d);
       if (g > 0.35) {
         paint.push(
-          bar(...P(d, g), ...P(d + 4, gapAt(d + 4)), 0.12),
-          bar(...P(d, -g), ...P(d + 4, -gapAt(d + 4)), 0.12),
+          bar(...P(d, g), ...P(d + 4, gap(d + 4)), 0.12),
+          bar(...P(d, -g), ...P(d + 4, -gap(d + 4)), 0.12),
         );
       } else paint.push(bar(...P(d, 0), ...P(d + 1, 0), 0.12));
     }
     if (n > 1)
       for (const s of [1, -1])
-        for (let d = zebraAt[1] + 1; d < 58; d += s > 0 && d < outer + tail ? 1.8 : 4) {
-          const v = gapAt(d) + lane;
+        for (let d = arm.zebraAt[1] + 1; d < 58; d += s > 0 && d < outer + arm.tail ? 1.8 : 4) {
+          const v = gap(d) + arm.lane;
           paint.push(
             bar(
               ...P(d, s * v),
-              ...P(d + (s > 0 && d < outer + tail ? 1.8 : 1), s * (gapAt(d + 1) + lane)),
+              ...P(d + (s > 0 && d < outer + arm.tail ? 1.8 : 1), s * (gap(d + 1) + arm.lane)),
               0.12,
             ),
           );
@@ -320,9 +421,10 @@ export function roundabout({
       for (const [k, kinds] of [
         [0, ['straight', 'left']],
         [1, ['straight', 'right']],
-      ])
-        for (const d of [zebraAt[1] + 7.2])
-          arrow(paint, u, t, d, gapAt(d) + (k + 0.5) * lane, kinds);
+      ]) {
+        const d = arm.zebraAt[1] + 7.2;
+        arrow(paint, arm, d, gap(d) + (k + 0.5) * arm.lane, kinds);
+      }
   }
   if (lanes > 1) {
     const r = inner + width,
@@ -345,29 +447,32 @@ export function roundabout({
         for (const e of [-0.78, 0.78])
           m = Math.max(m, near(r, ringAt(k) + e, 0.32) * ss(outer + 0.4, outer - 0.4, r));
       for (const arm of A) {
-        const s = x * arm.u[0] + y * arm.u[1],
-          v = Math.abs(x * arm.t[0] + y * arm.t[1]);
+        const [s, v] = arm.local(x, y);
         if (s > outer - 2)
           for (let k = 0; k < arm.n; k++)
             for (const e of [-0.78, 0.78])
               m = Math.max(
                 m,
-                near(v, gapAt(s) + lane * (k + 0.5) + e, 0.3) * ss(outer - 1.5, outer + 1.5, s),
+                near(Math.abs(v), gapAt(arm, s) + arm.lane * (k + 0.5) + e, 0.3) *
+                  ss(outer - 1.5, outer + 1.5, s),
               );
       }
       return m;
     };
   // The walk is a slope of a metre with 0.5 at its edge, so that the edge is sharp in any map.
+  const lined = paths && nearest(paths.flatMap(strips), 1);
   const walk = (x, y, d) => {
     const r = Math.hypot(x, y);
     if (r < inner + 0.5) return r - island + 0.5;
-    let w = Math.min(d - 1.6, 4.3 - d) + 0.5;
+    let w = lined ? 0 : Math.min(d - 1.6, 4.3 - d) + 0.5;
     for (const arm of A) {
-      const s = x * arm.u[0] + y * arm.u[1],
-        v = Math.abs(x * arm.t[0] + y * arm.t[1]);
-      if (s > outer - 1 && s < outer + tail + 2 && v < split / 2 + 0.6) return 1;
-      if (v < hw(arm, s) + 3) w = Math.max(w, Math.min(s - zebraAt[0], zebraAt[1] - s) + 0.6);
+      const [s, side] = arm.local(x, y),
+        v = Math.abs(side);
+      if (s > outer - 1 && s < outer + arm.tail + 2 && v < arm.split / 2 + 0.6) return 1;
+      if (v < hw(arm, s) + (lined ? 5 : 3))
+        w = Math.max(w, Math.min(s - arm.zebraAt[0], arm.zebraAt[1] - s) + 0.6);
     }
+    if (lined) w = Math.max(w, 0.5 - lined(x, y));
     return w;
   };
   const arm = (name) => A.find((q) => q.name === name);
@@ -378,11 +483,9 @@ export function roundabout({
       kin = o.lane ?? 0,
       kring = o.ring ?? kin,
       kout = o.out ?? kring,
-      r = lanes > 1 ? ringAt(lanes > 1 ? kring : 0) : ringAt(0),
-      offIn = (d) => gapAt(d) + lane * (kin + 0.5),
-      offOut = (d) => gapAt(d) + lane * (kout + 0.5),
-      P = (d) => [f.u[0] * d + f.t[0] * offIn(d), f.u[1] * d + f.t[1] * offIn(d)],
-      Q = (d) => [g.u[0] * d - g.t[0] * offOut(d), g.u[1] * d - g.t[1] * offOut(d)];
+      r = ringAt(lanes > 1 ? kring : 0),
+      P = (d) => f.P(d, gapAt(f, d) + f.lane * (kin + 0.5)),
+      Q = (d) => g.P(d, -gapAt(g, d) - g.lane * (kout + 0.5));
     const e = (lanes > 1 ? 10.5 : 9.2) / r;
     let a0 = f.a + e,
       a1 = g.a - e;
@@ -391,17 +494,19 @@ export function roundabout({
     const T = (a) => [-Math.sin(a), Math.cos(a)],
       C = (a) => [Math.cos(a) * r, Math.sin(a) * r],
       d0 = outer + 1.8,
+      inwards = f.angleAt(d0) + Math.PI,
+      outwards = g.angleAt(d0),
       pts = [];
     for (let d = 70; d > d0 + 0.5; d -= 1) pts.push(P(d));
-    pts.push(...hermite(P(d0), [-f.u[0], -f.u[1]], C(a0), T(a0)));
+    pts.push(...hermite(P(d0), [Math.cos(inwards), Math.sin(inwards)], C(a0), T(a0)));
     const n = Math.max(1, Math.round((a1 - a0) / 0.05));
     for (let i = 1; i < n; i++) pts.push(C(a0 + ((a1 - a0) * i) / n));
-    pts.push(...hermite(C(a1), T(a1), Q(d0), g.u));
+    pts.push(...hermite(C(a1), T(a1), Q(d0), [Math.cos(outwards), Math.sin(outwards)]));
     for (let d = d0 + 1; d < 70; d += 1) pts.push(Q(d));
     const w = new Way(pts);
     w.yieldAt = w.near(...P(outer + 1.0)).s;
-    w.zebraIn = w.near(...P(zebraAt[1] + 0.9)).s;
-    w.zebraOut = w.near(...Q(zebraAt[0] - 0.6)).s;
+    w.zebraIn = w.near(...P(f.zebraAt[1] + 0.9)).s;
+    w.zebraOut = w.near(...Q(g.zebraAt[0] - 0.6)).s;
     w.leave = w.near(...C(a1)).s;
     w.enter = w.near(...C(a0)).s;
     return w;
@@ -409,13 +514,12 @@ export function roundabout({
   /** Across an arm at the zebra: from the side of those who drive in, or from the other. */
   const across = (name, back = false) => {
     const q = arm(name),
-      d = (zebraAt[0] + zebraAt[1]) / 2,
-      w = hw(q, d) + 5.5,
-      P = (v) => [q.u[0] * d + q.t[0] * v, q.u[1] * d + q.t[1] * v];
-    const way = new Way(back ? [P(-w), P(w)] : [P(w), P(-w)]);
-    way.kerb = 5.5;
-    way.over = 2 * w - 5.5;
-    return way;
+      d = (q.zebraAt[0] + q.zebraAt[1]) / 2,
+      w = hw(q, d) + 5.5;
+    const line = new Way(back ? [q.P(d, -w), q.P(d, w)] : [q.P(d, w), q.P(d, -w)]);
+    line.kerb = 5.5;
+    line.over = 2 * w - 5.5;
+    return line;
   };
   return {
     kind: 'roundabout',
@@ -428,15 +532,24 @@ export function roundabout({
     inner,
     outer,
     island,
-    zebraAt,
-    split,
-    lane,
     lanes,
     arms: A,
     reach: outer,
-    mid: [0, -3.4],
+    mid,
     hw,
-    gapAt,
-    tail,
+    ...rest,
   };
 }
+
+/** A roundabout from map data, as tools/place.mjs writes it. The map gives the middle of the ring's lane. */
+export const mapped = (place, { width = 5.6, apron = 1.4 } = {}) =>
+  roundabout({
+    island: place.radius - width / 2 - apron,
+    apron,
+    width,
+    arms: place.arms,
+    paths: place.paths,
+    yards: place.yards,
+    parking: place.parking,
+    map: place,
+  });

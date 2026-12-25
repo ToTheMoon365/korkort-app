@@ -1,6 +1,6 @@
 // Draws the pictures of a film of the page, 30 for each second, one chapter at a time:
 //
-//   node tools/film.mjs <address of the page> <folder> <question|order|stop|weather>
+//   node tools/film.mjs <address of the page> <folder> <question|order|stop|weather|place>
 //
 // Then ffmpeg makes the film of the chapters, for example of one:
 //
@@ -49,17 +49,28 @@ const tap = (selector) => {
   );
 };
 
+/** Writes a question as a learner does, and sends it. */
+const ask = async (text) => {
+  for (const part of text) {
+    await page.js(`document.querySelector('#q').value += ${JSON.stringify(part)}`);
+    await run(0.055);
+  }
+  await run(0.5);
+  await tap('[data-do=ask]');
+};
+
 const chapters = {
   async question() {
     await run(1.2);
-    for (const part of 'Hur funkar en rondell?') {
-      await page.js(`document.querySelector('#q').value += ${JSON.stringify(part)}`);
-      await run(0.055);
-    }
-    await run(0.5);
-    await tap('[data-do=ask]');
+    await ask('Hur funkar en rondell?');
     await until("S.mode === 'end'");
     await run(1.6);
+  },
+  async place() {
+    await run(0.8);
+    await ask('Danska vägen i Göteborg');
+    await until('S.step === 3');
+    await run(3.2);
   },
   async order() {
     await page.js("void ask('korsning')");

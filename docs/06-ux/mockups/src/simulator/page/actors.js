@@ -1,7 +1,7 @@
 // Those who take part, drawn where the traffic says that they are.
 import * as THREE from 'three';
 import { mix } from './flat.js';
-import { vehicle, stuff } from './materials.js';
+import { paint, vehicle, stuff } from './materials.js';
 import { cyclist, person } from './people.js';
 import { busBoard } from './signs.js';
 import { poseOf } from './traffic.js';
@@ -94,15 +94,57 @@ const roofSign = () => {
   g.position.set(-0.15, 0, 1.555);
   return g;
 };
+/** Cars that stand parked. They never move, so each part of the model is drawn once for all of them. */
+const parkedCars = (model, users) => {
+  const g = new THREE.Group(),
+    body = paint('#ffffff'),
+    m = new THREE.Matrix4(),
+    spots = users.map((u) => {
+      const p = poseOf(u);
+      return new THREE.Matrix4().makeRotationZ(p.a).setPosition(p.x, p.y, 0);
+    });
+  for (const part of model.parts) {
+    const own = part.wheel
+        ? model.meta.wheels
+            .filter(([, , deep]) => part.deep === undefined || !!part.deep === !!deep)
+            .map(([x, y]) =>
+              new THREE.Matrix4()
+                .makeRotationZ(y < 0 ? Math.PI : 0)
+                .setPosition(x, y, model.meta.radius),
+            )
+        : [new THREE.Matrix4()],
+      painted = part.material === 'paint' || part.material === 'second',
+      mesh = new THREE.InstancedMesh(
+        part.geometry,
+        painted ? body : stuff[part.material] || stuff.gloss,
+        spots.length * own.length,
+      );
+    spots.forEach((spot, i) =>
+      own.forEach((q, k) => {
+        mesh.setMatrixAt(i * own.length + k, m.multiplyMatrices(spot, q));
+        if (painted) mesh.setColorAt(i * own.length + k, new THREE.Color(COATS[users[i].look]));
+      }),
+    );
+    mesh.userData.shared = true;
+    mesh.castShadow = part.material === 'caster';
+    mesh.receiveShadow = true;
+    if (/glass|lens/.test(part.material)) mesh.renderOrder = 5;
+    g.add(mesh);
+  }
+  return g;
+};
 export class Actors {
   constructor(world, M, users) {
     this.w = world;
     this.g = new THREE.Group();
     world.here.add(this.g);
+    const still = users.filter((u) => u.parked);
+    if (still.length) this.g.add(parkedCars(M.car, still));
     this.list = users.map((u) => {
       let o;
       const look = u.look || u.id;
-      if (u.kind === 'walk') {
+      if (u.parked) o = new THREE.Group();
+      else if (u.kind === 'walk') {
         const K = {
           adult: ['adult', { jacket: '#3f6f8f', trousers: '#2a2d35', hair: '#6b4326' }],
           man: [
@@ -192,6 +234,7 @@ export class Actors {
   show(A, B, k, clock, night = 0) {
     const beams = [];
     this.list.forEach(({ u, o }, i) => {
+      if (u.parked) return;
       const a = A[i],
         b = B[i] || a,
         s = mix(a.s, b.s, k),
@@ -247,16 +290,16 @@ export class Actors {
           x.visible = lit > 0;
         });
       });
-      const brake = !u.parked && (o.userData.at.acc < -0.55 || v < 0.06) ? 1 : 0;
+      const brake = o.userData.at.acc < -0.55 || v < 0.06 ? 1 : 0;
       q.brake.forEach((x) => {
         x.material.opacity = brake ? 0.95 : 0.34 * night;
-        x.visible = !u.parked && (brake > 0 || night > 0);
+        x.visible = brake > 0 || night > 0;
       });
       q.head.forEach((x) => {
         x.material.opacity = 0.8 * night;
-        x.visible = night > 0 && !u.parked;
+        x.visible = night > 0;
       });
-      if (night > 0 && !u.parked) {
+      if (night > 0) {
         const L = LIGHTS[u.kind].front;
         beams.push([p.x + Math.cos(p.a) * L[0], p.y + Math.sin(p.a) * L[0], 0.68, 1, p.a]);
       }

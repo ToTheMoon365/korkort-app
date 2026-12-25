@@ -1,6 +1,6 @@
 // Walks through the page as a learner does, checks what it answers and saves the pictures:
 //
-//   node tools/walk.mjs <address of the page> <folder> [rondell] [dubbel] [korsning] [skola]
+//   node tools/walk.mjs <address of the page> <folder> [rondell] [dubbel] [korsning] [skola] [danska]
 //
 // It walks two scenes at a time, or only those that are named.
 import { mkdirSync } from 'node:fs';
@@ -121,6 +121,8 @@ walks.dubbel = async (tools) => {
   await tools.expect('Rätt', 'who drives by the rules comes through');
 };
 
+walks.danska = walks.rondell;
+
 let failures = 0;
 async function walk(name) {
   const page = await open(address);
@@ -152,7 +154,7 @@ async function walk(name) {
   }
   await page.close();
 }
-const names = named.length ? named : ['rondell', 'dubbel', 'korsning', 'skola'];
+const names = named.length ? named : ['rondell', 'dubbel', 'korsning', 'skola', 'danska'];
 const next = async () => {
   for (let name = names.shift(); name; name = names.shift()) await walk(name);
 };
