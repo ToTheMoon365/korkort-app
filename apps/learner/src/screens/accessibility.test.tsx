@@ -15,6 +15,7 @@ import {
   renderRouter,
   screen,
   waitFor,
+  within,
 } from 'expo-router/testing-library';
 
 import * as config from '../account/config';
@@ -97,6 +98,12 @@ function optionsOfShown(): { right: string; wrong: string } {
   const wrong = options.find((option) => !option.correct)?.id;
   if (right === undefined || wrong === undefined) throw new Error(`No question ${id}.`);
   return { right, wrong };
+}
+
+/** Signs the tester in on the test server. */
+function asTester() {
+  secureItems().set('session.token', 'test-session:haidar@test.se');
+  secureItems().set('session.email', 'haidar@test.se');
 }
 
 /** A fake API that answers every request with success, as the sign-in tests do. */
@@ -300,15 +307,15 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
     await fireEvent.changeText(screen.getByLabelText('Ny e-postadress'), 'new@example.org');
     await press('Skicka kod');
     await checkShown();
-    await fireEvent.changeText(screen.getByLabelText('Kod'), '123456');
-    await press('Byt adress');
-    await screen.findByText(/Din e-postadress är nu new@example.org/);
+    await fireEvent.changeText(screen.getByLabelText('Koden från mejlet, sex siffror'), '123456');
+    await screen.findByText('Din adress är bytt.');
+    await checkShown();
+    await screen.findByTestId('settings-card', {}, { timeout: 3000 });
     await checkShown();
   });
 
-  it('the settings: every sheet, and the page of a tester with its own', async () => {
-    secureItems().set('session.token', 'test-session:haidar@test.se');
-    secureItems().set('session.email', 'haidar@test.se');
+  it('the settings: every sheet', async () => {
+    asTester();
     await renderRouter(appDirectory, { initialUrl: '/settings' });
     await screen.findByTestId('settings-card');
     for (const [opener, sheet, button] of [
@@ -330,18 +337,42 @@ describe('TC-APP-053 and TC-APP-055: the states of the flows', () => {
         expect(screen.queryByTestId(sheet)).toBeNull();
       });
     }
+  });
 
-    await fireEvent.press(screen.getByTestId('settings-tester-row'));
+  it('the page of a tester: every sheet, and the receipts of what is made up', async () => {
+    asTester();
+    await renderRouter(appDirectory, { initialUrl: '/tester' });
+    await screen.findByTestId('tester-page');
     await checkShown();
     for (const [opener, button] of [
+      ['tester-time-left', 'time-left-sheet-done'],
+      ['tester-purchase', 'made-up-cancel'],
+      ['jump-two-weeks', 'cancel-jump'],
+      ['tester-day', 'day-sheet-done'],
       ['tester-content', 'content-sheet-done'],
+      ['tester-updates', 'updates-sheet-done'],
       ['reset-app', 'cancel-reset'],
     ] as const) {
       await fireEvent.press(screen.getByTestId(opener));
       await checkShown();
       await fireEvent.press(screen.getByTestId(button));
+      await waitFor(() => {
+        expect(screen.queryByTestId(button)).toBeNull();
+      });
     }
-  });
+
+    // Two purchases, of which the latest has been paid back.
+    for (const end of ['made-up-paid', 'made-up-refunded']) {
+      await fireEvent.press(screen.getByTestId('tester-purchase'));
+      await fireEvent.press(screen.getByTestId(end));
+      await fireEvent.press(screen.getByTestId('made-up-buy'));
+      await waitFor(() => {
+        expect(screen).toHavePathname('/receipts');
+      });
+      await checkShown();
+      await fireEvent.press(within(screen.getByTestId('receipts')).getByTestId('back-button'));
+    }
+  }, 20_000);
 
   it('Hela vägen: the offer with a period that is too short, the guarantee, and the page of a learner with access', async () => {
     fakeApi();
