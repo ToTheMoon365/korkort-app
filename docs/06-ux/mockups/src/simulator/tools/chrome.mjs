@@ -7,11 +7,19 @@ import { join } from 'node:path';
 
 const pause = (ms) => new Promise((next) => setTimeout(next, ms));
 
+// A tool that stops halfway takes its browsers with it, so that none is left in the memory.
+const browsers = new Set();
+process.once('exit', () => browsers.forEach((chrome) => chrome.kill()));
+for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => process.exit(1));
+
 /**
- * Opens the page and waits until its title says ok. `slow` is how many times slower the processor
- * is, so that a computer can stand in for a phone.
+ * Opens the page and waits until `there` is true, which is when its title says ok. `slow` is how many times
+ * slower the processor is, so that a computer can stand in for a phone.
  */
-export async function open(url, { width = 412, height = 860, scale = 1.5, slow = 1 } = {}) {
+export async function open(
+  url,
+  { width = 412, height = 860, scale = 1.5, slow = 1, there = "document.title === 'ok'" } = {},
+) {
   const profile = mkdtempSync(join(tmpdir(), 'simulator-'));
   const chrome = spawn(
     process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -28,6 +36,8 @@ export async function open(url, { width = 412, height = 860, scale = 1.5, slow =
     ],
     { stdio: ['ignore', 'ignore', 'pipe'] },
   );
+  browsers.add(chrome);
+  chrome.on('exit', () => browsers.delete(chrome));
   const address = await new Promise((found, failed) => {
     let said = '';
     chrome.stderr.on('data', (data) => {
@@ -82,8 +92,13 @@ export async function open(url, { width = 412, height = 860, scale = 1.5, slow =
     }
     throw new Error(`Never true: ${expression}`);
   };
-  const shot = async (file, quality = 90) => {
-    const picture = await send('Page.captureScreenshot', { format: 'jpeg', quality });
+  /** Saves a picture of the screen, or of a part of the page that is larger than it. */
+  const shot = async (file, quality = 90, size = null) => {
+    const picture = await send('Page.captureScreenshot', {
+      format: 'jpeg',
+      quality,
+      ...(size && { captureBeyondViewport: true, clip: { x: 0, y: 0, ...size, scale: 1 } }),
+    });
     writeFileSync(file, Buffer.from(picture.data, 'base64'));
   };
   const middle = (selector) =>
@@ -120,9 +135,9 @@ export async function open(url, { width = 412, height = 860, scale = 1.5, slow =
   if (slow > 1) await send('Emulation.setCPUThrottlingRate', { rate: slow });
   await send('Page.navigate', { url });
   try {
-    await until('/^(ok|error)/.test(document.title)');
+    await until(`${there} || document.title.startsWith('error')`);
     const title = await js('document.title');
-    if (title !== 'ok') throw new Error(title);
+    if (title.startsWith('error')) throw new Error(title);
   } catch (error) {
     await close();
     throw new Error([error.message, ...faults].join('\n'));

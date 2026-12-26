@@ -1,6 +1,6 @@
 // Draws the pictures of a film of the page, 30 for each second, one chapter at a time:
 //
-//   node tools/film.mjs <address of the page> <folder> <question|order|stop|weather|place>
+//   node tools/film.mjs <address of the page> <folder> <page|question|order|stop|weather|place>
 //
 // Then ffmpeg makes the film of the chapters, for example of one:
 //
@@ -12,8 +12,11 @@ import { open } from './chrome.mjs';
 const [address, folder, chapter] = process.argv.slice(2);
 const into = join(folder, chapter);
 mkdirSync(into, { recursive: true });
-const look = chapter === 'weather' ? '&scene=skola' : '';
-const page = await open(`${address}?film${look}`, { width: 412, height: 892, scale: 2 });
+const page = await open(`${address}?film&me=${chapter === 'page' ? 'noah' : 'elin'}`, {
+  width: 412,
+  height: 892,
+  scale: 2,
+});
 let n = 0;
 const next = async () => {
   await page.js('frame(1 / 30)');
@@ -51,15 +54,42 @@ const tap = (selector) => {
 
 /** Writes a question as a learner does, and sends it. */
 const ask = async (text) => {
+  await tap('[data-do=asking]');
+  await run(0.7);
   for (const part of text) {
-    await page.js(`document.querySelector('#q').value += ${JSON.stringify(part)}`);
+    await page.js(
+      `(() => { const q = document.querySelector('#q'); q.value += ${JSON.stringify(part)}; q.dispatchEvent(new Event('input')); })()`,
+    );
     await run(0.055);
   }
   await run(0.5);
   await tap('[data-do=ask]');
 };
+/** Touches those who meet, in an order, and lets them drive. */
+const choose = async (...order) => {
+  for (const id of order) {
+    const at = `(() => { const v = A.by['${id}'].o.position.clone(); v.z = 0.8; v.project(w.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; })()`;
+    await touch(at, `pick(...${at})`);
+  }
+  await run(0.4);
+  await tap('[data-do=drive]');
+};
 
 const chapters = {
+  /** The card opens to its situation, the learner answers, and the card turns to the next one. */
+  async page() {
+    await until("S.mode === 'held' && !S.busy && document.querySelector('.hero.live')");
+    await run(1.6);
+    await tap('#home .low .btn');
+    await until("S.mode === 'order' && cam.t === 1");
+    await run(0.8);
+    await choose('taxi', 'you', 'truck');
+    await until("S.mode === 'judged'");
+    await run(1.8);
+    await tap('#step .btn[data-do=leave]');
+    await until("S.mode === 'held' && !S.away && !S.busy");
+    await run(2);
+  },
   async question() {
     await run(1.2);
     await ask('Hur funkar en rondell?');
@@ -72,21 +102,17 @@ const chapters = {
   },
   async place() {
     await run(0.8);
-    await ask('Danska vägen i Göteborg');
+    await tap('[data-do=road]');
+    await run(1);
+    await tap('#road [data-play]');
     await until('S.step === 3');
     await run(3.2);
   },
   async order() {
-    await page.js("void ask('korsning')");
+    await page.js("DO.asking(); void ask('korsning')");
     await until("S.mode === 'order' && cam.t === 1");
     await run(0.8);
-    const choose = (id) => {
-      const at = `(() => { const v = A.by['${id}'].o.position.clone(); v.z = 0.8; v.project(w.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; })()`;
-      return touch(at, `pick(...${at})`);
-    };
-    for (const id of ['you', 'taxi', 'truck']) await choose(id);
-    await run(0.4);
-    await tap('[data-do=drive]');
+    await choose('you', 'taxi', 'truck');
     await until("S.mode === 'judged'");
     await run(2.2);
     await tap('[data-do=solve]');
@@ -95,7 +121,7 @@ const chapters = {
     await run(2.8);
   },
   async stop() {
-    await page.js("void ask('skola')");
+    await page.js("DO.asking(); void ask('skola')");
     await until("S.mode === 'stopWait'");
     await run(1.8);
     await tap('[data-do=yes]');
@@ -106,8 +132,11 @@ const chapters = {
     await run(2.6);
   },
   async weather() {
-    await page.js("DO.home(); start(); S.mode = 'hold'; sheet(null); S.t = 0.4; look('seat')");
-    await page.js('cam.t = 1');
+    await page.js("void ready({ scene: 'skola', kind: 'stop' })");
+    await until("S.name === 'skola' && !S.busy");
+    await page.js(
+      "Object.assign(S, { away: true, mode: 'still', t: 0.4, view: 'seat' }); page.el.classList.add('away'); setCam('seat')",
+    );
     for (const [light, kind] of [
       ['day', 'rain'],
       ['day', 'snow'],

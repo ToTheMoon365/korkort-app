@@ -242,7 +242,7 @@ export const SCENES = {
   korsning: {
     kind: 'order',
     place: () => crossing(),
-    close: 15.5,
+    close: 17,
     limit: 40,
     made: ['Korsning utan skyltar', 'Du, en taxi och en lastbil', 'Turordningen är kontrollerad'],
     title: 'Vem kör först?',
@@ -277,7 +277,7 @@ export const SCENES = {
     made: ['Skolgata och parkerade bilar', 'En boll och ett barn', 'Stoppsträckan är räknad'],
     law: '3 kap. 14 §',
     line: 1,
-    event: 2.4,
+    event: 3.4,
     users: () => [],
   },
 };

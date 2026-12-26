@@ -24,7 +24,6 @@ export class World {
     const r = (this.r = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
-      preserveDrawingBuffer: true,
       powerPreference: 'high-performance',
     }));
     r.setPixelRatio(ratio);

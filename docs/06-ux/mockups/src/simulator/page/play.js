@@ -1,11 +1,14 @@
-// The player: the learner asks, the scene is built, it explains or asks back, and the learner tries it.
+// The player: the page of the simulator opens a situation or a scene that the learner asks for, it
+// asks or explains, and the learner tries it.
 import * as THREE from 'three';
 import { Actors } from './actors.js';
-import { Camera } from './camera.js';
+import { Camera, ease } from './camera.js';
+import { FAR, POSTS, PROPOSED } from './cards.js';
 import { Cockpit } from './cockpit.js';
 import { clamp } from './flat.js';
 import { busy } from './flow.js';
 import { edges } from './ground.js';
+import { Home, mark, picture } from './home.js';
 import { load, seams } from './load.js';
 import { sideMirror, useSeams } from './materials.js';
 import { SCENES, build, mistake, nearMiss, playOrder, stopping } from './scenes.js';
@@ -28,6 +31,7 @@ const w = new World($('canvas'), {
     shadow: Number(Q.get('shadow')) || 2048,
   }),
   cam = new Camera(w),
+  page = new Home($('#home'), Q.get('me'), Q.get('ways')?.split(',').filter(Boolean)),
   S = {
     mode: 'load',
     t: 0,
@@ -44,6 +48,7 @@ const w = new World($('canvas'), {
     turn: 0,
     tries: Math.floor(Math.random() * 12),
   };
+app.classList.toggle('framed', Q.has('frame'));
 let M,
   A,
   C,
@@ -54,17 +59,23 @@ let M,
   marks_ = null;
 w.size(...size());
 addEventListener('resize', () => w.size(...size()));
+/** What the hand feels, as in the app (D-190): a press, a choice, and an answer that is right or not. */
+const FEEL = { press: 14, choice: 8, right: [16, 90, 26], wrong: 34 },
+  feel = (what) => navigator.vibrate?.(FEEL[what]);
 const ICON = {
   good: '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#166534"/><path d="M7.4 12.4l3.1 3.1 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   bad: '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#b42318"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
 
 // ---------------------------------------------------------------- the sheet, the buttons round the scene and what they show
+const OVER = ['start', 'road', 'lock'];
 function sheet(id) {
   $$('.sheet').forEach((q) => q.classList.toggle('on', q.id === id));
+  $('.dim').classList.toggle('on', OVER.includes(id));
   const el = id && $('#' + id);
   S.high = el ? (el.offsetHeight - 24) / size()[1] : 0;
   S.sheet = id;
+  keys();
 }
 /** Fills the sheet of the scene: a title, a text, the law, a drawing of its own and the buttons. */
 function tell({ title = '', text = '', law = '', more = '', buttons = [], verdict = '' }) {
@@ -92,6 +103,22 @@ const show = (q, on) => $(q).classList.toggle('hide', !on),
     cam.to(v);
     views();
   },
+  /** What the scene has round it: the close button, the views and the name of a real place. */
+  around = (on) => {
+    show('.top', on);
+    show('.views', on);
+    show('.spot', on && Boolean(sc.spot));
+    show('.pedal', false);
+    if (on) $('.spot b').textContent = sc.spot || '';
+    else for (const q of ['.sit', '.around']) show(q, false);
+  },
+  /** Says something short, and takes it away again. */
+  toast = (text) => {
+    $('.toast').textContent = text;
+    show('.toast', true);
+    const said = (S.said = {});
+    wait(2600).then(() => S.said === said && show('.toast', false));
+  },
   /** Tells once how something works, and takes the words away again. */
   hint = (id, seconds = 4.5) => {
     if (S[id]) return;
@@ -108,6 +135,7 @@ const show = (q, on) => $(q).classList.toggle('hide', !on),
 // ---------------------------------------------------------------- the scene
 /** The lines of the road, drawn where the scene will stand. */
 function sketch(plan) {
+  w.cam.updateMatrixWorld(true);
   const [W, H] = size(),
     v = new THREE.Vector3(),
     d = edges(plan, 40).map((l) =>
@@ -144,6 +172,7 @@ async function open(name) {
   A = new Actors(w, M);
   A.cast(sc.run.T.users);
   C.place(sc.plan);
+  $('.pins').innerHTML = '';
   const { o } = A.by.you;
   o.add(C.g, G.all);
   o.userData.own = o.children.filter(
@@ -172,6 +201,7 @@ function facing(at) {
 /** One picture: where everyone is, the camera, and the inside of the car when we sit in it. */
 function draw(dt) {
   let a, b, k;
+  $('canvas').style.visibility = 'visible';
   if (live) {
     a = b = live.T.users.map((u) => ({
       s: u.s,
@@ -200,6 +230,7 @@ function draw(dt) {
   cam.sheet += (high - cam.sheet) * Math.min(1, dt * 7);
   if (!drag && S.clock > (S.until || 0)) S.turn *= Math.exp(-dt * 3.4);
   const inside = cam.step(dt, at, { glance: clamp(facing(at) + S.turn, -1.7, 1.9) });
+  if (S.door) swing();
   C.g.visible = inside;
   G.all.visible = inside && (S.kind === 'rain' || S.kind === 'snow');
   me.userData.own.forEach((q) => (q.visible = !inside));
@@ -223,6 +254,15 @@ function draw(dt) {
     });
     me.updateMatrixWorld(true);
     if (FILM || (S.n = (S.n || 0) + 1) % 2 === 0) C.mirror(w.r, w.s, me);
+  }
+  // In the card only the window is seen, so only that part of the picture is drawn, and some more over
+  // and under it while the page moves.
+  const only = cam.view === 'card' && cam.t === 1 && !S.door;
+  w.r.setScissorTest(only);
+  if (only) {
+    const { left, top, width, height } = cam.window,
+      more = S.moves ? 130 : 12;
+    w.r.setScissor(left - 1, size()[1] - top - height - more, width + 2, height + 2 * more);
   }
   w.draw(S.clock);
   pins();
@@ -307,6 +347,7 @@ function judge() {
     lane = g?.kind === 'lane';
   if (!ok) look('above');
   S.mark = ok ? null : b.id;
+  answered(ok);
   tell({
     verdict: ok ? 'good' : 'bad',
     title: ok ? 'Rätt' : 'Inte riktigt',
@@ -318,27 +359,45 @@ function judge() {
           ? `${b.name} körde i högra körfältet. Du väntar tills det är fritt.`
           : `${b.name} var redan i rondellen. Den som kör in väjer.`,
     law: walks ? '3 kap. 61 §' : lane ? '3 kap. 43 §' : '3 kap. 22 §',
-    buttons: [
-      ['Se scenen', 'again', 1],
-      [ok ? 'Kör igen' : 'Försök igen', 'try'],
-    ],
+    buttons: sc.asks
+      ? ok
+        ? [
+            ['Kör igen', 'try', 1],
+            ['Klar', 'leave'],
+          ]
+        : [['Försök igen', 'try']]
+      : [
+          ['Se scenen', 'again', 1],
+          [ok ? 'Kör igen' : 'Försök igen', 'try'],
+        ],
   });
 }
-/** The learner drives: the pedal is the only thing to hold, and the car steers itself along its way. */
-function trial() {
-  // Another traffic each time.
-  const seeds = sc.flow.seeds,
-    seed = Number(Q.get('seed')) || seeds[S.tries++ % seeds.length],
-    T = new Traffic(busy(sc, sc.plan, seed)),
+/** The traffic of a seed, with a car that drives while the learner holds the pedal. */
+function traffic(seed) {
+  const T = new Traffic(busy(sc, sc.plan, seed)),
     me = T.by.you;
   me.mine = me.gates;
   me.gates = [];
   me.behind = me.mine[0].at + 0.3;
   me.foot = (_, u, a) => (S.press ? a : -4.2);
-  live = { T, me, feet: T.users.some((u) => u.kind === 'walk' && !u.when) };
-  A.cast(T.users);
+  return { T, me, feet: T.users.some((u) => u.kind === 'walk' && !u.when) };
+}
+/** Drives up to the line as a careful driver does, to where the learner decides. */
+function toTheLine({ T, me }) {
+  const { foot, mine } = me;
+  Object.assign(me, { gates: mine, foot: undefined });
+  const there = () => me.v < 0.15 && mine[0].at - me.s - me.size.front < 2.5;
+  for (let n = 0; n < 60 * 20 && !there(); n++) T.step(1 / 60);
+  Object.assign(me, { gates: [], foot });
+}
+/** The learner drives: the pedal is the only thing to hold, and the car steers itself along its way. */
+function trial(held) {
+  // Another traffic each time.
+  const seeds = sc.flow.seeds;
+  live = held || traffic(Number(Q.get('seed')) || seeds[S.tries++ % seeds.length]);
+  A.cast(live.T.users);
   Object.assign(S, { mode: 'live', press: false, mark: null });
-  segs(0);
+  $('.segs').innerHTML = '<span class="task">Kör in när det är din tur</span>';
   look();
   sheet(null);
   show('.pedal', true);
@@ -369,6 +428,7 @@ function pick(x, y) {
     if (d < 52 && (!best || d < best.d)) best = { d, id: u.id };
   }
   if (!best) return;
+  feel('choice');
   const i = S.picked.indexOf(best.id);
   if (i >= 0) S.picked = S.picked.slice(0, i);
   else S.picked = [...S.picked, best.id];
@@ -388,6 +448,7 @@ function runOrder() {
 }
 function orderEnd() {
   S.mode = 'judged';
+  answered(!S.bad);
   if (S.bad)
     tell({
       verdict: 'bad',
@@ -407,7 +468,7 @@ function orderEnd() {
       law: sc.law,
       buttons: [
         ['Se igen', 'solve', 1],
-        ['Klar', 'home'],
+        ['Klar', 'leave'],
       ],
     });
   }
@@ -422,12 +483,12 @@ const meter = (r) => {
 const SURFACE = { dry: 'torr väg', rain: 'våt väg', snow: 'snö', fog: 'torr väg' },
   speeds = (v) =>
     `<div class="pick speeds">${[30, 40, 50].map((q) => `<button data-speed="${q}" class="${q === v ? 'on' : ''}">${q} km/h</button>`).join('')}</div>`;
-function stopScene(speed = sc.speed, asked = true) {
+function stopScene(speed = sc.speed, asked = true, from = sc.event - 2.4) {
   S.speed = speed;
   cast(stopping(sc, sc.plan, speed, S.kind));
   Object.assign(S, {
     mode: asked ? 'stopAsk' : 'stopRun',
-    t: asked ? 0 : 0.9,
+    t: asked ? from : sc.event - 1.5,
     pace: 1,
     frozen: null,
     guess: asked ? null : S.guess,
@@ -453,6 +514,7 @@ function stopEnd() {
   const r = S.run,
     ok = S.own ? r.stops : S.guess === r.stops;
   S.mode = 'judged';
+  if (!S.own) answered(ok);
   S.frozen = { v: r.stops ? 0 : r.left / 3.6 };
   lay(r);
   look('above');
@@ -470,6 +532,7 @@ function stopEnd() {
       : `Du behöver ${Math.round(r.need)} meter. Framme vid barnet kör du fortfarande ${r.left} km/h.`,
     law: sc.law,
     more: meter(r) + speeds(r.speed),
+    buttons: sc.asks ? [['Klar', 'leave']] : [],
   });
 }
 /** The way to a stop, laid on the road: before the foot reaches the brake, and while the car brakes. */
@@ -501,16 +564,225 @@ function lay(r) {
   w.here.add(marks_);
 }
 
-// ---------------------------------------------------------------- what the learner asks
+// ---------------------------------------------------------------- the page, and the window of its card
+/** The scene from its start: it explains, or asks. */
 const start = () => {
   S.mark = null;
-  show('.top', true);
-  show('.views', true);
-  show('.pedal', false);
-  show('.spot', Boolean(sc.spot));
-  $('.spot b').textContent = sc.spot || '';
-  ({ explain, order, stop: () => stopScene() })[sc.kind]();
+  around(true);
+  ({ explain, order, stop: () => stopScene(), choice: () => trial() })[S.sit?.kind || sc.kind]();
 };
+/** Builds one thing at a time, and leaves out what nobody waits for any more. */
+let work = Promise.resolve(),
+  wanted = null;
+const ready = (sit) => {
+  wanted = sit;
+  work = work.then(async () => {
+    if (wanted !== sit) return;
+    S.busy = true;
+    await hold(sit);
+    S.busy = false;
+  });
+  return work;
+};
+/** Sets a scene up with its time standing still, as the card shows it until the learner begins. */
+async function hold(sit) {
+  S.kind = sit.weather || 'dry';
+  S.light = sit.light || 'day';
+  if (S.name !== sit.scene) await open(sit.scene);
+  else w.weather(S.kind, S.light);
+  lay(null);
+  Object.assign(S, { mode: 'held', sit, t: sit.from || 0, picked: [], mark: null, frozen: null });
+  Object.assign(S, { press: false, turn: 0, own: false });
+  sc.asks = Boolean(sit.id);
+  if (sit.kind === 'choice') {
+    live = traffic(sit.seed);
+    toTheLine(live);
+    A.cast(live.T.users);
+  } else cast(sit.kind === 'stop' ? stopping(sc, sc.plan, sit.speed || sc.speed, S.kind) : sc.run);
+}
+/** Time goes on from where it stood still. */
+function run(sit) {
+  S.fresh = sit.id ? sit : null;
+  around(true);
+  if (sit.kind === 'choice') trial(live);
+  else if (sit.kind === 'stop') stopScene(sit.speed, true, sit.from);
+  else start();
+  if (history.state?.sheet) history.replaceState({ scene: true }, '');
+  else if (!history.state?.scene) history.pushState({ scene: true }, '');
+}
+/** The first answer to a situation is the one that counts. */
+function answered(right) {
+  feel(right ? 'right' : 'wrong');
+  if (S.fresh) page.played(S.fresh, right);
+  S.fresh = null;
+}
+/** Lets the world be seen through the card, when it is built. */
+async function wake() {
+  const { sit } = page;
+  await ready(sit);
+  if (page.sit !== sit || S.sit !== sit || S.mode !== 'held' || S.away) return;
+  cam.window = page.window();
+  cam.post = POSTS[sit.scene];
+  setCam('card');
+  draw(0.016);
+  page.still(false);
+}
+/** The window of the card opens to the whole screen, or closes again, while the camera flies. */
+const door = (way) =>
+  new Promise((done) => {
+    S.door = { way, done, from: page.window() };
+    app.classList.toggle('opens', way === 'opens');
+    page.hole(way === 'opens' ? 0.0001 : 1, S.door.from);
+    page.el.classList.remove('away');
+  });
+function swing() {
+  const { way, done, from } = S.door,
+    k = ease(cam.t);
+  page.hole(way === 'opens' ? Math.max(k, 0.0001) : 1 - k, from);
+  if (cam.t < 1) return;
+  S.door = null;
+  app.classList.remove('opens');
+  page.el.classList.toggle('away', way === 'opens');
+  page.hole(0);
+  done();
+}
+/** The card opens, and the situation in it goes on. */
+async function begin() {
+  if (S.away || S.door) return;
+  const { sit } = page;
+  if (page.locked(sit)) return lock();
+  await page.up(wait);
+  if (S.sit !== sit || S.mode !== 'held' || S.busy) return enter(sit, page.$('.first .pic'));
+  S.away = true;
+  const opened = door('opens');
+  run(sit);
+  cam.pace = 1.15;
+  await opened;
+}
+/** A picture on the page grows to the whole screen, and the world comes in its place when it is built. */
+async function enter(sit, el, name = sit.id) {
+  if (S.away) return;
+  S.away = true;
+  sheet(null);
+  await grow(el, picture(name));
+  page.el.classList.add('away');
+  await ready(sit);
+  run(sit);
+  setCam(S.view, S.high);
+  draw(0.016);
+  const g = $('.grow');
+  g.className = 'grow off';
+  await wait(500);
+  g.innerHTML = '';
+}
+async function grow(el, src) {
+  const g = $('.grow'),
+    img = new Image(),
+    [W, H] = size(),
+    o = app.getBoundingClientRect(),
+    r = el.getBoundingClientRect();
+  img.src = src;
+  await img.decode().catch(() => {});
+  g.replaceChildren(img);
+  const wide = (img.naturalWidth / img.naturalHeight) * H || W,
+    // As large as the place it comes from, and then as large as the screen.
+    k = Math.max(r.width / wide, r.height / H),
+    [x, y] = [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2],
+    at = (q, u, v) =>
+      `translate(${u - W / 2 - (wide * q) / 2}px, ${v - H / 2 - (H * q) / 2}px) scale(${q})`,
+    how = { duration: 520, easing: 'cubic-bezier(.45, 0, .15, 1)', fill: 'forwards' };
+  g.className = 'grow on';
+  img.animate(
+    [
+      { transform: at(k, x, y), filter: 'blur(0px)' },
+      { transform: at(1.04, W / 2, H / 2), filter: 'blur(7px)' },
+    ],
+    how,
+  );
+  const inset = [r.top - o.top, o.right - r.right, o.bottom - r.bottom, r.left - o.left];
+  g.animate(
+    [
+      { clipPath: `inset(${inset.map((q) => `${q}px`).join(' ')} round 16px)` },
+      { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+    ],
+    how,
+  );
+  await wait(520);
+}
+/** Closes the scene: the camera flies back into the window of the card, which then shows what comes next. */
+async function home() {
+  if (!S.away || S.door || S.busy || S.mode === 'build') return;
+  press(false);
+  Object.assign(S, { mode: 'leaving', picked: [], mark: null });
+  around(false);
+  sheet(null);
+  lay(null);
+  page.el.querySelector('.scroll').scrollTop = 0;
+  page.still(false);
+  cam.window = page.window();
+  cam.post = POSTS[S.name];
+  const closed = door('closes');
+  cam.to('card', 1);
+  await closed;
+  if (page.after) await page.turn(wait);
+  else {
+    page.count();
+    page.still(true);
+    await wait(420);
+  }
+  S.away = false;
+  S.fresh = null;
+  if (S.kept) toast('Scenen finns under Dina scener');
+  S.kept = false;
+  await wake();
+}
+/** The way out of a scene or a sheet, which the phone's own way back takes too. */
+const leave = () => (history.state?.scene ? history.back() : home()),
+  shut = () => (history.state?.sheet ? history.back() : sheet(null)),
+  over = (id) => {
+    if (!history.state?.sheet) history.pushState({ sheet: true }, '');
+    sheet(id);
+  };
+addEventListener('popstate', () => (S.away ? home() : sheet(null)));
+/** What Hela vägen opens, and what is free (C52): the situations, or the questions of a day. */
+function lock(asks = false) {
+  const [src, title, line, some, all] = asks
+    ? ['ask-roundabout', 'Fler frågor varje dag', 'Du ser svaret hända i trafiken.', 1, 5]
+    : [
+        'kind-order',
+        `Alla ${page.total} situationer`,
+        'Du ser vem som kör först, och varför.',
+        3,
+        page.total,
+      ];
+  const what = asks ? 'om dagen' : 'situationer';
+  $('#lock .art').innerHTML = `<img src="${picture(src)}" alt="">${mark('lock')}`;
+  $('#lock h1').textContent = title;
+  $('#lock p').textContent = line;
+  $('#lock .held').innerHTML =
+    `<div><small>Gratis</small><b>${some}</b> ${what}</div><div><small>Hela vägen</small><b>${all}</b> ${what}</div>`;
+  over('lock');
+}
+
+// ---------------------------------------------------------------- what the learner asks
+const CHEVRON = '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  /** A scene to tap. In the free version it has a lock when the question of the day is used. */
+  offer = ({ ask: name, title, picture: src }, line = '', closed = false) =>
+    `<button ${closed ? 'data-do="more"' : `data-play="${name}" data-src="${src}"`}><i class="art"><img src="${picture(src)}" alt="">${closed ? mark('lock') : ''}</i><span>${title}${line ? `<small>${line}</small>` : ''}</span>${CHEVRON}</button>`,
+  /** The scenes that the page has, by the words of a question. */
+  LIBRARY = [
+    ...PROPOSED,
+    { ask: 'korsning', title: 'Vem kör först i en korsning?', picture: 'kind-order' },
+    { ask: 'danska', title: 'Rondellen på Danska vägen', picture: 'own-road' },
+  ],
+  /** What a scene is called among the learner's own, and its picture there. */
+  NAMES = {
+    rondell: ['Rondell', 'own-roundabout'],
+    dubbel: ['Dubbel rondell', 'own-lanes'],
+    korsning: ['Korsning utan skyltar', 'own-crossing'],
+    skola: ['Skolgata', 'own-street'],
+    danska: ['Danska vägen', 'own-road'],
+  };
 const match = (q) => {
   const s = q.toLowerCase();
   if (/danska|göteborg/.test(s)) return 'danska';
@@ -520,60 +792,111 @@ const match = (q) => {
   if (/kors|höger|först|vem/.test(s)) return 'korsning';
   return null;
 };
+/** What stands in the way of a new scene: no connection, or the scenes of the day are used. */
+const stopped = () => {
+  if (!navigator.onLine || Q.get('net') === 'off') return 'Du behöver internet för en ny scen';
+  if (page.me.scenes) return '';
+  return page.me.free ? 'Du får en ny fråga imorgon' : 'Du får fem nya scener imorgon';
+};
+/** What the field has under it: proposals, or what is already there for the words that are written. */
+function offers() {
+  const q = $('#q').value.trim(),
+    name = q && match(q),
+    { scenes: n, free } = page.me,
+    used = Boolean(free && !n);
+  $('#start').classList.remove('no');
+  $('#start .lab').textContent = name ? 'Finns redan' : 'Förslag för dig';
+  $('#start .offers').innerHTML = name
+    ? offer(
+        LIBRARY.find((s) => s.ask === name),
+        'Spelas direkt',
+        used,
+      )
+    : PROPOSED.map((s) => offer(s, '', used)).join('');
+  // In the free version every question counts, and with Hela vägen only those that need a new scene.
+  $('#start .left').textContent =
+    stopped() ||
+    (free
+      ? `${n} fråga kvar idag`
+      : name
+        ? `Pilen bygger en ny scen, ${n} kvar idag`
+        : `${n} ${n === 1 ? 'ny scen' : 'nya scener'} kvar idag`);
+  $('#start .ask button').disabled = Boolean(stopped());
+}
+/** An honest no: what is nearest to the question, and the coach, who answers in words. */
+function sorry(q) {
+  const near = LIBRARY.find(
+    (s) => s.ask === (FAR.find(([words]) => words.test(q)) || FAR.at(-1))[1],
+  );
+  $('#start').classList.add('no');
+  $('#start .lab').innerHTML = '<b>Det kan jag inte visa än</b>Men det här ligger nära.';
+  $('#start .offers').innerHTML =
+    offer(near, 'Spelas direkt') +
+    `<button data-do="coach"><img src="cards/coach.svg" alt=""><span>Fråga AI-coachen<small>Svarar med ord</small></span>${CHEVRON}</button>`;
+  $('#start .left').textContent = `Frågan räknas inte, ${page.me.scenes} kvar idag`;
+}
+const item = (text) =>
+  `<div><i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${text}</div>`;
+/** A question in the learner's own words: the scene is built in front of the learner, and stays there. */
 async function ask(q) {
+  if (stopped() || S.asks) return;
   const name = match(q);
+  // The question is read, and the scene is written and checked, before anything else happens.
+  S.asks = true;
+  $('#start').classList.add('reads');
+  $('#start .left').textContent = 'Läser din fråga …';
+  $('#q').blur();
+  await wait(name ? 1100 : 1700);
+  S.asks = false;
+  $('#start').classList.remove('reads');
+  if (S.sheet !== 'start') return;
   if (!name) {
-    $('.note').textContent = 'Demon kan bara svara på frågorna i listan.';
+    sorry(q.toLowerCase());
     return;
   }
-  $('#q').blur();
-  S.mode = 'build';
+  Object.assign(S, { mode: 'build', away: true });
   sheet(null);
   $('.veil').classList.add('on');
-  const el = $('.say'),
-    rows = $$('div', el);
-  $('b', el).textContent = 'Bygger scenen';
-  rows.forEach((r, i) => {
-    r.className = '';
-    r.innerHTML = `<i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>${SCENES[name].made[i]}`;
-  });
   await wait(320);
-  const plan = SCENES[name].place();
+  page.el.classList.add('away');
+  // Whatever the card was building is left out now.
+  wanted = null;
+  await work;
+  // The sheet of the scene says what is ready, and the road is drawn over it, where the scene will stand.
+  const { place, close = 0, made, kind } = SCENES[name],
+    plan = place();
+  tell({ title: 'Bygger scenen', more: `<div class="made">${made.map(item).join('')}</div>` });
+  const check = (i) => $$('.made div')[i].classList.add('on');
   w.plan = plan;
-  setCam('above', 0.2);
+  cam.close = close;
+  setCam('above', S.high);
   sketch(plan);
-  el.classList.add('on');
-  await wait(500);
-  rows[0].classList.add('on');
+  await wait(900);
+  check(0);
   await wait(650);
-  S.busy = true;
-  await open(name);
-  S.busy = false;
-  rows[1].classList.add('on');
-  setCam('above', 0.2);
-  S.high = 0.2;
+  S.name = null;
+  const sit = { scene: name, kind };
+  await ready(sit);
+  S.mode = 'build';
+  check(1);
+  setCam('above', S.high);
   draw(0.016);
   await wait(420);
-  rows[2].classList.add('on');
-  await wait(600);
-  el.classList.remove('on');
+  check(2);
+  await wait(700);
   $('.veil').classList.remove('on');
+  $('#step').classList.add('turns');
+  await wait(160);
+  $('#q').value = '';
+  page.me.scenes -= 1;
+  page.keep(name, ...NAMES[name]);
+  S.kept = true;
+  run(sit);
+  // A scene that drives off at once lets the sheet go down first.
+  if (S.sheet !== 'step') await wait(420);
+  $('#step').classList.remove('turns');
   await wait(500);
   $('.plan').innerHTML = '';
-  start();
-}
-function home() {
-  cast(sc.run);
-  Object.assign(S, { mode: 'home', t: 0, picked: [], frozen: null, mark: null });
-  lay(null);
-  show('.top', false);
-  show('.views', false);
-  show('.spot', false);
-  show('.pedal', false);
-  show('.sit', false);
-  show('.around', false);
-  cam.to('above');
-  sheet('start');
 }
 const picks = () =>
     $$('.pick[data-of]').forEach((p) =>
@@ -587,6 +910,7 @@ function weather() {
   if (S.sheet !== 'weather') {
     S.back = S.sheet;
     picks();
+    $('#weather .note').textContent = S.fps ? `${S.fps} bilder i sekunden på din telefon` : '';
     sheet('weather');
     show('.pedal', false);
     return;
@@ -598,8 +922,21 @@ function weather() {
 }
 const DO = {
     home,
+    leave,
+    begin,
+    lock: () => lock(),
+    more: () => lock(true),
+    asking: () => {
+      offers();
+      over('start');
+    },
+    road: () => over('road'),
+    shut,
+    way: () => toast('Hela vägen finns inte i demon'),
+    coach: () => toast('AI-coachen finns inte i demon'),
+    back: () => toast('Hem finns inte i demon'),
     again: () => start(),
-    try: trial,
+    try: () => trial(),
     weather,
     ask: () => ask($('#q').value || $('#q').placeholder),
     drive: runOrder,
@@ -617,7 +954,7 @@ const DO = {
     sheet(null);
   };
 app.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('button, .dim');
   if (!b) {
     if (e.target.tagName === 'CANVAS') {
       if (S.mode === 'order') pick(e.clientX, e.clientY);
@@ -626,6 +963,7 @@ app.addEventListener('click', (e) => {
     return;
   }
   const d = b.dataset;
+  feel(d.view || d.speed || d.v ? 'choice' : 'press');
   if (d.view) {
     S.view = d.view;
     show('.sit', false);
@@ -635,8 +973,18 @@ app.addEventListener('click', (e) => {
       $('.around').style.bottom = `${S.mode === 'live' ? 112 : S.high * size()[1] + 40}px`;
       hint('.around');
     }
-  } else if (d.ask) ask(d.ask);
-  else if (d.speed) stopScene(Number(d.speed), false);
+  } else if (d.kind) {
+    // The next situation of the kind.
+    const sit = page.of(d.kind);
+    if (sit === page.sit) begin();
+    else enter(sit, $('.art', b));
+  } else if (d.own) {
+    const q = page.me.own[d.own];
+    enter({ ...q, scene: q.ask, kind: SCENES[q.ask].kind }, $('img', b), q.picture);
+  } else if (d.play) {
+    if (page.me.free && S.sheet === 'start') page.me.scenes -= 1;
+    enter({ scene: d.play, kind: SCENES[d.play].kind }, $('img', b), d.src);
+  } else if (d.speed) stopScene(Number(d.speed), false);
   else if (d.v) {
     S[b.parentNode.dataset.of] = d.v;
     w.weather(S.kind, S.light);
@@ -646,6 +994,17 @@ app.addEventListener('click', (e) => {
 $('#q').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') DO.ask();
 });
+$('#q').addEventListener('input', offers);
+// The sheet with the field stands on the phone's keyboard. ?keys=322 stands in for one of that height.
+const seen = window.visualViewport;
+function keys() {
+  const high = Number(Q.get('keys')) || size()[1] - seen.height - seen.offsetTop,
+    on = high > 90 && S.sheet === 'start';
+  app.style.setProperty('--keys', `${on ? high : 0}px`);
+  app.classList.toggle('typing', on);
+}
+for (const n of ['resize', 'scroll']) seen.addEventListener(n, keys);
+$('#road .offers').innerHTML = offer(LIBRARY.at(-1), 'Göteborg');
 for (const [n, on] of [
   ['pointerdown', true],
   ['pointerup', false],
@@ -685,13 +1044,18 @@ for (const n of ['pointerup', 'pointercancel'])
 function tick(dt) {
   if (S.busy || !A) return;
   S.clock += dt;
+  if (S.mode === 'held' && !S.away) {
+    // The card: the picture follows the page, rests when it is out of sight and saves the battery.
+    const at = page.window();
+    S.moves = Math.abs(at.top - cam.window.top) > 0.1;
+    if (at.top + at.height < 40 || (!S.moves && !FILM && (S.odd = !S.odd))) return;
+    cam.window = at;
+  }
   const open_ = S.sheet === 'weather',
     len = (S.run.frames.length - 1) / 30;
   if (!open_) {
     if (S.mode === 'live') drive(dt);
-    else if (S.mode === 'home') {
-      if (sc.kind === 'explain') S.t = (S.t + dt) % len;
-    } else if (S.mode === 'play' && !S.pause) {
+    else if (S.mode === 'play' && !S.pause) {
       S.t += dt * (sc.steps[S.step].pace || 1);
       const i = sc.steps.findLastIndex((q) => S.t >= q.at);
       if (i > S.step) goStep(i);
@@ -724,18 +1088,6 @@ function tick(dt) {
   }
   draw(dt);
 }
-$('.rows').innerHTML = [
-  ['Hur funkar en rondell?'],
-  ['Vilket körfält i en dubbel rondell?'],
-  ['Vem kör först i en korsning?'],
-  ['Hinner jag stanna vid en skola?'],
-  ['Danska vägen i Göteborg', 'Riktig plats'],
-]
-  .map(
-    ([t, tag]) =>
-      `<button data-ask="${t}"><span>${t}</span>${tag ? `<em>${tag}</em>` : ''}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93402b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`,
-  )
-  .join('');
 /** Draws the next picture of a film, with everything that moves on the page dt seconds later. */
 async function frame(dt) {
   film.now += dt * 1000;
@@ -766,9 +1118,7 @@ function loop(now) {
     S.fps = Math.round((count * 1000) / (now - since));
     count = 0;
     since = now;
-    if (S.mode === 'home' && S.clock > 2.5)
-      $('.note').textContent = `Demo med färdiga svar. ${S.fps} bilder i sekunden.`;
-    if (!Q.has('ratio') && !S.busy) {
+    if (!Q.has('ratio') && !S.busy && S.away) {
       slow = S.fps < 36 ? slow + 1 : 0;
       if (slow > 2 && w.r.getPixelRatio() > 1) {
         w.r.setPixelRatio(Math.max(1, w.r.getPixelRatio() - 0.3));
@@ -801,7 +1151,6 @@ try {
   C = new Cockpit(M.cockpit);
   G = windscreen();
   await document.fonts.load('600 40px "Readex Pro"');
-  await open(Q.get('scene') || 'rondell');
   Object.assign(window, {
     S,
     w,
@@ -816,15 +1165,18 @@ try {
     press,
     pick,
     open,
+    draw,
+    ready,
+    enter,
     start,
     setCam,
+    page,
+    wake,
   });
   for (const [n, get] of Object.entries({ sc: () => sc, live: () => live, A: () => A, C: () => C }))
     Object.defineProperty(window, n, { get });
-  setCam('above', 0.3);
   if (!FILM) requestAnimationFrame(loop);
-  home();
-  $('.veil').classList.remove('on');
+  await wake();
   document.title = 'ok';
 } catch (e) {
   console.error(e.stack);

@@ -1,7 +1,8 @@
-// The cameras: from above, behind the car and from the driver's seat, and the soft moves between them.
+// The cameras: from above, behind the car, from the driver's seat and in the window of the card on the
+// page of the simulator, and the soft moves between them.
 import * as THREE from 'three';
 import { clamp, mix } from './flat.js';
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+export const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 export class Camera {
   constructor(world) {
     this.w = world;
@@ -14,6 +15,24 @@ export class Camera {
     this.now = { eye: new THREE.Vector3(), at: new THREE.Vector3(), fov: 45 };
     this.yaw = 0;
     this.turning = 0;
+    this.clock = 0;
+    // Where the card's window is on the screen, and the picture that it shows.
+    this.window = { top: 200, height: 184 };
+    this.post = null;
+    this.zoom = 1;
+    this.up = 0;
+    this.pace = 1.5;
+  }
+  /**
+   * The whole screen shows the world, and a sheet or the card leaves only a part of it to be seen. This
+   * is how much taller the screen is than that part, and how far up its middle is from the screen's.
+   */
+  part(view, H) {
+    if (view === 'card') {
+      const { top, height } = this.window;
+      return [H / height, H / 2 - top - height / 2];
+    }
+    return [1 / Math.max(1 - this.sheet, 0.3), (this.sheet * H) / 2];
   }
   /** Where each view stands, for the car that is you. */
   shot(view, me, dt) {
@@ -25,6 +44,22 @@ export class Camera {
       q = (x, y, z) => new THREE.Vector3(me.x + x * c - y * s, me.y + x * s + y * c, z),
       W = w.cam.aspect,
       open = 1 - this.sheet;
+    if (view === 'card') {
+      // As a picture that lives: the camera drifts slowly round the place.
+      const { eye, at, fov } = this.post,
+        by = Math.sin(this.clock * 0.24) * 0.075,
+        dx = eye[0] - at[0],
+        dy = eye[1] - at[1];
+      return {
+        eye: new THREE.Vector3(
+          at[0] + dx * Math.cos(by) - dy * Math.sin(by),
+          at[1] + dx * Math.sin(by) + dy * Math.cos(by),
+          eye[2] + Math.sin(this.clock * 0.17) * 0.5,
+        ),
+        at: new THREE.Vector3(...at),
+        fov,
+      };
+    }
     if (view === 'above') {
       const [mx, my] = p.mid,
         R = this.close || p.reach + 6.8,
@@ -61,19 +96,22 @@ export class Camera {
       fov: mix(67, 78, turned),
     };
   }
-  to(view) {
+  to(view, pace = 1.5) {
     if (view === this.view) return;
     this.from = {
       eye: this.now.eye.clone(),
       at: this.now.at.clone(),
       fov: this.now.fov,
-      was: this.view,
+      zoom: this.zoom,
+      up: this.up,
     };
     this.view = view;
+    this.pace = pace;
     this.t = 0;
   }
   /** Moves the camera on. The glance is how far the head turns, in the driver's seat. */
   step(dt, me, { glance = 0, cut = false } = {}) {
+    this.clock += dt;
     // A head starts and stops softly, so it follows as a spring does.
     for (let left = Math.min(dt, 0.1); left > 0; left -= 1 / 120) {
       const h = Math.min(left, 1 / 120);
@@ -82,10 +120,15 @@ export class Camera {
     }
     const to = this.shot(this.view, me, dt);
     if (cut) this.t = 1;
-    this.t = Math.min(1, this.t + dt / 1.5);
+    this.t = Math.min(1, this.t + dt / this.pace);
     const k = ease(this.t),
-      n = this.now;
+      n = this.now,
+      H = this.w.r.domElement.clientHeight,
+      B = this.w.r.domElement.clientWidth;
+    [this.zoom, this.up] = this.part(this.view, H);
     if (this.t < 1 && this.from) {
+      this.zoom = Math.exp(mix(Math.log(this.from.zoom), Math.log(this.zoom), k));
+      this.up = mix(this.from.up, this.up, k);
       n.eye.lerpVectors(this.from.eye, to.eye, k);
       n.at.lerpVectors(this.from.at, to.at, k);
       const lift = Math.sin(Math.PI * k) * this.from.eye.distanceTo(to.eye) * 0.06;
@@ -100,12 +143,8 @@ export class Camera {
     const c = this.w.cam;
     c.position.copy(n.eye);
     c.near = this.view === 'seat' || this.t < 1 ? 0.05 : 0.5;
-    const open = 1 - this.sheet,
-      H = this.w.r.domElement.clientHeight,
-      B = this.w.r.domElement.clientWidth;
-    c.fov =
-      (2 * Math.atan(Math.tan((n.fov * Math.PI) / 360) / Math.max(open, 0.3)) * 180) / Math.PI;
-    c.setViewOffset(B, H, 0, (this.sheet * H) / 2, B, H);
+    c.fov = (2 * Math.atan(Math.tan((n.fov * Math.PI) / 360) * this.zoom) * 180) / Math.PI;
+    c.setViewOffset(B, H, 0, this.up, B, H);
     c.updateProjectionMatrix();
     c.lookAt(n.at);
     const dx = n.eye.x - me.x,
