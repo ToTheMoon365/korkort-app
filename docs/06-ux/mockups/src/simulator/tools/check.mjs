@@ -54,7 +54,7 @@ for (const name of named.length ? named : Object.keys(SCENES)) {
                 you = run.T.by.you,
                 left = scene.line - (you.s + you.size.front - 70);
               report(
-                left > 0.3 && run.stops === run.need < gap - 0.4,
+                left > 0.4 && run.stops === run.need <= gap && run.stops === (run.left === 0),
                 `${name}: ${speed} km/h, ${road}, ${light}, ${driver}, ${gap} m: ${run.late.toFixed(0)} + ${run.react.toFixed(1)} + ${run.brake.toFixed(1)} m, ${run.stops ? 'stops' : `${run.left} km/h left`}, ends ${left.toFixed(1)} m before the child`,
               );
             }

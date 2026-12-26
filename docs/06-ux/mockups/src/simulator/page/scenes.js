@@ -455,7 +455,9 @@ export const GRIP = { dry: 0.6, rain: 0.4, snow: 0.2, fog: 0.6 },
    */
   REACTS = { fit: 1, tired: 2, phone: 3 },
   /** In low beams one sees who wears dark clothes and no reflector at 20 to 30 metres (Trafikverket). */
-  SEEN = 25;
+  SEEN = 25,
+  /** Metres from the middle of the child to where the car touches it. The distance counts to there. */
+  BODY = 0.45;
 /**
  * What the car does from the moment the ball comes: how far it goes before the child can be seen, before
  * the foot reaches the brake, and to a stop.
@@ -472,10 +474,12 @@ export function stopping(sc, plan, what = {}) {
     t0 = sc.event,
     // When the foot is on the brake, after the ball has come.
     foot = late / v + REACTS[driver],
-    nose = sc.line - gap,
-    s0 = 70 + nose - 2.19 - v * t0,
-    stops = need < gap - 0.4,
-    end = gap - 0.9;
+    // Where the car's front is when the ball comes, and where a scene that does not end well stops: the
+    // app never shows a crash.
+    from = sc.line - BODY - gap,
+    s0 = 70 + from - 2.19 - v * t0,
+    stops = need <= gap,
+    end = gap - BODY;
   const far = (t) => {
     const e = t - t0;
     if (e < foot) return v * e;
@@ -484,8 +488,8 @@ export function stopping(sc, plan, what = {}) {
   };
   let te = t0;
   while (far(te) < end && te < t0 + foot + v / a) te += 0.01;
-  const left = Math.max(0, v * v - 2 * a * Math.max(0, end - late - react)),
-    w = end < late + react ? v : Math.sqrt(left);
+  // The speed that is left at the child, from the same metres as the text and the bar say.
+  const left = Math.sqrt(Math.max(0, v * v - 2 * a * Math.max(0, gap - late - react)));
   const you = {
       id: 'you',
       kind: 'car',
@@ -553,7 +557,7 @@ export function stopping(sc, plan, what = {}) {
     { until: (T) => T.t >= te + (stops ? 1.2 : 0), max: 14 },
     false,
   );
-  return { ...r, o, late, react, brake, need, stops, left: Math.round(w * 3.6), end: te };
+  return { ...r, o, from, late, react, brake, need, stops, left: Math.round(left * 3.6), end: te };
 }
 /** A scene ready to play: its place, its users with their gates, and what was written down. */
 export function build(name, o = {}) {

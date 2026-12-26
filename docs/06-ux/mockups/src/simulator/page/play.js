@@ -253,8 +253,7 @@ function facing(at) {
 }
 /** What one has to see of the street: from the car, or from where the ball came, past the child. */
 function stretch(at) {
-  const { gap } = S.run.o,
-    from = sc.line - gap;
+  const { from } = S.run;
   return [
     sc.plan.lane,
     Math.min(from - 6.5, at.y - 4.5),
@@ -774,7 +773,7 @@ const also = ({ driver, light, speed }) =>
   (speed > sc.limit && `Skylten visar ${sc.limit} km/h.`);
 function stopAsk() {
   S.mode = 'stopWait';
-  marks.strips(sc.plan.lane, sc.line - S.what.gap, [[S.what.gap, '#ffffff', 0.34]]);
+  marks.strips(sc.plan.lane, S.run.from, [[S.what.gap, '#ffffff', 0.34]]);
   tell({
     title: 'Hinner du stanna?',
     text: [`En boll rullar ut ${S.what.gap} meter framför dig.`, also(S.what)],
@@ -795,7 +794,7 @@ function stopEnd() {
       { id: S.sit.rule || 'way', title: S.sit.rule || 'Stoppsträcka', grade: ok ? 'good' : 'miss' },
     ]);
   S.frozen = { v: r.stops ? 0 : r.left / 3.6 };
-  marks.strips(sc.plan.lane, sc.line - r.o.gap, [
+  marks.strips(sc.plan.lane, r.from, [
     [r.late, '#56637a'],
     [r.react, '#f2b632'],
     [r.brake, '#e2664a'],
@@ -813,7 +812,8 @@ function stopTell() {
   const r = S.run,
     { gap, driver, speed } = r.o,
     ok = S.own ? r.stops : S.guess === r.stops,
-    m = Math.round;
+    m = Math.round,
+    before = m(gap - r.need);
   tell({
     verdict: ok ? 'good' : 'bad',
     title: S.own
@@ -830,7 +830,7 @@ function stopTell() {
           ? `Medan du tittar ner kör bilen ${m((speed / 3.6) * 2)} meter.`
           : `Du behöver ${m(r.need)} meter och har ${gap}.`,
       r.stops
-        ? `Du stannar ${m(gap - r.need)} meter före barnet.`
+        ? `Du stannar ${before ? `${before} meter` : 'precis'} före barnet.`
         : `Du når barnet i ${r.left} km/h.`,
     ],
     more: `${meter(r)}<div class="lab">Ändra något och prova igen</div>${facts(r.o, S.open || '')}${S.open ? '' : aid([LAW[driver] || sc.law])}`,
