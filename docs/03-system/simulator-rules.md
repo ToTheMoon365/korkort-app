@@ -18,9 +18,9 @@ The columns with "Pilot" and "Launch" are proposals until the PO has approved th
 | Rule | Place | What the learner does | What the teacher watches | When |
 |---|---|---|---|---|
 | The right-hand rule, 3 kap. 18 § | A crossing without signs | Gives the order, or drives straight on, left and right | Yields to who comes from the right, and does not stop for who comes from the left | Now as an order, pilot as a drive |
-| Give way before a main road, 3 kap. 21 § | A side road that meets a main road | Drives out on the main road in both directions | Yields to both directions, and shows it in time (3 kap. 5 §) | Pilot |
-| Stop, 3 kap. 19 § | The same crossing with a stop sign and a stop line | Stops, looks and drives out | The wheels stand still at the line, also when nobody comes | Pilot |
-| A left turn, 3 kap. 24 § | A crossing with traffic towards the learner | Turns left | Waits for those who come towards the car, and does not cut the corner (3 kap. 26 §) | Pilot |
+| Give way before a main road, 3 kap. 21 § | A side road that meets a main road | Drives out on the main road in both directions | Yields to both directions, and shows it in time (3 kap. 5 §) | Now as an order, pilot as a drive |
+| Stop, 3 kap. 19 § | The same crossing with a stop sign and a stop line | Stops, looks and drives out | The wheels stand still at the line, also when nobody comes | Now as an order, pilot as a drive |
+| A left turn, 3 kap. 24 § | A crossing with traffic towards the learner | Turns left | Waits for those who come towards the car, and does not cut the corner (3 kap. 26 §) | Now as an order, pilot as a drive |
 | A roundabout, 3 kap. 22 § | A roundabout with one lane and with two | Takes the exit that the teacher asks for, or turns back | Yields to everyone in the ring, and drives in when there is room | Now |
 | Out from a car park, a petrol station or a property, 3 kap. 21 § | An exit over a pavement | Drives out on the street | Yields to those who walk, then to those who cycle, and then to the cars in both directions | Pilot |
 | Traffic signals, 2 kap. 2 § and 3 kap. 19 § | A crossing with signals | Drives when it is green, and stops when it turns yellow | Stops before the line, and yields to those who walk when the car turns on green (3 kap. 60 §) | Pilot as an order, launch as a drive |
@@ -70,6 +70,7 @@ The columns with "Pilot" and "Launch" are proposals until the PO has approved th
 | Rule | Place | What the learner does | What the teacher watches | When |
 |---|---|---|---|---|
 | To be able to stop, 3 kap. 14 § | Every street in every light and weather | Says whether the car stops in time, and changes the speed, the road, the light and the driver | The distance to a stop against the distance to see | Now |
+| Not to drive too tired, 3 kap. 1 §, and the phone, 4 kap. 10 e § | The same streets | Sees what a tired driver, and one who looks down, does to the distance | The time before the foot brakes | Now as a stopping distance |
 | The speed that is allowed, 3 kap. 17 § and 9 kap. 1 § | The way into a village, and a motorway | Sets the speed when the sign changes it | The speed at the sign and not after it | Launch |
 | A lower speed than allowed, 3 kap. 15 § | A curve, a crest, a road work, ice and animals on the road | Slows down before the place | The speed when the place begins | Launch |
 | The distance to the car in front, 3 kap. 2 § | A country road, and a queue | Keeps the distance, and stops when the car in front does | The seconds to the car in front | Launch |
@@ -100,7 +101,20 @@ The learner drives in the kind "Vad gör du?". These ten cover the most common p
 9. On to a motorway.
 10. The first place where one may stop.
 
-The engine has the places of 1 to 3 and most of the street for 8 and 10. It has to learn a main road, an exit over a pavement and a ramp.
+The engine has the places of 1 to 5 and most of the street for 8 and 10. In the crossings of 3 to 5 it still has to learn a teacher who asks for a way. It has to learn an exit over a pavement and a ramp.
+
+## The values of the stopping distance
+
+A scene counts the metres as our own questions do: the way during the reaction, and then the way while the brakes work, which is the speed squared over twice the retardation. WP-103 (#254) checks each value before the code.
+
+| Value | In the scenes | Source |
+|---|---|---|
+| Reaction, a driver who is fit | 1 second | [NTF](https://ntf.se/fragor-och-svar/trafikmiljo/hastighet/hur-raknar-man-ut-reaktionstrackan/): 0.5 to 2 seconds, and usually 1 |
+| Reaction, a tired driver | 2 seconds | The longest time that NTF names. A source with a number for tired drivers is still to be found |
+| A driver who looks down at the phone | 2 seconds more | [Transportstyrelsen](https://www.transportstyrelsen.se/slutarattsurfa/): two seconds at 40 km/h are 22 metres |
+| Grip on a dry road | 0.6 | It gives 6 metres of braking at 30 km/h, as in the question `se-b-q-0101`. [Trafikverket](https://www.trafikverket.se/resa-och-trafik/trafiksakerhet/sakerhet-pa-vag/hastighetsgranser-pa-vag/stoppstracka/) has about 17 metres to a stop at 30 km/h and 35 at 50 km/h, which is this grip and a reaction of about 1.3 seconds |
+| Grip on a wet road and on snow | 0.4 and 0.2 | A source is still to be found |
+| How far one sees a person without a reflector in low beam | 25 metres | [Trafikverket](https://www.trafikverket.se/resa-och-trafik/trafiksakerhet/sakerhet-pa-vag/sakerhet-for-gaende/): 20 to 30 metres, and about 125 with a reflector |
 
 ## What the simulator leaves to the lessons and the questions
 
