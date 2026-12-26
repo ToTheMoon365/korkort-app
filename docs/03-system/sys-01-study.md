@@ -1480,7 +1480,7 @@ rationale: The learner's own words, because a list never has every question (D-2
 
 ### SYS-246 Checked situations first
 
-When a published situation answers the learner's question, the system shall play that situation without counting the question against the daily limit of new scenes.
+When a published situation answers the learner's question, the system shall offer that situation before it makes a new scene.
 
 ```req
 id: SYS-246
@@ -1490,9 +1490,9 @@ status: draft
 priority: should
 phase: pilot
 parents: STK-070
-sources: D-039, D-209
+sources: D-039, D-210
 verification: test
-rationale: A published situation is checked, works offline and costs nothing, so it goes first.
+rationale: A published situation is checked, works offline and costs nothing, so it goes first and is not one of the new scenes that SYS-247 limits. It is offered and does not play by itself, because only the learner knows whether it answers the question.
 ```
 
 ### SYS-247 Daily limit of new scenes
@@ -1714,6 +1714,40 @@ parents: STK-065, STK-070
 sources: D-210
 verification: test
 rationale: The learner should decide from what comes, and not remember when to drive.
+```
+
+### SYS-260 A learner's own scenes
+
+The system shall let the learner play each scene that it has made for the learner again, without counting it against the daily limit of new scenes.
+
+```req
+id: SYS-260
+title: A learner's own scenes
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-070
+sources: D-210
+verification: test
+rationale: A scene that has been made and checked costs nothing to play again, and a rule sticks when the learner comes back to it.
+```
+
+### SYS-261 Free question to the simulator
+
+The free tier of each package shall let the learner ask the simulator one question per day.
+
+```req
+id: SYS-261
+title: Free question to the simulator
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-025, STK-070
+sources: D-193
+verification: test
+rationale: The free version gives a taste of every part (D-193). One question a day shows what the simulator can do and keeps the cost of the learners who do not pay within the monthly cap (SYS-038).
 ```
 
 ## 9. Moments, checks and the plan
@@ -2111,4 +2145,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |
 | 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |
-| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives (WP-102). |
+| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds the drafts SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |

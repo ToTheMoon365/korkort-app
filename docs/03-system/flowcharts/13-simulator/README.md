@@ -5,9 +5,9 @@ The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The l
 | | |
 |---|---|
 | Screens | S34 Simulator, S36 A situation, S44 The end of a round |
-| Design | S34 is approved and not built (D-148, D-153): [the page of the simulator](../../../06-ux/mockups/04-home/home-parts.png). The design of S36 is being made (WP-102) |
-| To see and feel | A playable page with four situations in 3D: a roundabout with one lane and with two, who drives first in a crossing, and whether the car stops in time at a school. A fifth takes the first lesson to a real roundabout in Gothenburg, made from map data. It is not the design of S36. [How to build and open it](../../../06-ux/mockups/README.md#sources) |
-| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Drafts, which are approved with the design: STK-070, STK-071, SYS-236 to SYS-259. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
+| Design | S34 was approved on 2026-12-20 (D-148, D-153) and is drawn again for this flow. [The new design](../../../06-ux/mockups/13-simulator/README.md) waits for the PO, and then comes S36 (WP-102) |
+| To see and feel | A playable page with S34 and four situations in 3D: a roundabout with one lane and with two, who drives first in a crossing, and whether the car stops in time at a school. A fifth takes the first lesson to a real roundabout in Gothenburg, made from map data. Its S36 is not a design yet. [How to build and open it](../../../06-ux/mockups/README.md#sources) |
+| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Drafts, which are approved with the design: STK-070, STK-071, SYS-236 to SYS-261. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
 | Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209, D-210, and [ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md) on the engine, which is proposed |
 | Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
 
