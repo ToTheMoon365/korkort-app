@@ -359,9 +359,16 @@ function labels() {
     ];
   }
   const sign = sc.plan.signs.S,
-    list = S.picked.map((id, i) => ({ id, kind: S.solved ? 'good' : '', html: i + 1 }));
-  if (S.mode === 'order' && !S.picked.includes('you'))
-    list.push({ id: 'you', kind: 'say', html: 'Du' });
+    list = S.picked.map((id, i) => ({
+      id,
+      kind: S.solved ? 'good' : '',
+      html: i + 1,
+      asked: true,
+    }));
+  // Who has no number yet is only named at the edge, when the picture does not show it.
+  if (S.mode === 'order')
+    for (const id of sc.order.filter((q) => !S.picked.includes(q)))
+      list.push({ id, kind: 'say', html: id === 'you' ? 'Du' : '', asked: true });
   if (sign && S.mode !== 'orderRun' && cam.view !== 'seat') {
     const [x, y] = sc.plan.post('S').at;
     // Beside the car, so that its number has room.
@@ -370,7 +377,7 @@ function labels() {
       y,
       z: 3,
       kind: 'sign',
-      on: '-22%, -100%',
+      lean: 0.22,
       html: `<img src="signs/sign-${sign}.svg" alt="">`,
     });
   }
@@ -380,28 +387,59 @@ function labels() {
 const TOPS = { truck: 3.4, bus: 3.3, ball: 0.5, walk: 1.5 };
 /** Where the buttons of the views stand: from and to how far down, and how far in from the right. */
 const BAR = [80, 340, 66];
+/** Where the hub of the steering wheel is in the learner's car: ahead, to the left and up. */
+const HUB = [0.5, 0.36, 0.82];
+/** The point in the world that a label belongs to: over someone, or on the wheel of whoever sits in the car. */
+function anchor(v, { id, x, y, z, kind }) {
+  if (!id) return v.set(x, y, z);
+  const { o, u } = A.by[id],
+    { a } = o.userData.at,
+    inside = id === 'you' && cam.view === 'seat',
+    // Over the driver, who sits far ahead in a bus and in a truck.
+    far = inside ? HUB[0] : kind === 'say' ? 0 : Math.max(0, u.size.front - 2.6) * 0.8,
+    left = inside ? HUB[1] : 0,
+    top = inside ? HUB[2] : TOPS[u.kind] || (cam.view === 'above' ? 2.1 : 1.6);
+  return v.set(
+    o.position.x + Math.cos(a) * far - Math.sin(a) * left,
+    o.position.y + Math.sin(a) * far + Math.cos(a) * left,
+    top,
+  );
+}
+/** A label at the edge of the picture: which way to look, who stands there, and its number when it has one. */
+const beside = (side, id, i) => {
+  const parts = [
+    `<svg viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="${side === 'left' ? 'M7 1 1 7l6 6' : 'm1 1 6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    i ? `<i>${i}</i>` : '',
+    big(A.by[id].u),
+  ];
+  return (side === 'left' ? parts : parts.reverse()).join('');
+};
 function pins() {
   const el = $('.pins'),
     list = labels(),
     v = new THREE.Vector3(),
-    [W, H] = size();
+    [W, H] = size(),
+    count = { left: 0, right: 0 };
   while (el.childElementCount < list.length) el.insertAdjacentHTML('beforeend', '<b></b>');
   while (el.childElementCount > list.length) el.lastChild.remove();
-  list.forEach(({ id, x, y, z, kind, html, on = '-50%, -100%' }, i) => {
+  S.spots = {};
+  list.forEach((q, i) => {
     const b = el.children[i],
-      seen = !id || A.by[id].o.visible;
-    if (id) {
-      // Over the driver, who sits far ahead in a bus and in a truck.
-      const { o, u } = A.by[id],
-        far = kind === 'say' ? 0 : Math.max(0, u.size.front - 2.6) * 0.8,
-        { a } = o.userData.at;
-      v.set(
-        o.position.x + Math.cos(a) * far,
-        o.position.y + Math.sin(a) * far,
-        TOPS[u.kind] || 2.1,
-      );
-    } else v.set(x, y, z);
-    v.project(w.cam);
+      { id, asked } = q;
+    let { kind, html, lean = 0.5, on = `${-100 * lean}%, -100%` } = q;
+    anchor(v, q).applyMatrix4(w.cam.matrixWorldInverse);
+    const ahead = v.z < 0,
+      side = v.x < 0 ? 'left' : 'right';
+    v.applyMatrix4(w.cam.projectionMatrix);
+    // From behind the car and from the seat not everyone is in the picture. While the question stands,
+    // and when it is answered, the others have their names at the edge.
+    const out = asked && (!ahead || Math.abs(v.x) > 1),
+      named = out && id !== 'you' && S.mode !== 'orderRun';
+    if (named) {
+      html = beside(side, id, S.picked.indexOf(id) + 1);
+      kind = `beside ${side}${S.solved ? ' good' : ''}`;
+      on = side === 'left' ? '0, -50%' : '-100%, -50%';
+    }
     const words = `${kind}|${html}`;
     if (b.dataset.is !== words) {
       b.dataset.is = words;
@@ -409,12 +447,27 @@ function pins() {
       b.innerHTML = html;
       b.wide = b.offsetWidth / 2;
     }
-    const y_ = ((1 - v.y) / 2) * H,
-      // The buttons of the views stand at the right, so a number beside them stays clear of them.
-      most = y_ > BAR[0] && y_ < BAR[1] ? W - BAR[2] - b.wide : W - b.wide - 6,
-      x_ = clamp(((v.x + 1) / 2) * W, b.wide + 6, most);
+    let x_ = ((v.x + 1) / 2) * W,
+      y_ = ((1 - v.y) / 2) * H;
+    if (named) {
+      x_ = side === 'left' ? 8 : W - 8;
+      y_ = BAR[1] - 14 + 42 * count[side]++;
+    } else {
+      // The buttons of the views stand at the right, so a label beside them stays clear of them.
+      const over = 2 * b.wide * lean,
+        most = W - (y_ > BAR[0] && y_ < BAR[1] ? BAR[2] : 6) - (2 * b.wide - over);
+      x_ = clamp(x_, over + 6, most);
+    }
+    const shown = named || (html !== '' && ahead && !out && (!id || A.by[id].o.visible));
     b.style.transform = `translate(${x_}px, ${y_}px) translate(${on})`;
-    b.style.display = v.z < 1 && seen ? '' : 'none';
+    b.style.display = shown ? '' : 'none';
+    if (asked && shown)
+      S.spots[id] = {
+        x: named ? (side === 'left' ? 8 + b.wide : W - 8 - b.wide) : x_,
+        y: named ? y_ : y_ - 26,
+        wide: b.wide,
+        out: named,
+      };
   });
 }
 
@@ -614,24 +667,35 @@ function question() {
 /** Gives someone the next number, or takes it back. */
 function number(id) {
   feel('choice');
-  const i = S.picked.indexOf(id);
+  const i = S.picked.indexOf(id),
+    { at } = A.by[id].o.userData;
+  // In the car the head turns for a moment to who was chosen outside the picture.
+  if (i < 0 && cam.view === 'seat' && S.spots?.[id]?.out) {
+    S.turn = towards([at.x, at.y], A.by.you.o.userData.at);
+    S.until = S.clock + 1.4;
+  }
   S.picked = i >= 0 ? S.picked.slice(0, i) : [...S.picked, id];
   question();
 }
+/** Who was tapped: the one whose label it was, or the one who stands nearest. */
 function pick(x, y) {
   const v = new THREE.Vector3(),
     [W, H] = size();
   let best = null;
   for (const { o, u } of A.list) {
     if (!sc.order.includes(u.id)) continue;
-    const pts = [-0.7, 0, 0.7].map((k) => {
-        v.set(k * u.size.front, 0, 0.8)
+    const spot = S.spots?.[u.id],
+      on = spot && Math.abs(spot.x - x) < spot.wide + 8 && Math.abs(spot.y - y) < 26,
+      // From the seat the wheel is the learner, because one does not see one's own car.
+      wheel = u.id === 'you' && cam.view === 'seat',
+      pts = (wheel ? [HUB[0]] : [-0.7, 0, 0.7].map((k) => k * u.size.front)).map((k) => {
+        v.set(k, wheel ? HUB[1] : 0, 0.8)
           .applyMatrix4(o.matrixWorld)
           .project(w.cam);
-        return Math.hypot(((v.x + 1) / 2) * W - x, ((1 - v.y) / 2) * H - y);
+        return v.z < 1 ? Math.hypot(((v.x + 1) / 2) * W - x, ((1 - v.y) / 2) * H - y) : 1e9;
       }),
-      d = Math.min(...pts);
-    if (d < 52 && (!best || d < best.d)) best = { d, id: u.id };
+      d = on ? 0 : Math.min(...pts);
+    if (d < (wheel ? 80 : 52) && (!best || d < best.d)) best = { d, id: u.id };
   }
   if (best) number(best.id);
 }

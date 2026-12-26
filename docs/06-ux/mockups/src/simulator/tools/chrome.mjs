@@ -10,7 +10,7 @@ const pause = (ms) => new Promise((next) => setTimeout(next, ms));
 // A tool that stops halfway takes its browsers with it, so that none is left in the memory.
 const browsers = new Set();
 process.once('exit', () => browsers.forEach((chrome) => chrome.kill()));
-for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => process.exit(1));
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGALRM']) process.once(signal, () => process.exit(1));
 
 /**
  * Opens the page and waits until `there` is true, which is when its title says ok. `slow` is how many times

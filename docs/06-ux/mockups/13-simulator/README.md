@@ -40,7 +40,7 @@ The flow of a situation was approved on 2026-12-25 (D-209), and the teacher on 2
 | | Approved | Proposed |
 |---|---|---|
 | 1 | Who drives first has one crossing, with the right-hand rule | Nine crossings: the right-hand rule, give way, stop, the main road and a left turn. The rules work out the order |
-| 2 | One row says what to look at | The learner's own sign also stands large beside the car |
+| 2 | A tap on a road user gives it a number | It also works from behind the car and from the seat: who the picture does not show has a name at its edge. The learner's own sign stands large beside the car |
 | 3 | The result has the provision, the coach and the report of an error | They share one row, so that the scene keeps its room |
 | 4 | "Vad gör du?" stops the scene, and the learner chooses one of its actions (SYS-182) | The learner always drives. The list of actions is for who does not drive |
 | 5 | The reaction distance and the braking distance are shown (SYS-183) | They lie on the road, in the same colours as in the bar |

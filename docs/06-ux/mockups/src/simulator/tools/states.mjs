@@ -68,13 +68,41 @@ async function visit(query) {
     await run(after);
     await save(name);
   };
+  /**
+   * On to the next situation of the round, and its name. What was missed comes back after two others, so
+   * the pictures go by the name, and `again` answers the ones that come back.
+   */
+  const following = async (again) => {
+    for (;;) {
+      await tap('[data-do=next]');
+      await until(`S.mode === 'ended' || (${ASKS})`);
+      if (await page.js("S.mode === 'ended'")) return null;
+      await run(0.7);
+      if (!(await page.js('Boolean(S.round.now.again)'))) return page.js('S.round.now.sit.id');
+      await again();
+    }
+  };
   const done = async () => {
     if (page.faults.length) throw new Error(page.faults.join('\n'));
     await page.close();
   };
   await until(HELD);
   await run(0.6);
-  return { ...page, run, until, save, act, scroll, write, answer, tap, asks, when, done };
+  return {
+    ...page,
+    run,
+    until,
+    save,
+    act,
+    scroll,
+    write,
+    answer,
+    tap,
+    asks,
+    when,
+    following,
+    done,
+  };
 }
 const RIGHT = ['taxi', 'you', 'truck'],
   WRONG = ['you', 'taxi', 'truck'];
@@ -210,19 +238,20 @@ Object.assign(chapters, {
     await elin.until(JUDGED);
     await elin.run(1.4);
     await elin.save('order-5');
-    for (const [name, order] of [
-      ['give', null],
-      ['left', ['taxi', 'you', 'bus']],
-      ['first', null],
-      ['stop', null],
-    ]) {
-      await elin.tap('[data-do=next]');
-      await elin.asks();
+    for (
+      let name = await elin.following(elin.answer);
+      name;
+      name = await elin.following(elin.answer)
+    ) {
+      const order = name === 'left' ? ['taxi', 'you', 'bus'] : null;
       await elin.save(`order-${name}`);
       if (name === 'give') {
         await elin.act("look('seat')");
         await elin.run(1.8);
         await elin.save('order-seat');
+        await elin.act("DO.number('bus')");
+        await elin.run(0.8);
+        await elin.save('order-seat-turned');
         await elin.act("look('above')");
         await elin.run(1.6);
       }
@@ -244,13 +273,13 @@ Object.assign(chapters, {
     await noah.asks();
     await noah.save('drive-1');
     await noah.act('drives()');
-    await noah.when("live.line.id === 'walk'", 'drive-2');
-    await noah.when("live.line.id === 'wait'", 'drive-3');
+    await noah.when("live.line?.id === 'walk'", 'drive-2');
+    await noah.when("live.line?.id === 'wait'", 'drive-3');
     await noah.act("(live.going = false, look('seat'))");
     await noah.run(1.9);
     await noah.save('drive-4');
     await noah.act("(live.going = true, look('above'))");
-    await noah.when("live.line.id === 'signal' && live.signal !== 1", 'drive-5', 0.15);
+    await noah.when("live.line?.id === 'signal' && live.signal !== 1", 'drive-5', 0.15);
     await noah.until(JUDGED);
     await noah.run(1.4);
     await noah.save('drive-6');
@@ -262,21 +291,21 @@ Object.assign(chapters, {
         { ...lanes, seed: 9, to: 'W' },
         { blind: true },
         [
-          ["live.line.id === 'lane'", 'drive-lane'],
-          ["live.line.id === 'beside'", 'drive-beside'],
+          ["live.line?.id === 'lane'", 'drive-lane'],
+          ["live.line?.id === 'beside'", 'drive-beside'],
         ],
       ],
       [
         'flow',
         { scene: 'rondell', kind: 'choice', id: 'roundabout', seed: 5, to: 'W' },
         { stop: 6 },
-        [["live.line.id === 'flow' && live.where === 'ring'", 'drive-flow', 1.7]],
+        [["live.line?.id === 'flow' && live.where === 'ring'", 'drive-flow', 1.7]],
       ],
       [
         'stopped',
         { scene: 'rondell', kind: 'choice', id: 'roundabout', seed: 3, to: 'W' },
         { blind: true },
-        [["live.line.id === 'stop'", 'drive-stop', 0.3]],
+        [["live.line?.id === 'stop'", 'drive-stop', 0.3]],
       ],
     ]) {
       const it = await visit('me=noah');
@@ -320,21 +349,17 @@ Object.assign(chapters, {
     await elin.until(JUDGED);
     await elin.run(1.2);
     await elin.save('stop-6');
-    for (const name of ['night', 'phone', 'speed', 'snow']) {
-      await elin.tap('[data-do=next]');
-      await elin.asks();
+    const says = async () => {
+      await elin.act('DO[S.run.stops ? "yes" : "no"]()');
+      await elin.until(JUDGED);
+    };
+    for (let name = await elin.following(says); name; name = await elin.following(says)) {
       await elin.save(`stop-${name}`);
-      await elin.act(name === 'phone' ? 'DO.yes()' : 'DO[S.run.stops ? "yes" : "no"]()');
+      if (name === 'phone') await elin.act('DO.yes()');
+      else await says();
       await elin.until(JUDGED);
       await elin.run(1.2);
       await elin.save(`stop-${name}-end`);
-      // What was missed at first comes back after two others.
-      if (name === 'phone') {
-        await elin.tap('[data-do=next]');
-        await elin.asks();
-        await elin.act('DO[S.run.stops ? "yes" : "no"]()');
-        await elin.until(JUDGED);
-      }
     }
     await elin.done();
   },

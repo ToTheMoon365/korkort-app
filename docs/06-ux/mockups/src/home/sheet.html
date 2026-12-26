@@ -90,7 +90,7 @@ const arrowsOf = (count, y, taps) => Array.from({ length: count }, (_, i) => {
   return `<svg style="position:absolute;left:${x}px;top:${y - 8}px" width="${wide}" height="16" aria-hidden="true"><path d="M1 8H${wide - 12}" stroke="#7d8799" stroke-width="2.4" stroke-linecap="round"/><path d="M${wide} 8l-12 -7v14z" fill="#7d8799"/></svg>${taps[i] ? `<div class="alabel" style="left:${x - 12}px;top:${y + 14}px;width:${GAP - 8}px">${taps[i]}</div>` : ''}`;
 }).join('');
 /** Rows of pictures, each [name, screen, state, what it is about], with room for four lines under each. */
-const rowsOf = (rows, second) => rows.forEach((row, r) => row.forEach(([kind, id, text, note], i) => {
+const picturesOf = (rows, second) => rows.forEach((row, r) => row.forEach(([kind, id, text, note], i) => {
   const y = r ? second : TOP;
   framed(shotOf(kind), X(i), y); cap(X(i), y, id, text); about(X(i), y + PH + 20, PW, note);
 }));
@@ -1637,11 +1637,11 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <h2>How the playable page differs</h2>
     <p>It calls no AI. It has five places and chooses one by the words of the question, so that the PO can feel the way there.</p>`).replace(`top:${TOP - 34}px`, `top:${ROW2 - 34}px`));
 } else if (VIEW === 'simulatororder') {
-  const ROW2 = TOP + PH + 230, SIDE = X(5), SIDE_W = 420;
-  SHEET_W = X(6) - GAP + M; SHEET_H = ROW2 + PH + 200;
-  title = 'Vem kör först?: the learner says the order, and sees it happen';
+  const ROW2 = TOP + PH + 230, SIDE = X(5), SIDE_W = 480;
+  SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 200;
+  title = 'Vem kör först? The learner says the order, and sees it happen';
   sub = `S36 for WP-102 (#253), a proposal in the flow that the PO approved on 2026-12-25 (D-209). Elin taps the road users in the order that they may drive, and everyone drives as she said. The top row is one situation with a mistake. The bottom row has the other crossings of the round.`;
-  rowsOf([
+  picturesOf([
     [
       ['order-1', 'S36 A situation', 'the question', `Du stands over her own car. One row says what to go by, and it never names the rule. Kör rests until everyone has a number.`],
       ['order-2', 'S36 A situation', 'two are chosen', `A tap gives the next number, and a tap on a number takes it back.`],
@@ -1651,7 +1651,8 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     ],
     [
       ['order-give', 'Väjningsplikt', 'in rain', `Her own sign stands large beside the car, because it is small from above.`],
-      ['order-seat', 'Väjningsplikt', 'from the seat', `The same question where the sign is read as on the road. A finger that draws sideways turns the head.`],
+      ['order-seat', 'Väjningsplikt', 'from the seat', `The driver sees neither the truck nor the bus. So their names stand at the edge, on the side where they are, and Du stands on the wheel.`],
+      ['order-seat-turned', 'Väjningsplikt', 'a tap on Bussen', `It gets its number, and the head turns to it for a moment. A finger that draws sideways turns the head too.`],
       ['order-give-end', 'Rätt', 'two at the same time', `The bus and the truck do not cross each other's way, so both orders are right (SYS-181).`],
       ['order-left-end', 'Sväng till vänster', 'a mistake at dusk', `Who turns left waits for the one who comes. Two words over the bus say why.`],
       ['order-first-end', 'Högerregeln', 'when she is first', `Here nobody comes from the right. So it never helps to guess that one is last.`],
@@ -1663,7 +1664,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
     <h2>New proposals for the PO</h2>
     <ol>
       <li><b>Nine crossings</b> in the place of one: the right-hand rule, give way, stop, the main road and a left turn. The rules work out the order, and a tool has tried all 54 answers.</li>
-      <li><b>Her own sign stands large beside the car</b>, with the row that says where she is going.</li>
+      <li><b>Nobody is missed.</b> Her own sign stands large beside the car, and who the picture does not show has a name at its edge.</li>
       <li><b>The law, the coach and the report share one row</b> in every result, so that the scene keeps its room.</li>
     </ol>
     <div class="gap"></div>
@@ -1679,9 +1680,9 @@ if (VIEW === 'book' || VIEW === 'lesson') {
 } else if (VIEW === 'simulatordrive') {
   const ROW2 = TOP + PH + 230, SIDE = X(6), SIDE_W = 420;
   SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 200;
-  title = 'Vad gör du?: the learner drives, with a teacher beside';
+  title = 'Vad gör du? The learner drives, with a teacher beside';
   sub = `S36 for WP-103 (#254), a proposal in the flow of the teacher (D-212). Noah holds the pedal to drive and lets go to brake, and the two arrows are his turn signals. The top row is one drive by the book. The bottom row has two lanes, what the teacher says when it does not go well, and what it says afterwards.`;
-  rowsOf([
+  picturesOf([
     [
       ['drive-1', 'S36 A situation', 'before the start', `The teacher asks for any exit, and the small drawing shows the way. Time stands still until he holds the pedal.`],
       ['drive-2', 'On the way in', 'someone walks over', `One short sentence at a time, also with the phone's own voice. The more he knows, the less it says.`],
@@ -1720,9 +1721,9 @@ if (VIEW === 'book' || VIEW === 'lesson') {
 } else if (VIEW === 'simulatorstop') {
   const ROW2 = TOP + PH + 230, SIDE = X(6), SIDE_W = 420;
   SHEET_W = X(7) - GAP + M; SHEET_H = ROW2 + PH + 200;
-  title = 'Hinner du stanna?: the way to a stop, on the road';
+  title = 'Hinner du stanna? The way to a stop, on the road';
   sub = `S36 for WP-103 (#254), a proposal in the flow that the PO approved on 2026-12-25 (D-209). A ball comes out from between two cars and a child runs after it. Elin says whether she stops in time, and then the scene shows it in metres. The bottom row has the dark, the phone and the snow.`;
-  rowsOf([
+  picturesOf([
     [
       ['stop-1', 'S36 A situation', 'the street', `The scene begins at once, as on the road. The view follows the whole stretch from the car to where the child comes.`],
       ['stop-2', 'S36 A situation', 'the question', `Time stops when the ball comes. The white line is what she has. Neither answer looks like the right one.`],
@@ -1732,8 +1733,8 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       ['stop-6', 'Du hinner stanna', '40 km/h', `The scene plays again with what she changed. Only the first answer counts.`],
     ],
     [
-      ['stop-night', 'Mörker', 'the question', `The street has no lamps, so the headlights show how far one sees.`],
-      ['stop-night-end', 'Mörker', 'why', `The grey part is the way before the child can be seen: a child without a reflector is seen at 25 metres.`],
+      ['stop-school-night', 'Mörker', 'the question', `The street has no lamps, so the headlights show how far one sees.`],
+      ['stop-school-night-end', 'Mörker', 'why', `The grey part is the way before the child can be seen: a child without a reflector is seen at 25 metres.`],
       ['stop-phone', 'Mobilen', 'the question', `The same street at 30 km/h, and she looks down.`],
       ['stop-phone-end', 'Mobilen', 'why', `The foot never reaches the brake. The provision is the one about the phone.`],
       ['stop-snow', 'Halka', 'the question', `At 30 km/h on snow.`],
@@ -1757,13 +1758,13 @@ if (VIEW === 'book' || VIEW === 'lesson') {
       <li>Braking: a grip of 0.6 on a dry road, 0.4 on a wet one and 0.2 on snow.</li>
       <li>In the dark the child is seen at 25 metres.</li>
     </ul>
-    <p>The rules of the simulator name the source of each value, and WP-103 checks them before the code.</p>`));
+    <p style="margin-top:10px">The rules of the simulator name the source of each value, and WP-103 checks them before the code.</p>`));
 } else if (VIEW === 'simulatorround') {
   const ROW2 = TOP + PH + 230, SIDE = X(5), SIDE_W = 420;
   SHEET_W = X(6) - GAP + M; SHEET_H = ROW2 + PH + 200;
   title = 'A round of five, and what it gave';
   sub = `S36 and S44 for WP-104 (#255), a proposal in the flow that the PO approved on 2026-12-25 (D-209). A kind on S34 opens five situations. The card opens one, the situation of the day. The top row is the round, and the bottom row what comes after it.`;
-  rowsOf([
+  picturesOf([
     [
       ['round-0', 'S34 Simulator', 'Elin taps a kind', `The three kinds, each with how many she has solved.`],
       ['round-1', 'S36 A situation', '1 av 5', `Nästa stands where the button of every part stands.`],
@@ -1800,7 +1801,7 @@ if (VIEW === 'book' || VIEW === 'lesson') {
   SHEET_W = X(7) - GAP + M; SHEET_H = TOP + PH + 210;
   title = 'The scene that explains, the light, and the list';
   sub = `S36 for WP-102 (#253) and WP-171 (#356), a proposal. To the left the scene that a question to the simulator opens, and the sheet for the light and the weather. To the right the same situations for the one who uses a screen reader or has asked the phone for less motion (SYS-193, SYS-194).`;
-  rowsOf([
+  picturesOf([
     [
       ['calm-1', 'S36 A scene explains', 'step by step', `One sentence and its provision for each step. A tap on the scene stops the time.`],
       ['calm-2', 'S36 A scene explains', 'afterwards', `Then he drives the same place himself, with the teacher beside.`],
