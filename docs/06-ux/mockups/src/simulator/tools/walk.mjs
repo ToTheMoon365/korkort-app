@@ -75,7 +75,7 @@ const walks = {
     await page.until("S.mode === 'judged'");
     await page.pause(1800);
     await save('right');
-    await expect('Rätt', 'the right order comes through');
+    await expect('Rätt ordning', 'the right order comes through');
   },
   async skola({ page, save, expect }) {
     await page.until("S.mode === 'stopAsk'");
@@ -555,8 +555,10 @@ async function walk(name) {
   };
   const expect = async (title, text) => {
     const said = await page.js("document.querySelector('#step h2 span').textContent.trim()");
-    const green =
-      (await page.js("getComputedStyle(document.querySelector('.verdict')).color")) === RIGHT;
+    const colour = await page.js(
+      "(() => { const q = document.querySelector('.verdict'); return q && getComputedStyle(q).color; })()",
+    );
+    const green = colour === RIGHT;
     const right = said === title && green === /^(Rätt|Bra kört|Du hinner stanna)$/.test(title);
     if (!right) failures += 1;
     console.log(
