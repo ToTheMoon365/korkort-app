@@ -1469,7 +1469,7 @@ The system shall let the learner ask, in their own words, for a traffic situatio
 id: SYS-245
 title: Question to the simulator
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-070
@@ -1486,11 +1486,11 @@ When a published situation answers the learner's question, the system shall offe
 id: SYS-246
 title: Checked situations first
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-070
-sources: D-039, D-210
+sources: D-039, D-210, D-211
 verification: test
 rationale: A published situation is checked, works offline and costs nothing, so it goes first and is not one of the new scenes that SYS-247 limits. It is offered and does not play by itself, because only the learner knows whether it answers the question.
 ```
@@ -1503,7 +1503,7 @@ The system shall limit each learner to a number of new scenes per day set by the
 id: SYS-247
 title: Daily limit of new scenes
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-070, STK-055
@@ -1520,7 +1520,7 @@ The system shall show a new scene only when a run of the whole scene by the pack
 id: SYS-248
 title: New scene checked
 type: constraint
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-070, STK-032
@@ -1537,7 +1537,7 @@ When the system cannot make a scene that passes its check, it shall say so and o
 id: SYS-249
 title: When no scene can be made
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-070
@@ -1724,7 +1724,7 @@ The system shall let the learner play each scene that it has made for the learne
 id: SYS-260
 title: A learner's own scenes
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-070
@@ -1741,13 +1741,234 @@ The free tier of each package shall let the learner ask the simulator one questi
 id: SYS-261
 title: Free question to the simulator
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-025, STK-070
 sources: D-193
 verification: test
 rationale: The free version gives a taste of every part (D-193). One question a day shows what the simulator can do and keeps the cost of the learners who do not pay within the monthly cap (SYS-038).
+```
+
+### SYS-262 The learner decides by driving
+
+In a decision situation, the system shall let the learner decide when the car drives, when it brakes and which turn signal it shows.
+
+```req
+id: SYS-262
+title: The learner decides by driving
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The learner does what a driver does, and the rule is what is trained, because the car follows its lane by itself (D-212). The design of S36 proposes that this takes the place of the choice from a list (SYS-182), which stays for the learner who uses a screen reader (SYS-193), who has asked for less motion (SYS-194) or who does not want to drive.
+```
+
+### SYS-263 Any exit
+
+When the learner drives, the system shall ask the learner to take an exit, chosen among all the exits that the rules allow from the learner's road.
+
+```req
+id: SYS-263
+title: Any exit
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO wants the teacher to ask for any exit (D-212). Another exit asks for another lane, another moment for the turn signal and another count, so the learner cannot learn one way by heart.
+```
+
+### SYS-264 The right lane
+
+When the learner drives, the system shall tell the learner when the car is in a lane that the rules do not allow for the exit that was asked for.
+
+```req
+id: SYS-264
+title: The right lane
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO wants the teacher to see how the learner places the car (D-212). A driver takes the lane that fits the way in good time before a crossing (trafikförordningen 3 kap. 25 §).
+```
+
+### SYS-265 Change of lanes
+
+When the learner shows a turn signal towards the lane beside the car, the system shall move the car to that lane as soon as no road user is in the way.
+
+```req
+id: SYS-265
+title: Change of lanes
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: A change of lanes needs a signal, a look and room (trafikförordningen 3 kap. 43 § and 65 §, D-212). The car waits for the room, because no collision is shown (SYS-185), and the learner hears who is beside the car.
+```
+
+### SYS-266 A fault is a hindrance
+
+When the learner drives, the system shall count a breach of the duty to give way only when another road user has to brake, stop or wait because of the learner.
+
+```req
+id: SYS-266
+title: A fault is a hindrance
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO drove a little over the give-way line and was told that it was wrong, although nobody was hindered (D-212). The law asks the driver to drive on only when no danger or hindrance arises (trafikförordningen 3 kap. 5 §), and not to stand behind the line.
+```
+
+### SYS-267 Who stops the traffic
+
+When the learner's car stands still without a reason in the way of others, the system shall tell the learner to drive on within 3 seconds.
+
+```req
+id: SYS-267
+title: Who stops the traffic
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO stopped in the middle of a roundabout and nothing happened (D-212). A driver may not hinder others without a valid reason (trafikförordningen 3 kap. 16 §). The cars behind stop too, and one of them uses its horn.
+```
+
+### SYS-268 A word in time
+
+When the learner has not yet done what the place asks for, the system shall say it in one sentence while there is still time to do it.
+
+```req
+id: SYS-268
+title: A word in time
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: A teacher in the seat beside says it before the mistake and not only after it (D-212).
+```
+
+### SYS-269 Help that fades
+
+The system shall give less help in the drive after one without remarks, and more help in the drive after a fault.
+
+```req
+id: SYS-269
+title: Help that fades
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065, STK-006
+sources: D-212
+verification: test
+rationale: First the teacher says everything before it comes, then only what the learner forgets, and at last almost nothing, as on the way to the driving test.
+```
+
+### SYS-270 The moment again
+
+After a drive, the system shall let the learner see again each moment that a remark is about.
+
+```req
+id: SYS-270
+title: The moment again
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The learner sees what the teacher saw, from above and slowly, with a mark on the road user that it is about. An explanation of a mistake that cannot be seen is hard to believe.
+```
+
+### SYS-271 The teacher is heard
+
+When the learner drives, the system shall read aloud what the teacher says in the languages that the device has a voice for.
+
+```req
+id: SYS-271
+title: The teacher is heard
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065, STK-016
+sources: D-212
+verification: test
+rationale: A driver looks at the traffic and not at a text. The voice is the device's own and costs nothing, every sentence is written too, and one button turns the sound off.
+```
+
+### SYS-272 The same pace on every device
+
+The system shall let time in a traffic situation pass at the same rate on every device and with every use of the controls.
+
+```req
+id: SYS-272
+title: The same pace on every device
+type: quality
+status: draft
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The PO saw the others drive faster while the pedal was held (D-212). The learner judges a gap by the speed of the others, so a wrong pace teaches a wrong gap.
+```
+
+### SYS-273 The traffic waits for the start
+
+When a drive opens, the system shall hold the traffic still until the learner drives off.
+
+```req
+id: SYS-273
+title: The traffic waits for the start
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The learner has time to hear what the teacher asks for and to look at the place first.
+```
+
+### SYS-274 Rules to practise
+
+The car B package shall hold at least one traffic situation for each traffic rule that the list of the simulator's rules marks for the pilot.
+
+```req
+id: SYS-274
+title: Rules to practise
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: inspection
+rationale: The PO's goal is to practise as many of the traffic rules as possible (D-212). The list is [simulator-rules.md](simulator-rules.md), and SYS-204 says how many situations the pilot has.
 ```
 
 ## 9. Moments, checks and the plan
@@ -2145,4 +2366,5 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |
 | 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |
-| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds the drafts SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |
+| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |
+| 1.14 | 2026-12-26 | D-211: the PO approved the design of S34, and with it SYS-245 to SYS-249, SYS-260 and SYS-261 for the question to the simulator. The PO's merge baselines them. Change request for D-212: the drafts SYS-262 to SYS-274 for the teacher who sits beside the learner, for what counts as a fault, for the pace of the traffic, and for the rules to practise, which the new [simulator-rules.md](simulator-rules.md) lists. They wait for the design of S36, as SYS-236 to SYS-244 and SYS-254 to SYS-259 do. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |

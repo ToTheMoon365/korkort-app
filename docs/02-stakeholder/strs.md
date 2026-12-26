@@ -462,7 +462,7 @@ The learner shall be able to ask in their own words how something works in traff
 id: STK-070
 title: A question answered by a scene
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: BG-003, BG-002
@@ -1345,3 +1345,4 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.13 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. STK-021 ties paid access to the account alone, STK-029 gives 60 free days, STK-030 checks the uploaded result, and a guardian of STK-058 needs no BankID. The PO's merge approves them (WP-080). |
 | 1.14 | 2026-12-25 | STK-026 is approved, as the PO decided the access periods in chat (D-203). The PO's merge baselines it (WP-080). |
 | 1.15 | 2026-12-25 | Drafts for D-209: STK-070 lets the learner ask how something works in traffic and see it happen, and STK-071 lets the learner meet the places on their own road. The PO approved the two flows the same day (D-210) and approves the wording with the design of the simulator (WP-102). |
+| 1.16 | 2026-12-26 | STK-070 is approved with the design of S34 (D-211), and the PO's merge baselines it. STK-071 waits for the design of the learner's own road (WP-102). |
