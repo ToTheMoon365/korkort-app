@@ -1,0 +1,221 @@
+/* The page of the simulator (S34), in the coral of its door and the pattern of Övning and Vägmärken. Sizes
+   are dp on an iPhone 15 (393 × 852). With ?frame the phone's status bar takes its place on top. */
+#app { --bar: 0px; --low: 22px; }
+#app.framed { --bar: 22px; --low: 50px; }
+/* On a computer the page is as large as a phone, so that it looks as it will and has as little to draw. */
+@media (min-width: 560px) {
+  html, body { background: #e9e4dc; }
+  #app { width: 412px; height: min(100vh, 892px); margin: auto; border-radius: 34px; box-shadow: 0 18px 60px rgba(30, 42, 59, .22); }
+}
+#home { position: absolute; inset: 0; font-variant-numeric: tabular-nums; }
+#home.away { visibility: hidden; }
+:is(#home, #end) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+:is(#home, #end) button { display: block; padding: 0; text-align: left; }
+:is(#home, #end) .scroll { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: none; scrollbar-width: none; }
+:is(#home, #end) .page { position: relative; isolation: isolate; overflow: hidden; min-height: 100%; padding: calc(70px + var(--bar) + env(safe-area-inset-top)) 20px calc(98px + var(--low) + env(safe-area-inset-bottom)); }
+:is(#home, #end) .ptitle { font-size: 28px; line-height: 36px; white-space: nowrap; }
+:is(#home, #end) .psub { margin-top: 4px; font-size: 16px; line-height: 24px; color: #4a5568; }
+
+/* The card. Its window is a hole in the page: the world is drawn behind the page, and the ground of the
+   page is the shadow round the hole. */
+:is(#home, #end) .first { position: relative; margin-top: 16px; }
+:is(#home, #end) .win { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; aspect-ratio: 353 / 180; border-radius: 24px 24px 0 0; box-shadow: 0 0 0 5000px #faf7f2; }
+:is(#home, #end) .hero { width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(147, 64, 43, .13); }
+:is(#home, #end) .hero .pic { position: relative; display: block; aspect-ratio: 353 / 180; }
+:is(#home, #end) .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .42s ease; }
+:is(#home, #end) .live .still { opacity: 0; }
+:is(#home, #end) .words { display: block; padding: 13px 16px 16px; background: linear-gradient(155deg, #feefea 0%, #fcded3 100%); transition: filter .12s; }
+:is(#home, #end) .words > * { display: block; transition: opacity .22s ease; }
+:is(#home, #end) .words small { font-weight: 600; font-size: 14px; line-height: 20px; color: #93402b; }
+:is(#home, #end) .words b { margin-top: 1px; font-weight: 600; font-size: 22px; line-height: 28px; }
+:is(#home, #end) .words span { margin-top: 1px; font-size: 15px; line-height: 22px; color: #3c4a5e; }
+:is(#home, #end) .turns .words > * { opacity: 0; }
+:is(#home, #end) .hero:active .words { filter: brightness(.965); }
+
+/* A round mark on the corner of a picture: a check on what is done, and a lock on what needs Hela vägen. */
+.mark { position: absolute; border-radius: 50%; box-shadow: 0 1px 3px rgba(30, 42, 59, .28); }
+.mark svg { display: block; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.mark circle { stroke: none; fill: #fff; }
+.mark circle + circle { fill: #93402b; }
+.mark.done circle + circle { fill: #16a34a; }
+:is(#home, #end) .hero .mark { right: 12px; top: 12px; width: 34px; height: 34px; transform: scale(0); opacity: 0; transition: transform .38s cubic-bezier(.3, 1.5, .5, 1), opacity .16s; }
+:is(#home, #end) .hero.done .mark.done, :is(#home, #end) .hero.locked:not(.done) .mark.lock { transform: none; opacity: 1; }
+
+/* The ways to a scene of one's own, each with its picture. */
+:is(#home, #end) .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+:is(#home, #end) .ways.one { grid-template-columns: 1fr; }
+:is(#home, #end) .ways.one .pic { aspect-ratio: 353 / 126; }
+:is(#home, #end) .ways.one q { left: 14px; top: 14px; padding: 9px 14px 10px; font-size: 16px; line-height: 21px; }
+:is(#home, #end) .way { border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+:is(#home, #end) .way .pic { position: relative; display: block; aspect-ratio: 171 / 106; }
+:is(#home, #end) .way img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:is(#home, #end) .way b { display: block; padding: 10px 14px 12px; font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; }
+:is(#home, #end) .way q { position: absolute; left: 10px; top: 10px; padding: 7px 12px 8px; border-radius: 14px 14px 14px 4px; background: #fff; font-weight: 600; font-size: 14px; line-height: 18px; box-shadow: 0 2px 8px rgba(16, 22, 32, .24); quotes: none; }
+
+/* The white cards. */
+:is(#home, #end) .card { width: 100%; margin-top: 12px; padding: 2px 0 6px; border-radius: 24px; background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+:is(#home, #end) .card h2 { display: flex; justify-content: space-between; padding: 0 16px; font-size: 17px; line-height: 48px; }
+:is(#home, #end) .card h2 .sum { font-weight: 400; font-size: 14px; color: #4a5568; }
+:is(#home, #end) .card hr { height: 1px; margin: 0 14px 0 82px; border: 0; background: #f0ebe3; }
+:is(#home, #end) .kind { display: flex; align-items: center; gap: 14px; width: 100%; height: 76px; padding: 0 14px 0 12px; }
+:is(#home, #end) .kind .art { position: relative; flex: none; width: 56px; height: 56px; }
+:is(#home, #end) .kind .art img { display: block; width: 100%; height: 100%; border-radius: 14px; object-fit: cover; }
+#lock .mark { left: -7px; top: -7px; width: 26px; height: 26px; }
+:is(#home, #end) .txt { flex: 1; min-width: 0; }
+:is(#home, #end) .txt > * { display: block; }
+:is(#home, #end) .txt b { font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; }
+:is(#home, #end) .txt > span { font-size: 14px; line-height: 20px; color: #4a5568; }
+:is(#home, #end) .meter { display: flex !important; align-items: center; gap: 12px; height: 20px; margin-top: 3px; }
+:is(#home, #end) .meter em { flex: none; min-width: 56px; text-align: right; font-style: normal; font-size: 14px; line-height: 20px; }
+:is(#home, #end) .meter em.all { color: #166534; font-weight: 600; }
+:is(#home, #end) .track { position: relative; flex: 1; height: 8px; border-radius: 5px; overflow: hidden; background: #efe9df; }
+:is(#home, #end) .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg, #5cbf80, #16a34a); transition: width .7s cubic-bezier(.3, .7, .2, 1) .15s; }
+:is(#home, #end) .go { flex: none; stroke: #93402b; stroke-width: 2.2; }
+
+/* The learner's own scenes, by their pictures. When they are odd, the newest takes a whole row. */
+:is(#home, #end) .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 0 14px 10px; }
+:is(#home, #end) .mine img { display: block; width: 100%; aspect-ratio: 156 / 98; border-radius: 16px; object-fit: cover; }
+:is(#home, #end) .mine:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+:is(#home, #end) .mine:first-child:nth-last-child(odd) img { aspect-ratio: 325 / 150; }
+:is(#home, #end) .mine b { display: block; margin: 7px 2px 0; font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; }
+:is(#home, #end) .coach { display: flex; align-items: center; gap: 14px; height: 78px; padding: 0 14px 0 14px; }
+:is(#home, #end) .coach img { flex: none; width: 48px; height: 48px; }
+:is(#home, #end) .unlock.gone { height: 0; margin-top: 0; opacity: 0; pointer-events: none; }
+:is(#home, #end) .unlock { transition: height .3s cubic-bezier(.4, 0, .2, 1), margin .3s cubic-bezier(.4, 0, .2, 1), opacity .18s; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; height: 60px; margin-top: 12px; padding: 0 12px 0 10px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(30, 42, 59, .07); }
+:is(#home, #end) .unlock > i { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: #fbd5c7; color: #93402b; }
+:is(#home, #end) .unlock > i svg { width: 19px; height: 19px; stroke-width: 2.2; }
+:is(#home, #end) .kind:active, :is(#home, #end) .coach:active, :is(#home, #end) .unlock:active, :is(#home, #end) .way:active b { background: rgba(141, 98, 26, .1); }
+:is(#home, #end) .mine:active img, :is(#home, #end) .way:active img { filter: brightness(.93); }
+
+/* The head and the foot stay while the page moves under them. */
+:is(#home, #end) .head { position: absolute; left: 0; right: 0; top: 0; height: calc(62px + var(--bar) + env(safe-area-inset-top)); padding: calc(12px + var(--bar) + env(safe-area-inset-top)) 16px 0; display: flex; align-items: flex-start; gap: 12px; }
+:is(#home, #end) .head::before { content: ''; position: absolute; inset: 0; background: #faf7f2; border-bottom: 1px solid #ebe5da; opacity: 0; transition: opacity .18s; }
+:is(#home, #end) .head.over::before { opacity: 1; }
+:is(#home, #end) .back { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px; background: #fff; box-shadow: 0 1px 3px rgba(30, 42, 59, .12); }
+:is(#home, #end) .tag { position: relative; margin-top: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #fbd5c7; color: #93402b; font-weight: 600; font-size: 14px; line-height: 28px; }
+:is(#home, #end) .low { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 20px calc(var(--low) + env(safe-area-inset-bottom)); background: linear-gradient(rgba(250, 247, 242, 0), #faf7f2 24px); pointer-events: none; }
+:is(#home, #end) .low .btn { width: 100%; height: 48px; border-radius: 12px; text-align: center; pointer-events: auto; }
+:is(#home, #end) .low .btn:active { background: #214a78; }
+
+/* A picture that grows to the whole screen, while the world behind it is built. */
+.grow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; }
+.grow.on { opacity: 1; }
+.grow.off { opacity: 0; transition: opacity .5s ease; }
+.grow img { position: absolute; left: 50%; top: 50%; height: 100%; transform-origin: 0 0; }
+
+/* The sheets over the page. */
+.dim { position: absolute; inset: 0; background: rgba(30, 42, 59, .5); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.dim.on { opacity: 1; pointer-events: auto; }
+.sheet.over { padding-top: 10px; padding-bottom: calc(var(--low) - 4px + env(safe-area-inset-bottom)); }
+/* The phone's keyboard covers the foot of the screen, so the sheet stands on top of it. */
+#app.typing #start { bottom: var(--keys); max-height: calc(100% - var(--keys) - 12px); padding-bottom: 14px; overflow: hidden auto; }
+#app.typing #start .offers { min-height: 0; }
+#app.typing #start .offers button:nth-child(n + 3) { display: none; }
+.sheet .grab { width: 36px; height: 5px; margin: 0 auto 15px; border-radius: 3px; background: #d8d2c8; }
+.sheet.over p { font-size: 16px; line-height: 24px; margin-top: 4px; }
+.sheet .lab { font-size: 14px; line-height: 20px; margin-top: 18px; color: #4a5568; }
+.offers { margin-top: 4px; }
+#start .offers { min-height: 193px; transition: opacity .2s; }
+#start .lab b { display: block; margin-bottom: 1px; font-weight: 600; font-size: 17px; line-height: 24px; color: #1e2a3b; }
+/* The sheet keeps its height when the answer is a no, which has one row more over what is near. */
+#start.no .offers { min-height: 168px; }
+/* While the question is read, what was proposed steps back, and the button shows that it works. */
+#start.reads .offers, #start.reads .lab { opacity: .35; pointer-events: none; }
+.ask button { flex: none; position: relative; transition: background .2s; }
+.ask button:disabled { background: #e6dfd3; }
+.ask button:disabled svg { stroke: #4a5568; }
+#start.reads .ask button svg { opacity: 0; }
+#start.reads .ask button::after { content: ''; position: absolute; left: 11px; top: 11px; width: 20px; height: 20px; border-radius: 50%; border: 2.4px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: turns .8s linear infinite; }
+@keyframes turns { to { transform: rotate(360deg); } }
+.offers button { padding: 0; display: flex; align-items: center; gap: 14px; width: 100%; height: 64px; text-align: left; font-size: 16px; line-height: 22px; }
+.offers button + button { border-top: 1px solid #f0ebe3; }
+.offers img { display: block; flex: none; width: 48px; height: 48px; border-radius: 13px; object-fit: cover; }
+.offers i.art { position: relative; flex: none; }
+.offers .mark { left: -7px; top: -7px; width: 26px; height: 26px; }
+.offers img[src$='svg'] { border-radius: 24px; }
+.offers span { flex: 1; min-width: 0; }
+.offers small { display: block; font-size: 14px; line-height: 20px; color: #4a5568; }
+.offers > button > svg { flex: none; fill: none; stroke: #93402b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.offers button:active { background: rgba(141, 98, 26, .08); }
+.left { margin-top: 12px; min-height: 20px; font-size: 14px; line-height: 20px; color: #4a5568; text-align: center; }
+#lock { background: #faf7f2; }
+#lock .art { position: relative; width: 56px; height: 56px; }
+#lock .art img { display: block; width: 56px; height: 56px; border-radius: 15px; object-fit: cover; }
+#lock h1 { margin-top: 14px; }
+#lock .held { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+#lock .held div { padding: 10px 14px 12px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 4px 12px rgba(30, 42, 59, .05); font-size: 15px; line-height: 26px; }
+#lock .held div + div { background: #fde5dc; color: #93402b; }
+#lock .held small { display: block; font-weight: 600; font-size: 13px; line-height: 18px; }
+#lock .held b { font-weight: 600; font-size: 22px; }
+#lock .btn { display: block; width: 100%; height: 48px; margin-top: 20px; border-radius: 12px; }
+#lock .later { display: block; width: 100%; height: 48px; margin-top: 4px; color: #29588e; font-weight: 600; font-size: 16px; }
+
+/* What the scene has round it waits until the window has left the page behind. */
+#app.opens .top, #app.opens .views, #app.opens .drive, #app.opens .spot { transition-delay: .84s; }
+#app.opens .sheet.on { transition-delay: .84s; }
+/* The teacher's words, in the row of the close button, with the exit to take. The colour says how much it
+   matters, and red is only for when the teacher brakes or someone else had to. */
+.tutor { flex: 1; min-width: 0; height: 52px; margin: -6px 0; padding: 0 5px 0 6px; border-radius: 26px; display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, .97); box-shadow: 0 2px 10px rgba(16, 22, 32, .22); transition: background .22s, color .22s, opacity .3s; }
+.tutor.hide, .segs.hide { display: none; }
+.tutor img { flex: none; width: 40px; height: 40px; }
+.tutor b { flex: 1; min-width: 0; font-weight: 600; font-size: 16.5px; line-height: 20px; text-wrap: balance; transition: opacity .11s; }
+.tutor.turns b { opacity: 0; }
+.tutor i { flex: none; width: 42px; height: 42px; }
+.tutor svg { display: block; width: 100%; height: 100%; fill: none; }
+.tutor .roads { stroke: rgba(30, 42, 59, .17); stroke-width: 6.6; }
+.tutor .way { stroke: #29588e; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+.tutor .tip { fill: #29588e; }
+.tutor[data-tone='tip'] { background: #ffe9b5; }
+.tutor[data-tone='warn'] { background: #ffc94d; }
+.tutor[data-tone='good'] { background: #dcf5e3; color: #14532d; }
+.tutor[data-tone='stop'] { background: #b42318; color: #fff; }
+.tutor[data-tone='stop'] .roads { stroke: rgba(255, 255, 255, .3); }
+.tutor[data-tone='stop'] .way { stroke: #fff; }
+.tutor[data-tone='stop'] .tip { fill: #fff; }
+/* The blinkers for the left thumb and the pedal for the right one, as the stalk and the foot in a car. */
+.drive { position: absolute; left: 16px; right: 16px; bottom: calc(var(--low) + env(safe-area-inset-bottom)); height: 72px; display: flex; gap: 12px; touch-action: none; transition: opacity .3s; }
+.arrows { flex: none; width: 136px; display: flex; border-radius: 24px; background: rgba(255, 255, 255, .97); box-shadow: 0 8px 24px rgba(16, 22, 32, .3); }
+.arrows button { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 24px; color: #4a5568; touch-action: none; transition: background .12s, color .12s; }
+.arrows button + button::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: #e8e2d7; }
+.arrows button svg { pointer-events: none; }
+.arrows button.on { background: #ffe9b5; color: #b45309; }
+.arrows button.on.lit { background: #ffb21a; color: #3d2600; }
+.pedal { position: relative; flex: 1; min-width: 0; border-radius: 24px; background: #29588e; color: #fff; font-size: 17.5px; line-height: 22px; font-weight: 600; box-shadow: 0 8px 24px rgba(16, 22, 32, .35); transition: transform .12s, background .15s; touch-action: none; }
+.pedal small { display: block; margin-top: 2px; font-size: 13px; line-height: 17px; font-weight: 400; opacity: .9; }
+.pedal.down { transform: scale(.965); background: #1f7a4d; }
+/* What the teacher speaks of has a ring that breathes round it. */
+.arrows button.about::after, .pedal.about::after { content: ''; position: absolute; inset: 0; border-radius: 24px; border: 3px solid #ffb21a; animation: breathes 1s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes breathes { from { transform: scale(1); opacity: 1; } to { transform: scale(1.09); opacity: .35; } }
+.views .sound .off, .views .sound.mute .on { display: none; }
+.views .sound.mute .off { display: inline; }
+/* What the teacher saw: what was not so good as rows that show the moment again, and the rest in a line. */
+.seen { margin-top: 10px; }
+.seen button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 0; text-align: left; font-size: 16px; line-height: 22px; color: #1e2a3b; }
+.seen button + button { border-top: 1px solid #f0ebe3; }
+.seen svg { flex: none; }
+/* One remark has the mark of the title over it. */
+.seen button:only-of-type > svg:first-child { display: none; }
+.seen button span { flex: 1; min-width: 0; text-wrap: balance; }
+#step p { text-wrap: balance; }
+.seen small { display: block; margin-top: 1px; font-size: 13.5px; line-height: 19px; color: #6b7280; }
+.seen small b { color: #93402b; font-weight: 600; }
+.seen .play circle { fill: #eef2f7; }
+.seen .play path { fill: #29588e; }
+.seen button:active .play circle { fill: #d9e3ef; }
+.well { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.well span { display: flex; align-items: center; gap: 7px; font-size: 15px; line-height: 20px; color: #3c4a5e; }
+.well svg { width: 18px; height: 18px; }
+.seen button + .well { padding-top: 13px; border-top: 1px solid #f0ebe3; }
+.verdict.help { color: #92400e; }
+/* The phone, for the pictures of the design. */
+.phone { display: none; }
+.framed .phone { display: block; position: absolute; inset: 0; pointer-events: none; color: #2c3945; }
+#home.away ~ .phone { color: #fff; }
+#home.away ~ .phone i { background: #fff; }
+#home.away ~ .sheet.on ~ .phone i, #end.on ~ .phone i { background: #646361; }
+#end.on ~ .phone { color: #2c3945; }
+#home.away ~ .veil.on ~ .phone { color: #2c3945; }
+#home.away ~ .veil.on ~ .phone i { background: #646361; }
+.phone span { position: absolute; left: 17px; top: 3.4px; font: 400 13.2px/16px Arial, Helvetica, sans-serif; letter-spacing: .2px; }
+.phone svg { position: absolute; top: 5px; }
+.phone i { position: absolute; left: 50%; bottom: 10px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: #646361; }

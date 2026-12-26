@@ -4,7 +4,7 @@ title: Market Analysis and Inspiration
 type: input
 iteration: 0
 status: draft
-version: 0.3
+version: 0.4
 date: 2026-12-05
 author: Claude (draft)
 reviewer: Product Owner
@@ -89,6 +89,8 @@ Source: allabolag.se. Trafiko AB's registration describes driver training and tr
 
 - **Zutobi** in the USA, the UK and Australia uses freemium with weekly or monthly subscriptions, gamification and a B2B product for driving schools. The UK app states over 250,000 users per month.
 - **United Kingdom:** the official DVSA app reached one million users as early as 2017. British apps combine practice questions with video clips for the hazard perception test.
+- **Germany:** the official theory test has had animated situations of about 20 seconds since 1 April 2014. They show the view from the driver's seat, with the dashboard and the mirrors, and the candidate may watch each one up to five times before the question. The official catalogue had 51 such tasks at the start.
+- **Poland:** the app Crossroads: Driving Test lets the player drive through 100 junctions built by hand and tap the vehicles in the order in which they may drive, and it explains every mistake, in English and Polish. It is free with purchases in the app, and one developer makes it. Another app, Crossroads situations, trains the same thing. This corrects the picture behind D-144, which says that no app in this analysis lets the learner act in a traffic situation. One search on 2026-12-25 found no Swedish theory app that does.
 - **Recurring patterns:** pass guarantees, weekly subscriptions in the USA, adaptive practice and clear progress towards being ready for the test.
 
 ## 6. Regulations and environment that affect the requirements
@@ -210,6 +212,9 @@ Source: allabolag.se. Trafiko AB's registration describes driver training and tr
 - [DVSA: one million app users](https://dvsadigital.blog.gov.uk/2017/01/20/one-million-appy-users/)
 - [Driving Theory Test Kit UK in the App Store](https://apps.apple.com/gb/app/driving-theory-test-kit-car-uk/id473919194)
 - [Howden: best theory test apps in the UK](https://www.howdeninsurance.co.uk/personal/motor/young-driver/guides/best-theory-test-apps-for-learners-2025/)
+- [Auto Bild: animated films in the German theory test](https://www.autobild.de/artikel/fuehrerscheinpruefung-5047101.html)
+- [Crossroads: Driving Test in the App Store](https://apps.apple.com/us/app/id1541762555)
+- [Crossroads situations in the App Store](https://apps.apple.com/us/app/id6449701578)
 
 ## Change log
 
@@ -218,3 +223,4 @@ Source: allabolag.se. Trafiko AB's registration describes driver training and tr
 | 0.1 | 2026-12-05 | First draft. |
 | 0.2 | 2026-12-05 | Deeper look at Teoricentralen, revenue of Swedish players and the taxi test. |
 | 0.3 | 2026-12-05 | Translated to English (D-100). Language findings corrected after the Teoricentralen walkthrough: B material in 13 languages, selected per account. OPP-02 adjusted accordingly. |
+| 0.4 | 2026-12-25 | Section 5: the animated situations of the German theory test, and two apps with junctions to solve, found when the simulator's flow was drawn (WP-102). |

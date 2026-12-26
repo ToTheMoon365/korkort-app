@@ -1,0 +1,119 @@
+/* A situation (S36): what stands over the scene, the sheet under it, the wording of the law (S10) and the
+   end of a round (S44). Sizes are dp on an iPhone 15 (393 × 852). */
+
+/* Over the scene: the numbers of the order, whose car is whose, the learner's own sign, and the rule. */
+.pins b { position: absolute; left: 0; top: 0; margin-top: -9px; display: flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; border-radius: 18px; background: #29588e; color: #fff; font-weight: 600; font-size: 18px; white-space: nowrap; box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(16, 22, 32, .4); }
+.pins b.good { background: #166534; }
+.pins b.mark { background: #b42318; }
+.pins b.say { min-width: 0; height: 28px; padding: 0 11px 1px; border-radius: 14px; background: #fff; color: #1e2a3b; font-size: 14px; box-shadow: 0 2px 10px rgba(16, 22, 32, .32); }
+.pins b.say::after, .pins b.sign::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 2px; background: inherit; transform: rotate(45deg); }
+.pins b.waits { margin-top: 12px; background: #ffd777; }
+.pins b.waits::after { top: -4px; bottom: auto; }
+/* Who the picture does not show: a name at its edge, which a finger can tap as it taps the car. */
+.pins b.beside { min-width: 0; height: 34px; margin-top: 0; padding: 0 12px 1px 10px; border-radius: 17px; background: #fff; color: #1e2a3b; font-size: 14px; gap: 7px; box-shadow: 0 2px 10px rgba(16, 22, 32, .32); }
+.pins b.right { padding: 0 10px 1px 12px; }
+.pins b.beside svg { flex: none; color: #4a5568; }
+.pins b.beside i { flex: none; width: 22px; height: 22px; margin: 0 -1px; border-radius: 11px; background: #29588e; color: #fff; font: 600 13px/22px inherit; font-style: normal; text-align: center; }
+.pins b.beside.good i { background: #166534; }
+.pins b.sign { min-width: 0; width: 48px; height: 48px; border-radius: 14px; background: #fff; box-shadow: 0 2px 10px rgba(16, 22, 32, .32); }
+.pins b.sign::after { left: 22%; }
+.pins b.sign img { position: relative; z-index: 1; display: block; width: 38px; height: 38px; object-fit: contain; }
+
+/* The sheet: where one is in the round beside the title, and the colour of right or wrong, as in Övning. */
+#step h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#step h2 em { flex: none; font-style: normal; font-weight: 400; font-size: 14px; line-height: 20px; color: #4a5568; }
+#step p span { display: block; }
+#step p:empty { display: none; }
+#step.good { background: #eaf6ee; }
+#step.bad { background: #fcefed; }
+#step.help { background: #fdf3df; }
+#step:is(.good, .bad, .help) .soft { background: #fff; }
+.btn:disabled { background: #e6dfd3; color: #6b7280; }
+/* What the answer rests on, the coach and the report of an error share a row, so that the scene keeps its room. */
+.aid { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; }
+.cite { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; font-size: 13px; line-height: 18px; color: #4a5568; }
+.cite > svg { flex: none; color: #93402b; }
+.cite b { display: block; font-weight: 600; font-size: 15px; line-height: 20px; color: #93402b; }
+.tool { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: #fff; color: #4a5568; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 3px 10px rgba(30, 42, 59, .08); }
+.tool img { display: block; width: 34px; height: 34px; }
+.tool:active { background: #f6f1e8; }
+.aid .well { margin-top: 0; gap: 4px 14px; }
+
+/* A street has its weather in the sheet. */
+.views.fixed [data-do='weather'] { display: none; }
+
+/* The right order with its reasons, and the order as a list. */
+.order { margin: 10px 0 0; padding: 0; list-style: none; }
+.order li { display: flex; align-items: center; gap: 11px; min-height: 34px; font-size: 16px; line-height: 22px; }
+.order i, .listed i { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 13px; background: #166534; color: #fff; font-style: normal; font-weight: 600; font-size: 15px; }
+.listed { margin-top: 10px; }
+.listed button { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 60px; padding: 8px 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px #e3ddd3; text-align: left; }
+.listed button + button { margin-top: 8px; }
+.listed button.on { background: #fdeee8; box-shadow: inset 0 0 0 2px #ec9a80; }
+.listed i { background: #fff; color: #fff; box-shadow: inset 0 0 0 2px #b9b2a6; }
+.listed .on i { background: #29588e; box-shadow: none; }
+.listed span { font-size: 14px; line-height: 20px; color: #4a5568; }
+.listed b { display: block; font-weight: 600; font-size: 16px; line-height: 21px; color: #1e2a3b; }
+
+/* The four things that decide the way to a stop: to read in the question, and to change after the answer. */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.facts > * { padding: 8px 2px 9px 11px; border-radius: 13px; background: #f6f1e8; text-align: left; transition: background .15s; }
+.facts small { display: block; font-size: 12.5px; line-height: 17px; color: #5f5a50; }
+.facts b { display: block; font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; }
+.facts button { background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 3px 10px rgba(30, 42, 59, .06); }
+.facts button.on { box-shadow: inset 0 0 0 2px #ec9a80; }
+/* As high as the row of the law, whose place they take. */
+#step .change { margin-top: 10px; }
+#step .change button { background: #fff; box-shadow: inset 0 0 0 1.5px #e3ddd3; }
+#step .change button.on { background: #fde5dc; box-shadow: inset 0 0 0 2px #ec9a80; }
+#step .meter + .lab { margin-top: 12px; font-size: 14px; line-height: 20px; color: #4a5568; }
+#step .lab + .facts { margin-top: 6px; }
+#step .meter { margin-top: 16px; }
+.bar { position: relative; display: flex; height: 16px; border-radius: 8px; background: rgba(30, 42, 59, .1); }
+.bar i { height: 100%; }
+.bar i:first-child { border-radius: 8px 0 0 8px; }
+.bar i:last-of-type { border-radius: 0 8px 8px 0; }
+.bar s { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: #1e2a3b; box-shadow: 0 0 0 1.5px #fff; }
+.dark { background: #56637a; } .react { background: #f2b632; } .brake { background: #e2664a; } .kid { background: #1e2a3b; }
+.key { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 11px; font-size: 13.5px; line-height: 19px; color: #3c4a5e; }
+.key span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.key i { width: 11px; height: 11px; border-radius: 6px; }
+.key i.kid { width: 4px; height: 13px; border-radius: 2px; }
+
+/* S10 over the scene. */
+.dim.high { z-index: 2; }
+#law { z-index: 3; }
+#law .tile { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(#fdeae3, #fbd5c7); color: #93402b; }
+#law h1 { margin-top: 14px; }
+#law .number { margin-top: 2px; font-size: 14px; line-height: 20px; color: #4a5568; }
+#law .texts { max-height: 350px; margin-top: 14px; padding-bottom: 18px; overflow: hidden auto; overscroll-behavior: contain; mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+#law .texts > b { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; line-height: 20px; }
+#law blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid #ec9a80; font-size: 17px; line-height: 26px; text-wrap: pretty; }
+#law blockquote + b { margin-top: 18px; }
+#law .read { margin-top: 4px; font-size: 14px; line-height: 20px; color: #4a5568; }
+#law .btn { display: block; width: 100%; margin-top: 18px; }
+
+/* S44: the end of a round, in the pattern of Övning and Vägmärken. */
+#end { position: absolute; inset: 0; background: #faf7f2; opacity: 0; visibility: hidden; transition: opacity .32s ease, visibility 0s .32s; font-variant-numeric: tabular-nums; }
+#end.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+#end svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+#end button { display: block; padding: 0; text-align: left; }
+#end .page { padding-bottom: calc(150px + var(--low) + env(safe-area-inset-bottom)); }
+.ehero { margin-top: 16px; padding: 16px 16px 18px; border-radius: 24px; background: linear-gradient(155deg, #feefea 0%, #fcded3 100%); box-shadow: 0 1px 2px rgba(30, 42, 59, .05), 0 8px 22px rgba(147, 64, 43, .13); }
+.etop { display: flex; align-items: flex-start; gap: 12px; }
+.etop > div { flex: 1; min-width: 0; padding-top: 2px; }
+.etop small { display: block; font-weight: 600; font-size: 14px; line-height: 20px; color: #93402b; }
+.etop b { display: block; margin-top: 2px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.etop img { flex: none; display: block; width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 4px 12px rgba(147, 64, 43, .16); }
+#end .ehero .meter { gap: 14px; height: 32px; margin-top: 12px; }
+#end .ehero .track { height: 10px; background: #fff; }
+#end .ehero em { font-weight: 600; font-size: 24px; line-height: 32px; }
+.ehero p { margin-top: 6px; font-size: 14px; line-height: 20px; color: #3c4a5e; }
+.erow { display: flex !important; align-items: center; gap: 14px; width: 100%; height: 66px; padding: 0 14px 0 12px !important; }
+.erow .art { position: relative; flex: none; width: 44px; height: 44px; }
+.erow .art img { display: block; width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.erow .state { position: absolute; left: -6px; top: -6px; width: 20px; height: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(30, 42, 59, .22); }
+.erow:active { background: rgba(141, 98, 26, .1); }
+#end .card hr { margin-left: 70px; }
+#end .card.one { padding: 0; overflow: hidden; }
+#end .low .more { width: 100%; height: 48px; margin-bottom: 4px; text-align: center; color: #29588e; font-weight: 600; font-size: 16px; pointer-events: auto; }

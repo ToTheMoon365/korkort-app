@@ -3,11 +3,11 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.22
-date: 2026-12-25
+version: 1.25
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: STRS-001 v1.12, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, D-206, D-207, ADR-004, ADR-007, ADR-009
+sources: STRS-001 v1.15, D-001 to D-043, D-102 to D-104, D-107, D-144 to D-156, D-165, D-166, D-203, D-204, D-206, D-207, D-209, ADR-004, ADR-007, ADR-009
 ---
 
 # System Requirements Specification
@@ -22,9 +22,11 @@ System requirements say what the system shall do and how well, not how it is bui
 
 The requirements are split by area. Each file has its own change log.
 
+[simulator-rules.md](simulator-rules.md) is no requirement. It lists the traffic rules that the simulator is for, with the place that shows each one, and SYS-274 points to it.
+
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229, SYS-236 to SYS-275 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, settings, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-234 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
@@ -87,7 +89,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | Weak spot | The wrong answers of the latest exam simulation and the moments behind them, a moment whose check showed that it is not understood or partly understood, and a question whose latest answer was wrong or whose mastery estimate is below the threshold (D-167). |
 | Provklar | The state of a learner whose readiness estimate (SYS-025) is at least 0.9, with the answers that the estimate needs (SYS-026): the learner would pass the test 9 times in 10, and the lower end of the range of the likely score has reached the pass mark (D-155). The word comes from the app's Swedish texts (D-198). |
 | Likely score | The number of correct answers that the learner would most likely get in an exam simulation today, out of the exam's scored questions (D-155). |
-| Traffic situation | An animated scene of road users seen from above, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
+| Traffic situation | An animated scene of road users in 3D, seen from above or from the driver's seat, in which the learner acts: gives the order in which the road users may drive, makes a decision, sets the conditions of a stopping distance, taps a hazard when it appears, or finds the risks in a still scene. It tests one knowledge point (D-144). |
 | Misunderstanding | A wrong belief about a rule that choosing a wrong answer option shows, such as mixing up the duty to give way and the duty to stop (D-146). |
 | Content release | A set of approved content changes that reaches learners together. |
 | Practice mode | Study where the learner gets feedback after each answer. |
@@ -110,7 +112,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-235 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. Of the 223 in force, 165 are for the pilot, 49 for the public launch and 9 for later. 153 are must, 68 should and 2 could. Every stakeholder requirement STK-001 to STK-069 has at least one system requirement.
+275 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. SYS-250 to SYS-253 are drafts, which the PO approves with the design of the learner's own road. Of the 259 in force, 201 are for the pilot, 49 for the public launch and 9 for later. 171 are must, 86 should and 2 could. Every stakeholder requirement STK-001 to STK-071 has at least one system requirement, and STK-071 is a draft too.
 
 ## Change log
 
@@ -139,3 +141,6 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.20 | 2026-12-24 | Change request for Hela vägen (D-203, D-204): SYS-230 to SYS-232 in sys-03, and SYS-084 and SYS-086 move to the pilot. The table of files and the summary count them. |
 | 1.21 | 2026-12-25 | Change request for D-203: no eID broker among the external systems, and the launch keeps the sign-in by email. The changes are in sys-03, sys-06 and sys-07 (WP-080). |
 | 1.22 | 2026-12-25 | Change request for the settings (D-206, D-207): SYS-233 and SYS-234 in sys-03 and SYS-235 in sys-07. The table of files and the summary count them, and the summary no longer counts the requirements on eIDs that D-203 deprecated (WP-076, WP-166, WP-167). |
+| 1.23 | 2026-12-26 | Change request for D-209: a traffic situation is a scene in 3D, in section 5 and in SYS-180. The drafts SYS-236 to SYS-261 in sys-01, with STK-070 and STK-071, follow D-209, D-210 and the design of S34, and the PO approves them with the design of the simulator. The table of files and the summary name them (WP-102). |
+| 1.24 | 2026-12-26 | D-211 and D-212: SYS-245 to SYS-249, SYS-260 and SYS-261 are approved with the design of S34, and the drafts SYS-262 to SYS-274 in sys-01 are for the teacher in the simulator. [simulator-rules.md](simulator-rules.md) lists the traffic rules that the simulator is for. The table of files and the summary count them (WP-102). |
+| 1.25 | 2026-12-26 | D-213: the PO approved the design of the situations. SYS-236 to SYS-244, SYS-254 to SYS-259 and SYS-262 to SYS-274 in sys-01 are approved, SYS-182 is changed, and SYS-275 is new. The table of files and the summary count them (WP-102). |

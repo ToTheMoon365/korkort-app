@@ -3,11 +3,11 @@ id: STRS-001
 title: Stakeholder Requirements Specification
 type: specification
 status: approved
-version: 1.14
+version: 1.15
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, D-203, INC-001, INC-002, INC-004
+sources: D-001 to D-042, D-107, D-110, D-140, D-144 to D-148, D-151, D-152, D-154, D-155, D-203, D-209, INC-001, INC-002, INC-004
 ---
 
 # Stakeholder Requirements Specification
@@ -452,6 +452,38 @@ phase: launch
 parents: BG-003
 sources: D-144
 rationale: Directive (EU) 2025/2205 names hazard perception among the subjects of the theory test from November 2029 (D-144). Detecting hazards early is also what makes a new driver safe.
+```
+
+### STK-070 A question answered by a scene
+
+The learner shall be able to ask in their own words how something works in traffic, and see it happen in a traffic situation.
+
+```req
+id: STK-070
+title: A question answered by a scene
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: BG-003, BG-002
+sources: D-209, D-210
+rationale: Each learner is unsure about other places than the next one, and a scene of exactly that place shows what a text can only describe. The PO asked for it, with about five questions a day (D-209). No theory app that we found makes a scene from a question.
+```
+
+### STK-071 The learner's own road
+
+The learner shall be able to write where they want to drive, and meet traffic situations from the places on that way.
+
+```req
+id: STK-071
+title: The learner's own road
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: BG-003, BG-002
+sources: D-147, D-209, D-210
+rationale: The learner prepares a practice drive, or the road to the driving test, before sitting in the car, and sees that the theory is about their own streets (D-147, D-209).
 ```
 
 ### STK-067 Misunderstandings named
@@ -1312,3 +1344,5 @@ The PO's answers to these questions completed the business goals. The questions 
 | 1.12 | 2026-12-24 | Change request for D-203: STK-026 sells a package for 1, 3 or 12 months in place of 3, 6 or 12, and a purchase of all packages waits until there is more than one. It is in review until the PO has accepted it (WP-080). |
 | 1.13 | 2026-12-25 | Change request for D-203, which the PO decided in chat: the account is enough to buy and use a package, without BankID or another eID, and the pass guarantee gives more time in place of money back. STK-021 ties paid access to the account alone, STK-029 gives 60 free days, STK-030 checks the uploaded result, and a guardian of STK-058 needs no BankID. The PO's merge approves them (WP-080). |
 | 1.14 | 2026-12-25 | STK-026 is approved, as the PO decided the access periods in chat (D-203). The PO's merge baselines it (WP-080). |
+| 1.15 | 2026-12-25 | Drafts for D-209: STK-070 lets the learner ask how something works in traffic and see it happen, and STK-071 lets the learner meet the places on their own road. The PO approved the two flows the same day (D-210) and approves the wording with the design of the simulator (WP-102). |
+| 1.16 | 2026-12-26 | STK-070 is approved with the design of S34 (D-211), and the PO's merge baselines it. STK-071 waits for the design of the learner's own road (WP-102). |

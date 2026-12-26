@@ -4,8 +4,8 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.12
-date: 2026-12-24
+version: 1.15
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -1004,7 +1004,7 @@ A traffic situation is defined in [syrs.md](syrs.md) section 5. The pilot has th
 
 ### SYS-180 Traffic situation
 
-The system shall present each traffic situation as an animated scene of road users seen from above, in which the learner acts.
+The system shall present each traffic situation as an animated scene of road users in 3D, in which the learner acts.
 
 ```req
 id: SYS-180
@@ -1014,9 +1014,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-065
-sources: D-144
+sources: D-144, D-209
 verification: test
-rationale: The view from above shows the way of every road user, as a teacher draws it on a board (D-144). A situation lasts 5 to 20 seconds. Its scene is content data, so a variant, a new language or a correction needs no new app, and a later version can draw a scene from real road data (D-147).
+rationale: The PO approved 3D in place of a flat view from above (D-209), and SYS-236 says from where the scene is seen. A situation lasts 5 to 20 seconds. Its scene is content data, so a variant, a new language or a correction needs no new app, and the same form can hold a place from real road data (D-147).
 ```
 
 ### SYS-181 Right-of-way order
@@ -1038,7 +1038,7 @@ rationale: Right of way is a core of the test area Trafikregler. Giving the whol
 
 ### SYS-182 Decision in a situation
 
-In a decision situation, the system shall stop the scene at its decision point and let the learner choose one of the situation's actions.
+When the learner does not drive in a decision situation, the system shall stop the scene at its decision point and let the learner choose one of the situation's actions.
 
 ```req
 id: SYS-182
@@ -1048,9 +1048,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-065
-sources: D-144
+sources: D-144, D-213
 verification: test
-rationale: The learner decides at the moment a driver must decide, with the scene in front of them (D-144).
+rationale: Most learners decide by driving (SYS-262). The learner who uses a screen reader or has asked for less motion decides at the same moment, from a list (D-213).
 ```
 
 ### SYS-183 Stopping distance
@@ -1306,6 +1306,686 @@ parents: STK-066
 sources: D-144
 verification: test
 rationale: Finding every risk in a scene trains the scanning of the road that hazard perception needs, without time pressure (D-144).
+```
+
+### SYS-236 From above first
+
+The system shall show each traffic situation from above until the learner chooses another view.
+
+```req
+id: SYS-236
+title: From above first
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-209, D-210
+verification: test
+rationale: From above the learner sees everyone who takes part (D-209), and the PO asked for this view first after trying the playable page (D-210). A phone that cannot draw the scene shows the flat view from above.
+```
+
+### SYS-237 Every allowed order
+
+When the right-of-way rules let two road users drive at the same time, the system shall accept every order that the rules allow.
+
+```req
+id: SYS-237
+title: Every allowed order
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-209
+verification: test
+rationale: A learner who gives an allowed order knows the rule, so the answer is right (D-209).
+```
+
+### SYS-238 The question before the distance
+
+In a stopping-distance situation, the system shall first ask the learner whether the vehicle stops before the obstacle.
+
+```req
+id: SYS-238
+title: The question before the distance
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-209
+verification: test
+rationale: The answer gives a result to count (SYS-190), and after it the learner can change the speed, the road, the light and the driver (SYS-183, D-209).
+```
+
+### SYS-239 Rounds of situations
+
+When the learner starts a kind of traffic situation, the system shall give a round of five situations.
+
+```req
+id: SYS-239
+title: Rounds of situations
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-209
+verification: test
+rationale: A round has an end, so that the learner knows how long it takes (D-209).
+```
+
+### SYS-240 A missed rule comes back
+
+When the learner misses the rule of a situation in a round, the system shall give a variant of that situation later in the same round.
+
+```req
+id: SYS-240
+title: A missed rule comes back
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-209
+verification: test
+rationale: A missed rule comes back in a new picture while it is fresh, as a missed sign does in Vägmärken (D-209).
+```
+
+### SYS-241 Explaining situation
+
+The system shall explain how a place in traffic works as a scene in steps, with one sentence and its provision for each step.
+
+```req
+id: SYS-241
+title: Explaining situation
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-070
+sources: D-209
+verification: test
+rationale: A question such as how a roundabout works has no single right answer to choose. The learner first sees it done right (D-209).
+```
+
+### SYS-242 The learner drives
+
+After an explaining situation, the system shall let the learner drive through the same place and name the rule that was broken when the learner breaks one.
+
+```req
+id: SYS-242
+title: The learner drives
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-070
+sources: D-209
+verification: test
+rationale: Doing it right shows that the learner has understood what the scene explained. The car steers itself, and the learner only drives and brakes, so the rule is what is trained and not the steering.
+```
+
+### SYS-243 Choice of view
+
+The system shall let the learner change the view of a traffic situation between above, behind the car and the driver's seat.
+
+```req
+id: SYS-243
+title: Choice of view
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-209, D-210
+verification: test
+rationale: The same moment looks different from the seat, and the learner chooses what to look at (D-209).
+```
+
+### SYS-244 Light and weather
+
+The system shall draw each traffic situation in the light and the weather that its description gives: daylight, dusk or darkness, and dry weather, rain, snow or fog.
+
+```req
+id: SYS-244
+title: Light and weather
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-209
+verification: test
+rationale: The PO wants scenes that feel like real life (D-209), and the way to a stop, the lights and the distance to see depend on both.
+```
+
+### SYS-245 Question to the simulator
+
+The system shall let the learner ask, in their own words, for a traffic situation that shows how something works in traffic.
+
+```req
+id: SYS-245
+title: Question to the simulator
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-070
+sources: D-209
+verification: test
+rationale: The learner's own words, because a list never has every question (D-209).
+```
+
+### SYS-246 Checked situations first
+
+When a published situation answers the learner's question, the system shall offer that situation before it makes a new scene.
+
+```req
+id: SYS-246
+title: Checked situations first
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-070
+sources: D-039, D-210, D-211
+verification: test
+rationale: A published situation is checked, works offline and costs nothing, so it goes first and is not one of the new scenes that SYS-247 limits. It is offered and does not play by itself, because only the learner knows whether it answers the question.
+```
+
+### SYS-247 Daily limit of new scenes
+
+The system shall limit each learner to a number of new scenes per day set by the business owner, with a default of 5.
+
+```req
+id: SYS-247
+title: Daily limit of new scenes
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-070, STK-055
+sources: D-042, D-209
+verification: test
+rationale: The PO named the number (D-209). A limit shares the monthly cap fairly, as for the coach (SYS-037, SYS-038).
+```
+
+### SYS-248 New scene checked
+
+The system shall show a new scene only when a run of the whole scene by the package's right-of-way rules ends without two road users touching.
+
+```req
+id: SYS-248
+title: New scene checked
+type: constraint
+status: approved
+priority: must
+phase: pilot
+parents: STK-070, STK-032
+sources: D-144, D-209
+verification: test
+rationale: A language model can be wrong about who drives first. The rules decide it, and a scene that breaks them never reaches the learner (SYS-188).
+```
+
+### SYS-249 When no scene can be made
+
+When the system cannot make a scene that passes its check, it shall say so and offer the published situation that is nearest to the question.
+
+```req
+id: SYS-249
+title: When no scene can be made
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-070
+sources: D-209
+verification: test
+rationale: An honest no is better than a scene that teaches something wrong, and the learner still gets something to see.
+```
+
+### SYS-250 Situations on a way
+
+The system shall make traffic situations of the places on the way between a start and a destination that the learner writes.
+
+```req
+id: SYS-250
+title: Situations on a way
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-071
+sources: D-147, D-209
+verification: test
+rationale: The learner writes as in a GPS (D-209). The way is gone through before a drive and never during it, because a driver may not hold a phone (trafikförordningen 4 kap. 10 e §).
+```
+
+### SYS-251 Places as the road data has them
+
+A traffic situation of a place on the learner's way shall have the lanes, the crossings, the right of way and the speed limit that the public road data gives for the place.
+
+```req
+id: SYS-251
+title: Places as the road data has them
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: STK-071
+sources: D-147, D-209
+verification: test
+rationale: A place that differs from the street would teach the learner something wrong about it.
+```
+
+### SYS-252 The sign on the spot
+
+With each way, the system shall tell the learner that the signs on the spot rule over the map.
+
+```req
+id: SYS-252
+title: The sign on the spot
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: STK-071
+sources: D-147
+verification: test
+rationale: Road data can be old, and a road work changes a place in a day (D-147).
+```
+
+### SYS-253 No addresses kept
+
+The system shall delete the start and the destination that the learner writes as soon as it has found the way.
+
+```req
+id: SYS-253
+title: No addresses kept
+type: constraint
+status: draft
+priority: must
+phase: pilot
+parents: STK-071, STK-057
+sources: D-147, D-209
+verification: test
+rationale: An address can be the learner's home or school, and the simulator needs only the places on the way.
+```
+
+### SYS-254 The chosen view stays
+
+When the learner has chosen a view, the system shall show the next traffic situations in that view.
+
+```req
+id: SYS-254
+title: The chosen view stays
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: A learner who wants to sit in the car should not have to choose it every time.
+```
+
+### SYS-255 Where a driver looks
+
+In the view from the driver's seat, the system shall turn the view towards the road users that the learner has to yield to.
+
+```req
+id: SYS-255
+title: Where a driver looks
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: The PO wants to see more to the left in the car, as when a driver turns the head to see whether the road is free (D-210).
+```
+
+### SYS-256 Look around
+
+In the view from the driver's seat, the system shall let the learner turn the view to both sides.
+
+```req
+id: SYS-256
+title: Look around
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210
+verification: test
+rationale: A driver looks where the driver wants to, and a learner who has to look for the traffic trains more than one who is shown it.
+```
+
+### SYS-257 Traffic to wait for
+
+When the learner drives through a place, the system shall send road users that the learner has to yield to.
+
+```req
+id: SYS-257
+title: Traffic to wait for
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The PO wants more traffic when the learner drives (D-210). Without anyone to wait for, the rule is never tried.
+```
+
+### SYS-258 A way on
+
+When the learner drives and yields as the right-of-way rules say, the system shall give the learner room to drive on within 15 seconds at the line.
+
+```req
+id: SYS-258
+title: A way on
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The learner who decides right has to be able to drive on (D-210). In the playable page a careful driver waits 2.5 to 12 seconds.
+```
+
+### SYS-259 Another traffic each time
+
+When the learner drives through the same place again, the system shall give other traffic than the time before.
+
+```req
+id: SYS-259
+title: Another traffic each time
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-070
+sources: D-210
+verification: test
+rationale: The learner should decide from what comes, and not remember when to drive.
+```
+
+### SYS-260 A learner's own scenes
+
+The system shall let the learner play each scene that it has made for the learner again, without counting it against the daily limit of new scenes.
+
+```req
+id: SYS-260
+title: A learner's own scenes
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-070
+sources: D-210
+verification: test
+rationale: A scene that has been made and checked costs nothing to play again, and a rule sticks when the learner comes back to it.
+```
+
+### SYS-261 Free question to the simulator
+
+The free tier of each package shall let the learner ask the simulator one question per day.
+
+```req
+id: SYS-261
+title: Free question to the simulator
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-025, STK-070
+sources: D-193
+verification: test
+rationale: The free version gives a taste of every part (D-193). One question a day shows what the simulator can do and keeps the cost of the learners who do not pay within the monthly cap (SYS-038).
+```
+
+### SYS-262 The learner decides by driving
+
+In a decision situation, the system shall let the learner decide when the car drives, when it brakes and which turn signal it shows.
+
+```req
+id: SYS-262
+title: The learner decides by driving
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212, D-213
+verification: test
+rationale: The learner does what a driver does, and the rule is what is trained, because the car follows its lane by itself (D-212). This takes the place of the choice from a list (SYS-182), which stays for the learner who uses a screen reader (SYS-193) or has asked for less motion (SYS-194) (D-213).
+```
+
+### SYS-263 Any exit
+
+When the learner drives, the system shall ask the learner to take an exit, chosen among all the exits that the rules allow from the learner's road.
+
+```req
+id: SYS-263
+title: Any exit
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO wants the teacher to ask for any exit (D-212). Another exit asks for another lane, another moment for the turn signal and another count, so the learner cannot learn one way by heart.
+```
+
+### SYS-264 The right lane
+
+When the learner drives, the system shall tell the learner when the car is in a lane that the rules do not allow for the exit that was asked for.
+
+```req
+id: SYS-264
+title: The right lane
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO wants the teacher to see how the learner places the car (D-212). A driver takes the lane that fits the way in good time before a crossing (trafikförordningen 3 kap. 25 §).
+```
+
+### SYS-265 Change of lanes
+
+When the learner shows a turn signal towards the lane beside the car, the system shall move the car to that lane as soon as no road user is in the way.
+
+```req
+id: SYS-265
+title: Change of lanes
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: A change of lanes needs a signal, a look and room (trafikförordningen 3 kap. 43 § and 65 §, D-212). The car waits for the room, because no collision is shown (SYS-185), and the learner hears who is beside the car.
+```
+
+### SYS-266 A fault is a hindrance
+
+When the learner drives, the system shall count a breach of the duty to give way only when another road user has to brake, stop or wait because of the learner.
+
+```req
+id: SYS-266
+title: A fault is a hindrance
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO drove a little over the give-way line and was told that it was wrong, although nobody was hindered (D-212). The law asks the driver to drive on only when no danger or hindrance arises (trafikförordningen 3 kap. 5 §), and not to stand behind the line.
+```
+
+### SYS-267 Who stops the traffic
+
+When the learner's car stands still without a reason in the way of others, the system shall tell the learner to drive on within 3 seconds.
+
+```req
+id: SYS-267
+title: Who stops the traffic
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: The PO stopped in the middle of a roundabout and nothing happened (D-212). A driver may not hinder others without a valid reason (trafikförordningen 3 kap. 16 §). The cars behind stop too, and one of them uses its horn.
+```
+
+### SYS-268 A word in time
+
+When the learner has not yet done what the place asks for, the system shall say it in one sentence while there is still time to do it.
+
+```req
+id: SYS-268
+title: A word in time
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065, STK-070
+sources: D-212
+verification: test
+rationale: A teacher in the seat beside says it before the mistake and not only after it (D-212).
+```
+
+### SYS-269 Help that fades
+
+The system shall give less help in the drive after one without remarks, and more help in the drive after a fault.
+
+```req
+id: SYS-269
+title: Help that fades
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-006
+sources: D-212
+verification: test
+rationale: First the teacher says everything before it comes, then only what the learner forgets, and at last almost nothing, as on the way to the driving test.
+```
+
+### SYS-270 The moment again
+
+After a drive, the system shall let the learner see again each moment that a remark is about.
+
+```req
+id: SYS-270
+title: The moment again
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The learner sees what the teacher saw, from above and slowly, with a mark on the road user that it is about. An explanation of a mistake that cannot be seen is hard to believe.
+```
+
+### SYS-271 The teacher is heard
+
+When the learner drives, the system shall read aloud what the teacher says in the languages that the device has a voice for.
+
+```req
+id: SYS-271
+title: The teacher is heard
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065, STK-016
+sources: D-212
+verification: test
+rationale: A driver looks at the traffic and not at a text. The voice is the device's own and costs nothing, every sentence is written too, and one button turns the sound off.
+```
+
+### SYS-272 The same pace on every device
+
+The system shall let time in a traffic situation pass at the same rate on every device and with every use of the controls.
+
+```req
+id: SYS-272
+title: The same pace on every device
+type: quality
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The PO saw the others drive faster while the pedal was held (D-212). The learner judges a gap by the speed of the others, so a wrong pace teaches a wrong gap.
+```
+
+### SYS-273 The traffic waits for the start
+
+When a drive opens, the system shall hold the traffic still until the learner drives off.
+
+```req
+id: SYS-273
+title: The traffic waits for the start
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: test
+rationale: The learner has time to hear what the teacher asks for and to look at the place first.
+```
+
+### SYS-274 Rules to practise
+
+The car B package shall hold at least one traffic situation for each traffic rule that the list of the simulator's rules marks for the pilot.
+
+```req
+id: SYS-274
+title: Rules to practise
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-212
+verification: inspection
+rationale: The PO's goal is to practise as many of the traffic rules as possible (D-212). The list is [simulator-rules.md](simulator-rules.md), and SYS-204 says how many situations the pilot has.
+```
+
+### SYS-275 The order from every view
+
+In a right-of-way situation, the system shall let the learner give each road user its place in the order from every view.
+
+```req
+id: SYS-275
+title: The order from every view
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-213
+verification: test
+rationale: From behind the car and from the driver's seat, most of the road users stand outside the picture. Without a way to reach them there, the learner could answer only from above (D-213).
 ```
 
 ## 9. Moments, checks and the plan
@@ -1703,3 +2383,6 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.10 | 2026-12-24 | Change request for D-201 and D-202, after the PO's first test of Framsteg on the phone: SYS-228, new questions first in practice, and SYS-229, pages that follow the study. SYS-026, SYS-214, SYS-217 and SYS-227 count answers in place of different questions. They are in review until the PO has tested them on the phone (WP-073, WP-162). |
 | 1.11 | 2026-12-24 | Change request for D-202: SYS-019 lets an exam simulation have a second question about a knowledge point when the new questions of the test area are about too few, because a new question goes before one that the learner has met. It is in review until the PO has tested it on the phone (WP-162). |
 | 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |
+| 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |
+| 1.14 | 2026-12-26 | D-211: the PO approved the design of S34, and with it SYS-245 to SYS-249, SYS-260 and SYS-261 for the question to the simulator. The PO's merge baselines them. Change request for D-212: the drafts SYS-262 to SYS-274 for the teacher who sits beside the learner, for what counts as a fault, for the pace of the traffic, and for the rules to practise, which the new [simulator-rules.md](simulator-rules.md) lists. They wait for the design of S36, as SYS-236 to SYS-244 and SYS-254 to SYS-259 do. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |
+| 1.15 | 2026-12-26 | D-213: the PO approved the design of S36 with the end of a round, and with it SYS-236 to SYS-244, SYS-254 to SYS-259 and SYS-262 to SYS-274. Change request in the same approval: the choice from a list in SYS-182 is for the learner who does not drive, and SYS-275 is new, for the order from every view. The PO's merge baselines them. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |

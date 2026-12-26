@@ -3,11 +3,11 @@ id: TOOLS
 title: Tools Landscape
 type: register
 status: living document
-version: 1.28
+version: 1.29
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
-sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-012
+sources: D-004, D-007, D-023, D-026, D-039, D-042, D-103, D-104, D-105, D-110, D-128, ADR-001 to ADR-013
 ---
 
 # Tools Landscape
@@ -149,6 +149,22 @@ In the learner app tables, the column **Expo Go** says whether a library runs in
 | expo-speech | Adopt | built in | Read-aloud in Swedish, English and Arabic with the device's voices (SYS-059) | The app checks that the device has a voice for the language before it speaks (ADR-006). |
 | expo-audio | Adopt | built in | Read-aloud in Somali from generated audio (SYS-059, SYS-061) | MP3 files from the content build, played at the speeds in SYS-060 (ADR-006). |
 | Lingui | Assess | JS | Compile-time translations with ICU messages | Smaller runtime, but i18next has the larger ecosystem. |
+
+### 4.6 The simulator
+
+ADR-013 is proposed. Nothing here is in the app, and the rows move when the scene has been measured on a phone.
+
+| Tool | Ring | Expo Go | Use | Notes |
+|---|---|---|---|---|
+| three | Assess | JS | Draws the scenes of the simulator in 3D | MIT License. The [playable page](../06-ux/mockups/README.md#sources) uses version 0.188.0 and shows what it can do. |
+| react-native-webview | Assess | built in | The page inside the app in which three draws, as a DOM component of Expo | MIT License. Works offline, with everything embedded in the app. |
+| expo-gl | Assess | built in | The other way to draw with three | MIT License. three would share the app's own thread. The way back if a web view is too slow or too heavy. |
+| NVDB, Trafikverket's road database | Assess | – | The roads, signs and speed limits of a real place | CC0. Checked on a real drive in WP-114. |
+| OpenStreetMap | Assess | – | The exact shape of a real place, with its crossings, trees and houses | Open Database License, with a credit line. The playable page has one place from it. |
+| osm2streets | Assess | – | Lanes and junctions from OpenStreetMap | Apache License 2.0. Its interface is not stable yet. |
+| CARLA, MetaDrive, SUMO, esmini, Scenic | Hold | no | Simulators for self-driving cars | Open source, but made for computers and not for phones (ADR-013). |
+| Unity, Godot | Hold | no | Game engines | Make the app large, and cannot be updated over the air (D-113, D-147). |
+| Decart Oasis 3 and other AI world models | Hold | – | Film of a world, made by AI as one drives | About SEK 12 a minute, and the world and the rules do not hold (ADR-013). |
 
 ## 5. Shared core and content (CMS)
 
@@ -370,3 +386,4 @@ None at the moment. A requirement that needs a new technology decision adds a ro
 | 1.26 | 2026-12-24 | D-198: the name in the logo is drawn from the PO's picture and no longer from Readex Pro. The launch screen keeps the time of D-132 (WP-158). |
 | 1.27 | 2026-12-25 | D-203: Idura Verify, Signicat and Scrive eID Hub move to Hold, because the account is enough and nothing needs an eID (WP-080). |
 | 1.28 | 2026-12-25 | WP-167 adds expo-print 58.0.9, expo-file-system 58.0.15 and expo-sharing 58.0.24 to the learner app for the receipt as a PDF. All three are built into Expo Go, under the MIT License, and expo-file-system already came with Expo. |
+| 1.29 | 2026-12-25 | ADR-013, proposed: section 4.6 lists what the simulator could be drawn with, the open data of the roads, and what was looked at and left out (WP-102). No dependency in the app. |
