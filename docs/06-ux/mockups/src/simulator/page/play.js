@@ -133,13 +133,16 @@ const show = (q, on) => $(q).classList.toggle('hide', !on),
   views = () =>
     $$('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === cam.view)),
   look = (v = S.view) => {
-    cam.to(v);
+    cam.to(v, S.list ? 0.001 : undefined);
     views();
   },
   /** What the scene has round it: the close button, the views and the name of a real place. */
   around = (on) => {
     show('.top', on);
     show('.views', on);
+    // The road and the light of a street are among the things that the learner changes in the sheet.
+    $('.views').classList.toggle('fixed', sc.kind === 'stop');
+    $('.sound').classList.toggle('mute', !sound.on && sc.kind === 'explain');
     show('.spot', on && Boolean(sc.spot));
     show('.drive', false);
     show('.tutor', false);
@@ -460,6 +463,7 @@ function teach({ seed, to, lane } = {}) {
 }
 /** Time stands still until the foot is on the pedal, so that the learner has heard what to do. */
 function lesson(held) {
+  if (S.list) return choose();
   live = held || teach();
   A.cast(live.T.users);
   Object.assign(S, { mode: 'live', mark: null, seen: null });
@@ -471,6 +475,42 @@ function lesson(held) {
   show('.segs', false);
   show('.tutor', true);
   show('.drive', true);
+}
+/** What one can do at the line, and what someone who does it drives like. */
+const MOVES = [
+  ['Du kör in före den', { blind: true }],
+  ['Du väntar på en lucka', {}],
+  ['Du kör in och stannar i ringen', { stop: 9 }],
+];
+/** Plays a lesson without showing it, until something holds. */
+const until = (holds) => {
+  live.going = true;
+  for (let i = 0; i < 4000 && !live.done && !holds(); i++) live.step(1 / 30);
+  live.events.length = 0;
+};
+/** In the list the scene stands still where one has to decide, and the learner chooses what to do. */
+function choose() {
+  const { still } = sc.flow;
+  live = teach({ seed: still[S.tries % still.length], to: sc.plan.exits('S')[2] });
+  A.cast(live.T.users);
+  Object.assign(S, { mode: 'still', mark: null, seen: null });
+  live.pilot = new Learner(live, {});
+  const at = () =>
+    live.at?.g.kind === 'ring' && live.at.far < 2.4 && live.T.free(live.me, live.at.g, true);
+  until(at);
+  look();
+  show('.segs', false);
+  tell({
+    title: KINDS.choice.title,
+    text: at() ? `${at().name} är redan i rondellen.` : 'Du är framme vid rondellen.',
+    more: `<div class="listed">${MOVES.map(([text], i) => `<button data-move="${i}"><span><b>${text}</b></span></button>`).join('')}</div>`,
+  });
+}
+function move(i) {
+  live.pilot = new Learner(live, MOVES[i][1]);
+  until(() => false);
+  S.mode = 'judged';
+  finish();
 }
 function drive(dt) {
   if (live.going) live.step(dt);
@@ -649,7 +689,7 @@ function stopScene(what = S.what, asked = true, from = sc.event - 2.4) {
   cast(stopping(sc, sc.plan, S.what));
   Object.assign(S, {
     mode: asked ? 'stopAsk' : 'stopRun',
-    t: asked ? from : sc.event - 1.5,
+    t: S.list ? sc.event : asked ? from : sc.event - 1.5,
     pace: 1,
     frozen: null,
     guess: asked ? null : S.guess,
@@ -969,6 +1009,8 @@ function ended() {
     minutes,
     today: page.today,
   });
+  const scroll = $('#end .scroll');
+  scroll.onscroll = () => $('#end .head').classList.toggle('over', scroll.scrollTop > 6);
   $('#end').classList.add('on');
   wait(400).then(() => {
     if (S.mode !== 'ended') return;
@@ -1217,6 +1259,11 @@ function wording(laws) {
   $('#law .texts').scrollTop = 0;
   sheet('law');
 }
+/** What the sheet says, for the voice. */
+const read = () =>
+  $$('#step h2 > span, #step p > span, #step .order li, #step .listed button')
+    .map((q) => q.textContent.trim().replace(/([^.?!])$/, '$1.'))
+    .join(' ');
 const DO = {
     home,
     leave,
@@ -1248,6 +1295,11 @@ const DO = {
     see: () => review(S.review.i),
     seen: report,
     sound: () => {
+      // A question is read when one asks for it. In a drive the button is for the voice of the teacher.
+      if (sc.kind !== 'explain') {
+        if (!sound.say(read(), true)) toast('Telefonen har ingen svensk röst');
+        return;
+      }
       sound.toggle();
       $('.sound').classList.toggle('mute', !sound.on);
     },
@@ -1266,6 +1318,7 @@ const DO = {
     show('.around', false);
     S.mode = 'stopRun';
     S.pace = 0.8;
+    if (S.list) S.t = (S.run.frames.length - 1) / 30;
     sheet(null);
   };
 app.addEventListener('pointerdown', () => sound.wake(), { capture: true });
@@ -1294,6 +1347,7 @@ app.addEventListener('click', (e) => {
   } else if (d.kind) kind(d.kind, $('.art', b));
   else if (d.law) wording(d.law.split('|'));
   else if (d.pick) number(d.pick);
+  else if (d.move) move(Number(d.move));
   else if (d.fact) {
     S.open = S.open === d.fact ? '' : d.fact;
     stopTell();

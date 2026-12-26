@@ -17,18 +17,22 @@ export class Sound {
     if (this.on) this.wake();
     else window.speechSynthesis?.cancel();
   }
-  /** Says a line in Swedish, in place of the one before it. Without a Swedish voice on the device it is silent. */
-  say(text) {
+  /**
+   * Says a line in Swedish, in place of the one before it, and gives whether it could: without a Swedish
+   * voice on the device it is silent. What the learner has asked to hear is said also when the sound is off.
+   */
+  say(text, asked = false) {
     const speech = window.speechSynthesis;
-    if (!this.on || !speech) return;
+    if ((!this.on && !asked) || !speech) return false;
     const voice = speech
       .getVoices()
       .find((v) => v.localService && v.lang.toLowerCase().startsWith('sv'));
-    if (!voice) return;
+    if (!voice) return false;
     speech.cancel();
     const line = new SpeechSynthesisUtterance(text);
     Object.assign(line, { voice, lang: voice.lang, rate: 1.06 });
     speech.speak(line);
+    return true;
   }
   /** A tone from a moment on, for some seconds. */
   tone(kind, pitch, from, long, loud) {

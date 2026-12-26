@@ -203,6 +203,8 @@ export const SCENES = {
       heavy: { kind: 'bus', route: ['N', 'E', 3] },
       bike: ['W', 'E', 2],
       seeds: [1, 3, 4, 5, 6, 8, 9, 10, 12, 13, 21, 24],
+      // Those where someone is so near at the line that who drives in has to be stopped.
+      still: [3, 5, 6],
     },
     steps: (at) => [
       {
@@ -301,6 +303,7 @@ export const SCENES = {
       start: 52,
       heavy: { kind: 'truck', route: ['N', 'E', 3, { lane: 0, ring: 0, out: 0 }] },
       seeds: [5, 8, 9, 13, 16, 19, 28, 34, 35],
+      still: [5, 8, 13],
     },
     steps: (at) => [
       {
@@ -387,6 +390,7 @@ SCENES.danska = {
     heavy: null,
     start: 30,
     seeds: [1, 3, 4, 5, 6, 8, 9, 11, 12, 15, 16, 20],
+    still: [3, 5, 6],
   },
   spot: 'Danska vägen, Göteborg',
   limit: 50,

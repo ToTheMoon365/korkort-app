@@ -6,7 +6,7 @@ import { MEETINGS } from './scenes.js';
 /** Where the camera stands for each picture: its eye, what it looks at and how wide it sees. */
 export const POSTS = {
   korsning: { eye: [4, -30, 14], at: [0.6, 2.2, 0.6], fov: 30 },
-  skola: { eye: [-4, -83, 12], at: [4, -25, 0], fov: 21 },
+  skola: { eye: [-4, -87.5, 12], at: [4, -29.5, 0], fov: 21 },
   rondell: { eye: [-14, -46, 32], at: [0, -5, 0], fov: 28 },
   dubbel: { eye: [-14, -56, 40], at: [0, -6, 0], fov: 29 },
   danska: { eye: [-26, -60, 48], at: [0, -2, 0], fov: 30 },

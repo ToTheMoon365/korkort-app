@@ -3,8 +3,10 @@
 //   node tools/walk.mjs <address of the page> <folder> [names]
 //
 // The scenes are rondell, dubbel, korsning, skola and danska, asked for in the learner's own words. The
-// walks of the page (S34) are card, again, early, rows, own and free, and hands drives a lesson with two
-// fingers and with a keyboard. It walks two at a time, or only those that are named.
+// walks of the page (S34) are card, again, early, own and free, and hands drives a lesson with two fingers
+// and with a keyboard. Those of a round (S36) are round, which plays one to its end (S44), out, which
+// leaves in the middle of it, and list, which answers without a scene that moves. It walks two at a time,
+// or only those that are named.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { open } from './chrome.mjs';
@@ -89,18 +91,18 @@ const walks = {
     await page.pause(1800);
     await save('wrong');
     await expect('Inte riktigt', '50 km/h does not stop in 20 metres');
-    await page.tap('[data-speed="30"]');
+    await page.tap('[data-fact=speed]');
+    await page.pause(300);
+    await page.tap('[data-set="speed:30"]');
     await page.until("S.mode === 'judged'");
     await page.pause(1800);
     await save('30');
     await expect('Du hinner stanna', '30 km/h does');
-    await page.tap('[data-do=weather]');
-    await page.pause(600);
-    await page.tap('[data-v=snow]');
-    await page.pause(700);
-    await save('weather');
-    await page.tap('#weather .btn');
-    await page.pause(2300);
+    await page.tap('[data-fact=road]');
+    await page.pause(300);
+    await save('road');
+    await page.tap('[data-set="road:snow"]');
+    await page.pause(1500);
     await save('snow');
     await page.until("S.mode === 'judged'");
     await page.pause(1800);
@@ -136,16 +138,29 @@ const HELD = "S.mode === 'held' && !S.away && !S.busy && !S.door";
 const answer = async (page, right) => {
   const mode = await page.js('S.mode');
   if (mode === 'order') {
-    const order = right ? ['taxi', 'you', 'truck'] : ['you', 'taxi', 'truck'];
-    await page.js(`S.picked = ${JSON.stringify(order)}; DO.drive()`);
+    // Whoever has to wait for everyone else is last, so the other way round is wrong.
+    await page.js(`S.picked = [...sc.order]${right ? '' : '.reverse()'}; DO.drive()`);
   } else if (mode === 'live') await lesson(page, right ? {} : { blind: true });
   else {
     await page.until("S.mode === 'stopWait'");
     await page.pause(500);
-    await page.tap(right ? '[data-do=no]' : '[data-do=yes]');
+    await page.tap((await page.js('S.run.stops')) === right ? '[data-do=yes]' : '[data-do=no]');
   }
-  await page.until("S.mode === 'judged'", 60000);
+  await page.until("S.mode === 'judged' && S.sheet === 'step'", 60000);
   await page.pause(500);
+};
+/** What the sheet says: which one of the round it is, and its title. */
+const said = (page) =>
+  page.js(
+    "[...document.querySelectorAll('#step h2 *')].map((q) => q.textContent.trim()).filter(Boolean).reverse().join(' ')",
+  );
+/** Until the next situation of a round stands there, or its end. */
+const comes = async (page) => {
+  await page.until(
+    "!S.door && !S.busy && !document.querySelector('#step').classList.contains('turns') && ['order', 'stopWait', 'live', 'still', 'ended'].includes(S.mode)",
+    60000,
+  );
+  await page.pause(450);
 };
 /** What the page says now: the card's words, the numbers and whether the world is seen in the window. */
 const page_ = (page) =>
@@ -229,26 +244,122 @@ const pages = {
     await back(page);
     is((await page_(page)).live, true, 'and the card is alive after it');
   },
-  /** A kind gives its own situation, and the card keeps its own. */
-  async rows({ page, save, is }) {
+  /** A round of five: what is missed comes back after two others, and the end says how it went. */
+  async round({ page, save, is }) {
     await page.js("document.querySelector('#home .scroll').scrollTop = 300");
     await page.pause(300);
     await page.tap('[data-kind=stop]');
-    await page.until("S.away && S.mode !== 'held' && S.mode !== 'leaving' && !S.busy");
-    await answer(page, true);
-    await save('stop');
-    await back(page);
+    const counts = [];
+    for (let n = 0; n < 9; n++) {
+      await comes(page);
+      if ((await page.js('S.mode')) === 'ended') break;
+      counts.push((await said(page)).replace(' Hinner du stanna?', ''));
+      if (!n) await save('question');
+      await answer(page, n > 0);
+      if (!n) {
+        // The wording of the law, and back with the phone's own way.
+        await page.tap('[data-law]');
+        await page.pause(500);
+        await save('law');
+        is(await page.js('S.sheet'), 'law', 'the answer opens the wording of the law');
+        await page.tap('[data-do=read]');
+        await page.pause(400);
+        is(await page.js('S.sheet'), 'step', 'and one comes back to the answer');
+      }
+      await page.tap('[data-do=next]');
+      if (!n) {
+        await page.pause(900);
+        await save('between');
+      }
+    }
+    is(
+      counts.join(', '),
+      '1 av 5, 2 av 5, 3 av 5, En gång till, 4 av 5, 5 av 5',
+      'what was missed comes back after two others',
+    );
+    await page.pause(500);
+    await save('end');
+    const end = await page.js(`(() => {
+      const q = (s) => document.querySelector('#end ' + s);
+      return [q('.etop b').textContent, q('.meter em').textContent, q('.erow b').textContent, document.querySelectorAll('#end .erow').length].join();
+    })()`);
+    is(end, '4 av 5 rätt,4 av 10,Våt väg,6', 'the end has the rule that was missed first');
+    await page.tap('#end [data-do=done].btn');
+    await page.until(HELD);
+    await page.pause(500);
     const now = await page_(page);
-    is(now.sum, '1 av 34', 'an answer from a kind counts');
+    is(now.sum, '4 av 34', 'the page counts what the round solved');
     is(now.id, 'crossing', 'the card still has its own situation');
     is(now.live, true, 'and shows it');
+  },
+  /** Who leaves a round sees its end if something is answered, and otherwise the page at once. */
+  async out({ page, save, is }) {
     await page.js("document.querySelector('[data-kind=order]').click()");
-    await page.until("S.away && !S.door && S.mode === 'order'");
+    await comes(page);
+    is(await said(page), '1 av 5 Vem kör först?', 'a kind that the card has opens a round too');
+    await back(page);
+    is((await page_(page)).sum, '0 av 34', 'who leaves without an answer is back on the page');
+    await page.js("document.querySelector('[data-kind=order]').click()");
+    await comes(page);
+    await answer(page, true);
+    await page.tap('[data-do=next]');
+    await comes(page);
+    // The phone's own way back.
+    await page.js('history.back()');
+    await page.until("S.mode === 'ended'");
+    await page.pause(700);
+    await save('end');
     is(
-      await page.js('S.sit.id'),
-      'crossing',
-      "a kind that the card has opens the card's situation",
+      await page.js(
+        "document.querySelector('#end .psub').textContent + ' ' + document.querySelector('#end .etop b').textContent",
+      ),
+      'En situation på 1 minut. 1 av 1 rätt',
+      'who leaves after an answer sees what it gave',
     );
+    await page.js('history.back()');
+    await page.until(HELD);
+    await page.pause(500);
+    is((await page_(page)).sum, '1 av 34', 'and then the page');
+    // Five more from the end of a round.
+    await page.js("document.querySelector('[data-kind=order]').click()");
+    await comes(page);
+    await answer(page, true);
+    await page.tap('.top [data-do=leave]');
+    await page.until("S.mode === 'ended'");
+    await page.pause(600);
+    await page.tap('#end [data-do=five]');
+    await comes(page);
+    is(await said(page), '1 av 5 Vem kör först?', 'five more begin from the end');
+    await back(page);
+  },
+  /** Without a scene that moves: the order as a list, a choice at the line, and the way to a stop. */
+  async list({ page, save, is }) {
+    await page.js("document.querySelector('[data-kind=order]').click()");
+    await comes(page);
+    for (const id of ['taxi', 'you', 'truck']) await page.tap(`[data-pick=${id}]`);
+    await page.pause(200);
+    await save('order');
+    await page.tap('[data-do=drive]');
+    await page.until("S.mode === 'judged' && S.sheet === 'step'", 3000);
+    is(await said(page), '1 av 5 Rätt', 'the order is chosen in a list, and judged at once');
+    await page.js('S.round = null');
+    await back(page);
+    await page.js("document.querySelector('[data-kind=choice]').click()");
+    for (const [i, title] of [
+      [0, /^1 av 5 (Jag bromsade|Inte riktigt)$/],
+      [1, /^1 av 5 Bra kört$/],
+      [2, /^1 av 5 Inte riktigt$/],
+    ]) {
+      await comes(page);
+      if (!i) await save('choice');
+      await page.tap(`[data-move="${i}"]`);
+      await page.until("S.mode === 'judged' && !live && S.sheet === 'step'");
+      await page.pause(300);
+      is(title.test(await said(page)), true, `choice ${i + 1} at the line has its answer`);
+      await page.tap('[data-do=try]');
+    }
+    await comes(page);
+    await page.js('S.round = null');
     await back(page);
   },
   /** A question of one's own is built, counts, and stays among the learner's scenes. */
@@ -431,7 +542,9 @@ const pages = {
 let failures = 0;
 async function walk(name) {
   const own = pages[name];
-  const page = await open(`${address}?me=${name === 'free' ? 'free' : 'noah'}`);
+  const page = await open(
+    `${address}?me=${name === 'free' ? 'free' : 'noah'}${name === 'list' ? '&list' : ''}`,
+  );
   let n = 0;
   const save = (what) => page.shot(join(folder, `${name}-${++n}-${what}.jpg`));
   const is = (now, right, text) => {
@@ -441,7 +554,7 @@ async function walk(name) {
     );
   };
   const expect = async (title, text) => {
-    const said = await page.js("document.querySelector('#step h2').textContent.trim()");
+    const said = await page.js("document.querySelector('#step h2 span').textContent.trim()");
     const green =
       (await page.js("getComputedStyle(document.querySelector('.verdict')).color")) === RIGHT;
     const right = said === title && green === /^(Rätt|Bra kört|Du hinner stanna)$/.test(title);
