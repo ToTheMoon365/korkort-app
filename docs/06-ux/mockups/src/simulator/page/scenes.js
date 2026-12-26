@@ -109,7 +109,7 @@ export const SCENES = {
       ],
       heavy: { kind: 'bus', route: ['N', 'E', 3] },
       bike: ['W', 'E', 2],
-      seeds: [1, 6, 7, 9, 12, 13, 21, 24, 28, 29, 30, 33],
+      seeds: [1, 3, 4, 5, 6, 8, 9, 10, 12, 13, 21, 24],
     },
     steps: (at) => [
       {
@@ -205,8 +205,9 @@ export const SCENES = {
       close: [1.9, 2.3],
       first: 4,
       others: 8,
+      start: 52,
       heavy: { kind: 'truck', route: ['N', 'E', 3, { lane: 0, ring: 0, out: 0 }] },
-      seeds: [1, 3, 4, 7, 8, 9, 10, 12, 13, 14, 16, 17],
+      seeds: [5, 8, 9, 13, 16, 19, 28, 34, 35],
     },
     steps: (at) => [
       {
@@ -310,7 +311,8 @@ SCENES.danska = {
   flow: {
     ...SCENES.rondell.flow,
     heavy: null,
-    seeds: [3, 4, 5, 6, 8, 9, 11, 12, 15, 16, 18, 20],
+    start: 30,
+    seeds: [1, 3, 4, 5, 6, 8, 9, 11, 12, 15, 16, 20],
   },
   spot: 'Danska vägen, Göteborg',
   limit: 50,

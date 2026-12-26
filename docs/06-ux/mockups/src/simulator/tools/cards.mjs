@@ -22,7 +22,7 @@ const CARD = [353, 180],
 const see = (eye, at, fov) => ({ eye, at, fov });
 /** `t` is how many seconds into the scene, and `route` draws the learner's way on the road. */
 const PICTURES = [
-  ...SITUATIONS.map((q) => ({ ...q, name: q.id, size: CARD, post: POSTS[q.scene] })),
+  ...SITUATIONS.map((q) => ({ ...q, name: q.id, size: CARD, post: POSTS[q.post || q.scene] })),
   {
     name: 'ask',
     scene: 'rondell',

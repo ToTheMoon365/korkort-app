@@ -3,8 +3,8 @@
 //   node tools/walk.mjs <address of the page> <folder> [names]
 //
 // The scenes are rondell, dubbel, korsning, skola and danska, asked for in the learner's own words. The
-// walks of the page (S34) are card, again, early, rows, own and free. It walks two at a time, or only
-// those that are named.
+// walks of the page (S34) are card, again, early, rows, own and free, and hands drives a lesson with two
+// fingers and with a keyboard. It walks two at a time, or only those that are named.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { open } from './chrome.mjs';
@@ -13,14 +13,14 @@ const [address, folder, ...named] = process.argv.slice(2);
 if (!folder) throw new Error('Name the address of the page and a folder for the pictures');
 mkdirSync(folder, { recursive: true });
 
-/** Drives by the rules: lets go of the pedal while someone is in the way, and holds it when it is free. */
-const BY_THE_RULES = `window.driver = setInterval(() => {
-  if (!live || live.done) return clearInterval(driver);
-  const { T, me } = live, nose = me.s + me.size.front;
-  const gate = [...me.mine].sort((a, b) => a.at - b.at).find((g) => g.at > nose - 0.1);
-  const room = gate && gate.at - nose, stop = (me.v * me.v) / 8.4 + 1.6;
-  press(!(gate && room < stop && T.free(me, gate)));
-}, 30)`;
+/** Lets someone drive the lesson, by the book or with a mistake, and waits for what the teacher says of it. */
+const lesson = async (page, how = {}, fast = true) => {
+  await page.until("S.mode === 'live'");
+  await page.js(`drives(${JSON.stringify(how)})`);
+  if (fast) await page.js('for (let i = 0; i < 4000 && !live.done; i++) live.step(1 / 30)');
+  await page.until("S.mode === 'judged' && S.sheet === 'step'", 60000);
+  await page.pause(1200);
+};
 const RIGHT = 'rgb(22, 101, 52)';
 
 const walks = {
@@ -34,17 +34,20 @@ const walks = {
     await page.until("S.mode === 'end' && cam.t === 1");
     await save('your-turn');
     await page.tap('[data-do=try]');
-    await page.js('press(true)');
+    await lesson(page, { blind: true });
+    await save('stopped');
+    await expect('Jag bromsade', 'the teacher brakes for who drives without looking');
+    await page.tap('[data-see]');
+    await page.until("S.mode === 'review' && S.mark");
+    await save('again');
+    await page.until('S.t === S.review.to');
+    await page.tap('[data-do=seen]');
     await page.until("S.mode === 'judged'");
-    await page.pause(1700);
-    await save('wrong');
-    await expect('Inte riktigt', 'who drives without looking is told so');
+    await page.pause(500);
     await page.tap('[data-do=try]');
-    await page.js(BY_THE_RULES);
-    await page.until("S.mode === 'judged'", 60000);
-    await page.pause(600);
-    await save('right');
-    await expect('Rätt', 'who drives by the rules comes through');
+    await lesson(page, {}, false);
+    await save('good');
+    await expect('Bra kört', 'who drives by the book is told so');
   },
   async korsning({ page, save, expect }) {
     await page.until("S.mode === 'order' && cam.t === 1");
@@ -116,11 +119,13 @@ walks.dubbel = async (tools) => {
   await page.until("S.mode === 'end' && cam.t === 1");
   await tools.save('your-turn');
   await page.tap('[data-do=try]');
-  await page.js(BY_THE_RULES);
-  await page.until("S.mode === 'judged'", 60000);
-  await page.pause(600);
-  await tools.save('right');
-  await tools.expect('Rätt', 'who drives by the rules comes through');
+  await lesson(page, { stays: true });
+  await tools.save('stayed');
+  await tools.expect('Bra, med lite hjälp', 'who stays in the wrong lane gets another exit');
+  await page.tap('[data-do=try]');
+  await lesson(page, {}, false);
+  await tools.save('good');
+  await tools.expect('Bra kört', 'who changes lanes in time is told so');
 };
 
 walks.danska = walks.rondell;
@@ -133,7 +138,7 @@ const answer = async (page, right) => {
   if (mode === 'order') {
     const order = right ? ['taxi', 'you', 'truck'] : ['you', 'taxi', 'truck'];
     await page.js(`S.picked = ${JSON.stringify(order)}; DO.drive()`);
-  } else if (mode === 'live') await page.js(right ? BY_THE_RULES : 'press(true)');
+  } else if (mode === 'live') await lesson(page, right ? {} : { blind: true });
   else {
     await page.until("S.mode === 'stopWait'");
     await page.pause(500);
@@ -306,6 +311,76 @@ const pages = {
     await back(page);
     is((await page_(page)).own.join(), 'Dubbel rondell', 'and only what was asked for is saved');
   },
+  /** The controls of a lesson: one thumb holds the pedal while the other blinks, and the keys of a computer. */
+  async hands({ page, save, is }) {
+    const now = () =>
+      page.js(
+        "[live.going, live.press, live.signal, live.t > 0, document.querySelector('.pedal').classList.contains('down')].join()",
+      );
+    await page.js(
+      "enter({ scene: 'rondell', kind: 'choice' }, document.querySelector('.first .pic'), 'roundabout')",
+    );
+    await page.until("S.mode === 'live' && cam.t === 1");
+    await page.pause(600);
+    await save('asks');
+    is(
+      await now(),
+      'false,false,0,false,false',
+      'time stands still until the foot is on the pedal',
+    );
+    await page.press('.pedal', 1);
+    await page.pause(400);
+    is(await now(), 'true,true,0,true,true', 'the pedal sets everyone in motion');
+    await page.tap('[data-blink="1"]', 2);
+    await page.pause(200);
+    await save('both');
+    is(await now(), 'true,true,1,true,true', 'an arrow blinks while the pedal is held');
+    await page.tap('[data-blink="1"]', 2);
+    await page.pause(100);
+    is(await now(), 'true,true,0,true,true', 'the same arrow once more turns the blinker off');
+    await page.release(1);
+    await page.pause(100);
+    is(await now(), 'true,false,0,true,false', 'and who lets go of the pedal brakes');
+    // The same with the keys, also when the window is left while the space bar is down.
+    await page.key('rawKeyDown', ' ', 32);
+    await page.key('rawKeyDown', 'ArrowLeft', 37);
+    is(
+      await now(),
+      'true,true,-1,true,true',
+      'the space bar is the pedal, and an arrow key blinks',
+    );
+    await page.js("dispatchEvent(new Event('blur'))");
+    is(await now(), 'true,false,-1,true,false', 'who leaves the window lets go of the pedal');
+    await page.key('keyUp', ' ', 32);
+    // The sound, which the device remembers.
+    await page.tap('[data-do=sound]');
+    await page.pause(200);
+    await save('silent');
+    is(
+      await page.js(
+        "localStorage.getItem('sound') + ' ' + document.querySelector('.sound').matches('.mute')",
+      ),
+      'off true',
+      'one button turns the sound off',
+    );
+    await page.tap('[data-do=sound]');
+    // The weather in the middle of a lesson: everyone waits until the sheet is closed.
+    await page.tap('[data-do=weather]');
+    await page.pause(500);
+    const from = await page.js('live.t');
+    await page.pause(500);
+    is(await page.js('live.t'), from, 'a lesson waits while the light is chosen');
+    await page.tap('[data-v=night]');
+    await page.tap('#weather .btn');
+    await page.pause(700);
+    await save('night');
+    is(
+      await page.js("document.querySelector('.drive').matches('.hide')"),
+      false,
+      'and the controls come back',
+    );
+    await back(page);
+  },
   /** The free version: one of each kind, and then the lock with what Hela vägen opens. */
   async free({ page, save, is }) {
     await save('first');
@@ -369,7 +444,7 @@ async function walk(name) {
     const said = await page.js("document.querySelector('#step h2').textContent.trim()");
     const green =
       (await page.js("getComputedStyle(document.querySelector('.verdict')).color")) === RIGHT;
-    const right = said === title && green === /^(Rätt|Du hinner stanna)$/.test(title);
+    const right = said === title && green === /^(Rätt|Bra kört|Du hinner stanna)$/.test(title);
     if (!right) failures += 1;
     console.log(
       `${right ? 'ok  ' : 'FAIL'} ${name}: ${text}${right ? '' : `, but it says "${said}"`}`,

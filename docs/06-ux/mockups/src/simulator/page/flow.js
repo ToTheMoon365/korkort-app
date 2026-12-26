@@ -1,6 +1,6 @@
-// The traffic when the learner drives: cars from every side, as on a busy afternoon. Most follow each
-// other too close to drive in between them, and some leave the room that a careful driver needs. A
-// seed gives the same traffic each time, so that every try is another one and all of them are tested.
+// The traffic of a lesson: cars from every side, as on a busy afternoon. Most follow each other too
+// close to drive in between them, and some leave the room that a careful driver needs. A seed gives the
+// same traffic each time, so that every lesson is another one and tools/lessons.mjs tests them all.
 import { random } from './flat.js';
 import { Traffic, meeting } from './traffic.js';
 
@@ -18,14 +18,14 @@ const KIND = { taxi: 'Taxin', bus: 'Bussen', truck: 'Lastbilen', bike: 'Cykliste
   HEAVY = { bus: 24, truck: 24 };
 /** The learner gets away faster than the others do, because the pedal is all the way down. */
 const EAGER = [2.3, 2.4, 2.9];
-const LONG = 75,
-  START = 27;
+const LONG = 90;
 
 /**
- * The road users of one try. `past` are the ways that pass in front of the learner, and `beside`
- * those that do not, each as [from, to, exits, lanes].
+ * The road users of one lesson. `past` are the ways that pass in front of the learner, and `beside`
+ * those that do not, each as [from, to, exits, lanes]. The teacher asks for the exit `to`, `you` is how
+ * the learner comes, and `other` the lane that the learner needs and is not in.
  */
-export function busy(sc, plan, seed) {
+export function busy(sc, plan, seed, { to, you: comes, other = null }) {
   const r = random(seed * 7919),
     any = (list) => list[Math.floor(r() * list.length)],
     between = (a, b) => a + r() * (b - a),
@@ -35,12 +35,13 @@ export function busy(sc, plan, seed) {
       behind,
       heavy,
       bike,
+      start = 34,
       close = [2.2, 2.8],
       first: many = 3,
       others = 1,
     } = sc.flow,
     own = sc.users(plan),
-    you = { ...own.find((u) => u.id === 'you'), temper: EAGER, v: 7.6 },
+    you = { ...own.find((u) => u.id === 'you'), temper: EAGER, v: 7.6, ...comes },
     looks = Object.keys(LOOKS),
     cars = [];
   const add = (route, at, kind = 'car') => {
@@ -57,11 +58,18 @@ export function busy(sc, plan, seed) {
     kid = r() < 0.6 && walkers.find((u) => u.start),
     feet = [];
   if (first) feet.push({ ...first, s: between(0.4, 3), look: any(['adult', 'man', 'woman']) });
-  if (kid) feet.push({ ...kid, start: 0, when: (T) => T.by.you.s > T.by.you.way.leave - 13 });
+  // Someone walks over where the teacher asks the learner to drive out.
+  if (kid)
+    feet.push({
+      ...kid,
+      start: 0,
+      way: plan.across(to, true),
+      when: ({ by: { you: q } }) => q.s > q.way.leave - 13 && q.way.to === to,
+    });
   // Close together first, and then by turns a gap that is large enough and a few more cars.
   // The first two come from the road next to yours, and may be in the roundabout from the start.
   const near = past.filter((q) => q[0] === past[0][0]);
-  let t = between(3.9, 4.4),
+  let t = between(3.9, 4.4) + (start - 27) / 8,
     big = heavy && r() < 0.75 ? 1 + Math.floor(r() * 3) : -1,
     taxi = Math.floor(r() * 4),
     slow = bike && r() < 0.4 ? 2 + Math.floor(r() * 5) : -1;
@@ -83,9 +91,20 @@ export function busy(sc, plan, seed) {
     add(any(behind), 0);
     cars.at(-1).after = between(15, 24);
   }
+  // And someone may be beside you, in the lane that you have to change to: either they are faster and
+  // drive past first, or there is room to change in front of them.
+  if (other !== null && r() < 0.6) {
+    const by = { lane: other, ring: other, out: other && 1 };
+    add(other ? ['S', 'N', 2, by] : ['S', 'W', 3, by], 0);
+    const passes = r() < 0.5;
+    Object.assign(
+      cars.at(-1),
+      passes ? { after: between(-4, 3), more: 3.4, top: 13 } : { after: between(9, 13) },
+    );
+  }
   for (const u of feet) u.name = { child: 'Barnet', man: 'Mannen' }[u.look] || 'Kvinnan';
   // Near enough to be seen over the pedal from above.
-  you.s = you.way.yieldAt - START;
+  you.s = you.way.yieldAt - start;
   return placed(sc, plan, you, cars, feet);
 }
 
@@ -102,9 +121,9 @@ function placed(sc, plan, you, cars, feet) {
       m = meeting(T.by.you, T.by[u.id], you.way.yieldAt),
       end = m ? m.o0 : u.way.leave,
       top = u.top;
-    if (u.after) {
+    if (u.after !== undefined) {
       u.s = you.s - u.after;
-      u.v = you.v;
+      u.v = you.v + (u.more || 0);
       continue;
     }
     let s = end,
@@ -130,79 +149,4 @@ function placed(sc, plan, you, cars, feet) {
     ...cars.filter((u) => u.early || u.s < u.way.yieldAt - (HEAVY[u.kind] || 6)),
     ...feet,
   ]).concat(sc.users(plan).filter((u) => u.parked));
-}
-
-/** Drives one try to its end: with care, or without looking. Tells what happened on the way. */
-function drives(sc, plan, seed, careful) {
-  const users = busy(sc, plan, seed),
-    T = new Traffic(users),
-    me = T.by.you,
-    [ring] = me.gates,
-    out = { seed, waited: 0, passed: 0, hit: null, crash: null, end: null };
-  me.behind = ring.at + 0.3;
-  if (!careful) {
-    me.mine = me.gates;
-    me.gates = [];
-  }
-  for (let n = 0; n < 60 * 60; n++) {
-    const nose = me.s + me.size.front;
-    T.step(1 / 60);
-    if (!careful && !out.hit) {
-      const g = me.mine.find((q) => nose <= q.at + 0.3 && me.s + me.size.front > q.at + 0.3),
-        b = g && T.free({ ...me, s: me.s - 0.3 }, g, true);
-      if (b) out.hit = b.id;
-    }
-    if (careful && nose > ring.at - 3 && nose < ring.at + 0.3 && me.v < 0.6) out.waited += 1 / 60;
-    const c = T.crash(careful ? 0 : 0.42);
-    if (c) {
-      out.crash = c.map((u) => u.id);
-      if (!careful) out.hit ||= c.find((u) => u.id !== 'you').id;
-      break;
-    }
-    if (sc.until(T)) {
-      out.end = T.t;
-      break;
-    }
-  }
-  return out;
-}
-
-/** When there is room to drive in, for one who stands at the line: [from, how long] in seconds. */
-function rooms(sc, plan, seed) {
-  const users = busy(sc, plan, seed),
-    T = new Traffic(users),
-    me = T.by.you,
-    [ring] = me.gates,
-    list = [];
-  me.behind = ring.at + 0.3;
-  me.gates = [me.gates[1], { ...ring, shut: 'line' }];
-  let from = null;
-  for (let n = 0; n < 60 * 60; n++) {
-    T.step(1 / 60);
-    if (me.s + me.size.front < ring.at - 1.2 || me.v > 0.2) continue;
-    const open = !T.free(me, ring);
-    if (open && from === null) from = T.t;
-    if (!open && from !== null) {
-      list.push([from, T.t - from]);
-      from = null;
-    }
-  }
-  if (from !== null) list.push([from, 60 - from]);
-  return list;
-}
-
-/** Whether a try is a good one: there is something to wait for, and always a way on for who waits. */
-export function fair(sc, plan, seed) {
-  const good = drives(sc, plan, seed, true),
-    faults = [];
-  if (good.crash) faults.push(`${good.crash.join(' and ')} touch`);
-  else if (!good.end) faults.push('no way out');
-  if (good.waited < 2.5) faults.push(`waits only ${good.waited.toFixed(1)} s`);
-  if (good.waited > 12) faults.push(`waits ${good.waited.toFixed(1)} s`);
-  if (faults.length) return { ...good, faults };
-  const bad = drives(sc, plan, seed, false),
-    room = rooms(sc, plan, seed).filter(([, long]) => long > 1.6);
-  if (!bad.hit) faults.push('one can drive without looking');
-  if (room.length < 3) faults.push(`room only ${room.length} times`);
-  return { ...good, careless: bad.hit, room, faults };
 }

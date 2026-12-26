@@ -230,6 +230,13 @@ const PEOPLE = {
   child: ['child', { jacket: '#d8a52a', hat: '#b8433b' }],
   woman: ['adult', { jacket: '#a8443a', trousers: '#33363d', hair: '#2a1a12', skin: '#c68b63' }],
 };
+/** Between two places, with the short way round between the two directions. */
+const half = (a, b, k) => ({
+  x: mix(a.x, b.x, k),
+  y: mix(a.y, b.y, k),
+  a: a.a + Math.atan2(Math.sin(b.a - a.a), Math.cos(b.a - a.a)) * k,
+  steer: mix(a.steer, b.steer, k),
+});
 /** Whether a car is one of those that are drawn together. */
 const plain = (u) => u.id !== 'you' && (u.kind === 'car' || u.kind === 'taxi');
 
@@ -309,7 +316,8 @@ export class Actors {
         v = mix(a.v, b.v, k);
       o.visible = !a.gone && (a.on || (u.kind !== 'walk' && u.kind !== 'ball'));
       if (!o.visible) return;
-      const p = poseOf(u, s);
+      // The learner in a lesson chooses the way, so where the car was is written down.
+      const p = a.p ? half(a.p, b.p || a.p, k) : poseOf(u, s);
       o.userData.at = { ...p, v, s, acc: mix(a.acc, b.acc, k), blink: a.blink };
       if (u.kind === 'walk') {
         const land = this.w.plan.road(p.x, p.y),
@@ -372,7 +380,9 @@ export class Actors {
       }
       for (const side of [1, -1]) {
         if (brakes || night) lamp(L.back, side, 0.62, RED, brakes ? 0.95 : 0.34 * night);
-        if (night) lamp(L.front, side, 0.9, WHITE, 0.8 * night);
+        const flash = o.userData.flash > clock ? 1 : 0;
+        if (night || flash)
+          lamp(L.front, side, 0.9 + 0.5 * flash, WHITE, Math.max(flash, 0.8 * night));
       }
       if (night) beams.push([p.x + c * L.front[0], p.y + n * L.front[0], 0.68, 1, p.a, u.id]);
     });

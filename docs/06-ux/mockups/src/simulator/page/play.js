@@ -5,14 +5,17 @@ import { Actors } from './actors.js';
 import { Camera, ease } from './camera.js';
 import { FAR, POSTS, PROPOSED } from './cards.js';
 import { Cockpit } from './cockpit.js';
+import { Course } from './course.js';
 import { clamp } from './flat.js';
-import { busy } from './flow.js';
 import { edges } from './ground.js';
 import { Home, mark, picture } from './home.js';
+import { Learner } from './learner.js';
 import { load, seams } from './load.js';
 import { sideMirror, useSeams } from './materials.js';
 import { SCENES, build, mistake, nearMiss, playOrder, stopping } from './scenes.js';
-import { Traffic } from './traffic.js';
+import { Sound } from './sound.js';
+import { Lesson } from './teacher.js';
+import { graded, result, Tutor } from './tutor.js';
 import { windscreen } from './weather.js';
 import { World } from './world.js';
 const $ = (s, e = document) => e.querySelector(s),
@@ -47,8 +50,15 @@ const w = new World($('canvas'), {
     view: Q.get('view') || 'above',
     // How far the learner turns the head with a finger, beyond where the scene looks.
     turn: 0,
-    tries: Math.floor(Math.random() * 12),
-  };
+    // The lessons so far, and where among the kinds of traffic they began.
+    tries: 0,
+    first: FILM ? 0 : Math.floor(Math.random() * 12),
+    // How much the teacher says: less when it goes well, and more after a mistake.
+    help: page.me.solved.choice > 5 ? 0 : page.me.solved.choice ? 1 : 2,
+  },
+  sound = new Sound(),
+  tutor = new Tutor(app, { wait, sound }),
+  course = new Course();
 app.classList.toggle('framed', Q.has('frame'));
 let M,
   A,
@@ -64,6 +74,7 @@ addEventListener('resize', () => w.size(...size()));
 const FEEL = { press: 14, choice: 8, right: [16, 90, 26], wrong: 34 },
   feel = (what) => navigator.vibrate?.(FEEL[what]);
 const ICON = {
+  help: graded('help'),
   good: '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#166534"/><path d="M7.4 12.4l3.1 3.1 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   bad: '<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#b42318"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
@@ -109,7 +120,9 @@ const show = (q, on) => $(q).classList.toggle('hide', !on),
     show('.top', on);
     show('.views', on);
     show('.spot', on && Boolean(sc.spot));
-    show('.pedal', false);
+    show('.drive', false);
+    show('.tutor', false);
+    show('.segs', true);
     if (on) $('.spot b').textContent = sc.spot || '';
     else for (const q of ['.sit', '.around']) show(q, false);
   },
@@ -171,6 +184,7 @@ async function open(name) {
   w.weather(S.kind, S.light);
   await breathe();
   A = new Actors(w, M);
+  w.here.add(course.o);
   A.cast(sc.run.T.users);
   C.place(sc.plan);
   $('.pins').innerHTML = '';
@@ -195,8 +209,15 @@ const towards = ([x, y], at) => {
 };
 /** Where a driver would look now: ahead, or for those who come and have the right of way. */
 function facing(at) {
-  const left = live ? live.left : S.mode === 'play' && sc.steps[S.step].left;
-  if (left) return towards(sc.plan.comes('S'), at);
+  if (live) {
+    // Over the shoulder before a change of lanes, at who walks over, and to the left at the ring.
+    if (live.wish) return live.wish.side < 0 ? 1.25 : -1.25;
+    const next = live.at;
+    if (live.where !== 'in' || !next || next.far > 18 || next.far < -2.4) return 0;
+    if (next.g.kind === 'ring') return towards(sc.plan.comes('S'), at);
+    return next.who?.kind === 'walk' ? towards([next.who.px, next.who.py], at) * 0.7 : 0;
+  }
+  if (S.mode === 'play' && sc.steps[S.step].left) return towards(sc.plan.comes('S'), at);
   return S.mode === 'orderRun' ? S.glance || 0 : 0;
 }
 /** One picture: where everyone is, the camera, and the inside of the car when we sit in it. */
@@ -205,7 +226,7 @@ function draw(dt) {
   $('canvas').style.visibility = 'visible';
   if (live) {
     // Between two steps of the traffic everyone goes on as fast as before.
-    const more = live.done ? 0 : live.owed || 0;
+    const more = live.done || !live.going ? 0 : live.owed;
     a = b = live.T.users.map((u) => ({
       s: u.s + u.v * more,
       v: u.v,
@@ -224,6 +245,9 @@ function draw(dt) {
     k = q - i;
   }
   A.show(a, b, k, S.clock, w.L.night || 0);
+  if (live && S.mode === 'live') course.show(live.me, live.me.s, 13 + live.me.v * 1.3);
+  else course.hide();
+  cam.goes = Boolean(live && S.mode !== 'held') || S.mode === 'review';
   const you = A.by.you,
     me = you.o,
     at = me.userData.at;
@@ -246,14 +270,14 @@ function draw(dt) {
     C.steer(clamp(at.steer * -5.2, -1.9, 1.9));
     C.screens({
       speed: at.v * 3.6,
-      blink: at.blink ? ((S.clock * 1.45) % 1 < 0.52 ? -at.blink : 0) : 0,
+      blink: (S.clock * 1.45) % 1 < 0.52 ? at.blink : 0,
       limit: sc.limit,
       x: at.x,
       y: at.y,
       a: at.a,
       way: you.u.way,
       s: at.s,
-      next: sc.next || '',
+      next: live ? live.task : sc.next || '',
     });
     me.updateMatrixWorld(true);
     if (FILM || (S.n = (S.n || 0) + 1) % 2 === 0) C.mirror(w.r, w.s, me);
@@ -313,67 +337,90 @@ function explain() {
   look();
   goStep(0);
 }
-/** The traffic takes sixty steps in a second, however many pictures the screen shows. */
-const STEP = 1 / 60;
-/** How far over a line the nose may stand and still be out of the way of those who pass. */
-const slack = (g) =>
-  clamp(
-    Math.min(...g.meets.map(({ m }) => m.s0)) - g.at - 0.4,
-    0.3,
-    g.kind === 'zebra' ? 0.8 : 2.2,
-  );
-function drive(dt) {
-  const { T, me } = live;
-  live.owed = (live.owed || 0) + dt;
-  for (; live.owed >= STEP && !live.done; live.owed -= STEP) {
-    const was = me.s + me.size.front;
-    T.step(STEP);
-    const nose = me.s + me.size.front,
-      g = me.mine.find((q) => was <= q.at + slack(q) && nose > q.at + slack(q)),
-      b = g && T.free(me, { ...g, at: nose }, true);
-    if (b && !live.bad) live.bad = { b, g, t: T.t };
-    // What was wrong is what the learner did at the line. It ends before anyone is hit.
-    const hit = T.crash(live.bad ? 0.42 : 0, me);
-    if (hit) live.bad ||= { b: hit.find((u) => u !== me), g: me.mine[0], t: T.t };
-    if (live.bad && (hit || T.t > live.bad.t + 1.6)) live.done = 'wrong';
-    if (!live.done && sc.until(T)) live.done = 'right';
-  }
-  // At the crossing one looks ahead, for those who walk, and after it to the left.
-  const left = me.mine[0].at - me.s - me.size.front;
-  live.left = left > -2.5 && left < (live.feet ? me.way.yieldAt - me.way.zebraIn + 0.4 : 18);
-  // Whether there was room to drive in while the learner stood and waited.
-  const stands = left > -slack(me.mine[0]) && left < 2.5 && me.v < 0.3 && !S.press,
-    room = stands && !T.free(me, me.mine[0]);
-  live.room = room ? (live.room || 0) + dt : 0;
-  if (live.room > 2.2) live.missed = true;
-  if (live.done && S.mode === 'live') {
-    S.mode = 'judged';
-    press(false);
-    show('.pedal', false);
-    judge();
-  }
+
+// ---------------------------------------------------------------- a lesson, where the learner drives with the teacher beside
+/** The exits in the order that the teacher asks for them, by how many one passes: the third shows the most. */
+const ASKS = [2, 1, 0, 2, 3, 1];
+/** The next lesson: another traffic and another exit than the last one, and as much help as the learner needs. */
+function teach({ seed, to, lane } = {}) {
+  const { seeds } = sc.flow,
+    exits = sc.plan.exits('S'),
+    n = S.tries++;
+  let exit = ASKS[n % ASKS.length];
+  // What needed help comes again: another change of lanes, or another exit to count to.
+  if (S.focus === 'lane') exit = exit < 2 ? 2 : exit;
+  if (S.focus === 'signal' && exit === S.exit) exit = (exit + 1) % 3;
+  S.exit = exit;
+  const L = new Lesson(sc, {
+    seed: seed || Number(Q.get('seed')) || seeds[(n + S.first) % seeds.length],
+    to: to || Q.get('to') || exits[Math.min(exit, exits.length - 1)],
+    lane,
+    help: Q.has('help') ? Number(Q.get('help')) : S.help,
+  });
+  if (S.auto) L.pilot = new Learner(L, S.auto);
+  return L;
 }
-function judge() {
-  const ok = live.done === 'right',
-    { b, g } = live.bad || {},
-    walks = b?.kind === 'walk',
-    lane = g?.kind === 'lane';
-  if (!ok) look('above');
-  S.mark = ok ? null : b.id;
-  answered(ok);
+/** Time stands still until the foot is on the pedal, so that the learner has heard what to do. */
+function lesson(held) {
+  live = held || teach();
+  A.cast(live.T.users);
+  Object.assign(S, { mode: 'live', mark: null, seen: null });
+  live.going = Boolean(live.pilot);
+  press(false);
+  look();
+  sheet(null);
+  tutor.begin(live);
+  show('.segs', false);
+  show('.tutor', true);
+  show('.drive', true);
+}
+function drive(dt) {
+  if (live.going) live.step(dt);
+  for (const e of live.events.splice(0)) {
+    if (e.kind === 'horn') {
+      sound.horn();
+      A.by[e.id].o.userData.flash = S.clock + 0.55;
+    }
+    if (e.kind === 'brakes') feel('wrong');
+  }
+  tutor.show(S.clock);
+  // Who had to brake, or stands beside, has a mark.
+  S.mark =
+    (live.just && live.t - live.just.t < 2.8 && live.just.who?.id) || live.brakes?.who?.id || null;
+  if (!live.done || S.mode !== 'live') return;
+  S.mode = 'judged';
+  press(false);
+  show('.drive', false);
+  finish();
+}
+/** The lesson is over: what the teacher saw, and how much help the next one gives. */
+async function finish() {
+  const L = live;
+  S.help = L.after;
+  S.lesson = L;
+  L.write();
+  const seen = (S.seen = result(L));
+  S.focus = seen.rest[0]?.id;
+  // The teacher has the last word before the sheet comes.
+  await wait(L.done === 'stopped' ? 900 : 250);
+  if (S.mode !== 'judged' || live !== L) return;
+  live = null;
+  S.run = { frames: L.frames, T: L.T };
+  S.t = (L.frames.length - 1) / 30;
+  answered(seen.right);
+  report();
+}
+function report() {
+  const { seen, lesson: L } = S;
+  look('above');
+  S.t = (S.run.frames.length - 1) / 30;
+  S.mode = 'judged';
+  S.mark = L.done === 'stopped' ? L.brakes?.who?.id : null;
+  show('.tutor', false);
   tell({
-    verdict: ok ? 'good' : 'bad',
-    title: ok ? 'Rätt' : 'Inte riktigt',
-    text: ok
-      ? `${sc.good(live.feet)}${live.missed ? ' Det fanns en lucka tidigare som du hade hunnit med.' : ''}`
-      : walks
-        ? `${b.name} skulle just gå över. Du väntar före övergångsstället.`
-        : lane
-          ? `${b.name} körde i högra körfältet. Du väntar tills det är fritt.`
-          : `${b.name} var redan i rondellen. Den som kör in väjer.`,
-    law: walks ? '3 kap. 61 §' : lane ? '3 kap. 43 §' : '3 kap. 22 §',
+    ...seen,
     buttons: sc.asks
-      ? ok
+      ? seen.right
         ? [
             ['Kör igen', 'try', 1],
             ['Klar', 'leave'],
@@ -381,42 +428,32 @@ function judge() {
         : [['Försök igen', 'try']]
       : [
           ['Se scenen', 'again', 1],
-          [ok ? 'Kör igen' : 'Försök igen', 'try'],
+          [seen.right ? 'Kör igen' : 'Försök igen', 'try'],
         ],
   });
 }
-/** The traffic of a seed, with a car that drives while the learner holds the pedal. */
-function traffic(seed) {
-  const T = new Traffic(busy(sc, sc.plan, seed)),
-    me = T.by.you;
-  me.mine = me.gates;
-  me.gates = [];
-  me.behind = me.mine[0].at + 0.3;
-  me.foot = (_, u, a) => (S.press ? a : -4.2);
-  return { T, me, feet: T.users.some((u) => u.kind === 'walk' && !u.when) };
+/** Shows a moment of the lesson again, from above and slower, with a mark on the one that it was about. */
+function review(i) {
+  const row = S.seen.rest[i],
+    end = (S.run.frames.length - 1) / 30;
+  S.review = {
+    i,
+    from: Math.max(0, row.t - 3.4),
+    to: Math.min(end, row.t + 1.5),
+    at: row.t,
+    who: row.who?.id,
+  };
+  Object.assign(S, { mode: 'review', t: S.review.from, mark: null });
+  tell({
+    title: row.title,
+    text: row.text,
+    law: row.law,
+    buttons: [
+      ['Se igen', 'see', 1],
+      ['Tillbaka', 'seen'],
+    ],
+  });
 }
-/** Drives up to the line as a careful driver does, to where the learner decides. */
-function toTheLine({ T, me }) {
-  const { foot, mine } = me;
-  Object.assign(me, { gates: mine, foot: undefined });
-  const there = () => me.v < 0.15 && mine[0].at - me.s - me.size.front < 2.5;
-  for (let n = 0; n < 60 * 20 && !there(); n++) T.step(1 / 60);
-  Object.assign(me, { gates: [], foot });
-}
-/** The learner drives: the pedal is the only thing to hold, and the car steers itself along its way. */
-function trial(held) {
-  // Another traffic each time.
-  const seeds = sc.flow.seeds;
-  live = held || traffic(Number(Q.get('seed')) || seeds[S.tries++ % seeds.length]);
-  A.cast(live.T.users);
-  Object.assign(S, { mode: 'live', press: false, mark: null });
-  $('.segs').innerHTML = '<span class="task">Kör in när det är din tur</span>';
-  look();
-  sheet(null);
-  show('.pedal', true);
-  if (S.view !== 'seat') hint('.sit');
-}
-
 // ---------------------------------------------------------------- a scene that asks who drives first
 function order() {
   cast(sc.run);
@@ -582,7 +619,7 @@ function lay(r) {
 const start = () => {
   S.mark = null;
   around(true);
-  ({ explain, order, stop: () => stopScene(), choice: () => trial() })[S.sit?.kind || sc.kind]();
+  ({ explain, order, stop: () => stopScene(), choice: () => lesson() })[S.sit?.kind || sc.kind]();
 };
 /** Builds one thing at a time, and leaves out what nobody waits for any more. */
 let work = Promise.resolve(),
@@ -608,8 +645,7 @@ async function hold(sit) {
   Object.assign(S, { press: false, turn: 0, own: false });
   sc.asks = Boolean(sit.id);
   if (sit.kind === 'choice') {
-    live = traffic(sit.seed);
-    toTheLine(live);
+    live = teach(sit);
     A.cast(live.T.users);
   } else cast(sit.kind === 'stop' ? stopping(sc, sc.plan, sit.speed || sc.speed, S.kind) : sc.run);
 }
@@ -617,7 +653,7 @@ async function hold(sit) {
 function run(sit) {
   S.fresh = sit.id ? sit : null;
   around(true);
-  if (sit.kind === 'choice') trial(live);
+  if (sit.kind === 'choice') lesson(live);
   else if (sit.kind === 'stop') stopScene(sit.speed, true, sit.from);
   else start();
   if (history.state?.sheet) history.replaceState({ scene: true }, '');
@@ -635,7 +671,7 @@ async function wake() {
   await ready(sit);
   if (page.sit !== sit || S.sit !== sit || S.mode !== 'held' || S.away) return;
   cam.window = page.window();
-  cam.post = POSTS[sit.scene];
+  cam.post = POSTS[sit.post || sit.scene];
   setCam('card');
   draw(0.016);
   page.still(false);
@@ -733,7 +769,7 @@ async function home() {
   page.el.querySelector('.scroll').scrollTop = 0;
   page.still(false);
   cam.window = page.window();
-  cam.post = POSTS[S.name];
+  cam.post = POSTS[S.sit?.post || S.name];
   const closed = door('closes');
   cam.to('card', 1);
   await closed;
@@ -915,9 +951,18 @@ const picks = () =>
     $$('.pick[data-of]').forEach((p) =>
       $$('button', p).forEach((b) => b.classList.toggle('on', S[p.dataset.of] === b.dataset.v)),
     ),
+  /** The learner's foot. The first time it is what sets everyone in motion. */
   press = (on) => {
-    S.press = on;
     $('.pedal').classList.toggle('down', on);
+    if (S.mode !== 'live') return;
+    if (on) live.going = true;
+    live.drive(on);
+  },
+  blink = (side) => {
+    if (S.mode !== 'live') return;
+    live.blink(side);
+    feel('choice');
+    sound.wake();
   };
 function weather() {
   if (S.sheet !== 'weather') {
@@ -925,12 +970,12 @@ function weather() {
     picks();
     $('#weather .note').textContent = S.fps ? `${S.fps} bilder i sekunden på din telefon` : '';
     sheet('weather');
-    show('.pedal', false);
+    show('.drive', false);
     return;
   }
   if (S.back) sheet(S.back);
   else sheet(null);
-  if (S.mode === 'live') show('.pedal', true);
+  if (S.mode === 'live') show('.drive', true);
   if (sc.kind === 'stop' && S.kind !== S.run.kind) stopScene(S.speed, false);
 }
 const DO = {
@@ -949,7 +994,13 @@ const DO = {
     coach: () => toast('AI-coachen finns inte i demon'),
     back: () => toast('Hem finns inte i demon'),
     again: () => start(),
-    try: () => trial(),
+    try: () => lesson(),
+    see: () => review(S.review.i),
+    seen: report,
+    sound: () => {
+      sound.toggle();
+      $('.sound').classList.toggle('mute', !sound.on);
+    },
     weather,
     ask: () => ask($('#q').value || $('#q').placeholder),
     drive: runOrder,
@@ -966,6 +1017,7 @@ const DO = {
     S.pace = 0.8;
     sheet(null);
   };
+app.addEventListener('pointerdown', () => sound.wake(), { capture: true });
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button, .dim');
   if (!b) {
@@ -977,6 +1029,7 @@ app.addEventListener('click', (e) => {
     return;
   }
   const d = b.dataset;
+  if (d.blink || b.classList.contains('pedal')) return;
   feel(d.view || d.speed || d.v ? 'choice' : 'press');
   if (d.view) {
     S.view = d.view;
@@ -998,7 +1051,8 @@ app.addEventListener('click', (e) => {
   } else if (d.play) {
     if (page.me.free && S.sheet === 'start') page.me.scenes -= 1;
     enter({ scene: d.play, kind: SCENES[d.play].kind }, $('img', b), d.src);
-  } else if (d.speed) stopScene(Number(d.speed), false);
+  } else if (d.see) review(Number(d.see));
+  else if (d.speed) stopScene(Number(d.speed), false);
   else if (d.v) {
     S[b.parentNode.dataset.of] = d.v;
     w.weather(S.kind, S.light);
@@ -1029,7 +1083,30 @@ for (const [n, on] of [
     e.preventDefault();
     press(on);
   });
-$('.pedal').addEventListener('contextmenu', (e) => e.preventDefault());
+$('.drive').addEventListener('contextmenu', (e) => e.preventDefault());
+// One thumb holds the pedal while the other blinks, and then the browser gives no click. A screen reader
+// and a keyboard give only that.
+for (const b of $$('[data-blink]')) {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    blink(Number(b.dataset.blink));
+  });
+  b.addEventListener('click', (e) => e.detail || blink(Number(b.dataset.blink)));
+}
+// On a computer the space bar is the pedal, and the arrow keys are the blinkers.
+const KEYS = { ' ': 0, ArrowUp: 0, ArrowLeft: -1, ArrowRight: 1 };
+addEventListener('keydown', (e) => {
+  if (S.mode !== 'live' || !(e.key in KEYS)) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (KEYS[e.key]) blink(KEYS[e.key]);
+  else press(true);
+});
+addEventListener('keyup', (e) => KEYS[e.key] === 0 && press(false));
+addEventListener('blur', () => press(false));
+if (matchMedia('(hover: hover) and (pointer: fine)').matches)
+  $('.pedal small').textContent = 'Mellanslag kör, pilarna blinkar';
+$('.sound').classList.toggle('mute', !sound.on);
 // In the car a finger that draws the picture sideways turns the head, and lets it go back after a while.
 $('canvas').addEventListener('pointerdown', (e) => {
   S.dragged = false;
@@ -1088,6 +1165,10 @@ function tick(dt) {
           ],
         });
       }
+    } else if (S.mode === 'review') {
+      const { from, to, at, who } = S.review;
+      S.t = Math.min(to, S.t + dt * (S.t < at - 1.6 ? 0.9 : 0.5));
+      S.mark = S.t > at - 1.3 && who ? who : null;
     } else if (S.mode === 'orderRun') {
       S.t = Math.min(len, S.t + dt);
       if (!S.bad) S.glance = S.t < 3 ? -0.75 : S.t < 6 ? 0.8 : 0;
@@ -1189,6 +1270,8 @@ try {
   G = windscreen();
   await document.fonts.load('600 40px "Readex Pro"');
   Object.assign(window, {
+    // Lets someone drive the lesson, by the book or with a mistake of their own.
+    drives: (how) => Object.assign(live, { pilot: new Learner(live, how), going: true }),
     S,
     w,
     cam,
@@ -1196,6 +1279,8 @@ try {
     frame,
     DO,
     ask,
+    blink,
+    review,
     sheet,
     look,
     stopScene,

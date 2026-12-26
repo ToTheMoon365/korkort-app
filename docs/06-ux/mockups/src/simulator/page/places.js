@@ -502,41 +502,74 @@ export function roundabout({
     if (lined) w = Math.max(w, 0.5 - lined(x, y));
     return w;
   };
-  const arm = (name) => A.find((q) => q.name === name);
+  const arm = (name) => A.find((q) => q.name === name),
+    TURN = 2 * Math.PI,
+    d0 = outer + 1.8,
+    /** The lane of the ring as a circle: where one is at an angle, and which way it goes there. */
+    circle = (ring) => {
+      const r = ringAt(lanes > 1 ? ring : 0);
+      return {
+        r,
+        // How far before and after the middle of an arm one leaves the ring and comes into it.
+        e: (lanes > 1 ? 10.5 : 9.2) / r,
+        C: (a) => [Math.cos(a) * r, Math.sin(a) * r],
+        T: (a) => [-Math.sin(a), Math.cos(a)],
+      };
+    },
+    /** Round from one angle to another, and out at an arm in one of its lanes. */
+    onwards = (pts, a0, a1, g, out, { C, T }) => {
+      const Q = (d) => g.P(d, -gapAt(g, d) - g.lane * (out + 0.5)),
+        outwards = g.angleAt(d0),
+        n = Math.max(1, Math.round((a1 - a0) / 0.05));
+      for (let i = 1; i < n; i++) pts.push(C(a0 + ((a1 - a0) * i) / n));
+      pts.push(...hermite(C(a1), T(a1), Q(d0), [Math.cos(outwards), Math.sin(outwards)]));
+      for (let d = d0 + 1; d < 70; d += 1) pts.push(Q(d));
+      const w = new Way(pts);
+      w.zebraOut = w.near(...Q(g.zebraAt[0] - 0.6)).s;
+      w.leave = w.near(...C(a1)).s;
+      w.to = g.name;
+      return w;
+    };
   /** The way through the roundabout: in from one arm, round against the clock and out at another. */
   const way = (from, to, o = {}) => {
     const f = arm(from),
       g = arm(to),
       kin = o.lane ?? 0,
       kring = o.ring ?? kin,
-      kout = o.out ?? kring,
-      r = ringAt(lanes > 1 ? kring : 0),
-      P = (d) => f.P(d, gapAt(f, d) + f.lane * (kin + 0.5)),
-      Q = (d) => g.P(d, -gapAt(g, d) - g.lane * (kout + 0.5));
-    const e = (lanes > 1 ? 10.5 : 9.2) / r;
+      ring = circle(kring),
+      { e, C, T } = ring,
+      P = (d) => f.P(d, gapAt(f, d) + f.lane * (kin + 0.5));
     let a0 = f.a + e,
       a1 = g.a - e;
-    while (a1 < a0 - 0.35) a1 += 2 * Math.PI;
+    while (a1 < a0 - 0.35) a1 += TURN;
     if (a1 < a0) a1 = a0 = (a0 + a1) / 2;
-    const T = (a) => [-Math.sin(a), Math.cos(a)],
-      C = (a) => [Math.cos(a) * r, Math.sin(a) * r],
-      d0 = outer + 1.8,
-      inwards = f.angleAt(d0) + Math.PI,
-      outwards = g.angleAt(d0),
+    const inwards = f.angleAt(d0) + Math.PI,
       pts = [];
     for (let d = 70; d > d0 + 0.5; d -= 1) pts.push(P(d));
     pts.push(...hermite(P(d0), [Math.cos(inwards), Math.sin(inwards)], C(a0), T(a0)));
-    const n = Math.max(1, Math.round((a1 - a0) / 0.05));
-    for (let i = 1; i < n; i++) pts.push(C(a0 + ((a1 - a0) * i) / n));
-    pts.push(...hermite(C(a1), T(a1), Q(d0), [Math.cos(outwards), Math.sin(outwards)]));
-    for (let d = d0 + 1; d < 70; d += 1) pts.push(Q(d));
-    const w = new Way(pts);
+    const w = onwards(pts, a0, a1, g, o.out ?? kring, ring);
     w.yieldAt = w.near(...P(outer + 1.0)).s;
     w.zebraIn = w.near(...P(f.zebraAt[1] + 0.9)).s;
-    w.zebraOut = w.near(...Q(g.zebraAt[0] - 0.6)).s;
-    w.leave = w.near(...C(a1)).s;
     w.enter = w.near(...C(a0)).s;
     return w;
+  };
+  /**
+   * The way of someone who is in the ring already, from a little behind them: on round in a lane of it,
+   * and out at an arm. They have the line and the crossing where they came in behind them.
+   */
+  const round = (to, { at, ring: k = 0, out = k }) => {
+    const ring = circle(k),
+      back = at - 8 / ring.r,
+      w = onwards([ring.C(back)], back, at + ahead(to, at, k), arm(to), out, ring);
+    return Object.assign(w, { yieldAt: -99, zebraIn: -99, enter: 0 });
+  };
+  /** How far round it is from an angle to where one leaves the ring for an arm, from 0 to a whole turn. */
+  const ahead = (to, at, ring = 0) => (((arm(to).a - circle(ring).e - at) % TURN) + TURN) % TURN;
+  /** The exits in the order that they come for someone who drives in from an arm, which is the last of them. */
+  const exits = (from) => {
+    const me = arm(from).a,
+      far = (q) => (((q.a - me - 1e-6) % TURN) + TURN) % TURN;
+    return [...A].sort((p, q) => far(p) - far(q)).map((q) => q.name);
   };
   /** Where those come from who pass in front of an arm: the lane that leads in on the next road to its left. */
   const comes = (name) => {
@@ -563,11 +596,15 @@ export function roundabout({
     track,
     walk,
     way,
+    round,
+    ahead,
+    exits,
     across,
     comes,
     inner,
     outer,
     island,
+    ringAt,
     lanes,
     arms: A,
     reach: outer,

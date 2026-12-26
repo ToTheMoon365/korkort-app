@@ -22,6 +22,21 @@ export class Camera {
     this.zoom = 1;
     this.up = 0;
     this.pace = 1.5;
+    // Whether the view from above goes with the car, when the learner drives.
+    this.goes = false;
+    this.shift = [0, 0];
+  }
+  /** How far the view from above has moved to keep the car in the picture. It starts and stops softly. */
+  after(me, R, dt) {
+    const [mx, my] = this.w.plan.mid,
+      over = (v, room) => {
+        const e = Math.abs(v) - room;
+        return e > 0 ? (Math.sign(v) * e * e) / (e + 7) : 0;
+      },
+      to = this.goes ? [over(me.x - mx, R * 0.62), over(me.y - my, R * 1.05)] : [0, 0],
+      k = this.t < 1 || !dt ? 1 : Math.min(1, dt * 4);
+    this.shift = this.shift.map((v, i) => v + (to[i] - v) * k);
+    return [mx + this.shift[0], my + this.shift[1]];
   }
   /**
    * The whole screen shows the world, and a sheet or the card leaves only a part of it to be seen. This
@@ -61,8 +76,8 @@ export class Camera {
       };
     }
     if (view === 'above') {
-      const [mx, my] = p.mid,
-        R = this.close || p.reach + 6.8,
+      const R = this.close || p.reach + 6.8,
+        [mx, my] = this.after(me, R, dt),
         half = Math.atan(Math.tan((22 * Math.PI) / 180) * Math.min(1, W / open)),
         d = (R / Math.tan(half)) * 0.93,
         tilt = 0.88;

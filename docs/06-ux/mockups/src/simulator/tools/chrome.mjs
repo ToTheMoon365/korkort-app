@@ -105,15 +105,24 @@ export async function open(
     js(
       `(() => { const b = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`,
     );
-  const touch = (type, at) =>
-    send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at[0], y: at[1] }] : [] });
-  const press = async (selector) => touch('touchStart', await middle(selector));
-  const release = () => touch('touchEnd');
-  const tap = async (selector) => {
-    await press(selector);
-    await pause(50);
-    await release();
+  // The fingers on the screen, each with a number of its own, so that one can hold while another taps.
+  const fingers = new Map();
+  const touch = (type, id) =>
+    send('Input.dispatchTouchEvent', { type, touchPoints: [fingers.get(id)] });
+  const press = async (selector, id = 0) => {
+    const [x, y] = await middle(selector);
+    fingers.set(id, { x, y, id });
+    await touch('touchStart', id);
   };
+  const release = (id = 0) => touch('touchEnd', id);
+  const tap = async (selector, id = 0) => {
+    await press(selector, id);
+    await pause(50);
+    await release(id);
+  };
+  /** A key goes down or up, by its name and its number: the space bar is ' ' and 32. */
+  const key = (type, name, code) =>
+    send('Input.dispatchKeyEvent', { type, key: name, windowsVirtualKeyCode: code });
   const close = async () => {
     socket.close();
     await new Promise((gone) => {
@@ -142,5 +151,5 @@ export async function open(
     await close();
     throw new Error([error.message, ...faults].join('\n'));
   }
-  return { js, until, shot, tap, press, release, pause, close, faults };
+  return { js, until, shot, tap, press, release, key, pause, close, faults };
 }

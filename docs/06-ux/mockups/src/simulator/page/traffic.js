@@ -21,7 +21,7 @@ const TEMPER = {
 const temper = (u) => u.temper || TEMPER[u.kind];
 
 /** A point s metres on someone's way, also while they move over to it from a lane beside it. */
-function on(u, s) {
+export function along(u, s) {
   const p = u.way.at(s),
     { d = 0, from, to } = u.over || {},
     t = d ? clamp((s - from) / (to - from), 0, 1) : 1;
@@ -33,8 +33,8 @@ function on(u, s) {
 /** Where a road user stands when it has come s metres on its way: both axles on the line. */
 export function poseOf(u, s = u.s) {
   const [f, r] = u.size.axle,
-    a = on(u, s + f),
-    b = on(u, s + r),
+    a = along(u, s + f),
+    b = along(u, s + r),
     h = Math.atan2(a.y - b.y, a.x - b.x),
     t = -r / (f - r);
   return {
@@ -341,7 +341,7 @@ export class Traffic {
 /** The gates and the blinkers of someone who drives through a roundabout. */
 export function inRoundabout(plan, u, all) {
   const w = u.way,
-    ring = all.filter((b) => b !== u && b.kind !== 'walk').map((b) => b.id),
+    ring = all.filter((b) => b.id !== u.id && b.kind !== 'walk').map((b) => b.id),
     feet = all.filter((b) => b.kind === 'walk').map((b) => b.id),
     n = u.exits,
     inner = plan.lanes > 1 && u.by?.ring === 0,

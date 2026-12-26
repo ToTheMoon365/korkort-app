@@ -151,10 +151,62 @@
 #lock .later { display: block; width: 100%; height: 48px; margin-top: 4px; color: #29588e; font-weight: 600; font-size: 16px; }
 
 /* What the scene has round it waits until the window has left the page behind. */
-#app.opens .top, #app.opens .views, #app.opens .pedal, #app.opens .spot { transition-delay: .84s; }
+#app.opens .top, #app.opens .views, #app.opens .drive, #app.opens .spot { transition-delay: .84s; }
 #app.opens .sheet.on { transition-delay: .84s; }
-/* What the learner does while the car drives, in the row of the close button. */
-.task { padding: 0 16px; border-radius: 20px; background: rgba(255, 255, 255, .96); box-shadow: 0 2px 10px rgba(16, 22, 32, .22); font-weight: 600; font-size: 15px; line-height: 40px; white-space: nowrap; }
+/* The teacher's words, in the row of the close button, with the exit to take. The colour says how much it
+   matters, and red is only for when the teacher brakes or someone else had to. */
+.tutor { flex: 1; min-width: 0; height: 52px; margin: -6px 0; padding: 0 5px 0 6px; border-radius: 26px; display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, .97); box-shadow: 0 2px 10px rgba(16, 22, 32, .22); transition: background .22s, color .22s, opacity .3s; }
+.tutor.hide, .segs.hide { display: none; }
+.tutor img { flex: none; width: 40px; height: 40px; }
+.tutor b { flex: 1; min-width: 0; font-weight: 600; font-size: 16.5px; line-height: 20px; text-wrap: balance; transition: opacity .11s; }
+.tutor.turns b { opacity: 0; }
+.tutor i { flex: none; width: 42px; height: 42px; }
+.tutor svg { display: block; width: 100%; height: 100%; fill: none; }
+.tutor .roads { stroke: rgba(30, 42, 59, .17); stroke-width: 6.6; }
+.tutor .way { stroke: #29588e; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+.tutor .tip { fill: #29588e; }
+.tutor[data-tone='tip'] { background: #ffe9b5; }
+.tutor[data-tone='warn'] { background: #ffc94d; }
+.tutor[data-tone='good'] { background: #dcf5e3; color: #14532d; }
+.tutor[data-tone='stop'] { background: #b42318; color: #fff; }
+.tutor[data-tone='stop'] .roads { stroke: rgba(255, 255, 255, .3); }
+.tutor[data-tone='stop'] .way { stroke: #fff; }
+.tutor[data-tone='stop'] .tip { fill: #fff; }
+/* The blinkers for the left thumb and the pedal for the right one, as the stalk and the foot in a car. */
+.drive { position: absolute; left: 16px; right: 16px; bottom: calc(var(--low) + env(safe-area-inset-bottom)); height: 72px; display: flex; gap: 12px; touch-action: none; transition: opacity .3s; }
+.arrows { flex: none; width: 136px; display: flex; border-radius: 24px; background: rgba(255, 255, 255, .97); box-shadow: 0 8px 24px rgba(16, 22, 32, .3); }
+.arrows button { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 24px; color: #4a5568; touch-action: none; transition: background .12s, color .12s; }
+.arrows button + button::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: #e8e2d7; }
+.arrows button svg { pointer-events: none; }
+.arrows button.on { background: #ffe9b5; color: #b45309; }
+.arrows button.on.lit { background: #ffb21a; color: #3d2600; }
+.pedal { position: relative; flex: 1; min-width: 0; border-radius: 24px; background: #29588e; color: #fff; font-size: 17.5px; line-height: 22px; font-weight: 600; box-shadow: 0 8px 24px rgba(16, 22, 32, .35); transition: transform .12s, background .15s; touch-action: none; }
+.pedal small { display: block; margin-top: 2px; font-size: 13px; line-height: 17px; font-weight: 400; opacity: .9; }
+.pedal.down { transform: scale(.965); background: #1f7a4d; }
+/* What the teacher speaks of has a ring that breathes round it. */
+.arrows button.about::after, .pedal.about::after { content: ''; position: absolute; inset: 0; border-radius: 24px; border: 3px solid #ffb21a; animation: breathes 1s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes breathes { from { transform: scale(1); opacity: 1; } to { transform: scale(1.09); opacity: .35; } }
+.views .sound .off, .views .sound.mute .on { display: none; }
+.views .sound.mute .off { display: inline; }
+/* What the teacher saw: what was not so good as rows that show the moment again, and the rest in a line. */
+.seen { margin-top: 10px; }
+.seen button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 0; text-align: left; font-size: 16px; line-height: 22px; color: #1e2a3b; }
+.seen button + button { border-top: 1px solid #f0ebe3; }
+.seen svg { flex: none; }
+/* One remark has the mark of the title over it. */
+.seen button:only-of-type > svg:first-child { display: none; }
+.seen button span { flex: 1; min-width: 0; text-wrap: balance; }
+#step p { text-wrap: balance; }
+.seen small { display: block; margin-top: 1px; font-size: 13.5px; line-height: 19px; color: #6b7280; }
+.seen small b { color: #93402b; font-weight: 600; }
+.seen .play circle { fill: #eef2f7; }
+.seen .play path { fill: #29588e; }
+.seen button:active .play circle { fill: #d9e3ef; }
+.well { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.well span { display: flex; align-items: center; gap: 7px; font-size: 15px; line-height: 20px; color: #3c4a5e; }
+.well svg { width: 18px; height: 18px; }
+.seen button + .well { padding-top: 13px; border-top: 1px solid #f0ebe3; }
+.verdict.help { color: #92400e; }
 /* The phone, for the pictures of the design. */
 .phone { display: none; }
 .framed .phone { display: block; position: absolute; inset: 0; pointer-events: none; color: #2c3945; }
