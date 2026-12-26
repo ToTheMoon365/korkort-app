@@ -213,24 +213,42 @@ export class World {
   async village() {
     const g = this.here,
       plan = this.plan,
+      // The gardens round a crossing may be turned a quarter or more, and look like those of another one.
+      quarters = plan.turned || 0,
+      [c, s] = [
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+      ][quarters],
+      spin = ([x, y]) => [x * c - y * s, x * s + y * c],
+      round = (points) => points.map(spin),
       put = (o, x, y, turn = 0) => {
-        o.position.set(x, y, 0.1);
-        o.rotation.z = turn;
+        o.position.set(...spin([x, y]), 0.1);
+        o.rotation.z = turn + (quarters * Math.PI) / 2;
         g.add(o);
         return o;
       },
       lamps = (list) => {
         for (const [x, y, t] of list) {
-          const l = lamp(x, y, t);
+          const l = lamp(...spin([x, y]), t + (quarters * Math.PI) / 2);
           this.lamps.push(l.userData.light);
           g.add(l);
         }
       },
-      trees = (T) => g.add(forest(T.map(([kind, seed, x, y, k]) => ({ kind, seed, x, y, s: k })))),
+      trees = (T) =>
+        g.add(
+          forest(
+            T.map(([kind, seed, x, y, k]) => {
+              const [u, v] = spin([x, y]);
+              return { kind, seed, x: u, y: v, s: k };
+            }),
+          ),
+        ),
       tufts = (along, n) =>
         g.add(
           grass(n, (q) => {
-            const [a, b] = along[Math.floor(q() * along.length)],
+            const [a, b] = round(along[Math.floor(q() * along.length)]),
               t = q(),
               o = (q() - 0.5) * (q() < 0.5 ? 0.35 : 1.3),
               L = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -251,53 +269,55 @@ export class World {
       put(house({ colour: '#cfc7b2', roof: '#7c3a2a', seed: 7 }), 21, -21, Math.PI);
       put(house({ colour: '#8c2b20', roof: '#3b3735', seed: 8 }), -23, -23, Math.PI);
       g.add(
-        fence([
-          [7.0, 26],
-          [7.0, 11.2],
-          [9.4, 7.6],
-          [30, 7.6],
-        ]),
-        flag(9.6, 11.2, 8.6),
+        fence(
+          round([
+            [7.0, 26],
+            [7.0, 11.2],
+            [9.4, 7.6],
+            [30, 7.6],
+          ]),
+        ),
+        flag(...spin([9.6, 11.2]), 8.6),
         hedge(
-          [
+          round([
             [-6.6, 30],
             [-6.6, 12.2],
-          ],
+          ]),
           { seed: 1 },
         ),
         hedge(
-          [
+          round([
             [-12.4, 6.7],
             [-32, 6.7],
-          ],
+          ]),
           { seed: 2 },
         ),
         hedge(
-          [
+          round([
             [6.6, -30],
             [6.6, -12.6],
-          ],
+          ]),
           { seed: 3 },
         ),
         hedge(
-          [
+          round([
             [12.6, -6.7],
             [34, -6.7],
-          ],
+          ]),
           { seed: 4 },
         ),
         hedge(
-          [
+          round([
             [-12.6, -6.7],
             [-30, -6.7],
-          ],
+          ]),
           { seed: 5, high: 0.85 },
         ),
         hedge(
-          [
+          round([
             [-6.6, -12.6],
             [-6.6, -30],
-          ],
+          ]),
           { seed: 6, high: 0.85 },
         ),
       );
@@ -374,6 +394,15 @@ export class World {
           ],
         ],
         2600,
+      );
+      await Promise.all(
+        Object.entries(plan.signs).map(async ([road, sign]) => {
+          const { at, turn } = plan.post(road),
+            o = await signPost([[sign, sign === 'b4-1' ? 0.75 : 0.9]]);
+          o.position.set(...at, 0.1);
+          o.rotation.z = turn;
+          g.add(o);
+        }),
       );
     } else if (plan.kind === 'street') {
       put(school(), 21.5, 3, -Math.PI / 2);

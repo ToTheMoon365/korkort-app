@@ -3,20 +3,25 @@
 import * as THREE from 'three';
 import { Actors } from './actors.js';
 import { Camera, ease } from './camera.js';
-import { FAR, POSTS, PROPOSED } from './cards.js';
+import { FAR, KINDS, POSTS, PROPOSED, ROUNDS, other } from './cards.js';
 import { Cockpit } from './cockpit.js';
 import { Course } from './course.js';
 import { clamp } from './flat.js';
+import { ending } from './end.js';
 import { edges } from './ground.js';
 import { Home, mark, picture } from './home.js';
 import { Learner } from './learner.js';
 import { load, seams } from './load.js';
+import { Marks } from './marks.js';
 import { sideMirror, useSeams } from './materials.js';
-import { SCENES, build, mistake, nearMiss, playOrder, stopping } from './scenes.js';
+import { Round } from './round.js';
+import { RULES, called, heads, mistake, reason, together, why } from './rules.js';
+import { SCENES, build, nearMiss, playOrder, stopping } from './scenes.js';
 import { Sound } from './sound.js';
 import { Lesson } from './teacher.js';
 import { graded, result, Tutor } from './tutor.js';
 import { windscreen } from './weather.js';
+import { aid, facts, listed, meter, ordered, sections } from './words.js';
 import { World } from './world.js';
 const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)],
@@ -55,6 +60,10 @@ const w = new World($('canvas'), {
     first: FILM ? 0 : Math.floor(Math.random() * 12),
     // How much the teacher says: less when it goes well, and more after a mistake.
     help: page.me.solved.choice > 5 ? 0 : page.me.solved.choice ? 1 : 2,
+    // Who uses a screen reader or has asked for less motion chooses from a list, in pictures that stand still.
+    list: Q.has('list') || matchMedia('(prefers-reduced-motion: reduce)').matches,
+    // The five situations of a kind, while the learner goes through them.
+    round: null,
   },
   sound = new Sound(),
   tutor = new Tutor(app, { wait, sound }),
@@ -64,10 +73,11 @@ let M,
   A,
   C,
   G,
+  LAWS,
   sc,
   live = null,
   drag = null,
-  marks_ = null;
+  marks = null;
 w.size(...size());
 addEventListener('resize', () => w.size(...size()));
 /** What the hand feels, as in the app (D-190): a press, a choice, and an answer that is right or not. */
@@ -80,30 +90,41 @@ const ICON = {
 };
 
 // ---------------------------------------------------------------- the sheet, the buttons round the scene and what they show
-const OVER = ['start', 'road', 'lock'];
+const OVER = ['start', 'road', 'lock', 'law'];
 function sheet(id) {
-  $$('.sheet').forEach((q) => q.classList.toggle('on', q.id === id));
-  $('.dim').classList.toggle('on', OVER.includes(id));
-  const el = id && $('#' + id);
+  // The wording of the law lies over the sheet that it was opened from.
+  const under = id === 'law' ? 'step' : id,
+    dim = $('.dim');
+  $$('.sheet').forEach((q) => q.classList.toggle('on', q.id === id || q.id === under));
+  if (id === 'law') dim.classList.add('high');
+  else wait(320).then(() => S.sheet !== 'law' && dim.classList.remove('high'));
+  dim.classList.toggle('on', OVER.includes(id));
+  const el = under && $('#' + under);
   S.high = el ? (el.offsetHeight - 24) / size()[1] : 0;
   S.sheet = id;
   keys();
 }
-/** Fills the sheet of the scene: a title, a text, the law, a drawing of its own and the buttons. */
-function tell({ title = '', text = '', law = '', more = '', buttons = [], verdict = '' }) {
-  const el = $('#step');
-  el.classList.toggle('right', verdict === 'good');
-  el.classList.toggle('wrong', verdict === 'bad');
-  $('h2', el).innerHTML = verdict
-    ? `<span class="verdict ${verdict}">${ICON[verdict]}${title}</span>`
-    : title;
-  $('p', el).textContent = text;
+/**
+ * Fills the sheet of the scene: a title with where one is in the round, a text with a row for each
+ * sentence, the law, what is drawn for it alone and the buttons: [text, what it does, soft, waits].
+ */
+function tell({ title = '', text = '', law = '', more = '', buttons = [], verdict = '', count }) {
+  const el = $('#step'),
+    at = count ?? S.round?.count;
+  for (const tone of ['good', 'help', 'bad']) el.classList.toggle(tone, verdict === tone);
+  $('h2', el).innerHTML =
+    `<span class="${verdict ? `verdict ${verdict}` : ''}">${verdict ? ICON[verdict] : ''}${title}</span>${at ? `<em>${at}</em>` : ''}`;
+  $('p', el).innerHTML = []
+    .concat(text)
+    .filter(Boolean)
+    .map((q) => `<span>${q}</span>`)
+    .join('');
   $('.law', el).innerHTML = law ? `<span>Trafikförordningen <b>${law}</b></span>` : '';
   $('.more', el).innerHTML = more;
   $('.btns', el).innerHTML = buttons
     .map(
-      ([t, act, soft]) =>
-        `<button class="btn ${soft ? 'soft' : ''}" data-do="${act}">${t}</button>`,
+      ([t, act, soft, waits]) =>
+        `<button class="btn ${soft ? 'soft' : ''}" data-do="${act}"${waits ? ' disabled' : ''}>${t}</button>`,
     )
     .join('');
   sheet('step');
@@ -172,11 +193,17 @@ const setCam = (view, sheetHigh = 0) => {
   cam.step(0, { x: 0, y: 0, a: 0, steer: 0, v: 0 });
   views();
 };
+/** What tells one place from another: the scene, and who meets in it. */
+const place = ({ scene, meet = '' }) => `${scene} ${meet}`,
+  /** What a situation says of the car, the road, the light and the driver. */
+  given = ({ speed, weather: road, light, driver, gap }) =>
+    Object.fromEntries(
+      Object.entries({ speed, road, light, driver, gap }).filter(([, v]) => v !== undefined),
+    );
 /** Builds the place and everyone in it from the description of the scene. */
-async function open(name) {
+async function open(sit) {
   if (w.here) w.clear();
-  marks_ = null;
-  sc = build(name, { weather: S.kind });
+  sc = build(sit.scene, { meet: sit.meet, ...given(sit) });
   cam.close = sc.close || 0;
   w.place(sc.plan);
   await breathe();
@@ -185,6 +212,7 @@ async function open(name) {
   await breathe();
   A = new Actors(w, M);
   w.here.add(course.o);
+  marks = new Marks(w.here);
   A.cast(sc.run.T.users);
   C.place(sc.plan);
   $('.pins').innerHTML = '';
@@ -196,7 +224,7 @@ async function open(name) {
   o.children
     .filter((q) => q.userData.material === 'mirror')
     .forEach((q) => (q.material = C.side ||= sideMirror(C.back.texture)));
-  Object.assign(S, { t: 0, name, run: sc.run, still: false, picked: [] });
+  Object.assign(S, { t: 0, name: sit.scene, at: place(sit), run: sc.run, picked: [] });
   live = null;
   w.focus(sc.plan.mid[0], sc.plan.mid[1], sc.plan.reach + 17);
   cam.now.eye.set(0, 0, 0);
@@ -294,26 +322,75 @@ function draw(dt) {
   w.draw(S.clock);
   pins();
 }
-/** The numbers over those that the learner has chosen, or a mark over the one who had the right of way. */
+/** What one sees of the rule in the scene, by who had to wait and why. */
+const SAYS = { right: 'Från höger', left: 'Mötande', give: 'Huvudled', stop: 'Huvudled' };
+/** What stands over the scene: a mark, the numbers of the order, which car is the learner's, and its sign. */
+function labels() {
+  if (S.mark) return [{ id: S.mark, kind: 'mark', html: '!' }];
+  if (sc.kind !== 'order' || !['order', 'orderRun', 'judged'].includes(S.mode)) return [];
+  if (S.bad && S.mode === 'judged') {
+    const [a, b] = [A.by[S.bad.a].u, A.by[S.bad.b].u],
+      from = (u) => u.way.at(70 - sc.plan.line - u.size.front),
+      line = a.way.at(70 - sc.plan.line);
+    return [
+      { ...from(b), z: 1.9, kind: 'say', html: b.id === 'you' ? 'Du' : SAYS[S.bad.rule] },
+      {
+        ...line,
+        z: 0,
+        kind: 'say waits',
+        on: '-50%, 0',
+        html: a.id === 'you' ? 'Här väntar du' : 'Väntar här',
+      },
+    ];
+  }
+  const sign = sc.plan.signs.S,
+    list = S.picked.map((id, i) => ({ id, kind: S.solved ? 'good' : '', html: i + 1 }));
+  if (S.mode === 'order' && !S.picked.includes('you'))
+    list.push({ id: 'you', kind: 'say', html: 'Du' });
+  if (sign && S.mode !== 'orderRun' && cam.view !== 'seat') {
+    const [x, y] = sc.plan.post('S').at;
+    // Beside the car, so that its number has room.
+    list.push({
+      x,
+      y,
+      z: 3,
+      kind: 'sign',
+      on: '-22%, -100%',
+      html: `<img src="signs/sign-${sign}.svg" alt="">`,
+    });
+  }
+  return list;
+}
 function pins() {
   const el = $('.pins'),
-    list = S.mark ? [S.mark] : S.picked;
-  if (!list.length) {
-    if (el.childElementCount) el.innerHTML = '';
-    return;
-  }
+    list = labels(),
+    v = new THREE.Vector3(),
+    [W, H] = size();
   while (el.childElementCount < list.length) el.insertAdjacentHTML('beforeend', '<b></b>');
   while (el.childElementCount > list.length) el.lastChild.remove();
-  const v = new THREE.Vector3(),
-    [W, H] = size();
-  list.forEach((id, i) => {
-    const { o, u } = A.by[id];
-    v.set(o.position.x, o.position.y, u.kind === 'truck' ? 4.1 : 2.1).project(w.cam);
-    const b = el.children[i];
-    b.textContent = S.mark ? '!' : i + 1;
-    b.classList.toggle('mark', Boolean(S.mark));
-    b.style.transform = `translate(${((v.x + 1) / 2) * W}px, ${((1 - v.y) / 2) * H}px)`;
-    b.style.display = v.z < 1 && o.visible ? '' : 'none';
+  list.forEach(({ id, x, y, z, kind, html, on = '-50%, -100%' }, i) => {
+    const b = el.children[i],
+      seen = !id || A.by[id].o.visible;
+    if (id) {
+      // Over the driver, who sits far ahead in a bus and in a truck.
+      const { o, u } = A.by[id],
+        far = Math.max(0, u.size.front - 2.6) * 0.8,
+        { a } = o.userData.at;
+      v.set(
+        o.position.x + Math.cos(a) * far,
+        o.position.y + Math.sin(a) * far,
+        u.kind === 'truck' ? 3.4 : u.kind === 'bus' ? 3.3 : 2.1,
+      );
+    } else v.set(x, y, z);
+    v.project(w.cam);
+    const words = `${kind}|${html}`;
+    if (b.dataset.is !== words) {
+      b.dataset.is = words;
+      b.className = kind;
+      b.innerHTML = html;
+    }
+    b.style.transform = `translate(${((v.x + 1) / 2) * W}px, ${((1 - v.y) / 2) * H}px) translate(${on})`;
+    b.style.display = v.z < 1 && seen ? '' : 'none';
   });
 }
 
@@ -407,7 +484,7 @@ async function finish() {
   live = null;
   S.run = { frames: L.frames, T: L.T };
   S.t = (L.frames.length - 1) / 30;
-  answered(seen.right);
+  answered(seen.right, seen.rules);
   report();
 }
 function report() {
@@ -419,19 +496,20 @@ function report() {
   show('.tutor', false);
   tell({
     ...seen,
+    more: seen.more + aid([], seen.well),
     buttons: sc.asks
-      ? seen.right
-        ? [
-            ['Kör igen', 'try', 1],
-            ['Klar', 'leave'],
-          ]
-        : [['Försök igen', 'try']]
+      ? onwards([seen.right ? 'Kör igen' : 'Försök igen', 'try', 1])
       : [
           ['Se scenen', 'again', 1],
           [seen.right ? 'Kör igen' : 'Försök igen', 'try'],
         ],
   });
 }
+/** The way on from a situation: to the next one of the round, or back to the page. */
+const onwards = (soft) =>
+  [soft, S.round ? [S.round.last ? 'Se resultatet' : 'Nästa', 'next'] : ['Klar', 'leave']].filter(
+    Boolean,
+  );
 /** Shows a moment of the lesson again, from above and slower, with a mark on the one that it was about. */
 function review(i) {
   const row = S.seen.rest[i],
@@ -457,10 +535,27 @@ function review(i) {
 // ---------------------------------------------------------------- a scene that asks who drives first
 function order() {
   cast(sc.run);
-  Object.assign(S, { mode: 'order', t: 0, picked: [], frozen: null });
+  Object.assign(S, { mode: 'order', t: 0, picked: [], bad: null, solved: false, shown: false });
   segs(0);
-  look('above');
-  tell({ title: sc.title, text: sc.text });
+  look();
+  question();
+}
+const big = (u) => called(u)[0].toUpperCase() + called(u).slice(1);
+/** The question, with what the learner has to go by. The button waits until everyone has a number. */
+function question() {
+  tell({
+    title: sc.title,
+    text: [sc.facts, 'Tryck i den ordning de får köra.'],
+    more: S.list ? listed(Object.values(sc.by), S.picked, heads, big) : '',
+    buttons: [['Kör', 'drive', 0, S.picked.length < sc.order.length]],
+  });
+}
+/** Gives someone the next number, or takes it back. */
+function number(id) {
+  feel('choice');
+  const i = S.picked.indexOf(id);
+  S.picked = i >= 0 ? S.picked.slice(0, i) : [...S.picked, id];
+  question();
 }
 function pick(x, y) {
   const v = new THREE.Vector3(),
@@ -477,65 +572,60 @@ function pick(x, y) {
       d = Math.min(...pts);
     if (d < 52 && (!best || d < best.d)) best = { d, id: u.id };
   }
-  if (!best) return;
-  feel('choice');
-  const i = S.picked.indexOf(best.id);
-  if (i >= 0) S.picked = S.picked.slice(0, i);
-  else S.picked = [...S.picked, best.id];
-  tell({
-    title: sc.title,
-    text: sc.text,
-    buttons: S.picked.length === sc.order.length ? [['Kör', 'drive']] : [],
-  });
+  if (best) number(best.id);
 }
+/** Everyone drives as the learner chose: to the end when it is right, and otherwise until two almost meet. */
 function runOrder() {
-  const bad = mistake(sc, S.picked);
-  S.bad = bad;
-  cast(bad ? nearMiss(sc, sc.plan, bad) : playOrder(sc, sc.plan, S.picked));
-  Object.assign(S, { mode: 'orderRun', t: 0, pace: 1, picked: [], glance: 0 });
+  S.bad = mistake(sc.duties, S.picked, sc.order);
+  S.turns = S.bad ? [] : S.picked;
+  cast(S.bad ? nearMiss(sc, sc.plan, S.bad) : playOrder(sc, sc.plan, S.picked));
+  marks.clear();
+  Object.assign(S, { mode: 'orderRun', t: 0, pace: 1, picked: S.turns, solved: !S.bad, glance: 0 });
+  if (S.list) S.t = (S.run.frames.length - 1) / 30;
   sheet(null);
-  look(bad ? 'above' : S.view);
+  look(S.bad ? 'above' : S.view);
 }
 function orderEnd() {
+  const { duties: D, by, plan } = sc,
+    { bad, turns } = S;
   S.mode = 'judged';
-  answered(!S.bad);
-  if (S.bad)
+  if (bad) {
+    look('above');
+    marks.rule(A.by[bad.a].u, A.by[bad.b].u, plan.line);
+    answered(false, [rated('miss')]);
+    S.shown = true;
     tell({
       verdict: 'bad',
       title: 'Inte riktigt',
-      text: sc.why[S.bad.a],
-      law: sc.law,
+      text: why(bad, by),
+      more: aid([RULES[bad.rule].law]),
       buttons: [['Se rätt ordning', 'solve']],
     });
-  else {
-    look('above');
-    cast(sc.run);
-    Object.assign(S, { t: 0, picked: [...sc.order] });
-    tell({
-      verdict: 'good',
-      title: 'Rätt',
-      text: sc.good,
-      law: sc.law,
-      buttons: [
-        ['Se igen', 'solve', 1],
-        ['Klar', 'leave'],
-      ],
-    });
+    return;
   }
+  answered(true, [rated('good')]);
+  look('above');
+  cast(sc.run);
+  Object.assign(S, { t: 0, picked: turns });
+  const two = together(turns, D),
+    laws = [...new Set(D.map((q) => RULES[q.rule].law))].sort();
+  tell({
+    verdict: S.shown ? '' : 'good',
+    title: S.shown ? 'Rätt ordning' : 'Rätt',
+    text: two && `${big(by[two[0]])} och ${called(by[two[1]])} kan köra samtidigt.`,
+    more: ordered(turns.map((id) => reason(id, D, by, turns, plan.signs))) + aid(laws),
+    buttons: onwards(
+      S.round || !S.sit?.id || page.me.free ? ['Se igen', 'solve', 1] : ['En till', 'another', 1],
+    ),
+  });
 }
+/** What the answer says of the rule that the situation is about. */
+const rated = (grade) => ({ id: sc.rule, title: RULES[sc.rule].title, grade });
 
 // ---------------------------------------------------------------- a scene that asks whether one has time to stop
-const meter = (r) => {
-  const top = Math.max(r.need, sc.gap) * 1.06,
-    p = (m) => (m / top) * 100;
-  return `<div class="meter"><div class="bar"><i style="width:${p(r.react)}%"></i><u style="width:${p(r.brake)}%"></u><s style="left:${p(sc.gap)}%"></s></div><div class="key"><span><i></i>Reaktion ${Math.round(r.react)} m</span><span><u></u>Bromsning ${Math.round(r.brake)} m</span><span><s></s>Barnet ${sc.gap} m</span></div></div>`;
-};
-const SURFACE = { dry: 'torr väg', rain: 'våt väg', snow: 'snö', fog: 'torr väg' },
-  speeds = (v) =>
-    `<div class="pick speeds">${[30, 40, 50].map((q) => `<button data-speed="${q}" class="${q === v ? 'on' : ''}">${q} km/h</button>`).join('')}</div>`;
-function stopScene(speed = sc.speed, asked = true, from = sc.event - 2.4) {
-  S.speed = speed;
-  cast(stopping(sc, sc.plan, speed, S.kind));
+function stopScene(what = S.what, asked = true, from = sc.event - 2.4) {
+  S.what = { ...sc.asks, ...what };
+  cast(stopping(sc, sc.plan, S.what));
   Object.assign(S, {
     mode: asked ? 'stopAsk' : 'stopRun',
     t: asked ? from : sc.event - 1.5,
@@ -543,17 +633,24 @@ function stopScene(speed = sc.speed, asked = true, from = sc.event - 2.4) {
     frozen: null,
     guess: asked ? null : S.guess,
     own: !asked,
+    open: asked ? '' : S.open,
   });
-  lay(null);
+  marks.clear();
   segs(0);
   sheet(null);
   look();
 }
+/** What else the learner has to know: the driver, or what makes the child hard to see. */
+const also = ({ driver, light, speed }) =>
+  ({ phone: 'Du tittar ner på mobilen.', tired: 'Du har sovit för lite.' })[driver] ||
+  (light === 'night' && 'Barnet har mörka kläder och ingen reflex.') ||
+  (speed > sc.limit && `Skylten visar ${sc.limit} km/h.`);
 function stopAsk() {
   S.mode = 'stopWait';
   tell({
     title: 'Hinner du stanna?',
-    text: `Du kör ${S.speed} km/h på ${SURFACE[S.kind]}${S.speed > sc.limit ? `, fast skylten visar ${sc.limit}` : ''}. En boll rullar ut ${sc.gap} meter framför dig.`,
+    text: [`En boll rullar ut ${S.what.gap} meter framför dig.`, also(S.what)],
+    more: facts(S.what),
     buttons: [
       ['Nej', 'no', 1],
       ['Ja', 'yes'],
@@ -564,12 +661,27 @@ function stopEnd() {
   const r = S.run,
     ok = S.own ? r.stops : S.guess === r.stops;
   S.mode = 'judged';
-  if (!S.own) answered(ok);
+  if (!S.own)
+    answered(ok, [
+      { id: S.sit.rule || 'way', title: S.sit.rule || 'Stoppsträcka', grade: ok ? 'good' : 'miss' },
+    ]);
   S.frozen = { v: r.stops ? 0 : r.left / 3.6 };
-  lay(r);
+  marks.strips(sc.plan.lane, sc.line - r.o.gap, [
+    [r.late, '#56637a'],
+    [r.react, '#f2b632'],
+    [r.brake, '#e2664a'],
+  ]);
   look('above');
+  stopTell();
+}
+/** What the way to a stop was, and the four things to change it with. */
+function stopTell() {
+  const r = S.run,
+    { gap, driver, speed } = r.o,
+    ok = S.own ? r.stops : S.guess === r.stops,
+    m = Math.round;
   tell({
-    verdict: S.own ? (r.stops ? 'good' : 'bad') : ok ? 'good' : 'bad',
+    verdict: ok ? 'good' : 'bad',
     title: S.own
       ? r.stops
         ? 'Du hinner stanna'
@@ -577,41 +689,19 @@ function stopEnd() {
       : ok
         ? 'Rätt'
         : 'Inte riktigt',
-    text: r.stops
-      ? `Du behöver ${Math.round(r.need)} meter och stannar före barnet.`
-      : `Du behöver ${Math.round(r.need)} meter. Framme vid barnet kör du fortfarande ${r.left} km/h.`,
-    law: sc.law,
-    more: meter(r) + speeds(r.speed),
-    buttons: sc.asks ? [['Klar', 'leave']] : [],
+    text: [
+      r.late
+        ? `I mörkret ser du barnet först på ${gap - r.late} meter.`
+        : driver === 'phone'
+          ? `Medan du tittar ner kör bilen ${m((speed / 3.6) * 2)} meter.`
+          : `Du behöver ${m(r.need)} meter och har ${gap}.`,
+      r.stops
+        ? `Du stannar ${m(gap - r.need)} meter före barnet.`
+        : `Framme vid barnet kör du fortfarande ${r.left} km/h.`,
+    ],
+    more: `${meter(r)}<div class="lab">Ändra något och prova igen</div>${facts(r.o, S.open || '')}${aid([sc.law])}`,
+    buttons: S.sit.id ? onwards() : [],
   });
-}
-/** The way to a stop, laid on the road: before the foot reaches the brake, and while the car brakes. */
-function lay(r) {
-  if (marks_) {
-    w.here.remove(marks_);
-    marks_ = null;
-  }
-  if (!r) return;
-  marks_ = new THREE.Group();
-  const y0 = sc.line - sc.gap,
-    strip = (a, b, c) => {
-      const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.9, b - a),
-        new THREE.MeshBasicMaterial({
-          color: c,
-          transparent: true,
-          opacity: 0.62,
-          depthWrite: false,
-          toneMapped: false,
-        }),
-      );
-      m.position.set(sc.plan.lane, y0 + (a + b) / 2, 0.02);
-      m.renderOrder = 2;
-      marks_.add(m);
-    };
-  strip(0, r.react, '#f2b632');
-  strip(r.react, r.need, '#e2664a');
-  w.here.add(marks_);
 }
 
 // ---------------------------------------------------------------- the page, and the window of its card
@@ -619,7 +709,9 @@ function lay(r) {
 const start = () => {
   S.mark = null;
   around(true);
-  ({ explain, order, stop: () => stopScene(), choice: () => lesson() })[S.sit?.kind || sc.kind]();
+  ({ explain, order, stop: () => stopScene(given(S.sit)), choice: () => lesson() })[
+    S.sit?.kind || sc.kind
+  ]();
 };
 /** Builds one thing at a time, and leaves out what nobody waits for any more. */
 let work = Promise.resolve(),
@@ -638,31 +730,33 @@ const ready = (sit) => {
 async function hold(sit) {
   S.kind = sit.weather || 'dry';
   S.light = sit.light || 'day';
-  if (S.name !== sit.scene) await open(sit.scene);
+  if (S.at !== place(sit)) await open(sit);
   else w.weather(S.kind, S.light);
-  lay(null);
+  marks.clear();
   Object.assign(S, { mode: 'held', sit, t: sit.from || 0, picked: [], mark: null, frozen: null });
-  Object.assign(S, { press: false, turn: 0, own: false });
+  Object.assign(S, { press: false, turn: 0, own: false, bad: null });
   sc.asks = Boolean(sit.id);
   if (sit.kind === 'choice') {
     live = teach(sit);
     A.cast(live.T.users);
-  } else cast(sit.kind === 'stop' ? stopping(sc, sc.plan, sit.speed || sc.speed, S.kind) : sc.run);
+  } else cast(sit.kind === 'stop' ? stopping(sc, sc.plan, given(sit)) : sc.run);
 }
 /** Time goes on from where it stood still. */
 function run(sit) {
   S.fresh = sit.id ? sit : null;
+  if (S.round) S.round.began ??= performance.now();
   around(true);
   if (sit.kind === 'choice') lesson(live);
-  else if (sit.kind === 'stop') stopScene(sit.speed, true, sit.from);
+  else if (sit.kind === 'stop') stopScene(given(sit), true, sit.from);
   else start();
   if (history.state?.sheet) history.replaceState({ scene: true }, '');
   else if (!history.state?.scene) history.pushState({ scene: true }, '');
 }
-/** The first answer to a situation is the one that counts. */
-function answered(right) {
+/** The first answer to a situation is the one that counts. `seen` is what it says of each rule. */
+function answered(right, seen) {
   feel(right ? 'right' : 'wrong');
-  if (S.fresh) page.played(S.fresh, right);
+  const counts = S.fresh && (!S.round || S.round.answer(right, seen));
+  if (counts) page.played(S.fresh, right);
   S.fresh = null;
 }
 /** Lets the world be seen through the card, when it is built. */
@@ -695,10 +789,11 @@ function swing() {
   page.hole(0);
   done();
 }
-/** The card opens, and the situation in it goes on. */
-async function begin() {
+/** The card opens, and the situation in it goes on: alone, or as the first one of a round. */
+async function begin(round = null) {
   if (S.away || S.door) return;
   const { sit } = page;
+  S.round = round;
   if (page.locked(sit)) return lock();
   await page.up(wait);
   if (S.sit !== sit || S.mode !== 'held' || S.busy) return enter(sit, page.$('.first .pic'));
@@ -758,14 +853,122 @@ async function grow(el, src) {
   );
   await wait(520);
 }
+// ---------------------------------------------------------------- a round of five, and its end
+/** A kind opens a round of five. In the free version it opens the situation that is free, alone. */
+function kind(id, el) {
+  const round = page.me.free ? null : new Round(id, ROUNDS[id], other),
+    sit = round ? round.now.sit : page.of(id);
+  if (sit === page.sit) return begin(round);
+  S.round = round;
+  return enter(sit, el);
+}
+/** The lines of the next place are drawn where it will stand, and the world comes in their place. */
+async function arrive(sit, ticks) {
+  const scene = SCENES[sit.scene],
+    plan = scene.place(sit),
+    tick = (i) => ticks && $$('.made div')[i].classList.add('on');
+  // Whatever was being built is left out now.
+  wanted = null;
+  await work;
+  w.plan = plan;
+  cam.close = scene.close || 0;
+  setCam('above', S.high);
+  sketch(plan);
+  await wait(900);
+  tick(0);
+  await wait(ticks ? 650 : 200);
+  if (ticks) S.at = null;
+  await ready(sit);
+  S.mode = 'build';
+  tick(1);
+  setCam('above', S.high);
+  draw(0.016);
+  await wait(ticks ? 420 : 120);
+  tick(2);
+  if (ticks) await wait(700);
+  $('.veil').classList.remove('on');
+  $('#step').classList.add('turns');
+  await wait(160);
+}
+/** The sheet turns to the question of the scene, which stands there now. */
+async function opened(sit) {
+  run(sit);
+  // A scene that drives off at once lets the sheet go down first.
+  if (S.sheet !== 'step') await wait(420);
+  $('#step').classList.remove('turns');
+  await wait(500);
+  $('.plan').innerHTML = '';
+}
+/** From one situation to another: the sheet says which one comes, while its place is drawn. */
+async function onward(sit) {
+  press(false);
+  live = null;
+  Object.assign(S, { mode: 'build', picked: [], mark: null, bad: null });
+  show('.drive', false);
+  show('.tutor', false);
+  show('.segs', false);
+  show('.spot', false);
+  tell({ title: KINDS[sit.kind].title, text: sit.line });
+  $('.veil').classList.add('on');
+  await wait(320);
+  $('#end').classList.remove('on');
+  marks.clear();
+  await arrive(sit);
+  await opened(sit);
+}
+/** The next one of the round, or what the round gave. */
+function next() {
+  const q = S.round.next();
+  if (q) onward(q.sit);
+  else ended();
+}
+/** What the round gave (S44), also when the learner leaves it before its end. */
+function ended() {
+  const { round } = S,
+    minutes = Math.max(
+      1,
+      Math.round(FILM ? round.first.length * 1.1 : (performance.now() - round.began) / 60000),
+    );
+  press(false);
+  live = null;
+  S.mode = 'ended';
+  page.today += minutes;
+  $('#end').innerHTML = ending(round, {
+    solved: page.me.solved[round.kind],
+    minutes,
+    today: page.today,
+  });
+  $('#end').classList.add('on');
+  wait(400).then(() => {
+    if (S.mode !== 'ended') return;
+    around(false);
+    sheet(null);
+  });
+}
+/** From the end of a round back to the page, whose numbers follow. */
+async function close() {
+  S.mode = 'leaving';
+  S.round = null;
+  page.still(true);
+  page.el.classList.remove('away');
+  $('#end').classList.remove('on');
+  marks.clear();
+  await wait(320);
+  if (page.after) await page.turn(wait);
+  else page.count();
+  S.away = false;
+  await wake();
+}
+
 /** Closes the scene: the camera flies back into the window of the card, which then shows what comes next. */
 async function home() {
   if (!S.away || S.door || S.busy || S.mode === 'build') return;
+  if (S.mode === 'ended') return close();
   press(false);
-  Object.assign(S, { mode: 'leaving', picked: [], mark: null });
+  Object.assign(S, { mode: 'leaving', picked: [], mark: null, bad: null, round: null });
   around(false);
   sheet(null);
-  lay(null);
+  marks.clear();
   page.el.querySelector('.scroll').scrollTop = 0;
   page.still(false);
   cam.window = page.window();
@@ -785,14 +988,28 @@ async function home() {
   S.kept = false;
   await wake();
 }
-/** The way out of a scene or a sheet, which the phone's own way back takes too. */
-const leave = () => (history.state?.scene ? history.back() : home()),
+/**
+ * The way out of a scene or a sheet, which the phone's own way back takes too. A round with an answer in it
+ * shows what it gave first.
+ */
+const leave = () => {
+    if (S.round?.first.length && S.mode !== 'ended') ended();
+    else if (history.state?.scene) history.back();
+    else home();
+  },
   shut = () => (history.state?.sheet ? history.back() : sheet(null)),
   over = (id) => {
     if (!history.state?.sheet) history.pushState({ sheet: true }, '');
     sheet(id);
   };
-addEventListener('popstate', () => (S.away ? home() : sheet(null)));
+addEventListener('popstate', () => {
+  if (S.sheet === 'law') sheet('step');
+  else if (!S.away) sheet(null);
+  else if (S.round?.first.length && S.mode !== 'ended') {
+    history.pushState({ scene: true }, '');
+    ended();
+  } else home();
+});
 /** What Hela vägen opens, and what is free (C52): the situations, or the questions of a day. */
 function lock(asks = false) {
   const [src, title, line, some, all] = asks
@@ -903,49 +1120,21 @@ async function ask(q) {
     sorry(q.toLowerCase());
     return;
   }
-  Object.assign(S, { mode: 'build', away: true });
+  Object.assign(S, { mode: 'build', away: true, round: null });
   sheet(null);
   $('.veil').classList.add('on');
   await wait(320);
   page.el.classList.add('away');
-  // Whatever the card was building is left out now.
-  wanted = null;
-  await work;
   // The sheet of the scene says what is ready, and the road is drawn over it, where the scene will stand.
-  const { place, close = 0, made, kind } = SCENES[name],
-    plan = place();
+  const { made, kind: what } = SCENES[name],
+    sit = { scene: name, kind: what };
   tell({ title: 'Bygger scenen', more: `<div class="made">${made.map(item).join('')}</div>` });
-  const check = (i) => $$('.made div')[i].classList.add('on');
-  w.plan = plan;
-  cam.close = close;
-  setCam('above', S.high);
-  sketch(plan);
-  await wait(900);
-  check(0);
-  await wait(650);
-  S.name = null;
-  const sit = { scene: name, kind };
-  await ready(sit);
-  S.mode = 'build';
-  check(1);
-  setCam('above', S.high);
-  draw(0.016);
-  await wait(420);
-  check(2);
-  await wait(700);
-  $('.veil').classList.remove('on');
-  $('#step').classList.add('turns');
-  await wait(160);
+  await arrive(sit, true);
   $('#q').value = '';
   page.me.scenes -= 1;
   page.keep(name, ...NAMES[name]);
   S.kept = true;
-  run(sit);
-  // A scene that drives off at once lets the sheet go down first.
-  if (S.sheet !== 'step') await wait(420);
-  $('#step').classList.remove('turns');
-  await wait(500);
-  $('.plan').innerHTML = '';
+  await opened(sit);
 }
 const picks = () =>
     $$('.pick[data-of]').forEach((p) =>
@@ -976,12 +1165,42 @@ function weather() {
   if (S.back) sheet(S.back);
   else sheet(null);
   if (S.mode === 'live') show('.drive', true);
-  if (sc.kind === 'stop' && S.kind !== S.run.kind) stopScene(S.speed, false);
+}
+/** The wording of what an answer rests on, over the scene (S10). */
+function wording(laws) {
+  const [first] = laws.map((q) => LAWS[q]),
+    date = new Date(first.read).toLocaleDateString('sv-SE', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  $('#law h1').textContent = laws.length > 1 ? sections(laws) : laws[0];
+  $('#law .number').textContent = `${first.law}, SFS ${first.number}`;
+  $('#law .texts').innerHTML = laws
+    .map(
+      (q) =>
+        `${laws.length > 1 ? `<b>${q}</b>` : ''}<blockquote>${LAWS[q].wording.replaceAll('\n\n', '<br><br>').replaceAll('\n', ' ')}</blockquote>`,
+    )
+    .join('');
+  $('#law .read').textContent = `Hämtad den ${date} från riksdagen.se.`;
+  $('#law .texts').scrollTop = 0;
+  sheet('law');
 }
 const DO = {
     home,
     leave,
-    begin,
+    begin: () => begin(),
+    next,
+    done: leave,
+    five: () => {
+      S.round = new Round(S.round.kind, ROUNDS[S.round.kind], other);
+      onward(S.round.now.sit);
+    },
+    another: () => onward(other(S.sit)),
+    lesson: () => toast('Lektionen finns inte i demon'),
+    plan: () => toast('Din plan finns inte i demon'),
+    report: () => toast('Rapporten finns inte i demon'),
+    read: () => sheet('step'),
     lock: () => lock(),
     more: () => lock(true),
     asking: () => {
@@ -989,7 +1208,7 @@ const DO = {
       over('start');
     },
     road: () => over('road'),
-    shut,
+    shut: () => (S.sheet === 'law' ? sheet('step') : shut()),
     way: () => toast('Hela vägen finns inte i demon'),
     coach: () => toast('AI-coachen finns inte i demon'),
     back: () => toast('Hem finns inte i demon'),
@@ -1005,7 +1224,7 @@ const DO = {
     ask: () => ask($('#q').value || $('#q').placeholder),
     drive: runOrder,
     solve: () => {
-      S.picked = [...sc.order];
+      S.picked = [...(S.shown || !S.turns?.length ? sc.order : S.turns)];
       runOrder();
     },
     yes: () => answer(true),
@@ -1030,7 +1249,7 @@ app.addEventListener('click', (e) => {
   }
   const d = b.dataset;
   if (d.blink || b.classList.contains('pedal')) return;
-  feel(d.view || d.speed || d.v ? 'choice' : 'press');
+  if (!d.pick) feel(d.view || d.set || d.fact || d.v ? 'choice' : 'press');
   if (d.view) {
     S.view = d.view;
     show('.sit', false);
@@ -1040,19 +1259,28 @@ app.addEventListener('click', (e) => {
       $('.around').style.bottom = `${S.mode === 'live' ? 112 : S.high * size()[1] + 40}px`;
       hint('.around');
     }
-  } else if (d.kind) {
-    // The next situation of the kind.
-    const sit = page.of(d.kind);
-    if (sit === page.sit) begin();
-    else enter(sit, $('.art', b));
+  } else if (d.kind) kind(d.kind, $('.art', b));
+  else if (d.law) wording(d.law.split('|'));
+  else if (d.pick) number(d.pick);
+  else if (d.fact) {
+    S.open = S.open === d.fact ? '' : d.fact;
+    stopTell();
+  } else if (d.set) {
+    const [what, value] = d.set.split(':'),
+      to = { ...S.what, [what]: what === 'speed' ? Number(value) : value };
+    S.kind = to.road;
+    S.light = to.light;
+    w.weather(S.kind, S.light);
+    stopScene(to, false);
   } else if (d.own) {
+    S.round = null;
     const q = page.me.own[d.own];
     enter({ ...q, scene: q.ask, kind: SCENES[q.ask].kind }, $('img', b), q.picture);
   } else if (d.play) {
+    S.round = null;
     if (page.me.free && S.sheet === 'start') page.me.scenes -= 1;
     enter({ scene: d.play, kind: SCENES[d.play].kind }, $('img', b), d.src);
   } else if (d.see) review(Number(d.see));
-  else if (d.speed) stopScene(Number(d.speed), false);
   else if (d.v) {
     S[b.parentNode.dataset.of] = d.v;
     w.weather(S.kind, S.light);
@@ -1248,6 +1476,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 try {
+  LAWS = await (await fetch('provisions.json')).json();
   useSeams(await seams());
   M = Object.fromEntries(
     await Promise.all(

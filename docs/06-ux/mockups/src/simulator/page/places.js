@@ -256,9 +256,14 @@ const arrow = (paint, arm, d, v, kinds) => {
     }
 };
 
-/** Four roads that meet, without signs. */
-export function crossing({ half = 3.3, turn = 6.5, lane = 1.65 } = {}) {
-  const road = (x, y) => {
+/**
+ * Four roads that meet, with a sign on those that have one: a road that gives way or stops has its line
+ * too. `turned` says how many quarters the gardens and houses round it are turned, so that the same
+ * crossing looks like another one.
+ */
+export function crossing({ half = 3.3, turn = 6.5, lane = 1.65, signs = {}, turned = 0 } = {}) {
+  const line = half + 1.9,
+    road = (x, y) => {
       const p = Math.abs(x) - half,
         q = Math.abs(y) - half;
       return p < turn && q < turn ? turn - Math.hypot(p - turn, q - turn) : Math.min(p, q);
@@ -272,6 +277,18 @@ export function crossing({ half = 3.3, turn = 6.5, lane = 1.65 } = {}) {
       [0, -1],
     ])
       paint.push(bar(a * s, b * s, a * (s + 1), b * (s + 1), 0.12));
+  /** A point on one of the roads: d metres out, and v metres to the side of those who drive in. */
+  const P = (name, d, v) => {
+    const c = Math.cos(SIDE[name] * RAD),
+      n = Math.sin(SIDE[name] * RAD);
+    return [c * d - n * v, n * d + c * v];
+  };
+  for (const [name, sign] of Object.entries(signs)) {
+    if (sign === 'b1-1')
+      teeth(paint, (v, out = 0) => P(name, line - 0.9 + out, v), 0.1, half - 0.1);
+    if (sign === 'b2-1')
+      paint.push(bar(...P(name, line - 0.5, 0.1), ...P(name, line - 0.5, half - 0.1), 0.4));
+  }
   const rut = (u) =>
       Math.max(...[-lane, lane].flatMap((c) => [near(u, c - 0.78, 0.3), near(u, c + 0.78, 0.3)])),
     track = (x, y) =>
@@ -305,7 +322,11 @@ export function crossing({ half = 3.3, turn = 6.5, lane = 1.65 } = {}) {
     way,
     half,
     lane,
-    line: half + 1.9,
+    line,
+    signs,
+    turned,
+    /** Where the sign of a road stands, and which way it faces. */
+    post: (name) => ({ at: P(name, half + 4.9, half + 1.25), turn: SIDE[name] * RAD + Math.PI }),
     reach: 11.5,
     mid: [0, 0],
     arms: ['S', 'E', 'N', 'W'],

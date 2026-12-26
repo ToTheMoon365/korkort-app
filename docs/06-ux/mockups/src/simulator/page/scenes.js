@@ -1,7 +1,8 @@
 // The scenes as descriptions. From a description the place, the road users, their ways and the steps are worked out.
 import { DANSKA_VAGEN } from './danska-vagen.js';
 import { Way, crossing, mapped, roundabout, street } from './places.js';
-import { Traffic, cornersOf, inRoundabout, meeting, poseOf, touch } from './traffic.js';
+import { LEFT, RIGHT, duties, facts, solve, turn } from './rules.js';
+import { SIZE, Traffic, cornersOf, inRoundabout, meeting, poseOf, touch } from './traffic.js';
 const DT = 1 / 60;
 /** Runs a scene from its start to its end, and writes down where everyone is 30 times a second. */
 export function record(users, { until, max = 60 } = {}, near = null) {
@@ -35,6 +36,98 @@ const car = (plan, from, to, o) => ({
     ...o,
   }),
   before = (u, d) => (u.s = u.way.yieldAt - d);
+/**
+ * Those who meet in the crossing: what they are, where each one comes from and goes, and the signs of the
+ * roads. The rules work out who drives first. `turned` turns the gardens round it, so that it looks like
+ * another crossing, and `other` is the same rule in a new picture, for the learner who missed it.
+ */
+const ROAD = (own, other) => ({ S: own, N: own, E: other, W: other });
+export const MEETINGS = {
+  right: {
+    rule: 'right',
+    who: { you: 'SN', taxi: 'EW', truck: 'WE' },
+    line: 'Tre möts i en korsning utan skyltar.',
+    other: 'right2',
+  },
+  right2: {
+    rule: 'right',
+    who: { you: 'SN', bike: 'EW', bus: 'WE' },
+    line: 'En cyklist och en buss i en korsning.',
+    turned: 1,
+    other: 'right',
+  },
+  give: {
+    rule: 'give',
+    who: { you: 'SN', bus: 'EW', truck: 'WE' },
+    signs: ROAD('b1-1', 'b4-1'),
+    line: 'Din väg korsar en större väg.',
+    turned: 2,
+    other: 'give2',
+  },
+  give2: {
+    rule: 'give',
+    who: { you: 'SW', taxi: 'WE', truck: 'EW' },
+    signs: ROAD('b1-1', 'b4-1'),
+    line: 'Du ska ut på en större väg.',
+    turned: 3,
+    other: 'give',
+  },
+  left: {
+    rule: 'left',
+    who: { you: 'SW', taxi: 'WS', bus: 'NS' },
+    line: 'En buss kommer emot dig.',
+    turned: 3,
+    other: 'left2',
+  },
+  left2: {
+    rule: 'left',
+    who: { you: 'SW', bike: 'WS', truck: 'NS' },
+    line: 'En lastbil kommer emot dig.',
+    turned: 2,
+    other: 'left',
+  },
+  first: {
+    rule: 'right',
+    who: { you: 'SN', bike: 'WE', taxi: 'NS' },
+    line: 'En cyklist och en taxi i en korsning.',
+    turned: 1,
+    other: 'right',
+  },
+  stop: {
+    rule: 'stop',
+    who: { you: 'SW', truck: 'NS', taxi: 'EW' },
+    signs: ROAD('b4-1', 'b2-1'),
+    line: 'Tre möts vid en större väg.',
+    turned: 0,
+    other: 'stop2',
+  },
+  stop2: {
+    rule: 'stop',
+    who: { you: 'SN', bus: 'WE', taxi: 'EW' },
+    signs: ROAD('b2-1', 'b4-1'),
+    line: 'En väg med en skylt som säger stopp.',
+    turned: 1,
+    other: 'stop',
+  },
+};
+/** Someone who stands at the line of the crossing, with the turn signal on when the way turns. */
+const stands = (plan, id, [from, to]) => {
+  const kind = id === 'you' ? 'car' : id,
+    side = { [LEFT]: -1, [RIGHT]: 1 }[turn({ from, to })] || 0,
+    s = 70 - plan.line - SIZE[kind].front;
+  return {
+    id,
+    kind,
+    from,
+    to,
+    way: plan.way(from, to),
+    top: kind === 'bike' ? 5 : 8.5,
+    s,
+    v: 0,
+    blink: side,
+    blinks: side ? [[0, 70 + plan.line, side]] : [],
+  };
+};
 export const SCENES = {
   rondell: {
     kind: 'explain',
@@ -242,39 +335,20 @@ export const SCENES = {
   },
   korsning: {
     kind: 'order',
-    place: () => crossing(),
+    place: ({ meet = 'right' }) => crossing(MEETINGS[meet]),
     close: 17,
     limit: 40,
     made: ['Korsning utan skyltar', 'Du, en taxi och en lastbil', 'Turordningen är kontrollerad'],
     title: 'Vem kör först?',
-    text: 'Tryck på dem i den ordning de får köra.',
-    law: '3 kap. 18 §',
-    order: ['taxi', 'you', 'truck'],
-    why: {
-      you: 'Taxin kommer från höger. Du väjer för den.',
-      truck: 'Du kommer från höger om lastbilen. Den väjer för dig.',
-    },
-    good: 'Var och en väjer för den som kommer från höger. Taxin har ingen till höger och kör först.',
-    yields: { you: 'taxi', truck: 'you' },
-    users: (plan) => {
-      const at = (id, kind, from, to) => {
-        const u = { id, kind, way: plan.way(from, to), top: 8.5, v: 0 };
-        u.s = 70 - plan.line - { car: 2.19, taxi: 2.19, truck: 4.32 }[kind];
-        return u;
-      };
-      return [
-        at('you', 'car', 'S', 'N'),
-        at('taxi', 'taxi', 'E', 'W'),
-        at('truck', 'truck', 'W', 'E'),
-      ];
-    },
+    users: (plan, { meet = 'right' }) =>
+      Object.entries(MEETINGS[meet].who).map(([id, way]) => stands(plan, id, way)),
   },
   skola: {
     kind: 'stop',
     place: () => street(),
     limit: 30,
-    gap: 20,
-    speed: 50,
+    // What the scene asks about when the situation says nothing else.
+    asks: { speed: 50, road: 'dry', light: 'day', driver: 'fit', gap: 20 },
     made: ['Skolgata och parkerade bilar', 'En boll och ett barn', 'Stoppsträckan är räknad'],
     law: '3 kap. 14 §',
     line: 1,
@@ -325,7 +399,7 @@ SCENES.danska = {
 // ---------------------------------------------------------------- who drives first
 /** Plays an order: each one starts when those before it have left its way. */
 export function playOrder(sc, plan, order) {
-  const users = sc.users(plan),
+  const users = sc.users(plan, sc.o),
     by = Object.fromEntries(users.map((u) => [u.id, u])),
     T0 = new Traffic(users),
     met = {};
@@ -344,17 +418,11 @@ export function playOrder(sc, plan, order) {
     max: 16,
   });
 }
-/** The first in the order that drives before someone it yields to. */
-export const mistake = (sc, order) => {
-  for (const [i, a] of order.entries())
-    if (sc.yields[a] && order.indexOf(sc.yields[a]) > i) return { a, b: sc.yields[a] };
-  return null;
-};
 /** The wrong choice played: both drive, and it stops just before they touch. */
 export function nearMiss(sc, plan, { a, b }) {
   let best = null;
   for (let d = -1.4; d <= 1.6; d += 0.1) {
-    const users = sc.users(plan);
+    const users = sc.users(plan, sc.o);
     for (const u of users) {
       u.start = u.id === a ? 0.5 + Math.max(0, d) : u.id === b ? 0.5 + Math.max(0, -d) : 99;
     }
@@ -371,30 +439,49 @@ export function nearMiss(sc, plan, { a, b }) {
   return best;
 }
 // ---------------------------------------------------------------- whether one has time to stop
-export const GRIP = { dry: 0.6, rain: 0.4, snow: 0.2, fog: 0.6 };
-/** What the car does from the moment the ball comes: the way before the foot reaches the brake, and the way to a stop. */
-export function stopping(sc, plan, speed, kind) {
-  const v = speed / 3.6,
-    a = 9.64 * GRIP[kind],
-    react = v * 1,
+/**
+ * How well the tyres hold. On a dry road it gives the ways to a stop that Trafikverket shows for good
+ * weather, and the 6 metres at 30 km/h of our own questions. The other values are examples until each has
+ * its source (WP-103).
+ */
+export const GRIP = { dry: 0.6, rain: 0.4, snow: 0.2, fog: 0.6 },
+  /**
+   * Seconds until the foot is on the brake: one is common, and up to two when something comes unexpectedly
+   * (NTF). Who looks down at a phone has two more before that, as in the example of Transportstyrelsen.
+   */
+  REACTS = { fit: 1, tired: 2, phone: 3 },
+  /** In low beams one sees who wears dark clothes and no reflector at 20 to 30 metres (Trafikverket). */
+  SEEN = 25;
+/**
+ * What the car does from the moment the ball comes: how far it goes before the child can be seen, before
+ * the foot reaches the brake, and to a stop.
+ */
+export function stopping(sc, plan, what = {}) {
+  const o = { ...sc.asks, ...what },
+    { speed, road, light, driver, gap } = o,
+    v = speed / 3.6,
+    a = 9.64 * GRIP[road],
+    late = light === 'night' ? Math.max(0, gap - SEEN) : 0,
+    react = v * REACTS[driver],
     brake = (v * v) / (2 * a),
-    need = react + brake,
+    need = late + react + brake,
     t0 = sc.event,
-    x = plan.lane,
-    nose = sc.line - sc.gap,
+    // When the foot is on the brake, after the ball has come.
+    foot = late / v + REACTS[driver],
+    nose = sc.line - gap,
     s0 = 70 + nose - 2.19 - v * t0,
-    stops = need < sc.gap - 0.4,
-    end = sc.gap - 0.9;
+    stops = need < gap - 0.4,
+    end = gap - 0.9;
   const far = (t) => {
     const e = t - t0;
-    if (e < 1) return v * e;
-    const u = Math.min(e - 1, v / a);
-    return react + v * u - (a * u * u) / 2;
+    if (e < foot) return v * e;
+    const u = Math.min(e - foot, v / a);
+    return late + react + v * u - (a * u * u) / 2;
   };
   let te = t0;
-  while (far(te) < end && te < t0 + 1 + v / a) te += 0.01;
-  const left = Math.max(0, v * v - 2 * a * Math.max(0, end - react)),
-    w = end < react ? v : Math.sqrt(left);
+  while (far(te) < end && te < t0 + foot + v / a) te += 0.01;
+  const left = Math.max(0, v * v - 2 * a * Math.max(0, end - late - react)),
+    w = end < late + react ? v : Math.sqrt(left);
   const you = {
       id: 'you',
       kind: 'car',
@@ -462,11 +549,11 @@ export function stopping(sc, plan, speed, kind) {
     { until: (T) => T.t >= te + (stops ? 1.2 : 0), max: 14 },
     false,
   );
-  return { ...r, react, brake, need, stops, left: Math.round(w * 3.6), end: te, speed, kind };
+  return { ...r, o, late, react, brake, need, stops, left: Math.round(w * 3.6), end: te };
 }
 /** A scene ready to play: its place, its users with their gates, and what was written down. */
 export function build(name, o = {}) {
-  const sc = SCENES[name],
+  const sc = { ...SCENES[name], o },
     plan = sc.place(o);
   let run;
   const gates = (u, all) => inRoundabout(plan, u, all);
@@ -476,10 +563,19 @@ export function build(name, o = {}) {
     run = record(users, sc);
   } else if (sc.kind === 'order') {
     run = record(
-      sc.users(plan).map((u) => ({ ...u, start: 99 })),
+      sc.users(plan, o).map((u) => ({ ...u, start: 99 })),
       { until: () => true },
     );
-  } else run = stopping(sc, plan, sc.speed, o.weather || 'dry');
+    const { users, by } = run.T,
+      D = duties(users, plan.signs);
+    Object.assign(sc, {
+      rule: MEETINGS[o.meet || 'right'].rule,
+      by,
+      duties: D,
+      order: solve(Object.keys(by), D),
+      facts: facts(users, plan.signs),
+    });
+  } else run = stopping(sc, plan, o);
   const F = run.frames,
     i = run.T.users.findIndex((u) => u.id === 'you'),
     me = run.T.users[i];

@@ -122,11 +122,13 @@ export function result(lesson) {
         (q, i) =>
           `<button data-see="${i}" aria-label="${q.text} Se det igen">${graded(q.grade)}<span>${q.text}${q.law ? `<small>Trafikförordningen <b>${q.law}</b></small>` : ''}</span>${AGAIN}</button>`,
       )
-      .join('')}${
-      good.length && !stopped
-        ? `<div class="well">${good.map((q) => `<span>${graded('good')}${q.title}</span>`).join('')}</div>`
-        : ''
-    }</div>`,
+      .join('')}</div>`,
+    well: stopped
+      ? ''
+      : `<div class="well">${good.map((q) => `<span>${graded('good')}${q.title}</span>`).join('')}</div>`,
+    rules: rows
+      .filter((q) => q.id !== 'exit' || q.grade !== 'good')
+      .map(({ id, title, grade }) => ({ id, title, grade })),
   };
 }
 export { graded };

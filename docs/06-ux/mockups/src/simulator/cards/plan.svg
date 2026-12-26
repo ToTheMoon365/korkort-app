@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="display:block">
+    <defs><linearGradient id="t2_50" x1="0" y1="0" x2="0" y2="1"><stop offset=".38" stop-color="#def1e4"/><stop offset="1" stop-color="#c7e7d1"/></linearGradient>
+      <radialGradient id="t2_50s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".24"/><stop offset=".6" stop-color="#1e2a3b" stop-opacity=".08"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="t2_50e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+    <rect width="48" height="48" fill="url(#t2_50)"/>
+    <defs>
+      <linearGradient id="t2_50r" gradientUnits="userSpaceOnUse" x1="-2" y1="45" x2="15.571" y2="34.769">
+        <stop offset="0" stop-color="#a6d9b5"/><stop offset="1" stop-color="#68b581"/></linearGradient>
+      <pattern id="t2_50c" width="4.4" height="4.4" patternUnits="userSpaceOnUse" x="36" y="3"><rect width="4.4" height="4.4" fill="#ffffff"/>
+        <rect width="2.2" height="2.2" fill="#1c5831"/><rect x="2.2" y="2.2" width="2.2" height="2.2" fill="#1c5831"/></pattern>
+      <linearGradient id="t2_50f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#1e2a3b" stop-opacity=".12"/></linearGradient></defs>
+    <path d="M-2,45 C22,47.4 11.6,20.4 31.4,16.6" transform="translate(.6 1.6)" fill="none" stroke="#1e2a3b" stroke-opacity=".09" stroke-width="11"/>
+    <path d="M-2,45 C22,47.4 11.6,20.4 31.4,16.6" fill="none" stroke="#b8dec3" stroke-width="11"/>
+    <path d="M-2,45 C22,47.4 11.6,20.4 31.4,16.6" fill="none" stroke="#ffffff" stroke-width="8.4"/>
+    <path d="M-2 45L-0.263 45.126L1.35 45.146L2.847 45.066L4.233 44.891L5.514 44.625L6.696 44.273L7.786 43.841L8.789 43.333L9.711 42.754L10.559 42.109L11.339 41.404L12.056 40.642L12.717 39.83L13.328 38.971L13.894 38.071L14.422 37.134L14.919 36.167L15.389 35.173 L15.571 34.769" fill="none" stroke="url(#t2_50r)" stroke-width="8.4"/>
+    <path d="M-2,45 C22,47.4 11.6,20.4 31.4,16.6" fill="none" stroke="#98cfa8" stroke-width="1" stroke-dasharray="2.4 2.4"/>
+    <path d="M-2 45L-0.263 45.126L1.35 45.146L2.847 45.066L4.233 44.891L5.514 44.625L6.696 44.273L7.786 43.841L8.789 43.333L9.711 42.754L10.559 42.109L11.339 41.404L12.056 40.642L12.717 39.83L13.328 38.971L13.894 38.071L14.422 37.134L14.919 36.167L15.389 35.173 L15.571 34.769" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2.4 2.4"/>
+    <ellipse cx="36" cy="18.2" rx="4.2" ry="1.3" fill="url(#t2_50s)"/>
+    <path d="M36 18V3.4" stroke="#194f2c" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M36.7 3.8C39.1 2.5 41.6 4.8 45.2 3.4V10.6C41.6 12 39.1 9.7 36.7 11Z" fill="url(#t2_50c)"/>
+    <path d="M36.7 3.8C39.1 2.5 41.6 4.8 45.2 3.4V10.6C41.6 12 39.1 9.7 36.7 11Z" fill="url(#t2_50f)" stroke="#1c5831" stroke-width=".5" stroke-linejoin="round"/>
+    <g transform="translate(15.571 34.769) rotate(-156.227) scale(0.5)">
+    <defs>
+      <linearGradient id="car26b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8d2ef"/><stop offset=".55" stop-color="#8db3de"/><stop offset="1" stop-color="#668ebf"/></linearGradient>
+      <linearGradient id="car26g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7394"/><stop offset="1" stop-color="#2b3a4f"/></linearGradient>
+      <radialGradient id="car26s"><stop offset="0" stop-color="#1e2a3b" stop-opacity=".24"/><stop offset=".7" stop-color="#1e2a3b" stop-opacity=".07"/><stop offset="1" stop-color="#1e2a3b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="0.8" cy="1.4" rx="10" ry="17" fill="url(#car26s)"/>
+    <rect x="-8.9" y="-12.399999999999999" width="2.4" height="5.6" rx="1" fill="#1f2733"/><rect x="6.5" y="-12.399999999999999" width="2.4" height="5.6" rx="1" fill="#1f2733"/><rect x="-8.9" y="5.8" width="2.4" height="5.6" rx="1" fill="#1f2733"/><rect x="6.5" y="5.8" width="2.4" height="5.6" rx="1" fill="#1f2733"/>
+    <path d="M-6.8 -14 C-7.6 -13.6 -8 -12.6 -8 -11.4 L-8 10.6 C-8 12.8 -7 14.4 -5 14.8 C-2 15.3 2 15.3 5 14.8 C7 14.4 8 12.8 8 10.6 L8 -11.4 C8 -12.6 7.6 -13.6 6.8 -14 C4.6 -14.9 -4.6 -14.9 -6.8 -14 Z" fill="url(#car26b)" stroke="#4c75a7" stroke-width=".35"/>
+    <path d="M-5.6 5.4 C-2 6 2 6 5.6 5.4 L4.8 1.6 C2 1.1 -2 1.1 -4.8 1.6 Z" fill="url(#car26g)"/>
+    <rect x="-5" y="-7.8" width="10" height="9.6" rx="2.2" fill="#b8d2ef" stroke="#4c75a7" stroke-opacity=".5" stroke-width=".2"/>
+    <path d="M-4.8 -7.8 L-5.2 -11 C-2 -11.6 2 -11.6 5.2 -11 L4.8 -7.8 Z" fill="url(#car26g)"/>
+    <ellipse cx="-4.6" cy="14" rx="1.7" ry=".75" fill="#fff4cf" stroke="#4c75a7" stroke-width=".15"/><ellipse cx="4.6" cy="14" rx="1.7" ry=".75" fill="#fff4cf" stroke="#4c75a7" stroke-width=".15"/>
+    <ellipse cx="-5" cy="-14.1" rx="1.4" ry=".55" fill="#e5484d"/><ellipse cx="5" cy="-14.1" rx="1.4" ry=".55" fill="#e5484d"/>
+  </g>
+    <rect x=".5" y=".5" width="47" height="47" rx="12.4" fill="none" stroke="url(#t2_50e)" stroke-width="1"/></svg>

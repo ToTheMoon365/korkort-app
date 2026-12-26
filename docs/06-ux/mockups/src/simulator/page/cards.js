@@ -1,6 +1,7 @@
 // What the page of the simulator (S34) shows: the situations with their words, the learners that the
 // design is drawn for, and where the camera stands for each picture. tools/cards.mjs takes the
 // pictures, and the window of the card shows the same view alive.
+import { MEETINGS } from './scenes.js';
 
 /** Where the camera stands for each picture: its eye, what it looks at and how wide it sees. */
 export const POSTS = {
@@ -14,61 +15,120 @@ export const POSTS = {
   lanes: { eye: [-2, -98, 13], at: [2.5, -52, 0], fov: 30 },
 };
 
+/** A crossing where the learner says who drives first. */
+const meets = (id, meet, o = {}) => ({
+    id,
+    kind: 'order',
+    scene: 'korsning',
+    meet,
+    line: MEETINGS[meet].line,
+    ...o,
+  }),
+  /** A place where the learner drives. */
+  drives = (id, scene, line, o = {}) => ({ id, kind: 'choice', scene, line, ...o }),
+  /** A street where the learner says whether the car stops in time, and what decides it. */
+  stops = (id, rule, line, o = {}) => ({
+    id,
+    kind: 'stop',
+    scene: 'skola',
+    from: 1.3,
+    rule,
+    line,
+    gap: 35,
+    ...o,
+  });
+const CROSSING = meets('crossing', 'right'),
+  ROUNDABOUT = drives('roundabout', 'rondell', 'En rondell när alla ska hem.', {
+    light: 'dusk',
+    post: 'into',
+    seed: 4,
+    to: 'W',
+  }),
+  LANES = drives('lanes', 'dubbel', 'En rondell med två körfält.', {
+    post: 'lanes',
+    seed: 9,
+    to: 'W',
+  }),
+  SCHOOL = stops('school', 'Våt väg', 'En våt skolgata där barn leker.', {
+    weather: 'rain',
+    speed: 50,
+    other: { speed: 40 },
+  }),
+  DARK = stops('school-night', 'Mörker', 'En skolgata en mörk morgon.', {
+    light: 'night',
+    speed: 30,
+    other: { speed: 50 },
+  });
 /**
  * The situations that the playable page has, in the order that they come. Time stands still in the
  * card, `from` seconds into the scene, and goes on when the learner begins.
  */
 export const SITUATIONS = [
-  {
-    id: 'crossing',
-    kind: 'order',
-    scene: 'korsning',
-    line: 'Tre möts i en korsning utan skyltar.',
-  },
-  {
-    id: 'school',
-    kind: 'stop',
-    scene: 'skola',
-    weather: 'rain',
-    from: 1.3,
-    line: 'En våt skolgata där barn leker.',
-  },
-  {
-    id: 'roundabout',
-    kind: 'choice',
-    scene: 'rondell',
-    light: 'dusk',
-    post: 'into',
-    seed: 4,
-    to: 'W',
-    line: 'En rondell när alla ska hem.',
-  },
-  {
-    id: 'crossing-snow',
-    kind: 'order',
-    scene: 'korsning',
+  CROSSING,
+  SCHOOL,
+  ROUNDABOUT,
+  meets('crossing-snow', 'right', {
     light: 'dusk',
     weather: 'snow',
     line: 'Tre möts i en korsning, och det snöar.',
-  },
-  {
-    id: 'lanes',
-    kind: 'choice',
-    scene: 'dubbel',
-    post: 'lanes',
-    seed: 9,
-    to: 'W',
-    line: 'En rondell med två körfält.',
-  },
-  {
-    id: 'school-night',
-    kind: 'stop',
-    scene: 'skola',
-    light: 'night',
-    from: 1.3,
-    line: 'En skolgata en mörk morgon.',
-  },
+  }),
+  LANES,
+  DARK,
 ];
+/** The five situations that a round of each kind has here. The app chooses them from the learner's answers. */
+export const ROUNDS = {
+  order: [
+    CROSSING,
+    meets('give', 'give', { weather: 'rain' }),
+    meets('left', 'left', { light: 'dusk' }),
+    meets('first', 'first'),
+    meets('stop', 'stop', { weather: 'snow' }),
+  ],
+  choice: [
+    ROUNDABOUT,
+    LANES,
+    drives('own-road', 'danska', 'En riktig rondell i Göteborg.'),
+    drives('own-night', 'rondell', 'En rondell en regnig kväll.', {
+      light: 'night',
+      weather: 'rain',
+    }),
+    drives('own-lanes', 'dubbel', 'Två körfält, och solen går ner.', { light: 'dusk' }),
+  ],
+  stop: [
+    SCHOOL,
+    DARK,
+    stops('phone', 'Mobilen', 'En skolgata, och telefonen plingar.', {
+      speed: 30,
+      gap: 25,
+      driver: 'phone',
+      other: { speed: 40, gap: 35 },
+    }),
+    stops('speed', 'Farten', 'En torr skolgata mitt på dagen.', {
+      speed: 40,
+      gap: 25,
+      other: { speed: 50 },
+    }),
+    stops('snow', 'Halka', 'En skolgata med snö.', {
+      weather: 'snow',
+      speed: 30,
+      gap: 25,
+      other: { gap: 35 },
+    }),
+  ],
+};
+/** The same rule in a new picture, for the learner who missed it: others who meet, and another light. */
+export function other(sit) {
+  if (sit.kind === 'stop') return { ...sit, ...sit.other };
+  if (sit.kind === 'choice') return { ...sit, seed: undefined, to: undefined };
+  const { other: meet } = MEETINGS[sit.meet];
+  return {
+    ...sit,
+    meet,
+    line: MEETINGS[meet].line,
+    light: sit.light ? 'day' : 'dusk',
+    weather: 'dry',
+  };
+}
 
 /** The three kinds, each by the question that it asks. */
 export const KINDS = {

@@ -6,15 +6,16 @@
 // touch, and the ways to a stop must be the ones that physics gives. tools/lessons.mjs tests what
 // happens when the learner drives.
 import {
+  MEETINGS,
   SCENES,
   build,
   cornersOf,
-  mistake,
   nearMiss,
   playOrder,
   stopping,
   touch,
 } from '../page/scenes.js';
+import { RULES, mistake, reason, together, why } from '../page/rules.js';
 
 let failures = 0;
 const report = (right, text) => {
@@ -42,38 +43,49 @@ for (const name of named.length ? named : Object.keys(SCENES)) {
     const you = run.T.by.you;
     report(you.s > you.way.zebraOut, `${name}: you come out of the roundabout`);
   }
-  if (scene.kind === 'order') {
-    let right = 0;
-    for (const order of orders(scene.order)) {
-      const wrong = mistake(scene, order);
-      if (!wrong) {
-        right += 1;
-        const run = playOrder(scene, scene.plan, order);
-        report(!run.hit, `${name}: ${order.join(', ')} is right, and nobody touches`);
-        continue;
-      }
-      const run = nearMiss(scene, scene.plan, wrong);
-      const meet = run && touch(cornersOf(run.T.by[wrong.a]), cornersOf(run.T.by[wrong.b]));
+  if (scene.kind === 'order') for (const meet of Object.keys(MEETINGS)) order(meet);
+  if (scene.kind === 'stop')
+    for (const speed of [30, 40, 50])
+      for (const road of ['dry', 'rain', 'snow'])
+        for (const light of ['day', 'night'])
+          for (const driver of ['fit', 'tired', 'phone'])
+            for (const gap of [25, 35]) {
+              const run = stopping(scene, scene.plan, { speed, road, light, driver, gap }),
+                you = run.T.by.you,
+                left = scene.line - (you.s + you.size.front - 70);
+              report(
+                left > 0.3 && run.stops === run.need < gap - 0.4,
+                `${name}: ${speed} km/h, ${road}, ${light}, ${driver}, ${gap} m: ${run.late.toFixed(0)} + ${run.react.toFixed(1)} + ${run.brake.toFixed(1)} m, ${run.stops ? 'stops' : `${run.left} km/h left`}, ends ${left.toFixed(1)} m before the child`,
+              );
+            }
+}
+/** Goes through every order in which those who meet in a crossing could drive. */
+function order(meet) {
+  const scene = build('korsning', { meet }),
+    { duties: D, by, order: solution, plan } = scene,
+    { rule } = MEETINGS[meet];
+  report(
+    solution && D.some((q) => q.rule === rule && (q.a === 'you' || q.b === 'you')),
+    `${meet}: ${scene.facts} ${solution?.map((id) => reason(id, D, by, solution, plan.signs)).join(' ')} (${RULES[rule].title})`,
+  );
+  let right = 0;
+  for (const list of orders(solution)) {
+    const wrong = mistake(D, list, solution);
+    if (!wrong) {
+      right += 1;
+      const run = playOrder(scene, plan, list),
+        all = run.T.users.every((u) => u.gone || u.s > 70);
       report(
-        run && !meet,
-        `${name}: ${order.join(', ')} is wrong, ${wrong.a} yields to ${wrong.b}, and it stops before they touch`,
+        !run.hit && all,
+        `${meet}: ${list.join(', ')} is right, nobody touches, ${seconds(run)}`,
       );
+      continue;
     }
-    report(right === 1, `${name}: one order is right`);
+    const run = nearMiss(scene, plan, wrong),
+      meet_ = run && touch(cornersOf(run.T.by[wrong.a]), cornersOf(run.T.by[wrong.b]));
+    report(run && !meet_, `${meet}: ${list.join(', ')} is wrong. ${why(wrong, by)}`);
   }
-  if (scene.kind === 'stop') {
-    for (const speed of [30, 40, 50]) {
-      for (const kind of ['dry', 'rain', 'snow']) {
-        const run = stopping(scene, scene.plan, speed, kind);
-        const you = run.T.by.you;
-        const gap = scene.line - (you.s + you.size.front - 70);
-        report(
-          gap > 0.3 && run.stops === run.need < scene.gap - 0.4,
-          `${name}: ${speed} km/h, ${kind}: ${run.react.toFixed(1)} + ${run.brake.toFixed(1)} m, ${run.stops ? 'stops' : `${run.left} km/h left`}, ends ${gap.toFixed(1)} m before the child`,
-        );
-      }
-    }
-  }
+  report(right === (together(solution, D) ? 2 : 1), `${meet}: ${right} right`);
 }
 console.log(failures ? `${failures} failures` : 'Every scene is right');
 process.exit(failures ? 1 : 0);

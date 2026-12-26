@@ -30,6 +30,8 @@ export class Home {
     // The ways to a scene of one's own that are built. One alone takes the whole row.
     this.ways = ways;
     this.me = structuredClone(LEARNERS[name] || LEARNERS.elin);
+    // How many minutes the learner has studied today.
+    this.today = this.me.first ? 0 : 7;
     this.reason = this.me.first ? 'first' : 'day';
     this.sit = SITUATIONS[0];
     // What has been answered, what of it was right, and the last situation of each kind.
