@@ -1,12 +1,16 @@
-// Makes the design sheets of the page (S34) from the page itself:
+// Makes the design sheets of the page (S34) and of the situations (S36) from the page itself:
 //
-//   node tools/states.mjs <address of the page> <folder> [page] [window] [ask]
+//   node tools/states.mjs <address of the page> <folder> [names]
 //
 // `page` is the page for each learner, `window` how the card opens to its scene and closes again, and
-// `ask` a question to the simulator. First it takes the pictures, of an iPhone 15 (393 × 852) and twice as
-// sharp. Time is counted in pictures, as in a film, so that every run gives the same ones. Then
-// ../home/sheet.html lays them out, and the sheets s34-<name>.jpg stand beside them in the folder. They are
-// JPEG, because a PNG of a world in 3D is four times as large.
+// `ask` a question to the simulator. Of the situations, `order` is who drives first, `drive` the learner
+// who drives with the teacher, `stop` the way to a stop, `round` a round of five with its end (S44), and
+// `calm` the scene that explains, the light and the weather, and the list without a scene that moves.
+//
+// First it takes the pictures, of an iPhone 15 (393 × 852) and twice as sharp. Time is counted in
+// pictures, as in a film, so that every run gives the same ones. Then ../home/sheet.html lays them out,
+// and the sheets s34-<name>.jpg and s36-<name>.jpg stand beside them in the folder. They are JPEG, because
+// a PNG of a world in 3D is four times as large.
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -18,6 +22,9 @@ mkdirSync(folder, { recursive: true });
 
 const HELD = "S.mode === 'held' && !S.away && !S.busy && !S.door && page.$('.hero.live')";
 const OPEN = "S.away && !S.door && !S.busy && S.mode !== 'held' && cam.t === 1";
+const ASKS =
+    "['order', 'stopWait', 'still', 'live'].includes(S.mode) && !S.door && !S.busy && !document.querySelector('#step.turns') && cam.t === 1 && (S.mode !== 'live' || !document.querySelector('.drive.hide'))",
+  JUDGED = "S.mode === 'judged' && !live && S.sheet === 'step' && cam.t === 1";
 /** Opens the page for a learner, and gives what a chapter needs to act in it. */
 async function visit(query) {
   const page = await open(`${address}?frame&film&${query}`, { width: 393, height: 852, scale: 2 });
@@ -44,9 +51,22 @@ async function visit(query) {
     );
   /** Answers the crossing, and waits for what the page says of it. */
   const answer = async (order) => {
-    await page.js(`S.picked = ${JSON.stringify(order)}; DO.drive()`);
-    await until("S.mode === 'judged'");
+    await page.js(`S.picked = ${order ? JSON.stringify(order) : '[...sc.order]'}; DO.drive()`);
+    await until("S.mode === 'judged' && S.sheet === 'step'");
     await run(1.4);
+  };
+  /** A tap on what the page has, as a finger does it. */
+  const tap = (selector) => page.js(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  /** Until a situation asks, or lets the learner drive. */
+  const asks = async () => {
+    await until(ASKS);
+    await run(0.7);
+  };
+  /** Until something holds, and a picture of it a moment later. */
+  const when = async (holds, name, after = 0.35) => {
+    await until(holds);
+    await run(after);
+    await save(name);
   };
   const done = async () => {
     if (page.faults.length) throw new Error(page.faults.join('\n'));
@@ -54,7 +74,7 @@ async function visit(query) {
   };
   await until(HELD);
   await run(0.6);
-  return { ...page, run, until, save, act, scroll, write, answer, done };
+  return { ...page, run, until, save, act, scroll, write, answer, tap, asks, when, done };
 }
 const RIGHT = ['taxi', 'you', 'truck'],
   WRONG = ['you', 'taxi', 'truck'];
@@ -172,10 +192,253 @@ const chapters = {
     }
   },
 };
+/** The situations (S36). Each one begins as the learner begins it, from the page or in the round before it. */
+Object.assign(chapters, {
+  async order() {
+    const elin = await visit('me=elin');
+    await elin.tap('[data-kind=order]');
+    await elin.asks();
+    await elin.save('order-1');
+    await elin.act("(DO.number('you'), DO.number('taxi'))");
+    await elin.run(0.3);
+    await elin.save('order-2');
+    await elin.answer(WRONG);
+    await elin.save('order-3');
+    await elin.tap('[data-do=solve]');
+    await elin.run(2.2);
+    await elin.save('order-4');
+    await elin.until(JUDGED);
+    await elin.run(1.4);
+    await elin.save('order-5');
+    for (const [name, order] of [
+      ['give', null],
+      ['left', ['taxi', 'you', 'bus']],
+      ['first', null],
+      ['stop', null],
+    ]) {
+      await elin.tap('[data-do=next]');
+      await elin.asks();
+      await elin.save(`order-${name}`);
+      if (name === 'give') {
+        await elin.act("look('seat')");
+        await elin.run(1.8);
+        await elin.save('order-seat');
+        await elin.act("look('above')");
+        await elin.run(1.6);
+      }
+      await elin.answer(order);
+      await elin.save(`order-${name}-end`);
+      if (order) {
+        await elin.tap('[data-do=solve]');
+        await elin.until(JUDGED);
+      }
+    }
+    await elin.done();
+  },
+  async drive() {
+    // By the book, with the teacher beside all the way.
+    const noah = await visit('me=noah');
+    await noah.act(
+      "(S.kind = 'dry', enter({ ...page.of('choice'), seed: 5 }, page.$('.first .pic')))",
+    );
+    await noah.asks();
+    await noah.save('drive-1');
+    await noah.act('drives()');
+    await noah.when("live.line.id === 'walk'", 'drive-2');
+    await noah.when("live.line.id === 'wait'", 'drive-3');
+    await noah.act("(live.going = false, look('seat'))");
+    await noah.run(1.9);
+    await noah.save('drive-4');
+    await noah.act("(live.going = true, look('above'))");
+    await noah.when("live.line.id === 'signal' && live.signal !== 1", 'drive-5', 0.15);
+    await noah.until(JUDGED);
+    await noah.run(1.4);
+    await noah.save('drive-6');
+    await noah.done();
+    const lanes = { scene: 'dubbel', kind: 'choice', id: 'lanes', line: '' };
+    for (const [name, sit, how, moments] of [
+      [
+        'lanes',
+        { ...lanes, seed: 9, to: 'W' },
+        { blind: true },
+        [
+          ["live.line.id === 'lane'", 'drive-lane'],
+          ["live.line.id === 'beside'", 'drive-beside'],
+        ],
+      ],
+      [
+        'flow',
+        { scene: 'rondell', kind: 'choice', id: 'roundabout', seed: 5, to: 'W' },
+        { stop: 6 },
+        [["live.line.id === 'flow' && live.where === 'ring'", 'drive-flow', 1.7]],
+      ],
+      [
+        'stopped',
+        { scene: 'rondell', kind: 'choice', id: 'roundabout', seed: 3, to: 'W' },
+        { blind: true },
+        [["live.line.id === 'stop'", 'drive-stop', 0.3]],
+      ],
+    ]) {
+      const it = await visit('me=noah');
+      await it.act(`enter(${JSON.stringify(sit)}, page.$('.first .pic'), 'roundabout')`);
+      await it.asks();
+      await it.act(`drives(${JSON.stringify(how)})`);
+      for (const [holds, file, after] of moments) await it.when(holds, file, after);
+      await it.until(JUDGED);
+      await it.run(1.4);
+      await it.save(`drive-${name}-end`);
+      if (name === 'stopped') {
+        await it.tap('[data-see]');
+        await it.until('S.mark');
+        await it.run(0.4);
+        await it.save('drive-again');
+      }
+      await it.done();
+    }
+  },
+  async stop() {
+    const elin = await visit('me=elin');
+    await elin.tap('[data-kind=stop]');
+    await elin.until("S.mode === 'stopAsk' && !S.door");
+    await elin.run(0.5);
+    await elin.save('stop-1');
+    await elin.asks();
+    await elin.save('stop-2');
+    await elin.act("look('seat')");
+    await elin.run(1.9);
+    await elin.save('stop-3');
+    await elin.act("look('above')");
+    await elin.run(1.6);
+    await elin.act('DO.yes()');
+    await elin.until(JUDGED);
+    await elin.run(1.2);
+    await elin.save('stop-4');
+    await elin.tap('[data-fact=speed]');
+    await elin.run(0.3);
+    await elin.save('stop-5');
+    await elin.tap('[data-set="speed:40"]');
+    await elin.until(JUDGED);
+    await elin.run(1.2);
+    await elin.save('stop-6');
+    for (const name of ['night', 'phone', 'speed', 'snow']) {
+      await elin.tap('[data-do=next]');
+      await elin.asks();
+      await elin.save(`stop-${name}`);
+      await elin.act(name === 'phone' ? 'DO.yes()' : 'DO[S.run.stops ? "yes" : "no"]()');
+      await elin.until(JUDGED);
+      await elin.run(1.2);
+      await elin.save(`stop-${name}-end`);
+      // What was missed at first comes back after two others.
+      if (name === 'phone') {
+        await elin.tap('[data-do=next]');
+        await elin.asks();
+        await elin.act('DO[S.run.stops ? "yes" : "no"]()');
+        await elin.until(JUDGED);
+      }
+    }
+    await elin.done();
+  },
+  async round() {
+    const elin = await visit('me=elin');
+    await elin.scroll(430);
+    await elin.run(0.6);
+    await elin.save('round-0');
+    await elin.tap('[data-kind=order]');
+    await elin.asks();
+    await elin.answer();
+    await elin.save('round-1');
+    await elin.tap('[data-do=next]');
+    await elin.run(0.95);
+    await elin.save('round-2');
+    await elin.asks();
+    await elin.answer(['you', 'truck', 'bus']);
+    await elin.tap('[data-do=solve]');
+    await elin.until(JUDGED);
+    for (let i = 0; i < 9; i++) {
+      await elin.tap('[data-do=next]');
+      await elin.until(`S.mode === 'ended' || (${ASKS})`);
+      if (await elin.js("S.mode === 'ended'")) break;
+      await elin.run(0.6);
+      if (await elin.js('Boolean(S.round.now.again)')) await elin.save('round-3');
+      await elin.answer();
+      if (await elin.js('S.round.last')) await elin.save('round-4');
+    }
+    await elin.run(1.2);
+    await elin.save('round-5');
+    await elin.js(
+      "(() => { const e = document.querySelector('#end .scroll'); e.scrollTop = 9999; e.onscroll(); })()",
+    );
+    await elin.run(0.5);
+    await elin.save('round-6');
+    await elin.tap('#end [data-do=done].btn');
+    await elin.until(HELD);
+    await elin.scroll(430);
+    await elin.run(1);
+    await elin.save('round-7');
+    await elin.done();
+    // Who leaves in the middle, and the wording of the law.
+    const noah = await visit('me=noah');
+    await noah.tap('[data-kind=stop]');
+    await noah.asks();
+    await noah.act('DO.yes()');
+    await noah.until(JUDGED);
+    await noah.tap('[data-law]');
+    await noah.run(0.7);
+    await noah.save('round-law');
+    await noah.tap('[data-do=read]');
+    await noah.run(0.5);
+    await noah.tap('.top [data-do=leave]');
+    await noah.until("S.mode === 'ended'");
+    await noah.run(1);
+    await noah.save('round-left');
+    await noah.done();
+  },
+  async calm() {
+    const noah = await visit('me=noah');
+    await noah.act(
+      "enter({ scene: 'rondell', kind: 'explain' }, page.$('.first .pic'), 'roundabout')",
+    );
+    await noah.until("S.mode === 'play' && S.step === 1");
+    await noah.run(1.4);
+    await noah.save('calm-1');
+    await noah.until("S.mode === 'end'");
+    await noah.run(0.8);
+    await noah.save('calm-2');
+    await noah.act('DO.weather()');
+    await noah.run(0.4);
+    await noah.tap('[data-v=night]');
+    await noah.tap('[data-v=rain]');
+    await noah.run(0.8);
+    await noah.save('calm-3');
+    await noah.done();
+    const list = await visit('me=noah&list');
+    await list.tap('[data-kind=order]');
+    await list.asks();
+    await list.tap('[data-pick=taxi]');
+    await list.run(0.3);
+    await list.save('list-1');
+    await list.act('S.round = null');
+    await list.act('DO.home()');
+    await list.until(HELD);
+    await list.tap('[data-kind=choice]');
+    await list.asks();
+    await list.save('list-2');
+    await list.tap('[data-move="0"]');
+    await list.until(JUDGED);
+    await list.run(0.8);
+    await list.save('list-3');
+    await list.done();
+  },
+});
 const SHEETS = {
   page: ['simulator', 's34-simulator'],
   window: ['simulatorwindow', 's34-window'],
   ask: ['simulatorask', 's34-ask'],
+  order: ['simulatororder', 's36-order'],
+  drive: ['simulatordrive', 's36-drive'],
+  stop: ['simulatorstop', 's36-stop'],
+  round: ['simulatorround', 's36-round'],
+  calm: ['simulatorcalm', 's36-calm'],
 };
 /** Lays the pictures of a chapter out on its sheet. */
 async function lay([view, name]) {

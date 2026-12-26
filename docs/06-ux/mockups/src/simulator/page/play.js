@@ -1275,6 +1275,7 @@ const DO = {
       onward(S.round.now.sit);
     },
     another: () => onward(other(S.sit)),
+    number,
     lesson: () => toast('Lektionen finns inte i demon'),
     plan: () => toast('Din plan finns inte i demon'),
     report: () => toast('Rapporten finns inte i demon'),
