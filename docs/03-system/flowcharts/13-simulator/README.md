@@ -1,19 +1,26 @@
 # Simulator
 
-The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The PO approved the flow on 2026-12-25 (D-209, WP-102 #253), and the same day the two ways to ask it for a scene and to drive one's own road (D-210). None of it is built yet.
+The traffic simulator, the groundbreaking function of Teoriproffs (D-144). The learner meets a small, animated traffic situation and acts in it: who drives first, what the driver should do, or whether the car stops in time. The choice plays out, the app says why in one sentence from the law, and the learner sees the right order from the driver's seat. The PO approved the flow on 2026-12-25 (D-209, WP-102 #253), and the same day the two ways to ask it for a scene and to drive one's own road (D-210). On 2026-12-26 the PO approved the design of its page (D-211) and asked for a teacher in the seat beside the learner who drives (D-212). None of it is built in the app yet.
 
 | | |
 |---|---|
 | Screens | S34 Simulator, S36 A situation, S44 The end of a round |
-| Design | S34 was approved on 2026-12-20 (D-148, D-153) and is drawn again for this flow. [The new design](../../../06-ux/mockups/13-simulator/README.md) waits for the PO, and then comes S36 (WP-102) |
+| Design | [The design of S34](../../../06-ux/mockups/13-simulator/README.md) was approved on 2026-12-26 (D-211). S36 comes next, one state at a time (WP-102) |
 | To see and feel | A playable page with S34 and four situations in 3D: a roundabout with one lane and with two, who drives first in a crossing, and whether the car stops in time at a school. A fifth takes the first lesson to a real roundabout in Gothenburg, made from map data. Its S36 is not a design yet. [How to build and open it](../../../06-ux/mockups/README.md#sources) |
-| Requirements | STK-065, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204. Drafts, which are approved with the design: STK-070, STK-071, SYS-236 to SYS-261. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
-| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209, D-210, and [ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md) on the engine, which is proposed |
+| Requirements | STK-065, STK-070, SYS-180 to SYS-195, SYS-201, SYS-203, SYS-204, SYS-245 to SYS-249, SYS-260, SYS-261. Drafts, which are approved with the design of S36: SYS-236 to SYS-244, SYS-254 to SYS-259, SYS-262 to SYS-274, and with the design of one's own road: STK-071, SYS-250 to SYS-253. Hazard perception follows at the launch: STK-066, SYS-196, SYS-197 |
+| Rules | [The rules of the simulator](../../simulator-rules.md): which traffic rules it is for, the place that shows each one, and what the teacher watches |
+| Decisions | D-142, D-144, D-146 to D-148, D-153, D-161, D-209 to D-212, and [ADR-013](../../../decisions/adr/ADR-013-scene-engine-of-the-simulator.md) on the engine, which is proposed |
 | Risks | RISK-012 and RISK-013 in the [risk register](../../../decisions/risk-register.md) |
 
 ## The learner's way
 
 [![The flowchart of the simulator](flowchart.drawio.svg)](flowchart.drawio.svg)
+
+## The learner drives with a teacher
+
+The PO tried the playable page on 2026-12-26 and wanted the app to be a teacher in the seat beside (D-212). It asks the learner to take any exit, and sees the lane, the change of lanes, the turn signals, the gaps and who has to brake. It says something in time, and says less as it goes well. The chart shows a roundabout, and every other place in [the rules of the simulator](../../simulator-rules.md) works the same way. It waits for the PO with the design of S36, and it can be tried in [the playable page](../../../06-ux/mockups/README.md#sources).
+
+[![How the learner drives with a teacher](teacher.drawio.svg)](teacher.drawio.svg)
 
 ## The engine
 
@@ -27,7 +34,7 @@ The PO asked for both with the approval of the flow (D-209) and approved how the
 
 ### Ask the simulator
 
-The learner asks in their own words, about five times a day. A checked situation on the phone answers first, without counting. Otherwise Claude writes a description of a scene, the rule engine runs it before anyone sees it, and the phone draws it.
+The learner asks in their own words, about five times a day. A checked situation on the phone is offered first, without counting (D-211). Otherwise Claude writes a description of a scene, the rule engine runs it before anyone sees it, and the phone draws it.
 
 [![How the learner asks the simulator](ask.drawio.svg)](ask.drawio.svg)
 
@@ -74,6 +81,11 @@ After trying the playable page, the PO asked for three more (D-210):
 5. **From above first.** Every situation starts from above. The learner chooses another view with a tap, and the chosen view stays.
 6. **The head turns.** In the car the learner sees to the left when the traffic comes from there, as a driver does who looks whether the road is free. A finger turns the head further, to both sides.
 7. **More traffic when the learner drives.** Cars come from every side and behind, another traffic each time. There is something to wait for, and always a way on for the learner who waits for it.
+
+And after trying it again, the PO asked for this (D-212):
+
+8. **A teacher beside the learner.** "Vad gör du?" was a choice between two or three actions, "Kör", "Vänta" and "Stanna" (SYS-182). Now the learner drives, and the teacher says what it sees. The list stays for a learner who uses a screen reader or has asked for less motion. This waits for the PO with the design of S36.
+9. **Not strict at the line.** The first page said that it was wrong to stand a little over the give-way line. The teacher looks at the others: it is a fault only when somebody has to brake, stop or wait for the learner.
 
 ## What it rests on
 

@@ -214,7 +214,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S31 | Getting to know a new learner | Yes, every page, with its design; the answers follow the account to every phone | WP-096 to WP-099 (#239 to #242), WP-095 (#238), WP-134 (#293) |
 | S32 | Din plan: where the learner stands and the phase, today's session, Din vecka, and the plan moment by moment with every moment, the mistakes and the saved questions | Yes, with its design (D-165, D-166), without the forecast and the statuses that D-167 removed | WP-125 (#278) |
 | S33 | Prov: the learner's exams, the start of the next one and the real test | Yes, with its design (D-184) | WP-126 (#279) |
-| S34 | Simulator: the situation of the day, the ways to a scene of one's own, the kinds of situation and the learner's own scenes | No: approved on 2026-12-20 (D-148, D-153), and drawn again for the flow of D-209 and D-210. The new design waits for the PO | WP-102 (#253), WP-127 (#280), EP-023 (#252) |
+| S34 | Simulator: the situation of the day, the ways to a scene of one's own, the kinds of situation and the learner's own scenes | No: designed and approved on 2026-12-26 (D-211), for the flow of D-209 and D-210 | WP-102 (#253), WP-127 (#280), EP-023 (#252) |
 | S35 | Övningskörning: the recorded drives, and before a driving lesson | No: designed and approved on 2026-12-20 (D-148, D-153); the recorded drives come in the pilot (D-149) | WP-128 (#281), EP-024 (#271) |
 | S36 | A situation of the simulator | No | WP-102 (#253) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
@@ -807,6 +807,23 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Notes:** in the pilot the exams stay on the phone where they were taken.
 - **Requirements:** SWR-APP-049, SWR-APP-056, SWR-APP-096, SWR-APP-239, SWR-APP-241 to SWR-APP-245, SWR-APP-251, SWR-APP-255, SWR-APP-262, SWR-APP-264.
 
+### S34 Simulator
+
+- **Purpose:** the page of the traffic simulator, where the learner acts in a situation, asks for a scene of their own, and sees how far they have come (D-144, D-211). It is designed and approved, and not built yet (WP-127).
+- **Shows**, in Simulator's coral under its tag, with the pattern of Övning (S43):
+  - the title "Du väljer, bilarna kör", and under it "En situation tar en minut." and "Sedan ser du vad som hände och varför.";
+  - a card on top with the situation that comes next. Its picture is a window into the world in 3D, where time stands still. Under it stand why the app chose it, what it asks, and where it is, such as "Dagens situation", "Vem kör först?" and "Tre möts i en korsning utan skyltar.". The reason is "Börja här" the first time, then "Dagens situation", "Nästa situation" after a right answer and "Att öva igen" after a mistake. The card never names the rule, because the rule is the answer;
+  - "Fråga simulatorn" and "Kör din väg", the two ways to a scene of one's own, side by side with a picture each. The first one to be built has the whole row until the other comes;
+  - "Situationerna" with "9 av 34", and a row for each kind with its picture, its question, a bar and a figure: "Vem kör först?", "Vad gör du?" and "Hinner du stanna?";
+  - "Dina scener", the scenes that the learner has asked for, the newest first, when there are any;
+  - "AI-coachen" with the number of conversations about situations, when there are any.
+- **Actions:** "Börja" and a tap on the card open the window to the whole screen, and the situation goes on from the moment that the card showed (S36). A kind opens its next situation. "Klar" and the close button fly back into the card, which gets a check after a right answer and turns to the next situation. A situation that the learner missed comes back in a new picture.
+- **Fråga simulatorn** is a sheet (C31) with a field that stands on the keyboard, and three proposals from what the learner has missed. While the learner writes, a scene that the app already has is offered as "Finns redan" and plays at once. The arrow asks for a new scene. The learner waits in the sheet, "Läser din fråga …", and the scene opens only when it holds: the road is drawn, and three checks say what is ready. A question that the simulator cannot show gets "Det kan jag inte visa än" with what is nearest and the coach. One line under it always says how many questions are left: "5 nya scener kvar idag", "Du får fem nya scener imorgon" or "Du behöver internet för en ny scen".
+- **States:** before the first situation; the situation of the day; after a mistake; every situation solved; the free version, with one situation of each kind open, "1 av 14 är fri" in the rows, one question a day, and the row "Lås upp alla 34 situationer". When its three are played, the next situation has a lock on the corner of its picture and the button is "Lås upp", which opens the popup of the lock (C52). Without internet, everything on the phone plays, and only a new scene has to wait.
+- **Notes:** when the world is not built yet, the still picture of the card grows to the whole screen, and the world comes in its place. With less motion, the card and the scene change places without a flight.
+- **Design:** `s34-simulator.jpg`, `s34-window.jpg` and `s34-ask.jpg` in [mockups/13-simulator](mockups/13-simulator/README.md), which the PO approved on 2026-12-26 (D-211).
+- **Requirements:** SYS-190, SYS-192, SYS-203, SYS-245 to SYS-249, SYS-260 and SYS-261. The software requirements come with the code (WP-127, WP-171).
+
 ### S39 Teorikunskap
 
 - **Purpose:** Teoriproffs' own digital book, in which the learner reads any moment (D-152, D-154). It was named Boken until the PO named it Teorikunskap on 2026-12-21 (D-163).
@@ -1170,3 +1187,4 @@ Practical notes:
 | 0.67 | 2026-12-25 | D-208, which the PO asked for in chat while the settings are built: the first row of S24 says whether the learner has the free version or Hela vägen, and S50 has a switch that puts the app without a connection (WP-076, WP-166). |
 | 0.68 | 2026-12-25 | WP-076 to WP-079, WP-166 and WP-167 are built. S30 says how the tour opens from the settings. S50 shares the facts of the build in place of copying them, and its page follows the account to a new address. The title of S32 has a line for each sentence once the learner is provklar. |
 | 0.69 | 2026-12-26 | WP-102 (#253): section 6 says that S34 is drawn again for the flow of the simulator (D-209) and its two ways to a scene of one's own (D-210). The new design is in mockups/13-simulator and waits for the PO, and the description of the page follows its approval. |
+| 0.70 | 2026-12-26 | D-211: the PO approved the design of S34, and section 7 describes the page with its window into the world, the two ways to a scene of one's own, the kinds of situation and Fråga simulatorn. D-212: the learner drives with a teacher in S36, whose design comes next (WP-102). |
