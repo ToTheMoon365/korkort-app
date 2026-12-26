@@ -3,8 +3,8 @@
 //   node tools/walk.mjs <address of the page> <folder> [names]
 //
 // The scenes are rondell, dubbel, korsning, skola and danska, asked for in the learner's own words. The
-// walks of the page (S34) are card, again, early, own and free, and hands drives a lesson with two fingers
-// and with a keyboard. Those of a round (S36) are round, which plays one to its end (S44), out, which
+// walks of the page (S34) are card, again, early, own and free, hands drives a lesson with two fingers and
+// with a keyboard, and seat gives the order of a crossing from the driver's seat and from behind. Those of a round (S36) are round, which plays one to its end (S44), out, which
 // leaves in the middle of it, and list, which answers without a scene that moves. It walks two at a time,
 // or only those that are named.
 import { mkdirSync } from 'node:fs';
@@ -183,6 +183,51 @@ const back = async (page) => {
   await page.pause(500);
 };
 const pages = {
+  /** Not everyone is in the picture from the seat, so a finger taps the names at its edge and the wheel. */
+  async seat({ page, save, is }) {
+    const names = () =>
+      page.js(
+        "['left', 'right'].map((side) => document.querySelector('.pins b.' + side)?.textContent).filter(Boolean).join(' ')",
+      );
+    await begin(page);
+    for (const view of ['seat', 'behind']) {
+      await page.tap(`[data-view=${view}]`);
+      await page.until('cam.t === 1');
+      await page.pause(300);
+      await save(view);
+      is(
+        await names(),
+        'Lastbilen Taxin',
+        `${view}: the two outside the picture stand at its edge`,
+      );
+      await page.tap('.pins b.right');
+      await page.pause(700);
+      await save(`${view}-taxi`);
+      is(await page.js("S.picked.join(' ')"), 'taxi', `${view}: a tap on a name gives the number`);
+      if (view === 'seat') {
+        is(await names(), 'Lastbilen', 'and the head has turned to the taxi');
+        await page.until('Math.abs(S.turn) < 0.02');
+        await page.pause(600);
+      }
+      is(await names(), 'Lastbilen Taxin1', `${view}: the name keeps the number`);
+      await page.tap('.pins b.say');
+      await page.pause(200);
+      is(await page.js("S.picked.join(' ')"), 'taxi you', `${view}: the learner has the next one`);
+      if (view === 'seat') {
+        await page.tap('.pins b.right');
+        await page.pause(200);
+        is(await page.js('S.picked.length'), 0, 'a tap on a name with a number takes it back');
+      }
+    }
+    await page.tap('.pins b.left');
+    await page.pause(300);
+    await page.tap('[data-do=drive]');
+    await page.until("S.mode === 'judged' && S.sheet === 'step'", 60000);
+    await page.pause(600);
+    await save('judged');
+    is(await said(page), 'Rätt', 'and the order is right');
+    await back(page);
+  },
   /** Three right answers in a row: each counts, and the card moves on to another kind. */
   async card({ page, save, is }) {
     await save('first');

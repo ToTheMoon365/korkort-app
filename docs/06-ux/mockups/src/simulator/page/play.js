@@ -440,11 +440,15 @@ function pins() {
       kind = `beside ${side}${S.solved ? ' good' : ''}`;
       on = side === 'left' ? '0, -50%' : '-100%, -50%';
     }
-    const words = `${kind}|${html}`;
+    const words = `${kind}|${html}`,
+      shown = named || (html !== '' && ahead && !out && (!id || A.by[id].o.visible));
+    b.style.display = shown ? '' : 'none';
+    if (!shown) return;
     if (b.dataset.is !== words) {
       b.dataset.is = words;
       b.className = kind;
       b.innerHTML = html;
+      // What is hidden has no width, so it is measured when it is seen.
       b.wide = b.offsetWidth / 2;
     }
     let x_ = ((v.x + 1) / 2) * W,
@@ -458,10 +462,8 @@ function pins() {
         most = W - (y_ > BAR[0] && y_ < BAR[1] ? BAR[2] : 6) - (2 * b.wide - over);
       x_ = clamp(x_, over + 6, most);
     }
-    const shown = named || (html !== '' && ahead && !out && (!id || A.by[id].o.visible));
     b.style.transform = `translate(${x_}px, ${y_}px) translate(${on})`;
-    b.style.display = shown ? '' : 'none';
-    if (asked && shown)
+    if (asked)
       S.spots[id] = {
         x: named ? (side === 'left' ? 8 + b.wide : W - 8 - b.wide) : x_,
         y: named ? y_ : y_ - 26,
