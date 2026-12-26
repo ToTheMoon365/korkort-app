@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.13
+version: 1.15
 date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1038,7 +1038,7 @@ rationale: Right of way is a core of the test area Trafikregler. Giving the whol
 
 ### SYS-182 Decision in a situation
 
-In a decision situation, the system shall stop the scene at its decision point and let the learner choose one of the situation's actions.
+When the learner does not drive in a decision situation, the system shall stop the scene at its decision point and let the learner choose one of the situation's actions.
 
 ```req
 id: SYS-182
@@ -1048,9 +1048,9 @@ status: approved
 priority: must
 phase: pilot
 parents: STK-065
-sources: D-144
+sources: D-144, D-213
 verification: test
-rationale: The learner decides at the moment a driver must decide, with the scene in front of them (D-144).
+rationale: Most learners decide by driving (SYS-262). The learner who uses a screen reader or has asked for less motion decides at the same moment, from a list (D-213).
 ```
 
 ### SYS-183 Stopping distance
@@ -1316,7 +1316,7 @@ The system shall show each traffic situation from above until the learner choose
 id: SYS-236
 title: From above first
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
@@ -1333,7 +1333,7 @@ When the right-of-way rules let two road users drive at the same time, the syste
 id: SYS-237
 title: Every allowed order
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
@@ -1350,7 +1350,7 @@ In a stopping-distance situation, the system shall first ask the learner whether
 id: SYS-238
 title: The question before the distance
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
@@ -1367,7 +1367,7 @@ When the learner starts a kind of traffic situation, the system shall give a rou
 id: SYS-239
 title: Rounds of situations
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1384,7 +1384,7 @@ When the learner misses the rule of a situation in a round, the system shall giv
 id: SYS-240
 title: A missed rule comes back
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1401,7 +1401,7 @@ The system shall explain how a place in traffic works as a scene in steps, with 
 id: SYS-241
 title: Explaining situation
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065, STK-070
@@ -1418,7 +1418,7 @@ After an explaining situation, the system shall let the learner drive through th
 id: SYS-242
 title: The learner drives
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065, STK-070
@@ -1435,7 +1435,7 @@ The system shall let the learner change the view of a traffic situation between 
 id: SYS-243
 title: Choice of view
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1452,7 +1452,7 @@ The system shall draw each traffic situation in the light and the weather that i
 id: SYS-244
 title: Light and weather
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1622,7 +1622,7 @@ When the learner has chosen a view, the system shall show the next traffic situa
 id: SYS-254
 title: The chosen view stays
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1639,7 +1639,7 @@ In the view from the driver's seat, the system shall turn the view towards the r
 id: SYS-255
 title: Where a driver looks
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1656,7 +1656,7 @@ In the view from the driver's seat, the system shall let the learner turn the vi
 id: SYS-256
 title: Look around
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1673,7 +1673,7 @@ When the learner drives through a place, the system shall send road users that t
 id: SYS-257
 title: Traffic to wait for
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1690,7 +1690,7 @@ When the learner drives and yields as the right-of-way rules say, the system sha
 id: SYS-258
 title: A way on
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1707,7 +1707,7 @@ When the learner drives through the same place again, the system shall give othe
 id: SYS-259
 title: Another traffic each time
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065, STK-070
@@ -1758,13 +1758,13 @@ In a decision situation, the system shall let the learner decide when the car dr
 id: SYS-262
 title: The learner decides by driving
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
-sources: D-212
+sources: D-212, D-213
 verification: test
-rationale: The learner does what a driver does, and the rule is what is trained, because the car follows its lane by itself (D-212). The design of S36 proposes that this takes the place of the choice from a list (SYS-182), which stays for the learner who uses a screen reader (SYS-193), who has asked for less motion (SYS-194) or who does not want to drive.
+rationale: The learner does what a driver does, and the rule is what is trained, because the car follows its lane by itself (D-212). This takes the place of the choice from a list (SYS-182), which stays for the learner who uses a screen reader (SYS-193) or has asked for less motion (SYS-194) (D-213).
 ```
 
 ### SYS-263 Any exit
@@ -1775,7 +1775,7 @@ When the learner drives, the system shall ask the learner to take an exit, chose
 id: SYS-263
 title: Any exit
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1792,7 +1792,7 @@ When the learner drives, the system shall tell the learner when the car is in a 
 id: SYS-264
 title: The right lane
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1809,7 +1809,7 @@ When the learner shows a turn signal towards the lane beside the car, the system
 id: SYS-265
 title: Change of lanes
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1826,7 +1826,7 @@ When the learner drives, the system shall count a breach of the duty to give way
 id: SYS-266
 title: A fault is a hindrance
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1843,7 +1843,7 @@ When the learner's car stands still without a reason in the way of others, the s
 id: SYS-267
 title: Who stops the traffic
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1860,7 +1860,7 @@ When the learner has not yet done what the place asks for, the system shall say 
 id: SYS-268
 title: A word in time
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065, STK-070
@@ -1877,7 +1877,7 @@ The system shall give less help in the drive after one without remarks, and more
 id: SYS-269
 title: Help that fades
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065, STK-006
@@ -1894,7 +1894,7 @@ After a drive, the system shall let the learner see again each moment that a rem
 id: SYS-270
 title: The moment again
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
@@ -1911,7 +1911,7 @@ When the learner drives, the system shall read aloud what the teacher says in th
 id: SYS-271
 title: The teacher is heard
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065, STK-016
@@ -1928,7 +1928,7 @@ The system shall let time in a traffic situation pass at the same rate on every 
 id: SYS-272
 title: The same pace on every device
 type: quality
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
@@ -1945,7 +1945,7 @@ When a drive opens, the system shall hold the traffic still until the learner dr
 id: SYS-273
 title: The traffic waits for the start
 type: functional
-status: draft
+status: approved
 priority: must
 phase: pilot
 parents: STK-065
@@ -1962,13 +1962,30 @@ The car B package shall hold at least one traffic situation for each traffic rul
 id: SYS-274
 title: Rules to practise
 type: functional
-status: draft
+status: approved
 priority: should
 phase: pilot
 parents: STK-065
 sources: D-212
 verification: inspection
 rationale: The PO's goal is to practise as many of the traffic rules as possible (D-212). The list is [simulator-rules.md](simulator-rules.md), and SYS-204 says how many situations the pilot has.
+```
+
+### SYS-275 The order from every view
+
+In a right-of-way situation, the system shall let the learner give each road user its place in the order from every view.
+
+```req
+id: SYS-275
+title: The order from every view
+type: functional
+status: approved
+priority: must
+phase: pilot
+parents: STK-065
+sources: D-213
+verification: test
+rationale: From behind the car and from the driver's seat, most of the road users stand outside the picture. Without a way to reach them there, the learner could answer only from above (D-213).
 ```
 
 ## 9. Moments, checks and the plan
@@ -2368,3 +2385,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.12 | 2026-12-24 | The PO approved Framsteg, the mix and the changed SYS-019 in chat: SYS-019, SYS-026, SYS-028, SYS-214, SYS-217 and SYS-227 to SYS-229 are approved (WP-073, WP-162). |
 | 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |
 | 1.14 | 2026-12-26 | D-211: the PO approved the design of S34, and with it SYS-245 to SYS-249, SYS-260 and SYS-261 for the question to the simulator. The PO's merge baselines them. Change request for D-212: the drafts SYS-262 to SYS-274 for the teacher who sits beside the learner, for what counts as a fault, for the pace of the traffic, and for the rules to practise, which the new [simulator-rules.md](simulator-rules.md) lists. They wait for the design of S36, as SYS-236 to SYS-244 and SYS-254 to SYS-259 do. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |
+| 1.15 | 2026-12-26 | D-213: the PO approved the design of S36 with the end of a round, and with it SYS-236 to SYS-244, SYS-254 to SYS-259 and SYS-262 to SYS-274. Change request in the same approval: the choice from a list in SYS-182 is for the learner who does not drive, and SYS-275 is new, for the order from every view. The PO's merge baselines them. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |

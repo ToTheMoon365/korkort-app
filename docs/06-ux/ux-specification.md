@@ -3,7 +3,7 @@ id: UXS-001
 title: UX Specification
 type: specification
 status: draft
-version: 0.68
+version: 0.71
 date: 2026-12-25
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -216,7 +216,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S33 | Prov: the learner's exams, the start of the next one and the real test | Yes, with its design (D-184) | WP-126 (#279) |
 | S34 | Simulator: the situation of the day, the ways to a scene of one's own, the kinds of situation and the learner's own scenes | No: designed and approved on 2026-12-26 (D-211), for the flow of D-209 and D-210 | WP-102 (#253), WP-127 (#280), EP-023 (#252) |
 | S35 | Övningskörning: the recorded drives, and before a driving lesson | No: designed and approved on 2026-12-20 (D-148, D-153); the recorded drives come in the pilot (D-149) | WP-128 (#281), EP-024 (#271) |
-| S36 | A situation of the simulator | No | WP-102 (#253) |
+| S36 | A situation of the simulator: who drives first, the learner who drives with a teacher, and the way to a stop | No: designed and approved on 2026-12-26 (D-213) | WP-102 (#253), WP-103 (#254), WP-104 (#255) |
 | S37 | Recording a practice drive | No | WP-119 (#272) |
 | S38 | A recorded drive: the route, the driving and its questions | No | WP-122 (#275) |
 | S39 | Teorikunskap, named Boken until D-163: the test areas as chapters, with every moment and its state | Yes, with its design, and with the meaning of a state on a tap (C34, D-159) | WP-132 (#285), WP-152 (#329) |
@@ -224,7 +224,7 @@ The table lists the pilot's screens. "Built" means that a working version exists
 | S41 | The check of a moment | Yes, with its design, without the practice of the moment after the check | WP-132 (#285), WP-129 (#282) |
 | S42 | A part under development | Yes, for Simulator and Övningskörning (D-161) | WP-060 (#190) |
 | S43 | Övning: the strong and weak test areas, and practice in each before an exam | Yes, with its design (D-175, D-176) | WP-137 (#304) |
-| S44 | The end of a practice session: the answers, the area's share before and after, and where the mistakes and the minutes went | Yes, with its design (D-175) | WP-137 (#304) |
+| S44 | The end of a practice session: the answers, the area's share before and after, and where the mistakes and the minutes went. A round of the simulator has the same end, in coral | Yes, with its design (D-175), and for the simulator designed and approved on 2026-12-26 (D-213) | WP-137 (#304), WP-104 (#255) |
 | S45 | AI-coachen: the coach's conversations, with a search and choices | Yes, with its design, which the PO approved on the phone on 2026-12-22 (D-180); its pictures come with WP-153 (#330) | WP-151 (#327) |
 | S46 | A group of road signs, as a poster | Yes, with its design (D-196) | WP-074 (#204) |
 | S47 | A road sign, in a sheet over the page | Yes, with its design (D-196) | WP-074 (#204) |
@@ -824,6 +824,36 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
 - **Design:** `s34-simulator.jpg`, `s34-window.jpg` and `s34-ask.jpg` in [mockups/13-simulator](mockups/13-simulator/README.md), which the PO approved on 2026-12-26 (D-211).
 - **Requirements:** SYS-190, SYS-192, SYS-203, SYS-245 to SYS-249, SYS-260 and SYS-261. The software requirements come with the code (WP-127, WP-171).
 
+### S36 A situation of the simulator
+
+- **Purpose:** the learner acts in a scene in traffic, sees what the choice leads to, and learns the rule behind it (D-209, D-212, D-213). It is designed and approved, and not built yet (WP-102 to WP-104).
+- **Shows**, over the whole screen:
+  - the scene in 3D, from above until the learner chooses another view. The chosen view stays from scene to scene (SYS-236, SYS-254);
+  - the close button at the top, and on the right the buttons of the views, from above, behind the car and the driver's seat, with "Ljus och väder" and the speaker under them. The scene of a stop has no "Ljus och väder", because the light is one of its facts;
+  - a white sheet at the bottom with the question, two short rows and the buttons. Which one of the round it is stands beside the title, "2 av 5", or "En gång till" when a missed rule has come back.
+- **Vem kör först?** The learner taps the road users in the order that they may drive.
+  - "Du" stands over the learner's own car, and the learner's own sign stands large beside it. One row says what to go by, such as "Inga skyltar, och alla ska rakt fram.", and it never names the rule. Who the picture does not show has a name at its edge, on the side where they are. A tap there gives the number too, and from the seat the head turns there for a moment. From the seat, "Du" stands on the wheel (SYS-275).
+  - A tap on a number takes it back. "Kör" is grey until everyone has one.
+  - After a mistake everyone drives as the learner said, and the scene stops just before two would touch. A red ring shows where, a blue way belongs to the one who drives first with two words over them, such as "Från höger", "Mötande" or "Huvudled", and a yellow line shows where the other one waits, "Här väntar du". "Se rätt ordning" plays it right, with the numbers in green, and then one reason for each road user stands under "Rätt ordning".
+  - After a right answer the same reasons stand under "Rätt". When two may drive at the same time, a row says so.
+- **Vad gör du?** The learner drives, with a teacher in the seat beside (D-212).
+  - The wide button "Håll in för att köra" drives while it is held, and the car brakes when it is let go. Two arrows are the turn signals. The car follows its lane by itself. Time stands still until the learner drives off.
+  - The teacher speaks in a pill at the top, with the coach's portrait and a small drawing of the way: "Ta tredje avfarten", "Vänta på en lucka", "Nästa är din, blinka höger". It is white for what is good to know, yellow for what has to be done now and red for "Stopp!". The button to press has a ring round it. The more the learner knows, the less the teacher says.
+  - The result is "Bra kört", "Bra, med lite hjälp" or "Jag bromsade". What was not so good comes first, one row for each, with its provision and a button that shows the moment again. What went well stands in a row under it: Väjning, Körfält, Blinkers, Flyt and Avfart.
+- **Hinner du stanna?** A ball rolls out, time stands still, and the learner says whether the car stops in time.
+  - The view shows the whole stretch, with a white line and "35 m" over it. Fart, Väg, Ljus and Förare stand in four white tiles. "Nej" and "Ja" look alike.
+  - The answer says "Du behöver 39 meter och har 35." and "Du når barnet i 20 km/h.". The reaction and the braking lie on the road in the same colours as in the bar under the text, and a line in the bar is the child.
+  - Then a tap on one of the four tiles shows its choices, in the place of the row with the provision, and the scene plays again with what the learner changed. Only the first answer counts.
+  - The street has no lamps at night, so the headlights show how far one sees.
+- **After every answer** one row has the provision, which opens its wording (S10), the coach (S17) and the report of an error (S20). "Se igen", "Kör igen" or "Försök igen" stands beside "Nästa".
+- **A round** has five situations of one kind. A missed rule comes back after two others, in a new picture. Between two situations the sheet says what comes, while the lines of the next place are drawn where it will stand. After the last one "Se resultatet" opens the end of the round (S44). The situation of the day is one situation, and it ends with "Klar".
+- **A scene that explains** has a line of steps at the top, one sentence and its provision for each step, and ends with "Nu är det din tur" and "Prova själv". A tap on the scene stops the time.
+- **Ljus och väder** is a sheet with Dag, Skymning and Natt, and with Torrt, Regn, Snö and Dimma. The scene changes behind it, and everyone waits until it is closed.
+- **Actions:** the close button and the phone's Back lead to the end of the round when something is answered, and otherwise back to where the situation opened.
+- **States:** each kind before and after the answer, right and wrong; each view; the light and the weather; the lines of a place that is not built yet; the list. With a screen reader or less motion, the phone gives the list by itself: the same sheet with a row for each road user or action, and the scene as a still picture (SYS-193, SYS-194).
+- **Design:** `s36-order.jpg`, `s36-drive.jpg`, `s36-stop.jpg`, `s36-round.jpg` and `s36-calm.jpg` in [mockups/13-simulator](mockups/13-simulator/README.md), which the PO approved on 2026-12-26 (D-213).
+- **Requirements:** SYS-180 to SYS-188, SYS-193 to SYS-195, SYS-236 to SYS-244, SYS-254 to SYS-259, SYS-262 to SYS-273 and SYS-275. The software requirements come with the code (WP-102 to WP-104, WP-170).
+
 ### S39 Teorikunskap
 
 - **Purpose:** Teoriproffs' own digital book, in which the learner reads any moment (D-152, D-154). It was named Boken until the PO named it Teorikunskap on 2026-12-21 (D-163).
@@ -886,6 +916,7 @@ Each screen lists what it is for, what it shows, what the learner can do, its st
   - the area's share of right answers before and after the session, on its bar against the pass mark, such as "64 % till 67 % rätt" with "+3", or once with "±0" when the session left it as it was, "Fortsatt 64 % rätt";
   - Dina fel with its questions and the new ones, and Din plan with today's minutes against the daily goal;
   - after the last mistake of Dina fel: "Inga fel kvar", with "Bra jobbat! Du har svarat rätt på alla dina fel.", and Dina fel empty and grey.
+- **After a round of the simulator** (S36), in Simulator's coral and in the same places: the title "Omgången är klar" with the situations and the minutes; a card with how many were right at the first try, such as "4 av 5 rätt", and a green bar of the solved situations of the kind with "9 av 14" and "Lösta situationer, 4 fler än förut"; "Reglerna i omgången" with the state of each rule (C33), the missed one first with the way to its lesson; and Din plan. "Fem till" stands over "Klar" (D-213). It is not built yet (WP-104).
 - **Actions:** Klar goes back to where the session began, and Öva vidare over it goes on practising (D-162). A tap on Dina fel or Din plan opens it.
 - **States:** a session of an area or a mix; the end of Dina fel; a session without answers, which goes back without S44; the last free question answered, when a popup (C52) says a moment later that the free questions are used up (SWR-APP-264).
 - **Requirements:** SWR-APP-217 to SWR-APP-220.
@@ -1188,3 +1219,4 @@ Practical notes:
 | 0.68 | 2026-12-25 | WP-076 to WP-079, WP-166 and WP-167 are built. S30 says how the tour opens from the settings. S50 shares the facts of the build in place of copying them, and its page follows the account to a new address. The title of S32 has a line for each sentence once the learner is provklar. |
 | 0.69 | 2026-12-26 | WP-102 (#253): section 6 says that S34 is drawn again for the flow of the simulator (D-209) and its two ways to a scene of one's own (D-210). The new design is in mockups/13-simulator and waits for the PO, and the description of the page follows its approval. |
 | 0.70 | 2026-12-26 | D-211: the PO approved the design of S34, and section 7 describes the page with its window into the world, the two ways to a scene of one's own, the kinds of situation and Fråga simulatorn. D-212: the learner drives with a teacher in S36, whose design comes next (WP-102). |
+| 0.71 | 2026-12-26 | D-213: the PO approved the design of the situations of the simulator. Section 7 describes S36 with its three kinds, the round, the scene that explains and the list, and S44 after a round of the simulator (WP-102). |

@@ -7,11 +7,11 @@ The rules are in trafikförordningen (1998:1276) when nothing else is said, and 
 | When | Means |
 |---|---|
 | Now | It can be played in the [playable page](../06-ux/mockups/README.md#sources) |
-| Pilot | It is proposed for the pilot, which has 14 situations with an order, 10 where the learner drives and 10 with a stopping distance |
-| Launch | It is proposed for the launch, because it needs a place or a road user that the engine does not have |
+| Pilot | It is for the pilot, which has 14 situations with an order, 10 where the learner drives and 10 with a stopping distance |
+| Launch | It is planned for the launch, because it needs a place or a road user that the engine does not have |
 | Later | It is an idea, and nobody works on it |
 
-The columns with "Pilot" and "Launch" are proposals until the PO has approved the design of S36.
+The PO approved the pilot's rules and its ten drives with the design of S36 on 2026-12-26 (D-213). The places come one at a time, and the PO looks at each of them before the next one starts (WP-173, #358).
 
 ## Who drives first
 

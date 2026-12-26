@@ -3,7 +3,7 @@ id: SYRS-001
 title: System Requirements Specification
 type: specification
 status: approved
-version: 1.23
+version: 1.25
 date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -26,7 +26,7 @@ The requirements are split by area. Each file has its own change log.
 
 | File | Area | IDs |
 |---|---|---|
-| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229, SYS-236 to SYS-274 |
+| [sys-01-study.md](sys-01-study.md) | Practice, explanations, exam simulation, adaptive practice, misunderstandings, AI coach, study content, learner reports, traffic situations, moments, checks and the plan | SYS-001 to SYS-052, SYS-179 to SYS-202, SYS-205 to SYS-218, SYS-220 to SYS-225, SYS-227 to SYS-229, SYS-236 to SYS-275 |
 | [sys-02-language-accessibility-offline.md](sys-02-language-accessibility-offline.md) | Languages, read-aloud, accessibility, offline use | SYS-053 to SYS-069 |
 | [sys-03-accounts-purchases.md](sys-03-accounts-purchases.md) | Sign-in without passwords, devices, guardians, settings, purchases, access given by the business owner, pass guarantee | SYS-070 to SYS-101, SYS-163 to SYS-167, SYS-173 to SYS-178, SYS-203, SYS-219, SYS-226, SYS-230 to SYS-234 |
 | [sys-04-content-packages.md](sys-04-content-packages.md) | Content management, content delivery, packages and countries | SYS-102 to SYS-117 |
@@ -112,7 +112,7 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 
 ## 7. Summary
 
-274 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. SYS-236 to SYS-244, SYS-250 to SYS-259 and SYS-262 to SYS-274 are drafts, which the PO approves with the design of the situations and of the learner's own road. Of the 230 in force, 172 are for the pilot, 49 for the public launch and 9 for later. 156 are must, 72 should and 2 could. Every stakeholder requirement STK-001 to STK-071 has at least one system requirement, and STK-071 is a draft too.
+275 system requirements, of which SYS-070 to SYS-072, SYS-163 to SYS-168, SYS-213, SYS-221 and SYS-225 are deprecated. SYS-250 to SYS-253 are drafts, which the PO approves with the design of the learner's own road. Of the 259 in force, 201 are for the pilot, 49 for the public launch and 9 for later. 171 are must, 86 should and 2 could. Every stakeholder requirement STK-001 to STK-071 has at least one system requirement, and STK-071 is a draft too.
 
 ## Change log
 
@@ -143,3 +143,4 @@ A requirement applies in both modes unless it says otherwise. The `phase` attrib
 | 1.22 | 2026-12-25 | Change request for the settings (D-206, D-207): SYS-233 and SYS-234 in sys-03 and SYS-235 in sys-07. The table of files and the summary count them, and the summary no longer counts the requirements on eIDs that D-203 deprecated (WP-076, WP-166, WP-167). |
 | 1.23 | 2026-12-26 | Change request for D-209: a traffic situation is a scene in 3D, in section 5 and in SYS-180. The drafts SYS-236 to SYS-261 in sys-01, with STK-070 and STK-071, follow D-209, D-210 and the design of S34, and the PO approves them with the design of the simulator. The table of files and the summary name them (WP-102). |
 | 1.24 | 2026-12-26 | D-211 and D-212: SYS-245 to SYS-249, SYS-260 and SYS-261 are approved with the design of S34, and the drafts SYS-262 to SYS-274 in sys-01 are for the teacher in the simulator. [simulator-rules.md](simulator-rules.md) lists the traffic rules that the simulator is for. The table of files and the summary count them (WP-102). |
+| 1.25 | 2026-12-26 | D-213: the PO approved the design of the situations. SYS-236 to SYS-244, SYS-254 to SYS-259 and SYS-262 to SYS-274 in sys-01 are approved, SYS-182 is changed, and SYS-275 is new. The table of files and the summary count them (WP-102). |
