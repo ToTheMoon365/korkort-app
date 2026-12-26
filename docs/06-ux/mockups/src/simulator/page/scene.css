@@ -52,9 +52,9 @@
 .facts small { display: block; font-size: 12.5px; line-height: 17px; color: #5f5a50; }
 .facts b { display: block; font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; }
 .facts button { background: #fff; box-shadow: 0 1px 2px rgba(30, 42, 59, .08), 0 3px 10px rgba(30, 42, 59, .06); }
-.facts button.on { background: #93402b; color: #fff; }
-.facts button.on small { color: #fbd5c7; }
-.change { margin-top: 8px; }
+.facts button.on { box-shadow: inset 0 0 0 2px #ec9a80; }
+/* As high as the row of the law, whose place they take. */
+#step .change { margin-top: 10px; }
 #step .change button { background: #fff; box-shadow: inset 0 0 0 1.5px #e3ddd3; }
 #step .change button.on { background: #fde5dc; box-shadow: inset 0 0 0 2px #ec9a80; }
 #step .meter + .lab { margin-top: 12px; font-size: 14px; line-height: 20px; color: #4a5568; }
@@ -77,11 +77,11 @@
 #law .tile { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(#fdeae3, #fbd5c7); color: #93402b; }
 #law h1 { margin-top: 14px; }
 #law .number { margin-top: 2px; font-size: 14px; line-height: 20px; color: #4a5568; }
-#law .texts { max-height: 340px; margin-top: 14px; overflow: hidden auto; overscroll-behavior: contain; }
+#law .texts { max-height: 350px; margin-top: 14px; padding-bottom: 18px; overflow: hidden auto; overscroll-behavior: contain; mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 #law .texts > b { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; line-height: 20px; }
 #law blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid #ec9a80; font-size: 17px; line-height: 26px; text-wrap: pretty; }
 #law blockquote + b { margin-top: 18px; }
-#law .read { margin-top: 12px; font-size: 14px; line-height: 20px; color: #4a5568; }
+#law .read { margin-top: 4px; font-size: 14px; line-height: 20px; color: #4a5568; }
 #law .btn { display: block; width: 100%; margin-top: 18px; }
 
 /* S44: the end of a round, in the pattern of Övning and Vägmärken. */

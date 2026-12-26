@@ -21,7 +21,7 @@ import { Sound } from './sound.js';
 import { Lesson } from './teacher.js';
 import { graded, result, Tutor } from './tutor.js';
 import { windscreen } from './weather.js';
-import { aid, facts, listed, meter, ordered, sections } from './words.js';
+import { aid, facts, listed, meter, ordered, scales, sections } from './words.js';
 import { World } from './world.js';
 const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)],
@@ -248,6 +248,16 @@ function facing(at) {
   if (S.mode === 'play' && sc.steps[S.step].left) return towards(sc.plan.comes('S'), at);
   return S.mode === 'orderRun' ? S.glance || 0 : 0;
 }
+/** What one has to see of the street: from the car, or from where the ball came, past the child. */
+function stretch(at) {
+  const { gap } = S.run.o,
+    from = sc.line - gap;
+  return [
+    sc.plan.lane,
+    Math.min(from - 6.5, at.y - 4.5),
+    Math.max(sc.line + 20, S.mode === 'judged' ? from + S.run.need + 9 : 0),
+  ];
+}
 /** One picture: where everyone is, the camera, and the inside of the car when we sit in it. */
 function draw(dt) {
   let a, b, k;
@@ -276,6 +286,7 @@ function draw(dt) {
   if (live && S.mode === 'live') course.show(live.me, live.me.s, 13 + live.me.v * 1.3);
   else course.hide();
   cam.goes = Boolean(live && S.mode !== 'held') || S.mode === 'review';
+  cam.stretch = S.run.o && S.mode !== 'held' ? stretch(A.by.you.o.userData.at) : null;
   const you = A.by.you,
     me = you.o,
     at = me.userData.at;
@@ -327,19 +338,20 @@ const SAYS = { right: 'Från höger', left: 'Mötande', give: 'Huvudled', stop: 
 /** What stands over the scene: a mark, the numbers of the order, which car is the learner's, and its sign. */
 function labels() {
   if (S.mark) return [{ id: S.mark, kind: 'mark', html: '!' }];
+  if (S.mode === 'stopWait') return [{ id: 'ball', kind: 'say', html: `${S.what.gap} m` }];
+  if (sc.kind === 'stop' && S.mode === 'judged')
+    return [{ id: 'kid', kind: 'say', html: 'Barnet' }];
   if (sc.kind !== 'order' || !['order', 'orderRun', 'judged'].includes(S.mode)) return [];
   if (S.bad && S.mode === 'judged') {
-    const [a, b] = [A.by[S.bad.a].u, A.by[S.bad.b].u],
-      from = (u) => u.way.at(70 - sc.plan.line - u.size.front),
-      line = a.way.at(70 - sc.plan.line);
+    const { a, b, rule } = S.bad;
     return [
-      { ...from(b), z: 1.9, kind: 'say', html: b.id === 'you' ? 'Du' : SAYS[S.bad.rule] },
+      { id: b, kind: 'say', html: b === 'you' ? 'Du' : SAYS[rule] },
       {
-        ...line,
+        ...A.by[a].u.way.at(70 - sc.plan.line),
         z: 0,
         kind: 'say waits',
         on: '-50%, 0',
-        html: a.id === 'you' ? 'Här väntar du' : 'Väntar här',
+        html: a === 'you' ? 'Här väntar du' : 'Väntar här',
       },
     ];
   }
@@ -361,6 +373,10 @@ function labels() {
   }
   return list;
 }
+/** How high what stands over someone is. */
+const TOPS = { truck: 3.4, bus: 3.3, ball: 0.5, walk: 1.5 };
+/** Where the buttons of the views stand: from and to how far down, and how far in from the right. */
+const BAR = [80, 340, 66];
 function pins() {
   const el = $('.pins'),
     list = labels(),
@@ -374,12 +390,12 @@ function pins() {
     if (id) {
       // Over the driver, who sits far ahead in a bus and in a truck.
       const { o, u } = A.by[id],
-        far = Math.max(0, u.size.front - 2.6) * 0.8,
+        far = kind === 'say' ? 0 : Math.max(0, u.size.front - 2.6) * 0.8,
         { a } = o.userData.at;
       v.set(
         o.position.x + Math.cos(a) * far,
         o.position.y + Math.sin(a) * far,
-        u.kind === 'truck' ? 3.4 : u.kind === 'bus' ? 3.3 : 2.1,
+        TOPS[u.kind] || 2.1,
       );
     } else v.set(x, y, z);
     v.project(w.cam);
@@ -388,8 +404,13 @@ function pins() {
       b.dataset.is = words;
       b.className = kind;
       b.innerHTML = html;
+      b.wide = b.offsetWidth / 2;
     }
-    b.style.transform = `translate(${((v.x + 1) / 2) * W}px, ${((1 - v.y) / 2) * H}px) translate(${on})`;
+    const y_ = ((1 - v.y) / 2) * H,
+      // The buttons of the views stand at the right, so a number beside them stays clear of them.
+      most = y_ > BAR[0] && y_ < BAR[1] ? W - BAR[2] - b.wide : W - b.wide - 6,
+      x_ = clamp(((v.x + 1) / 2) * W, b.wide + 6, most);
+    b.style.transform = `translate(${x_}px, ${y_}px) translate(${on})`;
     b.style.display = v.z < 1 && seen ? '' : 'none';
   });
 }
@@ -525,7 +546,7 @@ function review(i) {
   tell({
     title: row.title,
     text: row.text,
-    law: row.law,
+    more: row.law ? aid([row.law]) : '',
     buttons: [
       ['Se igen', 'see', 1],
       ['Tillbaka', 'seen'],
@@ -624,7 +645,7 @@ const rated = (grade) => ({ id: sc.rule, title: RULES[sc.rule].title, grade });
 
 // ---------------------------------------------------------------- a scene that asks whether one has time to stop
 function stopScene(what = S.what, asked = true, from = sc.event - 2.4) {
-  S.what = { ...sc.asks, ...what };
+  S.what = { ...sc.usual, ...what };
   cast(stopping(sc, sc.plan, S.what));
   Object.assign(S, {
     mode: asked ? 'stopAsk' : 'stopRun',
@@ -643,17 +664,19 @@ function stopScene(what = S.what, asked = true, from = sc.event - 2.4) {
 /** What else the learner has to know: the driver, or what makes the child hard to see. */
 const also = ({ driver, light, speed }) =>
   ({ phone: 'Du tittar ner på mobilen.', tired: 'Du har sovit för lite.' })[driver] ||
-  (light === 'night' && 'Barnet har mörka kläder och ingen reflex.') ||
+  (light === 'night' && 'Gatan är mörk och barnet saknar reflex.') ||
   (speed > sc.limit && `Skylten visar ${sc.limit} km/h.`);
 function stopAsk() {
   S.mode = 'stopWait';
+  marks.strips(sc.plan.lane, sc.line - S.what.gap, [[S.what.gap, '#ffffff', 0.34]]);
   tell({
     title: 'Hinner du stanna?',
     text: [`En boll rullar ut ${S.what.gap} meter framför dig.`, also(S.what)],
     more: facts(S.what),
     buttons: [
+      // Neither of them looks like the answer.
       ['Nej', 'no', 1],
-      ['Ja', 'yes'],
+      ['Ja', 'yes', 1],
     ],
   });
 }
@@ -674,7 +697,12 @@ function stopEnd() {
   look('above');
   stopTell();
 }
-/** What the way to a stop was, and the four things to change it with. */
+/** What the law says of the thing that decides: the driver, or else the speed. */
+const LAW = { phone: '4 kap. 10 e §', tired: '3 kap. 1 §' };
+/**
+ * What the way to a stop was, and the four things to change it with. The choices of the one that is open
+ * take the place of the law and the coach, so that the sheet stays as high.
+ */
 function stopTell() {
   const r = S.run,
     { gap, driver, speed } = r.o,
@@ -697,9 +725,9 @@ function stopTell() {
           : `Du behöver ${m(r.need)} meter och har ${gap}.`,
       r.stops
         ? `Du stannar ${m(gap - r.need)} meter före barnet.`
-        : `Framme vid barnet kör du fortfarande ${r.left} km/h.`,
+        : `Du når barnet i ${r.left} km/h.`,
     ],
-    more: `${meter(r)}<div class="lab">Ändra något och prova igen</div>${facts(r.o, S.open || '')}${aid([sc.law])}`,
+    more: `${meter(r)}<div class="lab">Ändra något och prova igen</div>${facts(r.o, S.open || '')}${S.open ? '' : aid([LAW[driver] || sc.law])}`,
     buttons: S.sit.id ? onwards() : [],
   });
 }
@@ -721,8 +749,11 @@ const ready = (sit) => {
   work = work.then(async () => {
     if (wanted !== sit) return;
     S.busy = true;
-    await hold(sit);
-    S.busy = false;
+    try {
+      await hold(sit);
+    } finally {
+      S.busy = false;
+    }
   });
   return work;
 };
@@ -1232,6 +1263,7 @@ const DO = {
   },
   answer = (g) => {
     S.guess = g;
+    show('.around', false);
     S.mode = 'stopRun';
     S.pace = 0.8;
     sheet(null);
@@ -1301,6 +1333,7 @@ function keys() {
 }
 for (const n of ['resize', 'scroll']) seen.addEventListener(n, keys);
 $('#road .offers').innerHTML = offer(LIBRARY.at(-1), 'Göteborg');
+$('#law .tile').innerHTML = scales(28, 1.9);
 for (const [n, on] of [
   ['pointerdown', true],
   ['pointerup', false],
@@ -1403,7 +1436,10 @@ function tick(dt) {
       if (S.t >= len) orderEnd();
     } else if (S.mode === 'stopAsk') {
       S.t += dt;
-      if (S.t >= sc.event + 0.3) stopAsk();
+      if (S.t >= sc.event) {
+        S.t = sc.event;
+        stopAsk();
+      }
     } else if (S.mode === 'stopRun') {
       S.t = Math.min(len, S.t + dt * S.pace);
       if (S.t >= len) stopEnd();

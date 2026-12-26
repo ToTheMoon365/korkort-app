@@ -57,13 +57,13 @@ export class Marks {
     this.once.add(ring);
     this.ring = ring;
   }
-  /** The way to a stop, laid on the road from where the ball came: [metres, colour] one after the other. */
+  /** The way to a stop, laid on the road from where the ball came: [metres, colour, wide] one after the other. */
   strips(x, y, list) {
     this.clear();
     let at = y;
-    for (const [long, colour] of list) {
+    for (const [long, colour, wide = 1.9] of list) {
       if (long < 0.05) continue;
-      const m = flat(new THREE.PlaneGeometry(1.9, long), colour, 0.62);
+      const m = flat(new THREE.PlaneGeometry(wide, long), colour, 0.62);
       m.position.set(x, at + long / 2, 0.02);
       this.once.add(m);
       at += long;

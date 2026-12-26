@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../../../../../../', import.meta.url)),
   cited = new Set(
     readdirSync(page)
       .filter((f) => f.endsWith('.js'))
-      .flatMap((f) => readFileSync(page + f, 'utf8').match(/\d+ kap\. \d+ §/g) || []),
+      .flatMap((f) => readFileSync(page + f, 'utf8').match(/\d+ kap\. \d+(?: [a-z])? §/g) || []),
   ),
   found = {};
 for (const file of readdirSync(folder).filter((f) => f.startsWith('trafikforordningen-'))) {

@@ -26,12 +26,13 @@ function went({ state: s, good, help, miss }) {
   if (s === 'not') return 'Läs lektionen, 5 minuter';
   const times = good + help + miss;
   if (s === 'partly') return `Med hjälp ${help === 1 ? 'en gång' : `${help} gånger`}`;
-  return times === 1 ? 'Rätt på första försöket' : `Rätt alla ${times} gångerna`;
+  if (times === 1) return 'Rätt på första försöket';
+  return times === 2 ? 'Rätt båda gångerna' : `Rätt alla ${NUMBERS[times].toLowerCase()} gångerna`;
 }
 
 /** The page. `solved` is how many of the kind the learner has solved now. */
 export function ending(round, { solved, minutes, today }) {
-  const { all, title } = KINDS[round.kind],
+  const { all } = KINDS[round.kind],
     n = round.first.length,
     { right, stands } = round,
     row = (art, name, line, act) =>
@@ -41,7 +42,7 @@ export function ending(round, { solved, minutes, today }) {
       <p class="psub">${NUMBERS[n]} ${n === 1 ? 'situation' : 'situationer'} på ${minutes} ${minutes === 1 ? 'minut' : 'minuter'}.</p>
       <div class="ehero"><div class="etop"><div><small>På första försöket</small><b>${right} av ${n} rätt</b></div><img src="cards/sim.svg" alt=""></div>
         <div class="meter"><i class="track"><i style="width:${(solved / all) * 100}%"></i></i><em>${solved} av ${all}</em></div>
-        <p>${right ? `Du har löst ${right} till av ${title}` : 'Du får försöka med samma regler igen.'}</p></div>
+        <p>Lösta situationer${right ? `, ${right} fler än förut` : ''}</p></div>
       <section class="card"><h2>Reglerna i omgången</h2>${stands
         .map((q) =>
           row(

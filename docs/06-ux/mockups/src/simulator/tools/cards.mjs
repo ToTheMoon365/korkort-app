@@ -6,7 +6,7 @@
 // They are 3 times as sharp as their size on an iPhone 15, and lie in cards/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { POSTS, SITUATIONS } from '../page/cards.js';
+import { POSTS, ROUNDS, SITUATIONS } from '../page/cards.js';
 import { open } from './chrome.mjs';
 
 const [address, folder, ...named] = process.argv.slice(2);
@@ -20,9 +20,27 @@ const CARD = [353, 180],
   OWN = [326, 205],
   ROW = [48, 48];
 const see = (eye, at, fov) => ({ eye, at, fov });
+const NEAR = {
+    order: see([1, -26, 17], [-0.2, -0.6, 0.4], 29),
+    stop: see([-3, -15, 7], [1.8, -1.8, 0.4], 27),
+  },
+  /** The car has stopped just before the child. It needs more of a road with rain or snow. */
+  STOPPED = { scene: 'skola', kind: 'stop', from: 20, speed: 30, driver: 'fit' },
+  ROOM = { rain: 19, snow: 28 };
 /** `t` is how many seconds into the scene, and `route` draws the learner's way on the road. */
 const PICTURES = [
   ...SITUATIONS.map((q) => ({ ...q, name: q.id, size: CARD, post: POSTS[q.post || q.scene] })),
+  // The end of a round shows a small one of each situation that no card has.
+  ...Object.values(ROUNDS)
+    .flat()
+    .filter((q) => NEAR[q.kind] && !SITUATIONS.includes(q))
+    .map((q) => ({
+      ...q,
+      ...(q.kind === 'stop' && { ...STOPPED, gap: ROOM[q.weather] || 16 }),
+      name: q.id,
+      size: KIND,
+      post: NEAR[q.kind],
+    })),
   {
     name: 'ask',
     scene: 'rondell',
@@ -45,7 +63,7 @@ const PICTURES = [
     scene: 'korsning',
     kind: 'order',
     size: KIND,
-    post: see([1, -26, 17], [-0.2, -0.6, 0.4], 29),
+    post: NEAR.order,
   },
   {
     name: 'kind-choice',
@@ -55,15 +73,7 @@ const PICTURES = [
     size: KIND,
     post: see([10, -42, 12], [2.6, -24.3, 0], 22),
   },
-  {
-    name: 'kind-stop',
-    scene: 'skola',
-    kind: 'stop',
-    from: 20,
-    speed: 30,
-    size: KIND,
-    post: see([-3, -15, 7], [1.8, -1.8, 0.4], 27),
-  },
+  { name: 'kind-stop', ...STOPPED, gap: 16, size: KIND, post: NEAR.stop },
   {
     name: 'own-lanes',
     scene: 'dubbel',

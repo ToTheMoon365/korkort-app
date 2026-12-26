@@ -50,6 +50,7 @@ const CROSSING = meets('crossing', 'right'),
     to: 'W',
   }),
   SCHOOL = stops('school', 'Våt väg', 'En våt skolgata där barn leker.', {
+    from: 2.15,
     weather: 'rain',
     speed: 50,
     other: { speed: 40 },

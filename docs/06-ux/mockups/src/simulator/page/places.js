@@ -354,6 +354,8 @@ export function street({ half = 3.3, lane = 1.65, bay = 2.15, from = -17, to = 1
   };
   return {
     kind: 'street',
+    // Its lamps are out, so in the dark one sees only as far as the headlights reach.
+    unlit: true,
     road,
     paint,
     track,

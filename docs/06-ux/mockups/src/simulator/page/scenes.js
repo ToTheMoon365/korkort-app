@@ -335,7 +335,7 @@ export const SCENES = {
   },
   korsning: {
     kind: 'order',
-    place: ({ meet = 'right' }) => crossing(MEETINGS[meet]),
+    place: ({ meet = 'right' } = {}) => crossing(MEETINGS[meet]),
     close: 17,
     limit: 40,
     made: ['Korsning utan skyltar', 'Du, en taxi och en lastbil', 'Turordningen är kontrollerad'],
@@ -347,8 +347,8 @@ export const SCENES = {
     kind: 'stop',
     place: () => street(),
     limit: 30,
-    // What the scene asks about when the situation says nothing else.
-    asks: { speed: 50, road: 'dry', light: 'day', driver: 'fit', gap: 20 },
+    // What holds when the situation says nothing else.
+    usual: { speed: 50, road: 'dry', light: 'day', driver: 'fit', gap: 20 },
     made: ['Skolgata och parkerade bilar', 'En boll och ett barn', 'Stoppsträckan är räknad'],
     law: '3 kap. 14 §',
     line: 1,
@@ -457,7 +457,7 @@ export const GRIP = { dry: 0.6, rain: 0.4, snow: 0.2, fog: 0.6 },
  * the foot reaches the brake, and to a stop.
  */
 export function stopping(sc, plan, what = {}) {
-  const o = { ...sc.asks, ...what },
+  const o = { ...sc.usual, ...what },
     { speed, road, light, driver, gap } = o,
     v = speed / 3.6,
     a = 9.64 * GRIP[road],

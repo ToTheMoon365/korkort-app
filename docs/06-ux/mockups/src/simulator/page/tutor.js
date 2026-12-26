@@ -116,7 +116,10 @@ export function result(lesson) {
           : 'Bra kört',
     text: rest.length
       ? ''
-      : `${say(lesson.moved || lesson.turned ? 'lane' : 'yield')} ${say(lesson.laps ? 'exit' : 'signal')}`,
+      : [
+          say(lesson.moved || lesson.turned ? 'lane' : 'yield'),
+          say(lesson.laps ? 'exit' : 'signal'),
+        ],
     more: `<div class="seen">${rest
       .map(
         (q, i) =>

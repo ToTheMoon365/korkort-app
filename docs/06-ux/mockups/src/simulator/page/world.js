@@ -62,7 +62,7 @@ export class World {
     SUN.colour.value.copy(l.sunColour).multiplyScalar(l.sunPower / 3.6);
     NIGHT.value = l.night || 0;
     lightWindows(l.night || 0);
-    lampHead.emissiveIntensity = 7 * (l.night || 0);
+    lampHead.emissiveIntensity = this.plan?.unlit ? 0 : 7 * (l.night || 0);
     this.shine();
     if (this.at) this.focus(...this.at);
   }
@@ -71,7 +71,7 @@ export class World {
     const white = WEATHER.snow.value > 0;
     shine(
       this.L.night || 0,
-      (this.lamps || []).map((q) => [...q, white ? 0.5 : 1]),
+      this.plan?.unlit ? [] : (this.lamps || []).map((q) => [...q, white ? 0.5 : 1]),
       white ? beams.map(([x, y, z, k, a]) => [x, y, z, k * 0.55, a]) : beams,
       this.at || [0, 0],
     );

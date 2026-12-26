@@ -25,6 +25,9 @@ export class Camera {
     // Whether the view from above goes with the car, when the learner drives.
     this.goes = false;
     this.shift = [0, 0];
+    // The part of a street that the view from above has to show: how far to the side, from and to.
+    this.stretch = null;
+    this.seen = null;
   }
   /** How far the view from above has moved to keep the car in the picture. It starts and stops softly. */
   after(me, R, dt) {
@@ -76,11 +79,21 @@ export class Camera {
       };
     }
     if (view === 'above') {
-      const R = this.close || p.reach + 6.8,
-        [mx, my] = this.after(me, R, dt),
-        half = Math.atan(Math.tan((22 * Math.PI) / 180) * Math.min(1, W / open)),
-        d = (R / Math.tan(half)) * 0.93,
-        tilt = 0.88;
+      const tilt = 0.88;
+      let mx, my, d;
+      if (this.stretch) {
+        // What is near takes more of the picture than what is far, so its middle is a third of the way.
+        const k = this.seen && this.t === 1 ? Math.min(1, dt * 3) : 1;
+        this.seen = this.stretch.map((v, i) => (this.seen ? mix(this.seen[i], v, k) : v));
+        const [x, from, to] = this.seen;
+        [mx, my, d] = [x, from + (to - from) / 3, Math.max(24, (to - from) * 0.85)];
+      } else {
+        const R = this.close || p.reach + 6.8,
+          half = Math.atan(Math.tan((22 * Math.PI) / 180) * Math.min(1, W / open));
+        this.seen = null;
+        [mx, my] = this.after(me, R, dt);
+        d = (R / Math.tan(half)) * 0.93;
+      }
       return {
         eye: new THREE.Vector3(
           mx - 0.17 * d * Math.cos(tilt),
