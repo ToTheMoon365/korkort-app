@@ -1,7 +1,7 @@
 {
-  "format": 6,
+  "format": 7,
   "number": 1,
-  "builtAt": "2026-12-23T18:49:29.757Z",
+  "builtAt": "2026-12-26T13:48:30.689Z",
   "package": {
     "kind": "package",
     "id": "test",
@@ -308,7 +308,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -487,7 +487,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -650,7 +650,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -829,7 +829,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -976,7 +976,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -1155,7 +1155,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -1318,7 +1318,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -1497,7 +1497,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -1660,7 +1660,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -1855,7 +1855,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2018,7 +2018,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2197,7 +2197,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2360,7 +2360,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2539,7 +2539,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2686,7 +2686,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -2865,7 +2865,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3028,7 +3028,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3207,7 +3207,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3370,7 +3370,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3565,7 +3565,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3728,7 +3728,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -3907,7 +3907,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4070,7 +4070,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4249,7 +4249,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4396,7 +4396,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4575,7 +4575,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4738,7 +4738,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -4917,7 +4917,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5080,7 +5080,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5275,7 +5275,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5449,7 +5449,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5640,7 +5640,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5803,7 +5803,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -5982,7 +5982,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -6129,7 +6129,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -6308,7 +6308,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -6471,7 +6471,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -6650,7 +6650,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -6813,7 +6813,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7008,7 +7008,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7171,7 +7171,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7350,7 +7350,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7513,7 +7513,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7692,7 +7692,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -7839,7 +7839,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8018,7 +8018,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8181,7 +8181,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8360,7 +8360,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8523,7 +8523,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8718,7 +8718,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -8881,7 +8881,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9060,7 +9060,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9223,7 +9223,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9402,7 +9402,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9549,7 +9549,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9728,7 +9728,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -9891,7 +9891,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10070,7 +10070,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10233,7 +10233,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10428,7 +10428,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10591,7 +10591,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10770,7 +10770,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -10933,7 +10933,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11112,7 +11112,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11259,7 +11259,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11438,7 +11438,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11601,7 +11601,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11780,7 +11780,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -11943,7 +11943,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12138,7 +12138,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12301,7 +12301,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12480,7 +12480,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12643,7 +12643,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12822,7 +12822,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -12969,7 +12969,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -13148,7 +13148,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -13311,7 +13311,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -13490,7 +13490,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -13653,7 +13653,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -13848,7 +13848,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14011,7 +14011,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14190,7 +14190,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14353,7 +14353,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14532,7 +14532,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14679,7 +14679,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -14858,7 +14858,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -15021,7 +15021,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -15200,7 +15200,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -15363,7 +15363,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "question",
@@ -15569,7 +15569,7 @@
           }
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     }
   ],
   "roadSigns": [
@@ -15696,7 +15696,7 @@
         "test-sign-02",
         "test-sign-03"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -15818,7 +15818,7 @@
       },
       "image": "media/sign-z2.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -15940,7 +15940,7 @@
       },
       "image": "media/sign-z3.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16062,7 +16062,7 @@
       },
       "image": "media/sign-z4.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16184,7 +16184,7 @@
       },
       "image": "media/sign-z5.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16306,7 +16306,7 @@
       },
       "image": "media/sign-z6.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16430,7 +16430,7 @@
       "similar": [
         "test-sign-11"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16552,7 +16552,7 @@
       },
       "image": "media/sign-z8.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16674,7 +16674,7 @@
       },
       "image": "media/sign-z9.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16796,7 +16796,7 @@
       },
       "image": "media/sign-z10.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -16918,7 +16918,7 @@
       },
       "image": "media/sign-z11.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "road-sign",
@@ -17040,7 +17040,7 @@
       },
       "image": "media/sign-z12.svg",
       "similar": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     }
   ],
   "theorySections": [
@@ -17161,7 +17161,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 1.1 ilaa 1.8."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "theory-section",
@@ -17280,7 +17280,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 1.9 ilaa 1.15."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "theory-section",
@@ -17399,7 +17399,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 2.1 ilaa 2.8."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "theory-section",
@@ -17518,7 +17518,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 2.9 ilaa 2.15."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "theory-section",
@@ -17637,7 +17637,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 3.1 ilaa 3.8."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "theory-section",
@@ -17756,7 +17756,7 @@
         "so": "Qaybtan waxay sharraxaysaa xeerarka tijaabada 3.9 ilaa 3.15."
       },
       "images": [],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     }
   ],
   "moments": [
@@ -17883,7 +17883,7 @@
         "1-2-1",
         "1-3-1"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18007,7 +18007,7 @@
       "goals": [
         "1-2-2"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18131,7 +18131,7 @@
       "goals": [
         "1-2-3"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18255,7 +18255,7 @@
       "goals": [
         "2-2-1"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18379,7 +18379,7 @@
       "goals": [
         "2-2-2"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18503,7 +18503,7 @@
       "goals": [
         "2-2-3"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18627,7 +18627,7 @@
       "goals": [
         "3-2-1"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18751,7 +18751,7 @@
       "goals": [
         "3-2-2"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "moment",
@@ -18875,7 +18875,7 @@
       "goals": [
         "3-2-3"
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     }
   ],
   "lessons": [
@@ -19207,7 +19207,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -19527,7 +19527,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -19847,7 +19847,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -20177,7 +20177,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -20497,7 +20497,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -20817,7 +20817,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -21147,7 +21147,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -21467,7 +21467,7 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     },
     {
       "kind": "lesson",
@@ -21787,10 +21787,1531 @@
           ]
         }
       ],
-      "publishedAt": "2026-12-23T18:49:29.757Z"
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    }
+  ],
+  "situations": [
+    {
+      "kind": "situation",
+      "id": "test-situation-1",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-01",
+      "task": "order",
+      "summary": {
+        "sv": "Tre möts i en korsning utan skyltar.",
+        "en": "Three meet at a junction without signs.",
+        "ar": "ثلاثة يلتقون عند تقاطع بلا لافتات مرورية.",
+        "so": "Saddex baa ku kulma isgoys aan lahayn calaamado waddo."
+      },
+      "place": {
+        "signs": {},
+        "turned": 0
+      },
+      "light": "day",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "truck",
+          "kind": "truck",
+          "from": "west",
+          "to": "east"
+        }
+      ],
+      "order": [
+        "taxi",
+        "you",
+        "truck"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-2",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-02",
+      "task": "order",
+      "summary": {
+        "sv": "En cyklist och en buss i en korsning.",
+        "en": "A cyclist and a bus at a junction.",
+        "ar": "راكب دراجة وحافلة عند تقاطع.",
+        "so": "Baaskiil-wade iyo bas baa isgoys jooga."
+      },
+      "place": {
+        "signs": {},
+        "turned": 1
+      },
+      "light": "day",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "bike",
+          "kind": "bike",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "bus",
+          "kind": "bus",
+          "from": "west",
+          "to": "east"
+        }
+      ],
+      "order": [
+        "bike",
+        "you",
+        "bus"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-3",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 21 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-03",
+      "task": "order",
+      "summary": {
+        "sv": "Din väg korsar en större väg.",
+        "en": "Your road crosses a larger road.",
+        "ar": "طريقك يقطع طريقًا أكبر.",
+        "so": "Waddadaadu waxay gudubtaa waddo ka weyn."
+      },
+      "place": {
+        "signs": {
+          "south": "B1",
+          "east": "B4",
+          "north": "B1",
+          "west": "B4"
+        },
+        "turned": 2
+      },
+      "light": "day",
+      "weather": "rain",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "bus",
+          "kind": "bus",
+          "from": "east",
+          "to": "west"
+        },
+        {
+          "id": "truck",
+          "kind": "truck",
+          "from": "west",
+          "to": "east"
+        }
+      ],
+      "order": [
+        "bus",
+        "truck",
+        "you"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-4",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 24 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-04",
+      "task": "order",
+      "summary": {
+        "sv": "En buss kommer emot dig.",
+        "en": "A bus is coming towards you.",
+        "ar": "حافلة تأتي نحوك.",
+        "so": "Bas baa kaa soo horjeeda."
+      },
+      "place": {
+        "signs": {},
+        "turned": 3
+      },
+      "light": "dusk",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "west",
+          "to": "south"
+        },
+        {
+          "id": "bus",
+          "kind": "bus",
+          "from": "north",
+          "to": "south"
+        }
+      ],
+      "order": [
+        "taxi",
+        "bus",
+        "you"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-5",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-05",
+      "task": "order",
+      "summary": {
+        "sv": "En cyklist och en taxi i en korsning.",
+        "en": "A cyclist and a taxi at a junction.",
+        "ar": "راكب دراجة وسيارة أجرة عند تقاطع.",
+        "so": "Baaskiil-wade iyo taksi baa isgoys jooga."
+      },
+      "place": {
+        "signs": {},
+        "turned": 1
+      },
+      "light": "day",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "bike",
+          "kind": "bike",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "north",
+          "to": "south"
+        }
+      ],
+      "order": [
+        "you",
+        "bike",
+        "taxi"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-6",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 19 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 24 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-06",
+      "task": "order",
+      "summary": {
+        "sv": "Tre möts vid en större väg.",
+        "en": "Three meet at a larger road.",
+        "ar": "ثلاثة يلتقون عند طريق أكبر.",
+        "so": "Saddex baa ku kulma waddo weyn."
+      },
+      "place": {
+        "signs": {
+          "south": "B4",
+          "east": "B2",
+          "north": "B4",
+          "west": "B2"
+        },
+        "turned": 0
+      },
+      "light": "day",
+      "weather": "snow",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "id": "truck",
+          "kind": "truck",
+          "from": "north",
+          "to": "south"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "east",
+          "to": "west"
+        }
+      ],
+      "order": [
+        "truck",
+        "you",
+        "taxi"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-7",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 21 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 21 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-07",
+      "task": "order",
+      "summary": {
+        "sv": "Du ska ut på en större väg.",
+        "en": "You are going out onto a larger road.",
+        "ar": "أنت خارج إلى طريق أكبر.",
+        "so": "Waxaad u baxaysaa waddo ka weyn."
+      },
+      "place": {
+        "signs": {
+          "south": "B1",
+          "east": "B4",
+          "north": "B1",
+          "west": "B4"
+        },
+        "turned": 3
+      },
+      "light": "day",
+      "weather": "fog",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "truck",
+          "kind": "truck",
+          "from": "east",
+          "to": "west"
+        }
+      ],
+      "order": [
+        "taxi",
+        "truck",
+        "you"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-8",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 19 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 19 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-08",
+      "task": "order",
+      "summary": {
+        "sv": "En väg med en skylt som säger stopp.",
+        "en": "A road with a sign that says stop.",
+        "ar": "طريق عليه لافتة تقول قف.",
+        "so": "Waddo leh calaamad oranaysa joogso."
+      },
+      "place": {
+        "signs": {
+          "south": "B2",
+          "east": "B4",
+          "north": "B2",
+          "west": "B4"
+        },
+        "turned": 1
+      },
+      "light": "night",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "north"
+        },
+        {
+          "id": "bus",
+          "kind": "bus",
+          "from": "west",
+          "to": "east"
+        },
+        {
+          "id": "taxi",
+          "kind": "taxi",
+          "from": "east",
+          "to": "west"
+        }
+      ],
+      "order": [
+        "bus",
+        "taxi",
+        "you"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
+    },
+    {
+      "kind": "situation",
+      "id": "test-situation-9",
+      "package": "test",
+      "version": 1,
+      "state": "approved",
+      "sources": [
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 18 §"
+        },
+        {
+          "name": "Trafikförordningen",
+          "number": "1998:1276",
+          "section": "3 kap. 24 §"
+        }
+      ],
+      "origin": {
+        "work": "original",
+        "ai": false
+      },
+      "verifications": [
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "sv",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "en",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "ar",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "original",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 18 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "version": 1,
+          "language": "so",
+          "against": "Trafikförordningen (1998:1276) 3 kap. 24 §",
+          "result": "passed",
+          "verifier": {
+            "kind": "agent",
+            "name": "test-verifier",
+            "model": "test-model"
+          },
+          "at": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "knowledgePoint": "kp-1-09",
+      "task": "order",
+      "summary": {
+        "sv": "En lastbil kommer emot dig.",
+        "en": "A lorry is coming towards you.",
+        "ar": "شاحنة تأتي نحوك.",
+        "so": "Gaari xamuul ah baa kaa soo horjeeda."
+      },
+      "place": {
+        "signs": {},
+        "turned": 2
+      },
+      "light": "day",
+      "weather": "dry",
+      "roadUsers": [
+        {
+          "id": "you",
+          "kind": "car",
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "id": "bike",
+          "kind": "bike",
+          "from": "west",
+          "to": "south"
+        },
+        {
+          "id": "truck",
+          "kind": "truck",
+          "from": "north",
+          "to": "south"
+        }
+      ],
+      "order": [
+        "bike",
+        "truck",
+        "you"
+      ],
+      "publishedAt": "2026-12-26T13:48:30.689Z"
     }
   ],
   "provisions": [
+    {
+      "kind": "provision",
+      "id": "test-trafikforordningen-3-18",
+      "package": "test",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 18 §",
+      "wording": "När två fordons kurser skär varandra har förare väjningsplikt mot det fordon som närmar sig från höger utom i de fall som avses i 21-23 §§.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "test-trafikforordningen-3-19",
+      "package": "test",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 19 §",
+      "wording": "En förare som har stopplikt eller skall stanna på grund av trafiksignal skall stanna vid stopplinje. Om stopplinje saknas skall föraren stanna omedelbart före signalen eller innan föraren kör in på den korsande vägen, leden eller spårområdet.\n\nBestämmelserna i 5 § andra stycket gäller även förare som har stopplikt.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "test-trafikforordningen-3-21",
+      "package": "test",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 21 §",
+      "wording": "En förare som från en väg kör in på en annan väg som är huvudled, motorväg eller motortrafikled och där accelerationsfält saknas, har väjningsplikt mot fordon på den väg föraren kör in på. Väjningsplikten gäller dock inte där föraren kommer in på huvudleden, motorvägen eller motortrafikleden utan att byta körfält.\n\nEn förare har också väjningsplikt mot varje fordon vars kurs skär den egna kursen när föraren kommer in på en väg\n\n1. från en parkeringsplats, en fastighet, en bensinstation eller från något annat liknande område i anslutning till vägen,\n\n2. från en stig, en ägoväg eller någon annan liknande utfartsväg,\n\n3. från en cykelbana, en gågata, ett gångfartsområde, en cykelgata eller från terräng, eller\n\n4. efter att ha korsat en gång- eller cykelbana.\n\nEn förare har dessutom väjningsplikt mot fordon på en körbana när föraren kommer in på den från en vägren eller från en sådan cykelbana som är en del av vägen.\n\nVäjningsplikten enligt första och andra styckena gäller inte cyklande och förare av moped klass II som ska korsa en körbana eller cykelbana på en cykelöverfart.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
+    {
+      "kind": "provision",
+      "id": "test-trafikforordningen-3-24",
+      "package": "test",
+      "name": "Trafikförordningen",
+      "number": "1998:1276",
+      "section": "3 kap. 24 §",
+      "wording": "En förare som skall svänga i en vägkorsning eller skall lämna eller korsa den körbana han eller hon färdas på skall förvissa sig om att det kan ske utan hinder för mötande trafik eller för trafikanterna på den körbana som föraren avser att köra in på.",
+      "source": "https://data.riksdagen.se/dokument/sfs-1998-1276.text",
+      "retrieved": "2026-12-10"
+    },
     {
       "kind": "provision",
       "id": "testforordningen-1-1",
@@ -22422,757 +23943,811 @@
   "published": {
     "lesson/test-lesson-1-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1d8bf1c4480790"
       }
     },
     "lesson/test-lesson-1-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1937ac31cecf80"
       }
     },
     "lesson/test-lesson-1-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1e3bf68fcbce1d"
       }
     },
     "lesson/test-lesson-2-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0ca1ac9b6b631c"
       }
     },
     "lesson/test-lesson-2-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "09b5e0fb9b171a"
       }
     },
     "lesson/test-lesson-2-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0862644b2419d8"
       }
     },
     "lesson/test-lesson-3-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "07ceda0664ec51"
       }
     },
     "lesson/test-lesson-3-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "03125a5ca0b666"
       }
     },
     "lesson/test-lesson-3-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "16e5a9eae5010e"
       }
     },
     "moment/test-moment-1-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "199d32a595a9fa"
       }
     },
     "moment/test-moment-1-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "007b45927f46f3"
       }
     },
     "moment/test-moment-1-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "15db25a66fbb63"
       }
     },
     "moment/test-moment-2-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1bf3cb994adc0a"
       }
     },
     "moment/test-moment-2-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "01006ab2aa5bb8"
       }
     },
     "moment/test-moment-2-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "08de0f3d26535b"
       }
     },
     "moment/test-moment-3-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0d8a90a3c71a97"
       }
     },
     "moment/test-moment-3-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1b88a43d36ae5e"
       }
     },
     "moment/test-moment-3-3": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "033904be7a1f64"
       }
     },
     "question/test-q-1-01": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1778a06dd9f70e"
       }
     },
     "question/test-q-1-02": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "063e5c77d511cc"
       }
     },
     "question/test-q-1-03": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0a2e00a1f0a906"
       }
     },
     "question/test-q-1-04": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0195c351d38c91"
       }
     },
     "question/test-q-1-05": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1412a501b0da09"
       }
     },
     "question/test-q-1-06": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "12945d60f226c3"
       }
     },
     "question/test-q-1-07": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1f486527f463a0"
       }
     },
     "question/test-q-1-08": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "04506102655cf0"
       }
     },
     "question/test-q-1-09": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "14375553bd24c0"
       }
     },
     "question/test-q-1-10": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1c1fa273d734e0"
       }
     },
     "question/test-q-1-11": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "036d671c8e64ab"
       }
     },
     "question/test-q-1-12": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1e56f2ae436fd5"
       }
     },
     "question/test-q-1-13": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1adb8a82d52201"
       }
     },
     "question/test-q-1-14": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1a3f5fc0ba0882"
       }
     },
     "question/test-q-1-15": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "00893516ecd3e8"
       }
     },
     "question/test-q-1-16": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "05bf31eba84ba2"
       }
     },
     "question/test-q-1-17": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0d848d7637e45e"
       }
     },
     "question/test-q-1-18": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0263b31f7dfc3f"
       }
     },
     "question/test-q-1-19": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1d31cd48d6a458"
       }
     },
     "question/test-q-1-20": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "187e807e1ceb73"
       }
     },
     "question/test-q-1-21": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "00ee7575ac8f2e"
       }
     },
     "question/test-q-1-22": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0d7c966954b1c6"
       }
     },
     "question/test-q-1-23": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "059afc7f78a0f2"
       }
     },
     "question/test-q-1-24": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0416bbae26e140"
       }
     },
     "question/test-q-1-25": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "16122a8c691c02"
       }
     },
     "question/test-q-1-26": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1fc0462176e2c8"
       }
     },
     "question/test-q-1-27": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1efbfc3a67a976"
       }
     },
     "question/test-q-1-28": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "044c90cee6568b"
       }
     },
     "question/test-q-1-29": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0f17ce5105097f"
       }
     },
     "question/test-q-1-30": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "01f1427a022dbe"
       }
     },
     "question/test-q-2-01": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "15bcec2023996f"
       }
     },
     "question/test-q-2-02": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "07c036a54b761c"
       }
     },
     "question/test-q-2-03": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "122eb375acab2e"
       }
     },
     "question/test-q-2-04": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1ba6765df8a156"
       }
     },
     "question/test-q-2-05": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1ff22fa4ebdcb1"
       }
     },
     "question/test-q-2-06": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1a3e95bda6a7a4"
       }
     },
     "question/test-q-2-07": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "135f25f80ee58c"
       }
     },
     "question/test-q-2-08": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "117442be2d736c"
       }
     },
     "question/test-q-2-09": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "179aa268645d1e"
       }
     },
     "question/test-q-2-10": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0b0efba97661c7"
       }
     },
     "question/test-q-2-11": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "168b6fb002b259"
       }
     },
     "question/test-q-2-12": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0344f9c6529f2e"
       }
     },
     "question/test-q-2-13": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0a49eff4f0b602"
       }
     },
     "question/test-q-2-14": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1fcdf8f46e87ca"
       }
     },
     "question/test-q-2-15": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0e65bdc195dc21"
       }
     },
     "question/test-q-2-16": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1c2eef0fb7153d"
       }
     },
     "question/test-q-2-17": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0e2e4fc95fb411"
       }
     },
     "question/test-q-2-18": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "18e7460893a22f"
       }
     },
     "question/test-q-2-19": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0b8cad84414ec9"
       }
     },
     "question/test-q-2-20": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0efea6455d8627"
       }
     },
     "question/test-q-2-21": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "07cff43b5397e5"
       }
     },
     "question/test-q-2-22": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "00813a081a925d"
       }
     },
     "question/test-q-2-23": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "061cd2367de301"
       }
     },
     "question/test-q-2-24": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1d9bcfc3131845"
       }
     },
     "question/test-q-2-25": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0925852c917232"
       }
     },
     "question/test-q-2-26": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1f3c61467da1f8"
       }
     },
     "question/test-q-2-27": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0bda1838b2a074"
       }
     },
     "question/test-q-2-28": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0736b73244aa41"
       }
     },
     "question/test-q-2-29": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "04a6c4c97eac97"
       }
     },
     "question/test-q-2-30": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "07d543a4c14f0e"
       }
     },
     "question/test-q-3-01": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0cc24876299122"
       }
     },
     "question/test-q-3-02": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "15fd95fc6ee089"
       }
     },
     "question/test-q-3-03": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0c2c47011082f6"
       }
     },
     "question/test-q-3-04": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "16bfb7ada3f966"
       }
     },
     "question/test-q-3-05": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0ac466aaf5ed7f"
       }
     },
     "question/test-q-3-06": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "04ad1834074ecb"
       }
     },
     "question/test-q-3-07": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0d521c85bf07f5"
       }
     },
     "question/test-q-3-08": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1013c8ea0f223d"
       }
     },
     "question/test-q-3-09": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1e6ddbc3801374"
       }
     },
     "question/test-q-3-10": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0792efd9b7d621"
       }
     },
     "question/test-q-3-11": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "09e398c002fd86"
       }
     },
     "question/test-q-3-12": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1e27ca6336b5bc"
       }
     },
     "question/test-q-3-13": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0e7d3e48f85397"
       }
     },
     "question/test-q-3-14": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0c44fc65dfd5a5"
       }
     },
     "question/test-q-3-15": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "15af1b7eb1717c"
       }
     },
     "question/test-q-3-16": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "01889350cd0f75"
       }
     },
     "question/test-q-3-17": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "196d7f3fdb5970"
       }
     },
     "question/test-q-3-18": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "059ab266946652"
       }
     },
     "question/test-q-3-19": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "043f4ae0384c0b"
       }
     },
     "question/test-q-3-20": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0938d936b8a430"
       }
     },
     "question/test-q-3-21": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "153f2d670d201c"
       }
     },
     "question/test-q-3-22": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1fd6962332760c"
       }
     },
     "question/test-q-3-23": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "01fddd196efed0"
       }
     },
     "question/test-q-3-24": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "17c6bfb42d718a"
       }
     },
     "question/test-q-3-25": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "16f59f2f9ca1f2"
       }
     },
     "question/test-q-3-26": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "082b699ce7988d"
       }
     },
     "question/test-q-3-27": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0a4fbe76501d25"
       }
     },
     "question/test-q-3-28": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "19643f43603c01"
       }
     },
     "question/test-q-3-29": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0df73f90888c4e"
       }
     },
     "question/test-q-3-30": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0501f077be4d4a"
       }
     },
     "road-sign/test-sign-01": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "05154aaedaa164"
       }
     },
     "road-sign/test-sign-02": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "12ee6d3415ae3c"
       }
     },
     "road-sign/test-sign-03": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1204d77e2109b0"
       }
     },
     "road-sign/test-sign-04": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "072c0b7b2b903d"
       }
     },
     "road-sign/test-sign-05": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "18d195b04e403c"
       }
     },
     "road-sign/test-sign-06": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "173dd658087020"
       }
     },
     "road-sign/test-sign-07": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "06bba065ec429a"
       }
     },
     "road-sign/test-sign-08": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "18bcf6dcc0622b"
       }
     },
     "road-sign/test-sign-09": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1cae4159bea641"
       }
     },
     "road-sign/test-sign-10": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "030286c836b032"
       }
     },
     "road-sign/test-sign-11": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "197924478f9775"
       }
     },
     "road-sign/test-sign-12": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1143e0e9b5f32e"
+      }
+    },
+    "situation/test-situation-1": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "1affba11c9def6"
+      }
+    },
+    "situation/test-situation-2": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "00cf126425c203"
+      }
+    },
+    "situation/test-situation-3": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "0049ebbdf8b094"
+      }
+    },
+    "situation/test-situation-4": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "04d094faaf9b94"
+      }
+    },
+    "situation/test-situation-5": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "1dea3440f2f34e"
+      }
+    },
+    "situation/test-situation-6": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "003af6e81d3fd7"
+      }
+    },
+    "situation/test-situation-7": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "06d52ed7a54d55"
+      }
+    },
+    "situation/test-situation-8": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "0784e9af1433dc"
+      }
+    },
+    "situation/test-situation-9": {
+      "1": {
+        "at": "2026-12-26T13:48:30.689Z",
+        "fingerprint": "1d1ff609fa9560"
       }
     },
     "theory-section/test-theory-1-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "184dcf28d9ca4c"
       }
     },
     "theory-section/test-theory-1-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "02a6bbe0ef1745"
       }
     },
     "theory-section/test-theory-2-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1212185e61ea40"
       }
     },
     "theory-section/test-theory-2-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "13c6226ace6222"
       }
     },
     "theory-section/test-theory-3-1": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "0ebbd85838e686"
       }
     },
     "theory-section/test-theory-3-2": {
       "1": {
-        "at": "2026-12-23T18:49:29.757Z",
+        "at": "2026-12-26T13:48:30.689Z",
         "fingerprint": "1c54d5c35d55e5"
       }
     }

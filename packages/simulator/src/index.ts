@@ -2,7 +2,14 @@
 // how everyone drives. It draws nothing (ADR-013).
 export { crossingOf, wayStart, type Crossing } from './crossing.ts';
 export { clamp, mix, smooth, type Point, type Shape } from './geometry.ts';
-export { momentsAt, playMistake, playOrder, type Moment, type Playback } from './playback.ts';
+export {
+  momentsAt,
+  playMistake,
+  playOrder,
+  showsWhy,
+  type Moment,
+  type Playback,
+} from './playback.ts';
 export {
   RightOfWay,
   ordersOf,

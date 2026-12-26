@@ -10,7 +10,7 @@ import {
   type Scene,
   type Turn,
 } from './scene.ts';
-import { meetingOf, sizes, type Mover } from './traffic.ts';
+import { meetingOf, sizes, speedsAlong, type Mover } from './traffic.ts';
 
 /** The rules by which one yields in a crossing. */
 export const yieldRules = ['rightHand', 'leftTurn', 'giveWay', 'stop'] as const;
@@ -176,13 +176,15 @@ export class RightOfWay {
 /** Someone who stands at the line of the crossing, ready to drive. */
 function atTheLine(crossing: Crossing, user: RoadUser): Waiting {
   const size = sizes[user.kind];
+  const way = crossing.way(user.from, user.to);
   return {
     id: user.id,
     kind: user.kind,
     user,
     size,
-    way: crossing.way(user.from, user.to),
-    top: user.kind === 'bike' ? 5 : 8.5,
+    way,
+    // In m/s: 18 km/h for a cyclist, and 31 for the others.
+    allowed: speedsAlong(way, user.kind, user.kind === 'bike' ? 5 : 8.5),
     at: wayStart - crossing.line - size.front,
     speed: 0,
     pull: 0,

@@ -47,8 +47,9 @@ The repository is a pnpm workspace with one app, one service, the shared package
 | The domain rules without a user interface: the exam's assembly, mastery, spaced repetition, readiness, study time and the plan's engine (`plan.ts`: `nextStep`, `sessionPlan` and `dailyGoal`) | `packages/core/src/` |
 | The store on the device in SQLite: the content releases, the answers, the checks, the exams, the study time, the saved questions, the purchases and the outbox of the sync | `packages/local-store/src/` |
 | The content schema and its checks, for the content build, the API and the app | `packages/content-schema/src/` |
+| The engine of the simulator without a picture: the crossing, who drives first by the rules, and how everyone drives (ADR-013) | `packages/simulator/src/` |
 | The AI coach's gateway: the question check, the grounded request, the limits and the cost cap | `packages/coach/src/` |
-| The synthetic test package: 90 questions and 9 moments in 3 test areas | `packages/test-package/`, in the app's development build as `apps/learner/src/dev/test-release.json` |
+| The synthetic test package: 90 questions and 9 moments in 3 test areas, and 9 traffic situations | `packages/test-package/`, in the app's development build as `apps/learner/src/dev/test-release.json` |
 | The API: accounts, entitlements, the sync, the content releases, the payments and the AI gateway | `services/api/src/` |
 | The content of car B in Sweden | `content/se-b/` |
 | The tools behind the `pnpm` scripts: the trace, the git checks, the texts, the licences and trackers, the content build, the admin commands and the AI evaluation | `tools/` |

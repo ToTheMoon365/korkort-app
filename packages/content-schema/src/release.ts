@@ -8,6 +8,7 @@ import {
   provisionSchema,
   questionSchema,
   roadSignSchema,
+  situationSchema,
   theorySectionSchema,
   type ContentItem,
   type ContentPackage,
@@ -17,6 +18,7 @@ import {
   type Provision,
   type Question,
   type RoadSign,
+  type Situation,
 } from './schema.ts';
 import { formatSourceReference } from './sources.ts';
 
@@ -25,11 +27,11 @@ import { formatSourceReference } from './sources.ts';
  * shapes apart. Format 2 added the category and meaning of each road sign and
  * the road sign categories of the package (WP-014), format 3 the free tier
  * of the package (WP-085), format 4 its moments (WP-124), format 5 the
- * lessons of the moments with their checks (WP-129), and format 6 the signs
- * that are easily confused, and the description and the moment of each road
- * sign category (WP-154).
+ * lessons of the moments with their checks (WP-129), format 6 the signs that
+ * are easily confused, and the description and the moment of each road sign
+ * category (WP-154), and format 7 the traffic situations (WP-102).
  */
-export const releaseFormat = 6;
+export const releaseFormat = 7;
 
 /** An item version in a release, with the time from which it is published (SWR-CMS-028). */
 export type Released<Item> = Item & { publishedAt: string };
@@ -63,6 +65,8 @@ export const releaseSchema = z.strictObject({
   moments: z.array(momentSchema.extend(publishedAt)),
   /** The lessons of the moments, each with its check (SWR-CMS-010, SWR-CMS-058). */
   lessons: z.array(lessonSchema.extend(publishedAt)),
+  /** The traffic situations of the simulator (SWR-CMS-073). */
+  situations: z.array(situationSchema.extend(publishedAt)),
   /** The wording of every provision that the released items cite (SWR-CMS-004). */
   provisions: z.array(provisionSchema),
   /**
@@ -142,7 +146,8 @@ export interface ReleaseResult {
  *   areas, and has a place in the book and in the plan of its own
  *   (SWR-CMS-055).
  * - The knowledge point of every released question belongs to exactly one
- *   released moment (SWR-CMS-011).
+ *   released moment (SWR-CMS-011), and so does that of every released traffic
+ *   situation (SWR-CMS-074).
  * - Every moment covers goals of the package's course plan, and every goal
  *   is covered by a released moment (SWR-CMS-056, SWR-CMS-057).
  *
@@ -188,6 +193,7 @@ export function buildRelease(
   const roadSigns = byId(released.filter((item) => item.kind === 'road-sign'));
   const moments = byId(released.filter((item) => item.kind === 'moment'));
   const lessons = byId(released.filter((item) => item.kind === 'lesson'));
+  const situations = byId(released.filter((item) => item.kind === 'situation'));
   problems.push(...checkQuestionsBelong(definition, questions));
   problems.push(...checkKnowledgePoints(definition, questions));
   problems.push(...checkSignCategories(definition, roadSigns, moments));
@@ -197,6 +203,7 @@ export function buildRelease(
   problems.push(...checkMomentsOfQuestions(questions, moments));
   problems.push(...checkCoursePlan(definition, content.coursePlan, moments));
   problems.push(...checkLessons(definition, lessons, moments));
+  problems.push(...checkSituations(definition, situations, moments));
   const provisions = citedProvisions(released, content.provisions, problems);
 
   const release: ContentRelease = {
@@ -209,6 +216,7 @@ export function buildRelease(
     theorySections: byId(released.filter((item) => item.kind === 'theory-section')),
     moments,
     lessons,
+    situations,
     provisions,
     published,
   };
@@ -247,6 +255,7 @@ function stillPublished(
     ...previous.theorySections,
     ...previous.moments,
     ...previous.lessons,
+    ...previous.situations,
   ];
   return earlier.filter((item) => {
     const key = itemKey(item);
@@ -293,6 +302,32 @@ function checkLessons(
     taught.set(lesson.moment, lesson.id);
   }
   return problems;
+}
+
+/**
+ * A traffic situation belongs to the package (SWR-CMS-067), and its knowledge
+ * point to a released moment, so that it counts there and opens its lesson
+ * (SWR-CMS-074).
+ */
+function checkSituations(
+  definition: ContentPackage,
+  situations: Situation[],
+  moments: Moment[],
+): ContentProblem[] {
+  const taught = new Set(moments.flatMap(({ knowledgePoints }) => knowledgePoints));
+  return situations.flatMap((situation) => {
+    const { id, package: owner, knowledgePoint } = situation;
+    const problems: ContentProblem[] = [];
+    if (owner !== definition.id) {
+      const message = `belongs to package ${owner}, but the folder holds package ${definition.id}`;
+      problems.push({ item: id, path: 'package', message, requirement: 'SWR-CMS-067' });
+    }
+    if (!taught.has(knowledgePoint)) {
+      const message = `has knowledge point ${knowledgePoint}, which belongs to no moment`;
+      problems.push({ item: id, path: 'knowledgePoint', message, requirement: 'SWR-CMS-074' });
+    }
+    return problems;
+  });
 }
 
 /** A question belongs to the package and to one of its test areas (SWR-CMS-023). */

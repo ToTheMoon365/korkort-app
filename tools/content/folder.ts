@@ -83,6 +83,7 @@ export function mediaFiles(item: ContentItem): string[] {
     case 'theory-section':
       return item.images.map(({ file }) => file);
     case 'moment':
+    case 'situation':
       return [];
     case 'lesson':
       return [

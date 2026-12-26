@@ -14,7 +14,6 @@ import {
   type Database,
   type NewSignAnswer,
 } from '../src/index.ts';
-import { steps } from '../src/migrations.ts';
 
 import { memoryDatabase } from './sqlite.ts';
 
@@ -136,11 +135,15 @@ describe('the answers about road signs (SWR-APP-276)', () => {
   });
 
   it('gets its table in a store that an earlier version of the app made, and keeps what the store has', () => {
-    const db = memoryDatabase();
-    databases.push(db);
-    for (const step of steps.slice(0, 11)) db.execSync(step);
-    db.execSync('PRAGMA user_version = 11');
-    installRelease(db, signRelease(), '2026-12-23T11:00:00.000Z');
+    const db = storeWithSigns();
+    // The store as version 11 of the schema had it.
+    db.execSync(`
+      DROP TABLE situations;
+      DROP TABLE ended_access;
+      DROP TABLE purchases;
+      DROP TABLE sign_answers;
+      PRAGMA user_version = 11;
+    `);
     migrate(db);
     expect(publishedRoadSigns(db, 'test')).toHaveLength(testPackage.roadSigns.length);
     recordSignAnswer(db, wrongAnswer, { now: start, random });

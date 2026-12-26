@@ -1,3 +1,4 @@
+import { lights, prioritySigns, roadUserKinds, roads, weathers } from '@teoriproffs/simulator';
 import { z } from 'zod';
 
 import { contentLanguages, type ContentLanguage } from './languages.ts';
@@ -264,6 +265,44 @@ export const lessonSchema = z.strictObject({
   check: z.array(checkQuestionSchema),
 });
 
+// Traffic situations.
+
+/** A road user of a situation, who comes to the crossing on one road and leaves it by another. */
+const roadUserSchema = z.strictObject({
+  /** The learner's own car has the ID you. */
+  id: slug,
+  kind: z.enum(roadUserKinds),
+  from: z.enum(roads),
+  to: z.enum(roads),
+});
+
+/**
+ * A traffic situation of the simulator (SWR-CMS-067): a scene as a
+ * description, which the app draws in 3D (ADR-013), and what the learner does
+ * in it. The content checks play each one with the same rules as the app.
+ */
+export const situationSchema = z.strictObject({
+  kind: z.literal('situation'),
+  ...itemFields,
+  /** The knowledge point that the situation trains. It belongs to a moment, as that of a question does. */
+  knowledgePoint: slug,
+  /** What the learner does. In `order` the learner says who drives first, and who after that. */
+  task: z.literal('order'),
+  /** The scene in one sentence, for example Three meet in a crossing without signs. */
+  summary: localizedTextSchema,
+  place: z.strictObject({
+    /** The sign at the crossing on each road that has one, by its code. */
+    signs: z.partialRecord(z.enum(roads), z.enum(prioritySigns)).default({}),
+    /** How many quarters the houses and gardens are turned, so that the same crossing looks like another one. */
+    turned: count.min(0).max(3).default(0),
+  }),
+  light: z.enum(lights).default('day'),
+  weather: z.enum(weathers).default('dry'),
+  roadUsers: z.array(roadUserSchema).min(2, { error: 'needs at least two road users' }),
+  /** An order in which the road users may drive, by their IDs (SWR-CMS-068). */
+  order: z.array(slug),
+});
+
 /** A goal of a course plan with the chapter and the section that it comes from (SWR-CMS-056). */
 const coursePlanGoalSchema = z.strictObject({
   /**
@@ -429,6 +468,7 @@ export const contentItemSchema = z.discriminatedUnion('kind', [
   theorySectionSchema,
   momentSchema,
   lessonSchema,
+  situationSchema,
 ]);
 
 /** Everything that a content file can hold: one item, a provision, the course plan or the package definition. */
@@ -438,6 +478,7 @@ export const contentFileSchema = z.discriminatedUnion('kind', [
   theorySectionSchema,
   momentSchema,
   lessonSchema,
+  situationSchema,
   provisionSchema,
   coursePlanSchema,
   packageSchema,
@@ -457,6 +498,7 @@ export type Moment = z.output<typeof momentSchema>;
 export type Lesson = z.output<typeof lessonSchema>;
 export type LessonBlock = z.output<typeof lessonBlockSchema>;
 export type CheckQuestion = z.output<typeof checkQuestionSchema>;
+export type Situation = z.output<typeof situationSchema>;
 export type CoursePlan = z.output<typeof coursePlanSchema>;
 export type CoursePlanGoal = z.output<typeof coursePlanGoalSchema>;
 export type ExamFormat = z.output<typeof examFormatSchema>;

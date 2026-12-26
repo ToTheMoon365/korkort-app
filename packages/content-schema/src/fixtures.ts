@@ -163,6 +163,32 @@ export function approvedLesson(id = 'lesson-1'): object {
   };
 }
 
+/** A traffic situation without signs, in which the taxi drives first, then the learner and then the truck. */
+export function approvedSituation(id = 'situation-1'): object {
+  return {
+    kind: 'situation',
+    id,
+    package: 'test',
+    version: 1,
+    state: 'approved',
+    knowledgePoint: 'kp-1',
+    task: 'order',
+    summary: inAllLanguages('Three meet at a crossing without signs'),
+    place: { signs: {}, turned: 0 },
+    light: 'day',
+    weather: 'dry',
+    roadUsers: [
+      { id: 'you', kind: 'car', from: 'south', to: 'north' },
+      { id: 'taxi', kind: 'taxi', from: 'east', to: 'west' },
+      { id: 'truck', kind: 'truck', from: 'west', to: 'east' },
+    ],
+    order: ['taxi', 'you', 'truck'],
+    sources: [source],
+    origin: { work: 'original', ai: true },
+    verifications: passedRecords(1),
+  };
+}
+
 /** A course plan with a numbered goal and a goal that is a dash. */
 export function coursePlan(): object {
   return {

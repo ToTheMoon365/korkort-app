@@ -30,7 +30,7 @@ The engine gives reasons and clues as data. The app writes the sentences, in the
 
 ## The drive
 
-`playOrder(task, order)` plays an order that the rules allow: each road user drives when those before it have left its way. `playMistake(task, duty)` lets the two of a mistake drive and ends just before they touch (SWR-APP-363). Both give a `Playback`, in which everyone's place is written down 30 times a second. `momentsAt(playback, seconds)` gives any moment of it, so the drive takes the same time on every phone, however many pictures it draws (SWR-APP-357).
+`playOrder(task, order)` plays an order that the rules allow: each road user drives when those before it have left its way. `playMistake(task, duty)` lets the two of a mistake drive and ends just before they touch (SWR-APP-363). `showsWhy(task, duty)` says whether they come near each other at all, which the content build asks (SWR-CMS-072). The first two give a `Playback`, in which everyone's place is written down 30 times a second. `momentsAt(playback, seconds)` gives any moment of it, so the drive takes the same time on every phone, however many pictures it draws (SWR-APP-357).
 
 A driver slows down for the bends of its way and keeps room to those ahead of it, by the intelligent driver model of Treiber, Hennecke and Helbing.
 

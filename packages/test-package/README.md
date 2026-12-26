@@ -7,19 +7,20 @@ The synthetic test package of the [test plan](../../docs/05-test/test-plan.md), 
 - The exam format has 12 questions, 4 per test area, of which 10 are scored. The pass mark is 8, the time limit 10 minutes and the extended limits 15 and 18 minutes.
 - The free tier (WP-085) has 5 practice questions and a fixed exam of 10 other questions, 4, 3 and 3 from the three test areas, with the numbers of the car B free exam: a pass mark of 8, a time limit of 7 minutes and extended limits of 11 and 13 minutes. The questions were drawn at random, with the two road sign questions in the mix: question 2 of test area 2 is a practice question, and question 1 is in the exam.
 - The moments (WP-124) are 3 per test area, each with 5 of the test area's 15 knowledge points. Their places in the plan alternate between the test areas. The course plan, Testkursplanen (2026:2), has 10 goals: one for each moment, and one more that the first moment also covers, with a dash under its point.
-- The texts are synthetic and cite a fictional statute, Testförordningen (2026:1). The 57 sections that the items cite each have a provision file with a synthetic wording, so the test package builds a complete release.
+- The traffic situations (WP-102) are the nine crossings of the approved design (D-213), with every light, weather and sign that the simulator draws. The rules of the road decide their order, so they cite the real Trafikförordningen, in 4 provision files with its official wording. They come from [src/traffic.ts](src/traffic.ts).
+- The other texts are synthetic and cite a fictional statute, Testförordningen (2026:1). The 57 sections that the items cite each have a provision file with a synthetic wording, so the test package builds a complete release.
 
 ```ts
 import { loadTestPackage } from '@teoriproffs/test-package';
 
-const { definition, questions, roadSigns, theorySections, provisions } = loadTestPackage();
+const { definition, questions, roadSigns, situations, provisions } = loadTestPackage();
 ```
 
 `loadTestPackage` reads every file through the content checks and throws with every problem if one fails.
 
 ## Changing the test package
 
-The files come from [src/content.ts](src/content.ts). Change the generator, not the files, and run:
+The files come from [src/content.ts](src/content.ts) and [src/traffic.ts](src/traffic.ts). Change the generator, not the files, and run:
 
 ```sh
 pnpm --filter @teoriproffs/test-package generate

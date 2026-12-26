@@ -42,8 +42,8 @@ const tempers: Readonly<Record<RoadUserKind, Temper>> = {
 export interface Mover extends Pick<RoadUser, 'id' | 'kind'> {
   readonly way: Way;
   readonly size: Size;
-  /** The highest speed, in m/s. */
-  readonly top: number;
+  /** The highest speed at each point of the way, in m/s. */
+  readonly allowed: readonly number[];
   /** How far along the way its middle is, in metres. */
   at: number;
   /** Its speed in m/s, and how much it changes, in m/s². */
@@ -151,14 +151,12 @@ export class Traffic {
   readonly movers: readonly Mover[];
   /** Seconds since the start. */
   time = 0;
-  private readonly fastest: ReadonlyMap<Mover, readonly number[]>;
   private readonly waits: (mover: Mover, traffic: Traffic) => boolean;
 
   /** `waits` says who stands still for now, such as those whose turn has not come. */
   constructor(movers: readonly Mover[], waits: (mover: Mover, traffic: Traffic) => boolean) {
     this.movers = movers;
     this.waits = waits;
-    this.fastest = new Map(movers.map((mover) => [mover, fastestAlong(mover)]));
   }
 
   /** Moves everyone on by a short time, in seconds. */
@@ -179,9 +177,8 @@ export class Traffic {
 
   /** How much someone pulls away or brakes: towards the speed that the way allows, and behind those ahead. */
   private pullOf(mover: Mover, poses: ReadonlyMap<Mover, Pose>, time: number): number {
-    const { way, size, speed, at } = mover;
+    const { way, size, allowed, speed, at } = mover;
     const { pull: most, brake } = tempers[mover.kind];
-    const allowed = this.fastest.get(mover)!;
     const nose = Math.round((at + size.axles[0]) / way.step);
     const wanted = Math.max(0.3, allowed[clamp(nose, 0, allowed.length - 1)]!);
     let pull =
@@ -213,8 +210,8 @@ export class Traffic {
   }
 }
 
-/** The highest speed at each point of someone's way: its own, and what the bends ahead allow. */
-function fastestAlong({ kind, way, top }: Mover): readonly number[] {
+/** The highest speed at each point of a way: that of who drives there, and what the bends ahead allow. */
+export function speedsAlong(way: Way, kind: RoadUserKind, top: number): readonly number[] {
   const { brake, bend } = tempers[kind];
   const speeds = way.bends.map((now) =>
     Math.min(top, Math.sqrt(bend / Math.max(Math.abs(now), 1e-4))),

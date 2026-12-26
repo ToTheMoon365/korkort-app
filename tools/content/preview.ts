@@ -14,6 +14,8 @@ import {
   type PackageContent,
 } from '@teoriproffs/content-schema';
 
+import { loadTestPackage } from '@teoriproffs/test-package';
+
 import type { NextDevelopmentRelease } from './development.ts';
 import { readPackageFolder } from './folder.ts';
 
@@ -41,12 +43,15 @@ export function previewPackageId(packageId: string): string {
  * Builds the preview of the items in a package folder, on top of the previous
  * preview. Every item that is not withdrawn goes in as an approved item of the
  * preview package, so drafts, verified items and approved items all show. The
- * release rules apply as in the content build, with two exceptions:
+ * release rules apply as in the content build, with these exceptions:
  *
  * - The drafts need not cover the exam format yet (SWR-CMS-009).
  * - The package need not have its free tier yet (SWR-CMS-038), which is
  *   chosen once the questions are approved. A free tier that is there must
  *   be right.
+ * - Until the package has traffic situations of its own (WP-106), the preview
+ *   shows those of the test package, whose knowledge points the package does
+ *   not have (SWR-CMS-074).
  * - A draft may change without a new version number until it is published
  *   (SWR-CMS-033), so the preview is built without the earlier releases.
  *
@@ -63,9 +68,14 @@ export function nextPreviewRelease(options: {
   const { content, problems } = readPackageFolder(packageFolder);
   if (content === undefined) return { release: undefined, problems, changed: false };
 
+  const borrowed = !content.items.some(({ kind }) => kind === 'situation');
+  if (borrowed) content.items.push(...loadTestPackage().situations);
   const built = buildRelease(previewContent(content), { builtAt });
   const releaseProblems = built.problems.filter(
-    (problem) => problem.requirement !== 'SWR-CMS-009' && !isMissingFreeTier(problem),
+    (problem) =>
+      problem.requirement !== 'SWR-CMS-009' &&
+      !isMissingFreeTier(problem) &&
+      !(borrowed && problem.requirement === 'SWR-CMS-074'),
   );
   const all = [...problems, ...releaseProblems];
   if (all.length > 0) return { release: undefined, problems: all, changed: false };
@@ -117,6 +127,7 @@ function sameContent(a: ContentRelease, b: ContentRelease): boolean {
         theorySections: unpublished(release.theorySections),
         moments: unpublished(release.moments),
         lessons: unpublished(release.lessons),
+        situations: unpublished(release.situations),
       }),
     );
   };

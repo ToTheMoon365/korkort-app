@@ -336,6 +336,56 @@ describe('moments and the course plan (WP-124)', () => {
   });
 });
 
+describe('traffic situations (WP-102)', () => {
+  /** The test package with a change to the situation without signs. */
+  const withSituation = (changes: object): PackageContent => {
+    const content = testPackage();
+    return {
+      ...content,
+      items: content.items.map((item) =>
+        item.id === 'test-situation-1' ? { ...item, ...changes } : item,
+      ),
+    };
+  };
+
+  it('TC-CMS-044 puts the approved situations into the release, with the provisions that they cite', () => {
+    const { release, problems } = buildRelease(testPackage(), { builtAt: firstBuild });
+    expect(problems).toEqual([]);
+    expect(release.format).toBe(7);
+    expect(release.situations).toHaveLength(9);
+    expect(release.situations[0]).toMatchObject({
+      id: 'test-situation-1',
+      publishedAt: firstBuild,
+      order: ['taxi', 'you', 'truck'],
+    });
+    const cited = release.provisions.filter(({ name }) => name === 'Trafikförordningen');
+    expect(cited.map(({ section }) => section)).toEqual([
+      '3 kap. 18 §',
+      '3 kap. 19 §',
+      '3 kap. 21 §',
+      '3 kap. 24 §',
+    ]);
+
+    const draft = buildRelease(withSituation({ state: 'draft' }), { builtAt: firstBuild });
+    expect(draft.release.situations.map(({ id }) => id)).not.toContain('test-situation-1');
+    // Its published version stays while a new one is a draft.
+    const kept = buildRelease(withSituation({ state: 'draft', version: 2 }), {
+      builtAt: secondBuild,
+      previous: release,
+    });
+    expect(kept.release.situations[0]).toMatchObject({ id: 'test-situation-1', version: 1 });
+  });
+
+  it('TC-CMS-044 rejects a situation of another package, or with a knowledge point that no moment has', () => {
+    const strange = withSituation({ package: 'other', knowledgePoint: 'kp-9-99' });
+    const { problems } = buildRelease(strange, { builtAt: firstBuild });
+    expect(problems.map(formatProblem)).toEqual([
+      'test-situation-1: package: belongs to package other, but the folder holds package test (SWR-CMS-067)',
+      'test-situation-1: knowledgePoint: has knowledge point kp-9-99, which belongs to no moment (SWR-CMS-074)',
+    ]);
+  });
+});
+
 describe('exam format', () => {
   it('TC-CMS-005 rejects a format that does not add up, a scored count or pass mark above the total, and too few knowledge points', () => {
     const { definition } = testPackage();
@@ -738,7 +788,7 @@ describe('the command', () => {
     const archive = temporaryFolder();
     const output = run(testPackageFolder, '--archive', archive, '--seed', '5', '--check');
     expect(output).toContain('Release 1 of package test: 90 questions, 12 road signs');
-    expect(output).toContain('Review sample with seed 5: 20 of 126 new or changed items.');
+    expect(output).toContain('Review sample with seed 5: 20 of 135 new or changed items.');
     expect(latestRelease(archive)).toBeUndefined();
 
     const folder = packageCopy();
@@ -857,10 +907,21 @@ describe('the preview of the car B drafts in the learner app (WP-045)', () => {
       ...(release?.moments ?? []),
       ...(release?.lessons ?? []),
     ];
-    const items = [...released, ...(release?.provisions ?? [])];
+    // The situations are those of the test package, until car B has its own (WP-106).
+    expect(ids('situation')).toEqual([]);
+    expect(release?.situations.map(({ id }) => id)).toEqual(
+      testPackage()
+        .items.filter(({ kind }) => kind === 'situation')
+        .map(({ id }) => id),
+    );
+    const items = [...released, ...(release?.situations ?? []), ...(release?.provisions ?? [])];
     expect(new Set(items.map((item) => item.package))).toEqual(new Set(['se-b-preview']));
     expect(new Set(released.map(({ state }) => state))).toEqual(new Set(['approved']));
-    const cited = new Set(released.flatMap(({ sources }) => sources.map(formatSourceReference)));
+    const cited = new Set(
+      [...released, ...(release?.situations ?? [])].flatMap(({ sources }) =>
+        sources.map(formatSourceReference),
+      ),
+    );
     expect(new Set(release?.provisions.map(formatSourceReference))).toEqual(cited);
   });
 

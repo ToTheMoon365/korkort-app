@@ -11,6 +11,7 @@ import {
   migrate,
   publishedQuestions,
   publishedRoadSigns,
+  publishedSituations,
   publishedTheorySections,
   recordAnswer,
   schemaVersion,
@@ -36,6 +37,7 @@ function testRelease(number = 1): ContentRelease {
         ...testPackage.roadSigns,
         ...testPackage.theorySections,
         ...testPackage.moments,
+        ...testPackage.situations,
       ],
       provisions: testPackage.provisions,
       coursePlan: testPackage.coursePlan,
@@ -151,6 +153,21 @@ describe('content releases (SWR-APP-002)', () => {
         .filter((section) => section.testArea === area)
         .map((section) => section.id),
     );
+  });
+
+  it('keeps the traffic situations of the release for use without a connection (SWR-APP-350, SWR-CMS-073)', () => {
+    const db = newStore();
+    const release = testRelease(1);
+    installRelease(db, release, '2026-12-09T11:00:00.000Z');
+    const situations = publishedSituations(db, 'test');
+    expect(situations.map(({ id }) => id)).toEqual(release.situations.map(({ id }) => id));
+    expect(situations.length).toBeGreaterThan(0);
+    expect(situations[0]).toMatchObject({ light: 'day', weather: 'dry', task: 'order' });
+    expect(situations[0]).not.toHaveProperty('verifications');
+
+    // The next release may have none, and then the device has none.
+    installRelease(db, { ...testRelease(2), situations: [] }, '2026-12-10T11:00:00.000Z');
+    expect(publishedSituations(db, 'test')).toEqual([]);
   });
 
   it('replaces an older release with a newer one, and ignores the same or an older one', () => {

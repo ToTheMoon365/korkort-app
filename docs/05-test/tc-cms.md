@@ -216,7 +216,7 @@ status: passed
 
 ### TC-CMS-040 Situation model
 
-Validate the sample situation of the test package, and copies of it with one fault each: without its knowledge point, without its scene in one sentence, with a road user that comes from a road that the place does not have, with two road users from the same road, without the learner's own car, with an order that leaves out a road user, and, in the state verified, with a sentence that lacks Somali. Expected: only the sample passes, and each message names the field and the requirement.
+Validate the sample situation of the test package, and copies of it with one fault each: without its knowledge point, without its scene in one sentence, with a road user that comes from a road that the place does not have, with two road users from the same road, without the learner's own car, with two of the same kind, with an order that leaves out a road user, and, in the state verified, with a sentence that lacks Somali. Expected: only the sample passes, and each message names the field and the requirement.
 
 ```test
 id: TC-CMS-040
@@ -252,12 +252,12 @@ status: draft
 
 ### TC-CMS-043 Situation played by the build
 
-Validate a situation in which nobody crosses the way of another, and the nine crossings of the design with every order of their road users. Expected: the check rejects the first, because a wrong order shows nothing, and passes the nine.
+Validate a situation in which nobody crosses the way of another, and the nine crossings of the design with every order of their road users. Expected: the check rejects the first, because every order would be right, and passes the nine.
 
 ```test
 id: TC-CMS-043
 title: Situation played by the build
-verifies: SWR-CMS-071, SWR-CMS-072
+verifies: SWR-CMS-071, SWR-CMS-072, SWR-CMS-075
 level: unit
 status: draft
 ```

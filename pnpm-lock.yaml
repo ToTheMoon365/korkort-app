@@ -400,6 +400,9 @@ importers:
 
   packages/content-schema:
     dependencies:
+      '@teoriproffs/simulator':
+        specifier: workspace:*
+        version: link:../simulator
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
@@ -472,6 +475,9 @@ importers:
         specifier: 'catalog:'
         version: 2.9.1
     devDependencies:
+      '@teoriproffs/simulator':
+        specifier: workspace:*
+        version: link:../simulator
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

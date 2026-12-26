@@ -28,8 +28,10 @@ const developmentFolders = [
 
 /** The IDs of the items and provisions of the test package. No other content has them. */
 export function testContentIds(testPackage: TestPackage): string[] {
-  const { questions, roadSigns, theorySections, provisions } = testPackage;
-  return [...questions, ...roadSigns, ...theorySections, ...provisions].map(({ id }) => id);
+  const { questions, roadSigns, theorySections, situations, provisions } = testPackage;
+  return [...questions, ...roadSigns, ...theorySections, ...situations, ...provisions].map(
+    ({ id }) => id,
+  );
 }
 
 /**

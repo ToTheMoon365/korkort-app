@@ -29,7 +29,7 @@ Each file holds the requirements of one subsystem and has its own change log.
 | [swr-app.md](swr-app.md) | Learner app (APP) | SWR-APP-001 to SWR-APP-378 | 378 |
 | [swr-api.md](swr-api.md) | Backend (API) | SWR-API-001 to SWR-API-110 | 110 |
 | [swr-ai.md](swr-ai.md) | AI services (AI) | SWR-AI-001 to SWR-AI-026 | 26 |
-| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-074 | 74 |
+| [swr-cms.md](swr-cms.md) | Content system (CMS) | SWR-CMS-001 to SWR-CMS-075 | 75 |
 | [swr-adm.md](swr-adm.md) | Admin (ADM) | SWR-ADM-001 to SWR-ADM-029 | 29 |
 | [swr-web.md](swr-web.md) | Web pages (WEB) | SWR-WEB-001 to SWR-WEB-023 | 23 |
 
@@ -148,7 +148,7 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 
 ## 7. Summary
 
-640 software requirements, of which 17 are deprecated: SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172, SWR-APP-195, SWR-WEB-003, SWR-WEB-010, SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050 and SWR-API-051. Of the 623 in force, 494 are for the pilot, 111 for the public launch and 18 for later. 381 are must, 232 should and 10 could. Every system requirement in force from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-235 has at least one software requirement.
+641 software requirements, of which 17 are deprecated: SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172, SWR-APP-195, SWR-WEB-003, SWR-WEB-010, SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050 and SWR-API-051. Of the 624 in force, 495 are for the pilot, 111 for the public launch and 18 for later. 382 are must, 232 should and 10 could. Every system requirement in force from SYS-001 to SYS-179, SYS-202 and SYS-205 to SYS-235 has at least one software requirement.
 
 ## Change log
 
@@ -189,4 +189,4 @@ The methods are the same as in the SyRS, section 6. Every requirement gets at le
 | 1.32 | 2026-12-25 | Change request for D-203: SWR-API-017 to SWR-API-019, SWR-API-021, SWR-API-023, SWR-API-027 to SWR-API-029, SWR-API-050, SWR-API-051, SWR-WEB-010 and SWR-APP-089 are deprecated, because no eID is needed. The table of the allocation no longer has them (WP-080). |
 | 1.33 | 2026-12-25 | WP-076 to WP-079, WP-166, WP-167, D-206, D-207: SWR-APP-316 to SWR-APP-347 describe the settings, the purchases with their receipts and the settings of a tester, and SWR-API-110 the purchases in the sync, under the new SYS-233 to SYS-235. Section 5 allocates them. The document map and the summary count them, and the summary counts every deprecated requirement. |
 | 1.34 | 2026-12-25 | D-208: SWR-APP-348 and SWR-APP-349 for the settings of a learner and of a tester. The document map and the summary count them (WP-076, WP-166). |
-| 1.35 | 2026-12-26 | WP-102: SWR-APP-350 to SWR-APP-378 and SWR-CMS-067 to SWR-CMS-074 for the first kind of traffic situation. Section 5 allocates the system requirements of the simulator that they refine. The document map and the summary count them. |
+| 1.35 | 2026-12-26 | WP-102: SWR-APP-350 to SWR-APP-378 and SWR-CMS-067 to SWR-CMS-075 for the first kind of traffic situation. Section 5 allocates the system requirements of the simulator that they refine. The document map and the summary count them. |

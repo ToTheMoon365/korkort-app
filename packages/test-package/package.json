@@ -16,6 +16,7 @@
     "yaml": "catalog:"
   },
   "devDependencies": {
+    "@teoriproffs/simulator": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

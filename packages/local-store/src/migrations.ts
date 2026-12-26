@@ -345,6 +345,16 @@ export const steps: readonly string[] = [
     gone_at INTEGER NOT NULL
   ) STRICT;
   `,
+  // 14: the traffic situations of a release (WP-102, SWR-CMS-073).
+  `
+  CREATE TABLE situations (
+    package TEXT NOT NULL REFERENCES releases (package) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    content TEXT NOT NULL,
+    PRIMARY KEY (package, id)
+  ) STRICT;
+  `,
 ];
 
 /** The schema version that this code expects. */

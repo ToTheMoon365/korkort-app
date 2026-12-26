@@ -80,6 +80,7 @@ function requirementFor(path: readonly PropertyKey[], kind: string | undefined):
   if (kind === 'course-plan') return 'SWR-CMS-056';
   if (kind === 'moment') return field === 'goals' ? 'SWR-CMS-056' : 'SWR-CMS-055';
   if (kind === 'lesson') return field === 'check' ? 'SWR-CMS-058' : 'SWR-CMS-010';
+  if (kind === 'situation') return field === 'order' ? 'SWR-CMS-068' : 'SWR-CMS-067';
   if (kind === 'question') return path.includes('alt') ? 'SWR-CMS-015' : 'SWR-CMS-023';
   return 'SWR-CMS-024';
 }

@@ -1,4 +1,14 @@
 import {
+  RightOfWay,
+  learner,
+  ordersOf,
+  playOrder,
+  provisionOf,
+  showsWhy,
+  type Duty,
+} from '@teoriproffs/simulator';
+
+import {
   contentLanguages,
   languageNames,
   originalLanguage,
@@ -20,6 +30,7 @@ import {
   type SourceReference,
   type Question,
   type RoadSign,
+  type Situation,
   type TheorySection,
   type VerificationRecord,
 } from './schema.ts';
@@ -58,6 +69,9 @@ export function checkItem(item: ContentItem): ContentProblem[] {
       break;
     case 'lesson':
       checkLesson(item, report);
+      break;
+    case 'situation':
+      checkSituation(item, report);
       break;
   }
   if (mustBeComplete(item.state)) checkVerifications(item, report);
@@ -290,7 +304,107 @@ function checkLesson(lesson: Lesson, report: Report): void {
   });
 }
 
-/** The goals of a course plan have IDs of their own, so that a moment names each one without doubt (SWR-CMS-056). */
+/**
+ * A traffic situation has road users that the app can draw and name, and one
+ * sentence in every language from the state verified on. The rules of the
+ * simulator then say whether its order is right, and play it.
+ */
+function checkSituation(situation: Situation, report: Report): void {
+  const faults = roadUserFaults(situation);
+  for (const { path, message } of faults) report(path, message, 'SWR-CMS-067');
+  const ids = situation.roadUsers.map(({ id }) => id);
+  const complete =
+    situation.order.length === ids.length && ids.every((id) => situation.order.includes(id));
+  if (!complete) report('order', 'does not have each road user once', 'SWR-CMS-068');
+  // The rules can only play a scene whose road users are sound.
+  if (faults.length === 0 && complete) checkRightOfWay(situation, report);
+  if (!mustBeComplete(situation.state)) return;
+  requireAllLanguages(
+    situation.summary,
+    'summary',
+    'the scene in one sentence',
+    'SWR-CMS-013',
+    report,
+  );
+}
+
+/** What the app could not draw or name: the learner is there, each road has one road user, and no two have the same name. */
+function roadUserFaults({ roadUsers }: Situation): { path: string; message: string }[] {
+  const at = (message: string): { path: string; message: string } => ({
+    path: 'roadUsers',
+    message,
+  });
+  const you = roadUsers.find(({ id }) => id === learner);
+  return [
+    ...(you === undefined ? [at(`lacks ${learner}, the learner's own car`)] : []),
+    ...(you !== undefined && you.from !== 'south'
+      ? [at(`has ${learner} come from the ${you.from}, but the learner comes from the south`)]
+      : []),
+    ...duplicates(roadUsers.map(({ id }) => id)).map((id) => at(`has road user ${id} twice`)),
+    ...duplicates(roadUsers.map(({ from }) => from)).map((from) =>
+      at(`has two road users who come from the ${from}`),
+    ),
+    // The texts call each one by its kind, and only the learner drives a plain car.
+    ...duplicates(roadUsers.map(({ kind }) => kind)).map((kind) =>
+      at(`has two of the kind ${kind}, which the texts cannot tell apart`),
+    ),
+    ...roadUsers
+      .filter(({ id, kind }) => (id === learner) !== (kind === 'car'))
+      .map(({ id, kind }) => at(`has ${id} of the kind ${kind}, but only the learner has a car`)),
+    ...roadUsers
+      .filter(({ from, to }) => from === to)
+      .map(({ id, from }) => at(`has ${id} leave by the ${from}, where it came from`)),
+  ];
+}
+
+/**
+ * The rules of the simulator decide the order of a situation (SWR-CMS-069),
+ * each rule that makes someone wait is cited (SWR-CMS-070), nobody touches
+ * anybody in an order that is right (SWR-CMS-071), and every mistake shows
+ * why it is one (SWR-CMS-072).
+ */
+function checkRightOfWay(situation: Situation, report: Report): void {
+  const task = new RightOfWay(situation);
+  if (task.duties.length === 0) {
+    report('roadUsers', 'has nobody who yields, so every order is right', 'SWR-CMS-075');
+    return;
+  }
+  if (task.order === undefined) {
+    const message = 'has everyone yield to somebody, so the rules leave nobody to begin';
+    report('roadUsers', message, 'SWR-CMS-069');
+    return;
+  }
+  const wrong = task.mistakeIn(situation.order);
+  if (wrong !== undefined) {
+    const { section } = provisionOf[wrong.by];
+    const message = `has ${wrong.who} drive before ${wrong.to}, but ${wrong.who} yields to ${wrong.to} by ${section}`;
+    report('order', message, 'SWR-CMS-069');
+  }
+
+  const cited = new Set(situation.sources.map(formatSourceReference));
+  for (const rule of new Set(task.duties.map(({ by }) => by))) {
+    const provision = formatSourceReference(provisionOf[rule]);
+    if (!cited.has(provision)) {
+      report('sources', `lacks ${provision}, which decides the order`, 'SWR-CMS-070');
+    }
+  }
+
+  const mistakes = new Set<Duty>();
+  for (const order of ordersOf(situation.roadUsers.map(({ id }) => id))) {
+    const mistake = task.mistakeIn(order);
+    if (mistake !== undefined) mistakes.add(mistake);
+    else if (playOrder(task, order).touched) {
+      const message = `has two who touch in the order ${order.join(', ')}, which the rules allow`;
+      report('roadUsers', message, 'SWR-CMS-071');
+    }
+  }
+  for (const mistake of mistakes) {
+    if (showsWhy(task, mistake)) continue;
+    const message = `shows nothing when ${mistake.who} drives before ${mistake.to}, because they never come near each other`;
+    report('roadUsers', message, 'SWR-CMS-072');
+  }
+}
+
 /** The longest name of a source that a lesson writes as it is, and the longest short name (SWR-CMS-061). */
 const longestSourceName = 24;
 
@@ -320,6 +434,7 @@ export function checkProvision(provision: Provision): ContentProblem[] {
   return problems;
 }
 
+/** The goals of a course plan have IDs of their own, so that a moment names each one without doubt (SWR-CMS-056). */
 export function checkCoursePlan(coursePlan: CoursePlan): ContentProblem[] {
   return duplicates(coursePlan.goals.map(({ id }) => id)).map((goal) => ({
     item: coursePlan.id,
@@ -368,7 +483,7 @@ function checkVerifications(item: ContentItem, report: Report): void {
   }
 }
 
-/** The text whose language versions an item has: the question, the name of the sign or moment, or the section's title. */
+/** The text whose language versions an item has: the question, the name of the sign or moment, the section's title, or the situation's scene. */
 function mainText(item: ContentItem): LocalizedText {
   switch (item.kind) {
     case 'question':
@@ -379,6 +494,8 @@ function mainText(item: ContentItem): LocalizedText {
     case 'theory-section':
     case 'lesson':
       return item.title;
+    case 'situation':
+      return item.summary;
   }
 }
 

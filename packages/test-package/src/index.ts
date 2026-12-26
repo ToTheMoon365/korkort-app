@@ -13,6 +13,7 @@ import {
   type Provision,
   type Question,
   type RoadSign,
+  type Situation,
   type TheorySection,
 } from '@teoriproffs/content-schema';
 import { readContentFile } from '@teoriproffs/content-schema/files';
@@ -27,6 +28,7 @@ export interface TestPackage {
   theorySections: TheorySection[];
   moments: Moment[];
   lessons: Lesson[];
+  situations: Situation[];
   provisions: Provision[];
   coursePlan: CoursePlan;
 }
@@ -39,6 +41,7 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
   const theorySections: TheorySection[] = [];
   const moments: Moment[] = [];
   const lessons: Lesson[] = [];
+  const situations: Situation[] = [];
   const provisions: Provision[] = [];
   let definition: ContentPackage | undefined;
   let coursePlan: CoursePlan | undefined;
@@ -68,6 +71,9 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
       case 'lesson':
         lessons.push(content);
         break;
+      case 'situation':
+        situations.push(content);
+        break;
       case 'provision':
         provisions.push(content);
         break;
@@ -92,6 +98,7 @@ export function loadTestPackage(folder: string = testPackageFolder): TestPackage
     theorySections,
     moments,
     lessons,
+    situations,
     provisions,
     coursePlan,
   };

@@ -196,6 +196,46 @@ origin: { work: original, ai: true }
 - `sources` lists every source that a paragraph or a check question cites, so that the verification records cover each one (SWR-CMS-026).
 - From the state `verified` on, every text needs every content language of the package (SWR-CMS-013).
 
+A situation is a scene of the traffic simulator as a description, with what the learner does in it (SWR-CMS-067, ADR-013). It has the item fields of a question and this shape:
+
+```yaml
+kind: situation
+id: se-b-situation-main-road
+package: se-b
+version: 1
+state: draft
+knowledgePoint: main-road-signs
+task: order
+summary:
+  sv: Tre möts vid en större väg.
+place:
+  signs: { south: B4, east: B2, north: B4, west: B2 }
+  turned: 0
+light: day
+weather: snow
+roadUsers:
+  - { id: you, kind: car, from: south, to: west }
+  - { id: truck, kind: truck, from: north, to: south }
+  - { id: taxi, kind: taxi, from: east, to: west }
+order: [truck, you, taxi]
+sources:
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 19 §
+  - name: Trafikförordningen
+    number: 1998:1276
+    section: 3 kap. 24 §
+origin: { work: original, ai: true }
+```
+
+- `knowledgePoint` belongs to a moment of the package, so that the result counts there (SWR-CMS-074).
+- `task` is `order`: the learner says who drives first, and who after that. Other tasks come with their work packages.
+- `summary` is the scene in one sentence, and needs every content language from the state `verified` on (SWR-CMS-013). The app writes the question and the reasons itself, from the rules.
+- `place` is a crossing of two roads. The learner comes from the south, which is lowest in the picture. `signs` gives the sign of each road that has one, by its code: B1 gives way, B2 stops and B4 is the main road. `turned` turns the houses and gardens by quarters, so that the same crossing looks like another one.
+- `light` is `day`, `dusk` or `night`, and `weather` is `dry`, `rain`, `snow` or `fog`. Without them it is a dry day.
+- `roadUsers` lists the learner's own car, `you`, and one to three others: a `taxi`, a `bus`, a `truck` or a `bike`. Each comes on a road of its own.
+- `order` is an order in which they may drive (SWR-CMS-068). [The simulator](../simulator/) works the order out from the signs too, and the check fails when the two disagree (SWR-CMS-069). It fails also when a provision that decides the order is not cited (SWR-CMS-070), when two touch in an order that is right (SWR-CMS-071), when a mistake shows nothing (SWR-CMS-072), and when nobody yields at all (SWR-CMS-075).
+
 The course plan holds the goals of the authority's course plan for the package's licence (SWR-CMS-056). A package folder has at most one:
 
 ```yaml
@@ -293,7 +333,7 @@ A release holds the package definition, the released items with their `published
 
 `parseRelease(data)` reads a release that comes from outside the code, such as a file in the archive or in the app. It refuses a release in another format before it checks the shape, so an app that is older than the content build says what is wrong. The release command and the app's [local store](../local-store/) read releases only through it.
 
-`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, format 4 the moments, format 5 the lessons with their checks, and format 6 the signs that are easily confused, and the description, the moment and the typical sign of each road sign category. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
+`releaseFormat` grows with each change of the shape of a release. Format 2 added the category and meaning of each road sign and the road sign categories of the package, format 3 the free tier of the package, format 4 the moments, format 5 the lessons with their checks, format 6 the signs that are easily confused, and the description, the moment and the typical sign of each road sign category, and format 7 the traffic situations. The local store replaces a release that it holds in another format, also with a lower number. The development releases in the app start the new format at number 1.
 
 The command `pnpm content:release` runs the content checks on a package folder and builds its next release on top of the newest release in an archive folder:
 

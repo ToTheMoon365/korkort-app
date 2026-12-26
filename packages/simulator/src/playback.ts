@@ -117,29 +117,50 @@ export function playOrder(task: RightOfWay, order: readonly string[]): Playback 
   );
 }
 
+/** How much later the one that has to wait sets off, in seconds, in the plays of a mistake: first at the same time. */
+const shifts = Array.from({ length: 31 }, (_, index) => (index - 14) / 10).sort(
+  (a, b) => Math.abs(a) - Math.abs(b),
+);
+
+/** The two of a mistake as they are in a drive. */
+function pairOf({ who, to }: Duty, movers: readonly Mover[]): [Mover, Mover] {
+  return [who, to].map((id) => movers.find((mover) => mover.id === id)!) as [Mover, Mover];
+}
+
+/** The two of a mistake set off, and the playback ends when they come too near each other. */
+function playPair(task: RightOfWay, duty: Duty, later: number): Playback {
+  const starts = new Map([
+    [duty.who, 0.5 + Math.max(0, later)],
+    [duty.to, 0.5 + Math.max(0, -later)],
+  ]);
+  return record(task, ({ id }, { time }) => time < (starts.get(id) ?? Infinity), {
+    most: 6,
+    done: () => false,
+    touches: (movers) => touch(...pairOf(duty, movers), nearMargin),
+  });
+}
+
+/** Whether the two of a mistake come near each other, so that its playback shows why it is one. */
+export function showsWhy(task: RightOfWay, mistake: Duty): boolean {
+  return shifts.some((later) => playPair(task, mistake, later).touched);
+}
+
 /**
  * Plays a mistake: the one that has to wait and the one that drives first set
  * off, and the playback ends just before they touch. It is undefined when they
  * never come near each other.
  */
-export function playMistake(task: RightOfWay, { who, to }: Duty): Playback | undefined {
-  const pair = (movers: readonly Mover[]): [Mover, Mover] =>
-    [who, to].map((id) => movers.find((mover) => mover.id === id)!) as [Mover, Mover];
+export function playMistake(task: RightOfWay, mistake: Duty): Playback | undefined {
   let best: { readonly play: Playback; readonly off: number } | undefined;
-  for (let tenth = -14; tenth <= 16; tenth += 1) {
-    // How much later the one that has to wait sets off, in seconds.
-    const later = tenth / 10;
-    const starts = new Map([
-      [who, 0.5 + Math.max(0, later)],
-      [to, 0.5 + Math.max(0, -later)],
-    ]);
-    const play = record(task, ({ id }, { time }) => time < (starts.get(id) ?? Infinity), {
-      most: 6,
-      done: () => false,
-      touches: (movers) => touch(...pair(movers), nearMargin),
-    });
+  for (const later of shifts) {
+    // The longer the shift, the odder it looks, so a longer one is no better.
+    if (best !== undefined && Math.abs(later) * 0.15 >= best.off) break;
+    const play = playPair(task, mistake, later);
     if (!play.touched) continue;
-    const [one, other] = pair(play.movers).map((mover) => poseOf(mover, mover.at)) as [Pose, Pose];
+    const [one, other] = pairOf(mistake, play.movers).map((mover) => poseOf(mover, mover.at)) as [
+      Pose,
+      Pose,
+    ];
     // It shows best when the one drives into the middle of the other's side.
     const along =
       (one.x - other.x) * Math.cos(other.angle) + (one.y - other.y) * Math.sin(other.angle);

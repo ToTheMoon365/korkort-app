@@ -7,6 +7,7 @@ import {
   playMistake,
   playOrder,
   poseOf,
+  showsWhy,
   wayStart,
   type Mover,
   type Playback,
@@ -60,6 +61,7 @@ describe('TC-APP-287 playback of an order (SWR-APP-362, SWR-APP-363, SWR-APP-366
       }
       const play = playMistake(task, mistake);
       if (play === undefined) throw new Error(`${String(order)} shows nothing.`);
+      expect(showsWhy(task, mistake)).toBe(true);
       const gap = gapBetween(moverOf(play, mistake.who), moverOf(play, mistake.to));
       expect(gap, `the room between the two in ${String(order)}`).toBeGreaterThanOrEqual(0.5);
       expect(gap, `the room between the two in ${String(order)}`).toBeLessThanOrEqual(1.2);

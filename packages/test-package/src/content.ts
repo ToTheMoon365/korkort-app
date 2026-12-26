@@ -3,7 +3,8 @@
 // `pnpm --filter @teoriproffs/test-package generate`, never the files.
 //
 // The texts are synthetic. They cite a fictional statute, Testförordningen
-// (2026:1), so that nobody mistakes them for real rules.
+// (2026:1), so that nobody mistakes them for real rules. Only the traffic
+// situations, in traffic.ts, cite a real one.
 import {
   againstOriginal,
   contentLanguages,
@@ -13,6 +14,8 @@ import {
   type ContentLanguage,
 } from '@teoriproffs/content-schema';
 import { Document, isMap, isScalar, visit } from 'yaml';
+
+import { trafficScenes, trafficStatute, trafficWordings } from './traffic.ts';
 
 type Texts = Record<ContentLanguage, string>;
 type Input<Kind extends ContentFileInput['kind']> = Extract<ContentFileInput, { kind: Kind }>;
@@ -72,6 +75,8 @@ export function testPackageFiles(): Map<string, string> {
     files.set(`road-signs/${item.id}.yaml`, toYaml(item));
     files.set(signFile(number), signSvg(number));
   }
+  for (const item of situations()) files.set(`situations/${item.id}.yaml`, toYaml(item));
+  for (const item of trafficProvisions()) files.set(`provisions/${item.id}.yaml`, toYaml(item));
   // The questions and theory sections cite chapters 1 to 3, and the road signs chapter 9.
   const sections = [
     ...range(shape.testAreas).flatMap((area) =>
@@ -99,6 +104,40 @@ function provision(chapter: number, section: number): Input<'provision'> {
     source: 'https://example.com/testforordningen-2026-1',
     retrieved: '2026-12-01',
   };
+}
+
+/** The provisions that decide the order of the traffic situations. */
+function trafficProvisions(): Input<'provision'>[] {
+  return [...trafficWordings].map(([section, wording]) => ({
+    kind: 'provision',
+    id: `test-trafikforordningen-${section
+      .replaceAll(/[^0-9 ]/g, '')
+      .trim()
+      .split(/ +/)
+      .join('-')}`,
+    package: testPackageId,
+    ...trafficStatute,
+    section,
+    wording,
+    source: 'https://data.riksdagen.se/dokument/sfs-1998-1276.text',
+    retrieved: '2026-12-10',
+  }));
+}
+
+/** The traffic situations (SWR-CMS-067), each on a knowledge point of the first test area. */
+function situations(): Input<'situation'>[] {
+  return trafficScenes.map((scene, index) => ({
+    kind: 'situation',
+    id: `test-situation-${String(index + 1)}`,
+    package: testPackageId,
+    version: 1,
+    state: 'approved',
+    knowledgePoint: `kp-1-${pad(index + 1)}`,
+    task: 'order',
+    ...scene,
+    origin: { work: 'original', ai: false },
+    verifications: verifications(scene.sources),
+  }));
 }
 
 /**

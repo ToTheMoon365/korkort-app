@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { formatProblem, validateContent } from '@teoriproffs/content-schema';
+import { RightOfWay, lights, ordersOf, prioritySigns, weathers } from '@teoriproffs/simulator';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -85,6 +86,22 @@ describe('the test package', () => {
     const { moments, lessons } = loadTestPackage();
     expect(lessons.map(({ moment }) => moment).sort()).toEqual(moments.map(({ id }) => id).sort());
     expect(lessons.every(({ check }) => check.length === 3)).toBe(true);
+  });
+
+  it('TC-CMS-040 has nine traffic situations, and in some of them two may drive at once', () => {
+    const { situations, provisions } = loadTestPackage();
+    const orders = situations.map((situation) => {
+      const task = new RightOfWay(situation);
+      const ids = situation.roadUsers.map(({ id }) => id);
+      return ordersOf(ids).filter((order) => task.mistakeIn(order) === undefined).length;
+    });
+    expect(orders).toEqual([1, 1, 2, 1, 1, 1, 2, 2, 1]);
+    // Every light, every weather and every sign that the simulator can draw has one.
+    expect(new Set(situations.map(({ light }) => light))).toEqual(new Set(lights));
+    expect(new Set(situations.map(({ weather }) => weather))).toEqual(new Set(weathers));
+    const signs = situations.flatMap(({ place }) => Object.values(place.signs));
+    expect(new Set(signs)).toEqual(new Set(prioritySigns));
+    expect(provisions.filter(({ name }) => name === 'Trafikförordningen')).toHaveLength(4);
   });
 
   it('has a free tier of 5 practice questions and an exam of 10 others, with both road sign questions', () => {

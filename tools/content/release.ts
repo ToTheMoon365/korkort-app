@@ -54,7 +54,8 @@ console.log(
   `Release ${String(release.number)} of package ${release.package.id}: ` +
     `${String(release.questions.length)} questions, ${String(release.roadSigns.length)} road signs, ` +
     `${String(release.theorySections.length)} theory sections, ${String(release.moments.length)} moments, ` +
-    `${String(release.lessons.length)} lessons and ${String(release.provisions.length)} provisions.`,
+    `${String(release.lessons.length)} lessons, ${String(release.situations.length)} situations ` +
+    `and ${String(release.provisions.length)} provisions.`,
 );
 console.log(
   `Review sample with seed ${String(seed)}: ${String(prepared.sample.length)} of ` +

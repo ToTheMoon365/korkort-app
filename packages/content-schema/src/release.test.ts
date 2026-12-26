@@ -5,6 +5,7 @@ import {
   approvedMoment,
   approvedQuestion,
   approvedRoadSign,
+  approvedSituation,
   approvedTheorySection,
   changed,
   inAllLanguages,
@@ -62,6 +63,7 @@ const release = {
   theorySections: [{ ...approvedTheorySection(), publishedAt: builtAt }],
   moments: [{ ...approvedMoment(), publishedAt: builtAt }],
   lessons: [{ ...approvedLesson(), publishedAt: builtAt }],
+  situations: [{ ...approvedSituation(), publishedAt: builtAt }],
   provisions: [
     {
       kind: 'provision',

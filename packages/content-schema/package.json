@@ -16,6 +16,7 @@
     "vitest": "catalog:"
   },
   "dependencies": {
+    "@teoriproffs/simulator": "workspace:*",
     "yaml": "catalog:",
     "zod": "catalog:"
   }

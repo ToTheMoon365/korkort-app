@@ -25,7 +25,7 @@ const bundle = (code: string, sources: string[] = []): Bundle => ({
 
 describe('test content in the bundles', () => {
   it('knows every item and provision of the test package by an ID that only test content has', () => {
-    expect(testIds).toHaveLength(90 + 12 + 6 + 57);
+    expect(testIds).toHaveLength(90 + 12 + 6 + 9 + 61);
     expect(testIds).toEqual(expect.arrayContaining(['test-q-1-01', 'testforordningen-1-1']));
     expect(
       testIds.filter((id) => !id.startsWith('test-') && !id.startsWith('testforordningen-')),

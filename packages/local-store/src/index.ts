@@ -24,6 +24,7 @@ export {
   publishedMoments,
   publishedQuestions,
   publishedRoadSigns,
+  publishedSituations,
   publishedTheorySections,
   storedQuestion,
   type InstalledRelease,
@@ -31,6 +32,7 @@ export {
   type StoredMoment,
   type StoredQuestion,
   type StoredRoadSign,
+  type StoredSituation,
   type StoredTheorySection,
 } from './content.ts';
 export type { Database, SqlValue } from './database.ts';

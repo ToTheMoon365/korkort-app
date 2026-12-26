@@ -7,6 +7,7 @@ import {
   type Question,
   type Released,
   type RoadSign,
+  type Situation,
   type TheorySection,
 } from '@teoriproffs/content-schema';
 
@@ -26,6 +27,8 @@ export type StoredTheorySection = Omit<Released<TheorySection>, FlowField>;
 export type StoredMoment = Omit<Released<Moment>, FlowField>;
 /** The lesson of a moment with its check, as the app shows it. */
 export type StoredLesson = Omit<Released<Lesson>, FlowField>;
+/** A traffic situation, as the app shows it. */
+export type StoredSituation = Omit<Released<Situation>, FlowField>;
 
 /** The content release of a package that the device holds. */
 export interface InstalledRelease {
@@ -76,6 +79,7 @@ export function installRelease(db: Database, data: unknown, installedAt: string)
       'theory_sections',
       'moments',
       'lessons',
+      'situations',
       'releases',
     ]) {
       db.runSync(`DELETE FROM ${table} WHERE package = ?`, [packageId]);
@@ -124,6 +128,14 @@ export function installRelease(db: Database, data: unknown, installedAt: string)
         'INSERT INTO lessons (package, id, version, moment, content) VALUES (?, ?, ?, ?, ?)',
         [packageId, lesson.id, lesson.version, lesson.moment, shown(lesson)],
       );
+    }
+    for (const situation of release.situations) {
+      db.runSync('INSERT INTO situations (package, id, version, content) VALUES (?, ?, ?, ?)', [
+        packageId,
+        situation.id,
+        situation.version,
+        shown(situation),
+      ]);
     }
   });
   return true;
@@ -230,6 +242,11 @@ export function publishedMoments(db: Database, packageId: string): StoredMoment[
   return contents(db, 'moments', packageId) as StoredMoment[];
 }
 
+/** The traffic situations of the package's release on the device, in the order of their IDs (SWR-APP-350). */
+export function publishedSituations(db: Database, packageId: string): StoredSituation[] {
+  return contents(db, 'situations', packageId) as StoredSituation[];
+}
+
 /**
  * The IDs of the moments that have a lesson in the package's release on the
  * device. In the pilot, the lessons come a few at a time.
@@ -261,7 +278,7 @@ export function lessonOf(
  */
 function contents(
   db: Database,
-  table: 'questions' | 'road_signs' | 'theory_sections' | 'moments',
+  table: 'questions' | 'road_signs' | 'theory_sections' | 'moments' | 'situations',
   packageId: string,
   testArea?: string,
 ): unknown[] {
