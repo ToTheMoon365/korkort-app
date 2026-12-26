@@ -1,0 +1,17 @@
+{
+  "name": "@teoriproffs/simulator",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The engine of the traffic simulator: the places, the right-of-way rules and how everyone drives, without a user interface or platform code (ADR-013).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit --project test"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

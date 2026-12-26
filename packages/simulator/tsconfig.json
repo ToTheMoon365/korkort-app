@@ -1,0 +1,9 @@
+// Shared code also runs on Hermes in the learner app and in the app's web
+// view, so it uses only the built-ins of ES2022 and no Node.js or browser APIs.
+{
+  "extends": "../../tsconfig.node.json",
+  "compilerOptions": {
+    "lib": ["es2022"]
+  },
+  "include": ["src"]
+}

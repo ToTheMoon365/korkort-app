@@ -52,6 +52,13 @@ export default defineConfig(
     languageOptions: { sourceType: 'commonjs' },
   },
   {
+    // The engine and the drawing of the simulator go through lists of numbers
+    // by index, thousands of times a second. The index is always in the list,
+    // and a check of each would never fail.
+    files: ['packages/simulator/src/**/*.ts', 'apps/learner/src/simulator/world/**/*.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['apps/learner/**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks, expo },
     rules: {
