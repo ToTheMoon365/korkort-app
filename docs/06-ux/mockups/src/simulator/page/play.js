@@ -26,8 +26,9 @@ const film = { now: 0, due: [] },
   wait = (ms) =>
     new Promise((r) => (FILM ? film.due.push({ at: film.now + ms, r }) : setTimeout(r, ms))),
   breathe = () => new Promise((r) => setTimeout(r, FILM ? 0 : 20));
+const kept = !FILM && Number(localStorage.getItem('ratio'));
 const w = new World($('canvas'), {
-    ratio: Number(Q.get('ratio')) || Math.min(devicePixelRatio, 2),
+    ratio: Number(Q.get('ratio')) || Math.min(devicePixelRatio, 2, kept || 2),
     shadow: Number(Q.get('shadow')) || 2048,
   }),
   cam = new Camera(w),
@@ -203,8 +204,10 @@ function draw(dt) {
   let a, b, k;
   $('canvas').style.visibility = 'visible';
   if (live) {
+    // Between two steps of the traffic everyone goes on as fast as before.
+    const more = live.done ? 0 : live.owed || 0;
     a = b = live.T.users.map((u) => ({
-      s: u.s,
+      s: u.s + u.v * more,
       v: u.v,
       acc: u.acc,
       blink: u.blink,
@@ -310,15 +313,24 @@ function explain() {
   look();
   goStep(0);
 }
+/** The traffic takes sixty steps in a second, however many pictures the screen shows. */
+const STEP = 1 / 60;
+/** How far over a line the nose may stand and still be out of the way of those who pass. */
+const slack = (g) =>
+  clamp(
+    Math.min(...g.meets.map(({ m }) => m.s0)) - g.at - 0.4,
+    0.3,
+    g.kind === 'zebra' ? 0.8 : 2.2,
+  );
 function drive(dt) {
-  const { T, me } = live,
-    n = Math.max(1, Math.round(dt * 60));
-  for (let i = 0; i < n && !live.done; i++) {
+  const { T, me } = live;
+  live.owed = (live.owed || 0) + dt;
+  for (; live.owed >= STEP && !live.done; live.owed -= STEP) {
     const was = me.s + me.size.front;
-    T.step(1 / 60);
+    T.step(STEP);
     const nose = me.s + me.size.front,
-      g = me.mine.find((q) => was <= q.at + 0.3 && nose > q.at + 0.3),
-      b = g && T.free({ ...me, s: me.s - 0.3 }, g, true);
+      g = me.mine.find((q) => was <= q.at + slack(q) && nose > q.at + slack(q)),
+      b = g && T.free(me, { ...g, at: nose }, true);
     if (b && !live.bad) live.bad = { b, g, t: T.t };
     // What was wrong is what the learner did at the line. It ends before anyone is hit.
     const hit = T.crash(live.bad ? 0.42 : 0, me);
@@ -330,7 +342,8 @@ function drive(dt) {
   const left = me.mine[0].at - me.s - me.size.front;
   live.left = left > -2.5 && left < (live.feet ? me.way.yieldAt - me.way.zebraIn + 0.4 : 18);
   // Whether there was room to drive in while the learner stood and waited.
-  const room = left > 0 && left < 2.5 && me.v < 0.3 && !S.press && !T.free(me, me.mine[0]);
+  const stands = left > -slack(me.mine[0]) && left < 2.5 && me.v < 0.3 && !S.press,
+    room = stands && !T.free(me, me.mine[0]);
   live.room = room ? (live.room || 0) + dt : 0;
   if (live.room > 2.2) live.missed = true;
   if (live.done && S.mode === 'live') {
@@ -957,7 +970,8 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('button, .dim');
   if (!b) {
     if (e.target.tagName === 'CANVAS') {
-      if (S.mode === 'order') pick(e.clientX, e.clientY);
+      const { left, top } = app.getBoundingClientRect();
+      if (S.mode === 'order') pick(e.clientX - left, e.clientY - top);
       else if (S.mode === 'play' && !S.dragged) S.pause = !S.pause;
     }
     return;
@@ -1105,27 +1119,50 @@ async function frame(dt) {
     else a.finish();
   }
 }
+/** How many points the picture has for each of the page's. The device remembers it to the next time. */
+const LEAST = 0.9,
+  sharp = (ratio) => {
+    w.r.setPixelRatio(ratio);
+    w.size(...size());
+    localStorage.setItem('ratio', ratio.toFixed(2));
+  };
+/**
+ * A device that draws fewer than 48 pictures in a second gets fewer points in each, after half a second.
+ * When that does not help, something else holds it back, such as a phone that saves its battery, and the
+ * picture is as sharp as before again.
+ */
+let slower = null;
+function suit(fps) {
+  const ratio = w.r.getPixelRatio();
+  if (slower) {
+    if (slower.settled) return;
+    if (fps < slower.fps * 1.08) {
+      slower.settled = true;
+      sharp(slower.ratio);
+      return;
+    }
+    slower = null;
+  }
+  if (fps >= 48 || ratio <= LEAST) return;
+  slower = { fps, ratio };
+  sharp(Math.max(LEAST, ratio * Math.min(0.88, Math.sqrt(fps / 54))));
+}
 let last = 0,
   count = 0,
-  since = 0,
-  slow = 0;
+  since = 0;
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+  const dt = Math.min(0.1, (now - last) / 1000 || 0.016);
   last = now;
   tick(dt);
   count++;
-  if (now - since > 1000) {
+  if (S.busy || !S.away) {
+    count = 0;
+    since = now;
+  } else if (now - since > 500) {
     S.fps = Math.round((count * 1000) / (now - since));
     count = 0;
     since = now;
-    if (!Q.has('ratio') && !S.busy && S.away) {
-      slow = S.fps < 36 ? slow + 1 : 0;
-      if (slow > 2 && w.r.getPixelRatio() > 1) {
-        w.r.setPixelRatio(Math.max(1, w.r.getPixelRatio() - 0.3));
-        w.size(...size());
-        slow = 0;
-      }
-    }
+    if (!Q.has('ratio')) suit(S.fps);
   }
   requestAnimationFrame(loop);
 }

@@ -2,6 +2,11 @@
    are dp on an iPhone 15 (393 × 852). With ?frame the phone's status bar takes its place on top. */
 #app { --bar: 0px; --low: 22px; }
 #app.framed { --bar: 22px; --low: 50px; }
+/* On a computer the page is as large as a phone, so that it looks as it will and has as little to draw. */
+@media (min-width: 560px) {
+  html, body { background: #e9e4dc; }
+  #app { width: 412px; height: min(100vh, 892px); margin: auto; border-radius: 34px; box-shadow: 0 18px 60px rgba(30, 42, 59, .22); }
+}
 #home { position: absolute; inset: 0; font-variant-numeric: tabular-nums; }
 #home.away { visibility: hidden; }
 #home svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }

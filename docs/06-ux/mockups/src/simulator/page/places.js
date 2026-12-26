@@ -131,7 +131,10 @@ export class Way {
       k: mix(this.k[i], this.k[i + 1], t),
     };
   }
-  /** How far along the way the point is, and how far beside it. It goes straight on before the start and after the end. */
+  /**
+   * How far along the way the point is, how far from it, and how far to its left, which is below zero to
+   * its right. The way goes straight on before the start and after the end.
+   */
   near(x, y) {
     const n = this.p.length;
     let best = 1e9,
@@ -148,21 +151,25 @@ export class Way {
     // The nearest of every eighth point, and then of those round it.
     look(0, n, 8);
     look(Math.max(0, k - 7), Math.min(n, k + 8), 1);
+    const beside = (i) => {
+      const c = Math.cos(this.a[i]),
+        v = Math.sin(this.a[i]),
+        dx = x - this.p[i][0],
+        dy = y - this.p[i][1];
+      return [dx * c + dy * v, dy * c - dx * v];
+    };
     let d = Math.sqrt(best),
-      at = k * this.step;
+      at = k * this.step,
+      side = beside(k)[1];
     for (const e of [0, n - 1]) {
-      const c = Math.cos(this.a[e]),
-        v = Math.sin(this.a[e]),
-        dx = x - this.p[e][0],
-        dy = y - this.p[e][1],
-        on = dx * c + dy * v,
-        side = Math.abs(dy * c - dx * v);
-      if ((e ? on > 0 : on < 0) && side < d) {
-        d = side;
+      const [on, off] = beside(e);
+      if ((e ? on > 0 : on < 0) && Math.abs(off) < d) {
+        d = Math.abs(off);
         at = e * this.step + on;
+        side = off;
       }
     }
-    return { s: at, d };
+    return { s: at, d, side };
   }
 }
 /**

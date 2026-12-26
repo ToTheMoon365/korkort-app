@@ -20,11 +20,21 @@ const TEMPER = {
 }; // how fast it gets away, how hard it brakes, and what it takes in a bend
 const temper = (u) => u.temper || TEMPER[u.kind];
 
+/** A point s metres on someone's way, also while they move over to it from a lane beside it. */
+function on(u, s) {
+  const p = u.way.at(s),
+    { d = 0, from, to } = u.over || {},
+    t = d ? clamp((s - from) / (to - from), 0, 1) : 1;
+  if (t === 1) return p;
+  const k = d * (1 - t * t * (3 - 2 * t)),
+    turn = Math.atan((-6 * d * t * (1 - t)) / (to - from));
+  return { x: p.x - Math.sin(p.a) * k, y: p.y + Math.cos(p.a) * k, a: p.a + turn };
+}
 /** Where a road user stands when it has come s metres on its way: both axles on the line. */
 export function poseOf(u, s = u.s) {
   const [f, r] = u.size.axle,
-    a = u.way.at(s + f),
-    b = u.way.at(s + r),
+    a = on(u, s + f),
+    b = on(u, s + r),
     h = Math.atan2(a.y - b.y, a.x - b.x),
     t = -r / (f - r);
   return {
@@ -112,11 +122,33 @@ export class Traffic {
     this.by = Object.fromEntries(this.users.map((u) => [u.id, u]));
     for (const u of this.users) {
       this.speeds(u);
-      u.gates = u.gates.map((g) => ({
-        ...g,
-        meets: g.to.map((id) => ({ id, m: meeting(u, this.by[id], g.at) })).filter((q) => q.m),
-      }));
+      u.gates = this.meets(u, u.gates);
     }
+  }
+  /** The gates on someone's way, each with where it meets the ways of those that one yields to there. */
+  meets(u, gates) {
+    return gates.map((g) => ({
+      ...g,
+      meets: g.to.map((id) => ({ id, m: meeting(u, this.by[id], g.at) })).filter((q) => q.m),
+    }));
+  }
+  /**
+   * Someone drives on along another way, which goes on from where they are or lies a lane beside. They
+   * move over to it in `within` metres. Those who yield to them see where they are going now.
+   */
+  reroute(u, way, within = 12) {
+    const p = poseOf(u),
+      q = way.near(p.x, p.y),
+      axle = q.s + u.size.axle[0];
+    Object.assign(u, { way, s: q.s });
+    u.over = Math.abs(q.side) > 0.04 ? { d: q.side, from: axle, to: axle + within } : null;
+    this.speeds(u);
+    for (const b of this.users)
+      for (const g of b === u ? [] : b.gates) {
+        if (!g.to.includes(u.id)) continue;
+        const m = meeting(b, u, g.at);
+        g.meets = [...g.meets.filter((x) => x.id !== u.id), ...(m ? [{ id: u.id, m }] : [])];
+      }
   }
   /** The highest speed at each point: the limit, and what the bends ahead allow. */
   speeds(u) {
@@ -218,6 +250,7 @@ export class Traffic {
         if (gap < 0.08 && lead < 0.1) a = Math.min(a, -u.v / dt);
       };
       u.held = null;
+      u.minds = 0;
       for (const g of u.gates) {
         const nose = u.s + u.size.front,
           gap = g.at - nose;
@@ -243,8 +276,14 @@ export class Traffic {
               p.y - Math.sin(p.a) * b.size.rear,
             ),
             h = u.way.at(q.s).a - p.a;
-          if (q.d > (u.size.half + b.size.half) * 0.92 || Math.cos(h) < 0.35 || q.s < u.s) continue;
-          stop(q.s - u.s - u.size.front - 1.6, b.v);
+          if (
+            q.d < (u.size.half + b.size.half) * 0.92 &&
+            Math.cos(h) >= 0.35 &&
+            q.s >= u.s &&
+            !(b.mine && b.over)
+          )
+            stop(q.s - u.s - u.size.front - 1.6, b.v);
+          if (b.mine) this.body(u, b, stop);
         }
       if (u.foot !== undefined) a = u.foot(this, u, a, { get, brake, want });
       u.next = clamp(a, -7.5, get);
@@ -259,10 +298,28 @@ export class Traffic {
       const p = (u.pose = poseOf(u));
       u.px = p.x;
       u.py = p.y;
-      u.blink = 0;
+      u.blink = u.signal || 0;
       for (const [a, b, side] of u.blinks) if (u.s + u.size.front > a && u.s < b) u.blink = side;
       if (u.s > u.way.length - u.size.front) u.gone = true;
     }
+  }
+  /**
+   * The learner may stand with the nose in someone's way, or move over in front of them. So they look at
+   * the whole car, and what it takes to stay clear of it is written down: that is what it is to hinder.
+   */
+  body(u, b, stop) {
+    if (b.from && b.from === u.from && b.s + b.size.front < b.behind) return;
+    let near = null;
+    for (const [x, y] of cornersOf(b)) {
+      const q = u.way.near(x, y);
+      if (q.d > u.size.half + 0.3 || q.s < u.s) continue;
+      if (!near || q.s < near.s) near = q;
+    }
+    if (!near) return;
+    const gap = near.s - u.s - u.size.front,
+      lead = Math.max(0, b.v * Math.cos(u.way.at(near.s).a - b.pose.a));
+    stop(gap - 1.2, lead);
+    if (u.v > lead) u.minds = (u.v * u.v - lead * lead) / (2 * Math.max(gap, 0.3));
   }
   /** The two that touch, if any do, or that come nearer than twice m. With `me` only those that I touch. */
   crash(m = 0, me = null) {
