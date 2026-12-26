@@ -4,8 +4,8 @@ title: Software Requirements - Learner App (APP)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.97
-date: 2026-12-25
+version: 1.98
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The learner app runs on iOS and Android and is built with Expo (ADR-002). All st
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 349 software requirements, of which SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 344 in force, 303 are for the pilot, 37 for the launch and 4 for later.
+This file has 378 software requirements, of which SWR-APP-089, SWR-APP-099, SWR-APP-138, SWR-APP-172 and SWR-APP-195 are deprecated. Of the 373 in force, 332 are for the pilot, 37 for the launch and 4 for later.
 
 ## 1. Practice
 
@@ -5951,6 +5951,505 @@ verification: test
 rationale: Answers that wait, a sign-out while they wait, the offer and the version look different without a network, and flight mode would also cut a development build from its computer.
 ```
 
+## 24. Simulator
+
+A traffic situation is one description in the content release (SWR-CMS-067). The right-of-way rules and the drive are worked out from it by code that draws nothing, in `packages/simulator`, which the content build, the tests and the phone share (ADR-013).
+
+### SWR-APP-350 Scene from its description
+
+The app shall draw each traffic situation in 3D from its description in the content release: its place, its signs, its road users, its light and its weather.
+
+```req
+id: SWR-APP-350
+title: Scene from its description
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-180, SYS-244
+sources: D-209, ADR-013
+verification: test
+rationale: A new situation then needs no new code and no new drawing.
+```
+
+### SWR-APP-351 Scene without a connection
+
+The app shall draw traffic situations without a network request.
+
+```req
+id: SWR-APP-351
+title: Scene without a connection
+type: constraint
+status: draft
+priority: must
+phase: pilot
+parents: SYS-066, SYS-180
+sources: ADR-013
+verification: test
+rationale: The models and the code that draws them are in the app.
+```
+
+### SWR-APP-352 From above at first
+
+The app shall show a traffic situation from above until the learner has chosen another view.
+
+```req
+id: SWR-APP-352
+title: From above at first
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-236
+sources: D-210
+verification: test
+rationale: From above one sees everyone at once.
+```
+
+### SWR-APP-353 Buttons of the views
+
+A traffic situation shall have one button for each of its views: from above, from behind the learner's car and from the driver's seat.
+
+```req
+id: SWR-APP-353
+title: Buttons of the views
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-243
+sources: D-210, D-213
+verification: test
+rationale: The seat shows what a driver sees, and one tap gives it.
+```
+
+### SWR-APP-354 Chosen view on the device
+
+The app shall store the view that the learner last chose on the device, and show the next traffic situation in it.
+
+```req
+id: SWR-APP-354
+title: Chosen view on the device
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-254
+sources: D-210
+verification: test
+rationale: A learner who likes one view does not choose it again each time.
+```
+
+### SWR-APP-355 Head that follows the finger
+
+In the view from the driver's seat, the app shall turn the view with the learner's finger by up to 90 degrees to each side.
+
+```req
+id: SWR-APP-355
+title: Head that follows the finger
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-256
+sources: D-210
+verification: test
+rationale: A driver looks to both sides before driving on.
+```
+
+### SWR-APP-356 Head that turns by itself
+
+When a right-of-way situation plays in the view from the driver's seat, the app shall turn the view towards the road user that the learner yields to until that road user has passed.
+
+```req
+id: SWR-APP-356
+title: Head that turns by itself
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: SYS-255
+sources: D-210
+verification: test
+rationale: It shows where a driver looks, and the one who comes would otherwise be outside the picture.
+```
+
+### SWR-APP-357 Pace by the clock
+
+The app shall move a traffic situation on by the time that has passed since its last picture.
+
+```req
+id: SWR-APP-357
+title: Pace by the clock
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-272
+sources: D-212
+verification: test
+rationale: A phone that draws fewer pictures shows the same drive in the same time.
+```
+
+### SWR-APP-358 Number by a tap
+
+In a right-of-way situation, a tap on a road user shall give it the next number of the order, and a tap on a road user that has a number shall take the number back.
+
+```req
+id: SWR-APP-358
+title: Number by a tap
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-181
+sources: D-209, D-213
+verification: test
+rationale: The learner points at who drives, as one would beside a teacher.
+```
+
+### SWR-APP-359 Name at the edge
+
+While the learner gives the order, the app shall show the name of each road user that is outside the picture at the edge of the picture nearest to it, where a tap gives it its number.
+
+```req
+id: SWR-APP-359
+title: Name at the edge
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-275
+sources: D-213
+verification: test
+rationale: From the seat the learner sees one of three road users.
+```
+
+### SWR-APP-360 Kör when everyone has a number
+
+The button Kör of a right-of-way situation shall open when every road user has a number.
+
+```req
+id: SWR-APP-360
+title: Kör when everyone has a number
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-181
+sources: D-209
+verification: test
+rationale: An order with someone missing cannot play.
+```
+
+### SWR-APP-361 Right orders
+
+The app shall take every order that the right-of-way rules of the simulator allow as right.
+
+```req
+id: SWR-APP-361
+title: Right orders
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-237
+sources: D-209
+verification: test
+rationale: Two who do not cross each other's way may drive at the same time.
+```
+
+### SWR-APP-362 Learner's order plays
+
+After a wrong order, the app shall play the situation with the two road users of the mistake driving as the learner's order says.
+
+```req
+id: SWR-APP-362
+title: Learner's order plays
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-184
+sources: D-144, D-209
+verification: test
+rationale: The learner sees what the choice leads to before the reason.
+```
+
+### SWR-APP-363 Stop before a touch
+
+The app shall stop the playback of a wrong order while the two road users of the mistake are still at least 0.5 m apart.
+
+```req
+id: SWR-APP-363
+title: Stop before a touch
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-185
+sources: D-144
+verification: test
+rationale: The learner sees why the rule is there without seeing a crash.
+```
+
+### SWR-APP-364 Marks of the conflict
+
+When the playback of a wrong order has stopped, the app shall mark the place where the two road users would have met, the way of the one that drives first, and the line where the other one waits.
+
+```req
+id: SWR-APP-364
+title: Marks of the conflict
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-185
+sources: D-209, D-213
+verification: test
+rationale: The rule is seen in the scene, and not only read.
+```
+
+### SWR-APP-365 Reason of a mistake
+
+After a wrong order, the app shall say which road user had to wait, for whom, and by which rule.
+
+```req
+id: SWR-APP-365
+title: Reason of a mistake
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-186
+sources: D-144, D-213
+verification: test
+rationale: The reason is about what the learner did.
+```
+
+### SWR-APP-366 Right order plays
+
+After a right-of-way situation is answered, the app shall play it in a right order each time the learner asks for it.
+
+```req
+id: SWR-APP-366
+title: Right order plays
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-184, SYS-186
+sources: D-209, D-213
+verification: test
+rationale: What the learner remembers is the right order, and it helps to see it more than once.
+```
+
+### SWR-APP-367 Reason for each road user
+
+With the right order, the app shall show one reason for each road user's place in it.
+
+```req
+id: SWR-APP-367
+title: Reason for each road user
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-186
+sources: D-209, D-213
+verification: test
+rationale: The learner sees why each one drives when it does, and not only the first.
+```
+
+### SWR-APP-368 Two at the same time
+
+When two road users of a right-of-way situation may drive at the same time, the explanation shall say which two.
+
+```req
+id: SWR-APP-368
+title: Two at the same time
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-237
+sources: D-209, D-213
+verification: test
+rationale: Otherwise a learner who gave another right order would wonder.
+```
+
+### SWR-APP-369 Provisions of a situation
+
+The explanation of a right-of-way situation shall name the provision of each rule that decides its order, and open its wording with a tap.
+
+```req
+id: SWR-APP-369
+title: Provisions of a situation
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-186
+sources: D-144, D-213
+verification: test
+rationale: The app shows where every rule comes from, as for the questions (SYS-010).
+```
+
+### SWR-APP-370 List of the road users
+
+When a screen reader is on or the device asks for reduced motion, the app shall list the road users of a right-of-way situation, each with its name, where it comes from and where it goes, and the learner shall give the order in the list.
+
+```req
+id: SWR-APP-370
+title: List of the road users
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-193, SYS-194
+sources: D-144, D-213
+verification: test
+rationale: The phone's own settings give the list, so there is no setting to find.
+```
+
+### SWR-APP-371 Still pictures
+
+When the device asks for reduced motion, the app shall show a right-of-way situation as still pictures: the question, the moment before two would touch, and everyone past the crossing.
+
+```req
+id: SWR-APP-371
+title: Still pictures
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-194
+sources: D-144
+verification: test
+rationale: A learner whom motion makes unwell gets the same lesson.
+```
+
+### SWR-APP-372 Situation without its picture
+
+When the device cannot draw the scene, the app shall show the situation with the list of its road users.
+
+```req
+id: SWR-APP-372
+title: Situation without its picture
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-193
+sources: ADR-013
+verification: test
+rationale: The learner can answer on every phone that runs the app.
+```
+
+### SWR-APP-373 Frame time of the simulator
+
+On the reference Android device, at least 95 % of the pictures of a right-of-way situation shall take at most 17 ms.
+
+```req
+id: SWR-APP-373
+title: Frame time of the simulator
+type: performance
+status: draft
+priority: must
+phase: pilot
+parents: SYS-195
+sources: D-144, ADR-013
+verification: analysis
+measure: Share of the pictures of a situation that take at most 17 ms
+target: 95 % on the reference Android device
+rationale: The scene moves softly.
+```
+
+### SWR-APP-374 Fewer points on a slow phone
+
+When the app draws fewer than 48 pictures of a traffic situation in a second, it shall draw the next pictures with fewer points, down to one for each dp.
+
+```req
+id: SWR-APP-374
+title: Fewer points on a slow phone
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-195
+sources: D-212, ADR-013
+verification: test
+rationale: A softer picture that moves well is better than a sharp one that jerks.
+```
+
+### SWR-APP-375 Lines of the place
+
+While the app builds a scene, it shall draw the lines of the roads where the scene will stand.
+
+```req
+id: SWR-APP-375
+title: Lines of the place
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: SYS-180
+sources: D-213
+verification: test
+rationale: The learner never sees an empty page.
+```
+
+### SWR-APP-376 Learner's light and weather
+
+A right-of-way situation shall have a button that lets the learner change its light between daylight, dusk and darkness, and its weather between dry weather, rain, snow and fog.
+
+```req
+id: SWR-APP-376
+title: Learner's light and weather
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: SYS-276
+sources: D-213
+verification: test
+rationale: The same rule holds in snow and in the dark, and the learner sees how it looks.
+```
+
+### SWR-APP-377 Question of a situation read aloud
+
+The app shall read the question of a traffic situation aloud, with what the learner has to go by, when the learner asks for it.
+
+```req
+id: SWR-APP-377
+title: Question of a situation read aloud
+type: functional
+status: draft
+priority: should
+phase: pilot
+parents: SYS-059
+sources: D-213
+verification: test
+rationale: The questions of the practice have it too.
+```
+
+### SWR-APP-378 Door of the simulator
+
+The door Simulator on Home shall open the traffic situations when the content release on the device has any, and otherwise the page Under utveckling.
+
+```req
+id: SWR-APP-378
+title: Door of the simulator
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-180
+sources: D-161, D-209
+verification: test
+rationale: The content decides, so a release without situations never opens an empty part.
+```
+
 ## Change log
 
 | Version | Date | Change |
@@ -6053,3 +6552,4 @@ rationale: Answers that wait, a sign-out while they wait, the offer and the vers
 | 1.95 | 2026-12-25 | Change request for the settings (D-206, D-207, WP-076 to WP-079, WP-166, WP-167). Section 22 is new: SWR-APP-316 to SWR-APP-326 describe the settings with what holds now, a change that holds at once, the settings without an account, a whole exam for the level "test soon", the tour again, the version with its answers and its update, the question before a sign-out, what the account has, a speed that is heard and the own address. SWR-APP-327 to SWR-APP-333 describe the purchases and their receipts, also as a file and without a connection. Section 23 is new: SWR-APP-334 to SWR-APP-347 describe the settings of a tester, which no release has. SWR-APP-169 has the whole exam of the level before the other steps, after the warm-up of the test day, and SWR-APP-269 lets a tester change the access of their own account. The PO approved the flow and the design in chat, and the merge baselines them. |
 | 1.96 | 2026-12-25 | Change request for D-208: SWR-APP-348 says in the first row of the settings whether the learner has the free version or access, and SWR-APP-349 lets a tester put the app without a connection (WP-076, WP-166). |
 | 1.97 | 2026-12-25 | SWR-APP-157 and SWR-APP-316 to SWR-APP-349 are verified, because the automated tests of TC-APP-262 to TC-APP-285 pass (WP-076 to WP-079, WP-166, WP-167). Four statements say what the app does: SWR-APP-187 plans the exam simulation that the level asks for whatever its minutes, SWR-APP-324 counts the answers that the app uploads, SWR-APP-334 lets the settings of a tester follow the account to a new address, and SWR-APP-345 hands the facts to the phone's own sheet in place of the clipboard. |
+| 1.98 | 2026-12-26 | WP-102, D-209, D-210, D-213: section 24 is new. SWR-APP-350 to SWR-APP-378 describe a traffic situation in the app, with who drives first as the first kind: the scene and its views, the order that the learner gives, what it leads to, the reasons with their provisions, the list for a screen reader and reduced motion, and the pace on every phone. |

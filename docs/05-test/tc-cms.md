@@ -4,8 +4,8 @@ title: Test Cases - Content System (CMS)
 type: specification
 part of: TCS-001
 status: approved
-version: 1.14
-date: 2026-12-23
+version: 1.15
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -14,7 +14,7 @@ approver: Product Owner
 
 Test cases for the content schema, the content checks and the content build. Unit tests run with Vitest on the test package and on fixtures that each contain one deliberate fault. The [test plan](test-plan.md) describes the test package and the environments.
 
-This file has 39 test cases: 25 unit, 7 integration, 1 system, 6 review.
+This file has 44 test cases: 29 unit, 8 integration, 1 system, 6 review.
 
 ## 1. Questions, explanations and sources
 
@@ -212,6 +212,66 @@ title: Short name of a source
 verifies: SWR-CMS-061
 level: unit
 status: passed
+```
+
+### TC-CMS-040 Situation model
+
+Validate the sample situation of the test package, and copies of it with one fault each: without its knowledge point, without its scene in one sentence, with a road user that comes from a road that the place does not have, with two road users from the same road, without the learner's own car, with an order that leaves out a road user, and, in the state verified, with a sentence that lacks Somali. Expected: only the sample passes, and each message names the field and the requirement.
+
+```test
+id: TC-CMS-040
+title: Situation model
+verifies: SWR-CMS-067, SWR-CMS-068
+level: unit
+status: draft
+```
+
+### TC-CMS-041 Order by the rules
+
+Validate the sample situation with each of the other orders of its road users. Expected: the content check rejects each order that the rules do not allow, and names who has to wait for whom.
+
+```test
+id: TC-CMS-041
+title: Order by the rules
+verifies: SWR-CMS-069, SYS-188
+level: unit
+status: draft
+```
+
+### TC-CMS-042 Provisions of the rules
+
+Validate a situation in which the learner turns left on the main road and another one has a stop sign, with and without each of its two provisions. Expected: the check passes only when both are cited, and names the provision that is missing.
+
+```test
+id: TC-CMS-042
+title: Provisions of the rules
+verifies: SWR-CMS-070
+level: unit
+status: draft
+```
+
+### TC-CMS-043 Situation played by the build
+
+Validate a situation in which nobody crosses the way of another, and the nine crossings of the design with every order of their road users. Expected: the check rejects the first, because a wrong order shows nothing, and passes the nine.
+
+```test
+id: TC-CMS-043
+title: Situation played by the build
+verifies: SWR-CMS-071, SWR-CMS-072
+level: unit
+status: draft
+```
+
+### TC-CMS-044 Situations in a release
+
+Build a release of the test package with its sample situation, with the situation as a draft, and with a knowledge point that no moment has. Expected: the first release contains the situation with the provision that it cites, the second one does not contain it, and the third is rejected with a message that names the knowledge point.
+
+```test
+id: TC-CMS-044
+title: Situations in a release
+verifies: SWR-CMS-073, SWR-CMS-074
+level: integration
+status: draft
 ```
 
 ## 4. Languages and translations
@@ -519,3 +579,4 @@ status: approved
 | 1.12 | 2026-12-21 | D-160: TC-CMS-037 checks the short name of a source. |
 | 1.13 | 2026-12-21 | TC-CMS-037 passes in the Vitest tests of packages/content-schema (WP-132). |
 | 1.14 | 2026-12-23 | WP-154, D-189: TC-CMS-038 checks the signs that a learner easily takes a sign for, and TC-CMS-039 the description, the moment and the typical sign of a road sign category. Both pass in the Vitest tests of packages/content-schema, packages/test-package and tools/content. |
+| 1.15 | 2026-12-26 | WP-102: TC-CMS-040 to TC-CMS-044 check a traffic situation, its order by the rules, its provisions, its playback and its place in a release. |

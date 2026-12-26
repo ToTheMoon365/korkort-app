@@ -4,8 +4,8 @@ title: Software Requirements - Content System (CMS)
 type: specification
 part of: SRS-001
 status: approved
-version: 1.17
-date: 2026-12-24
+version: 1.18
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 ---
@@ -16,7 +16,7 @@ The content system holds the content schema, the content pipeline with its check
 
 Definitions are in the [SyRS](../03-system/syrs.md), section 5, and the conventions in [srs.md](srs.md).
 
-This file has 66 software requirements: 53 for the pilot, 11 for the launch and 2 for later.
+This file has 74 software requirements: 61 for the pilot, 11 for the launch and 2 for later.
 
 ## 1. Questions, explanations and sources
 
@@ -476,6 +476,142 @@ parents: SYS-109, SYS-215
 sources: D-160
 verification: test
 rationale: A lesson names each source in one short line under its paragraph (SWR-APP-186), so a long name, such as the name of UN/ECE Regulation No 121, needs a short one, such as "Unece 121" (D-160).
+```
+
+### SWR-CMS-067 Situation model
+
+The content schema shall store each traffic situation with its package, its knowledge point, its kind, its scene in one sentence in every content language, its place, its light, its weather, and its road users with the road that each one comes from and the road that it leaves by.
+
+```req
+id: SWR-CMS-067
+title: Situation model
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-180, SYS-244
+sources: D-144, D-209, ADR-013
+verification: test
+rationale: One description is what the content build checks, the phone draws and a screen reader reads, so all three say the same (ADR-013).
+```
+
+### SWR-CMS-068 Right order of a situation
+
+The content schema shall store with each right-of-way situation the order in which its road users may drive.
+
+```req
+id: SWR-CMS-068
+title: Right order of a situation
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-181
+sources: D-144
+verification: test
+rationale: The writer of a situation says the order, and the rules are asked for it too, so that two sources have to agree.
+```
+
+### SWR-CMS-069 Order by the rules
+
+The content build shall reject a right-of-way situation whose order the right-of-way rules of the simulator do not allow for its road users and signs.
+
+```req
+id: SWR-CMS-069
+title: Order by the rules
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-188
+sources: D-144, D-209
+verification: test
+rationale: No situation may teach a wrong order.
+```
+
+### SWR-CMS-070 Provisions of the rules
+
+The content build shall reject a right-of-way situation that does not cite the provision of each rule by which one of its road users yields to another.
+
+```req
+id: SWR-CMS-070
+title: Provisions of the rules
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-186
+sources: D-144
+verification: test
+rationale: The explanation names the provision, so the release has to carry its wording (SWR-CMS-004).
+```
+
+### SWR-CMS-071 Right orders without a touch
+
+The content build shall reject a right-of-way situation in which two road users touch when they drive in an order that the rules allow.
+
+```req
+id: SWR-CMS-071
+title: Right orders without a touch
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-185, SYS-188
+sources: D-209
+verification: test
+rationale: The build plays each situation before a learner does, with the code that the phone runs.
+```
+
+### SWR-CMS-072 Wrong orders that show why
+
+The content build shall reject a right-of-way situation with a wrong order in which no two road users come near enough to each other to show why it is wrong.
+
+```req
+id: SWR-CMS-072
+title: Wrong orders that show why
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-184, SYS-186
+sources: D-209
+verification: test
+rationale: The learner who chose that order would see nothing happen.
+```
+
+### SWR-CMS-073 Situations in a release
+
+Each content release shall contain the approved traffic situations of its package.
+
+```req
+id: SWR-CMS-073
+title: Situations in a release
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-180
+sources: D-144, ADR-001
+verification: test
+rationale: The situations reach the phone with the questions and the lessons, and work without a connection.
+```
+
+### SWR-CMS-074 Moment of a situation
+
+The content build shall reject a traffic situation whose knowledge point belongs to no moment of the release.
+
+```req
+id: SWR-CMS-074
+title: Moment of a situation
+type: functional
+status: draft
+priority: must
+phase: pilot
+parents: SYS-190
+sources: D-144, D-151
+verification: test
+rationale: The result of a situation counts in the mastery of its moment, and an explanation leads to its lesson.
 ```
 
 ## 4. Languages and translations
@@ -1167,3 +1303,4 @@ rationale: A compromised content tool could publish wrong rules to every learner
 | 1.15 | 2026-12-23 | WP-154, D-189: SWR-CMS-062 stores the signs that a learner easily takes a sign for. SWR-CMS-063, SWR-CMS-064 and SWR-CMS-066 store the description of a road sign category, the moment that teaches its signs and the sign that stands for it. SWR-CMS-065 rejects a release that lacks a sign or a moment that they name. Releases move to format 6. |
 | 1.16 | 2026-12-23 | The PO accepted SWR-CMS-062 to SWR-CMS-066 on 2026-12-23. They are verified, because TC-CMS-038 and TC-CMS-039 passed (WP-154). SWR-CMS-054 is implemented: the package of car B has its 15 free questions, which the PO approved the same day (D-197). TC-CMS-031 is recorded with the first release of car B, whose questions have to be approved first (WP-089). |
 | 1.17 | 2026-12-24 | D-198: the name is Teoriproffs in place of the working name. No requirement changes its meaning (WP-159). |
+| 1.18 | 2026-12-26 | WP-102, D-209, D-213: SWR-CMS-067 to SWR-CMS-074 store a traffic situation as one description, and check its order, its provisions and its playback before a release. |

@@ -4,7 +4,7 @@ title: System Requirements - Study and Practice
 type: specification
 part of: SYRS-001
 status: approved
-version: 1.15
+version: 1.16
 date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
@@ -1988,6 +1988,23 @@ verification: test
 rationale: From behind the car and from the driver's seat, most of the road users stand outside the picture. Without a way to reach them there, the learner could answer only from above (D-213).
 ```
 
+### SYS-276 The learner's light and weather
+
+The system shall let the learner change the light and the weather of a traffic situation in which the question is not about them.
+
+```req
+id: SYS-276
+title: The learner's light and weather
+type: functional
+status: approved
+priority: should
+phase: pilot
+parents: STK-065
+sources: D-210, D-213
+verification: test
+rationale: The PO asked for snow, rain and night in the scenes (D-210) and approved the sheet Ljus och väder with the design of S36 (D-213). The same rule holds in every weather, and the learner sees how it looks.
+```
+
 ## 9. Moments, checks and the plan
 
 The theory of a package is divided into moments. Each moment has a lesson in the book (SYS-043) and a check, and the plan leads the learner through the moments to provklar (D-151, D-152, D-154, D-155). The plan follower tells the learner every day whether the plan holds (D-165).
@@ -2386,3 +2403,4 @@ rationale: Din plan said "Provklar runt 20 januari", and the learner booked the 
 | 1.13 | 2026-12-26 | Change request for D-209: SYS-180 presents a situation in 3D, as the PO approved with the flow. Drafts, which wait for the PO: SYS-236 to SYS-240 for the changes that D-209 approved, SYS-241 to SYS-244 for explaining situations, the learner who drives, the views and the weather, SYS-245 to SYS-249 for a question to the simulator, and SYS-250 to SYS-253 for the learner's own road. After D-210 SYS-236 and SYS-243 say that a situation starts from above and that the learner chooses the view, and the drafts SYS-254 to SYS-259 follow, for the view that stays, the look to the side and the traffic when the learner drives. The design of S34 changes SYS-246, so that a published situation is offered and does not play by itself, and adds SYS-260 for the learner's own scenes and SYS-261 for the free question (WP-102). |
 | 1.14 | 2026-12-26 | D-211: the PO approved the design of S34, and with it SYS-245 to SYS-249, SYS-260 and SYS-261 for the question to the simulator. The PO's merge baselines them. Change request for D-212: the drafts SYS-262 to SYS-274 for the teacher who sits beside the learner, for what counts as a fault, for the pace of the traffic, and for the rules to practise, which the new [simulator-rules.md](simulator-rules.md) lists. They wait for the design of S36, as SYS-236 to SYS-244 and SYS-254 to SYS-259 do. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |
 | 1.15 | 2026-12-26 | D-213: the PO approved the design of S36 with the end of a round, and with it SYS-236 to SYS-244, SYS-254 to SYS-259 and SYS-262 to SYS-274. Change request in the same approval: the choice from a list in SYS-182 is for the learner who does not drive, and SYS-275 is new, for the order from every view. The PO's merge baselines them. SYS-250 to SYS-253 wait for the design of the learner's own road (WP-102). |
+| 1.16 | 2026-12-26 | SYS-276 is new: the learner's own light and weather, which the approved design of S36 has (D-213) and no requirement had (WP-102). |

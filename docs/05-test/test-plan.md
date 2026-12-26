@@ -3,8 +3,8 @@ id: TP-001
 title: Test Plan
 type: plan
 status: approved
-version: 1.38
-date: 2026-12-25
+version: 1.39
+date: 2026-12-26
 owner: Claude (senior systems engineer)
 approver: Product Owner
 sources: SYRS-001 v1.5, SRS-001 v1.2, ADR-001 to ADR-009, PROC-001
@@ -29,7 +29,7 @@ Each file holds the test cases of one subsystem and has its own change log.
 | [tc-adm.md](tc-adm.md) | Admin | 8 |
 | [tc-web.md](tc-web.md) | Web pages | 9 |
 
-The 423 test cases verify all 586 software requirements in force and 199 of the 223 system requirements in force. SYS-180 to SYS-201, SYS-203 and SYS-204 get their test cases with the work packages that build them (D-144 to D-146). TC-APP-104, TC-APP-115, TC-APP-135, TC-APP-147, TC-APP-154, TC-API-014, TC-API-016, TC-API-018, TC-API-019 and TC-API-030 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
+The 441 test cases verify all 623 software requirements in force and 218 of the 260 system requirements in force. The others are about the simulator and the lessons with scenes: SYS-182, SYS-183, SYS-187, SYS-189 to SYS-192, SYS-196 to SYS-201, SYS-203, SYS-204, SYS-238 to SYS-242, SYS-245 to SYS-249, SYS-257 to SYS-271, SYS-273 and SYS-274, which get their test cases with the work packages that build them (D-144 to D-146, D-209 to D-213). TC-APP-104, TC-APP-115, TC-APP-135, TC-APP-147, TC-APP-154, TC-API-014, TC-API-016, TC-API-018, TC-API-019 and TC-API-030 verify only deprecated requirements and are not run. A test case lists in `verifies` every software requirement that it tests. It also lists a system requirement when passing the test case shows that the system requirement is met. For a system requirement that several subsystems share, that is usually a system test.
 
 A test case may verify requirements of other subsystems, for example an app test that also checks the API's part. It is kept in the file of the subsystem whose behaviour it drives.
 
@@ -151,3 +151,4 @@ An error in the content that a learner reports follows the error report flow of 
 | 1.36 | 2026-12-25 | D-203: no test environment and no test identities for an eID, because no eID is needed (WP-080). |
 | 1.37 | 2026-12-25 | 421 test cases with TC-APP-262 to TC-APP-283 for the settings, the receipts and the settings of a tester, and TC-API-065 for the purchases in the sync (D-206, D-207). The counts leave out every deprecated requirement. |
 | 1.38 | 2026-12-25 | 423 test cases with TC-APP-284 and TC-APP-285 for the free version or Hela vägen in the settings, and a tester without a connection (D-208). |
+| 1.39 | 2026-12-26 | 441 test cases with TC-APP-286 to TC-APP-298 and TC-CMS-040 to TC-CMS-044 for the first kind of traffic situation. The summary names the system requirements that wait for their work packages (WP-102). |
