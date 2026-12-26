@@ -10,8 +10,8 @@ export const POSTS = {
   dubbel: { eye: [-14, -56, 40], at: [0, -6, 0], fov: 29 },
   danska: { eye: [-26, -60, 48], at: [0, -2, 0], fov: 30 },
   // Behind the learner's car on its way in, for the situations where the learner drives.
-  into: { eye: [-7, -66, 13], at: [0.5, -14, 0], fov: 29 },
-  lanes: { eye: [-9, -93, 17], at: [1, -28, 0], fov: 27 },
+  into: { eye: [-4, -73, 11], at: [0.6, -30, 0], fov: 30 },
+  lanes: { eye: [-2, -98, 13], at: [2.5, -52, 0], fov: 30 },
 };
 
 /**
@@ -39,7 +39,7 @@ export const SITUATIONS = [
     scene: 'rondell',
     light: 'dusk',
     post: 'into',
-    seed: 24,
+    seed: 4,
     to: 'W',
     line: 'En rondell när alla ska hem.',
   },
@@ -56,7 +56,7 @@ export const SITUATIONS = [
     kind: 'choice',
     scene: 'dubbel',
     post: 'lanes',
-    seed: 5,
+    seed: 9,
     to: 'W',
     line: 'En rondell med två körfält.',
   },
